@@ -25,9 +25,9 @@ cards:
       I use AI to go deeper into the problem, not to skip the thinking. Approved design moves into a coded front end, so engineers build from a real demo.
 
   - id: case-study
-    title: Case Study Highlight
+    title: Case Study
     cta: Open Project
     href: "/works/credability"
     body: |
-      Founding product designer from May 2019 to November 2022. I led design across strategy, growth and compliance as the platform grew to 2.5 million registered users.
+      Founding product designer from 2019 to 2022. I led design across strategy, growth and compliance as the platform grew to 2.5 million registered users.
 ---

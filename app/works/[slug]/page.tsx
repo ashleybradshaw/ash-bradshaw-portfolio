@@ -96,7 +96,7 @@ export default async function ProjectPage({
           <dl className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             {metadataMarkers.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <dt className="inline-flex items-center rounded-sm bg-[var(--hero-accent)] px-3.5 py-1 font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-bg)] transition-[background-color,color] duration-[400ms] ease-in-out">
+                <dt className="inline-flex items-center rounded-sm bg-[var(--hero-accent)] px-3.5 py-1 font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
                   {item.label}
                 </dt>
                 <dd className="font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">

@@ -3,15 +3,46 @@ export type AccessibleColorPair = {
   text: string;
 };
 
+export const HOUSE_PAIR: AccessibleColorPair = {
+  bg: "#FF0E00",
+  text: "#13014C",
+};
+
+export const CREAM = "#FFF9E6";
+export const INK = "#0A0127";
+
 const WCAG_AA_CONTRAST = 4.5;
-const MAX_ATTEMPTS = 80;
+const WCAG_AAA_PREFER = 7;
+const MAX_ATTEMPTS = 120;
+
+export const SPRAY_TOKEN_NAMES = [
+  "--hero-bg",
+  "--hero-text",
+  "--hero-accent",
+  "--hero-on-accent",
+  "--hero-border",
+  "--hero-muted",
+  "--hero-selection-bg",
+  "--hero-selection-fg",
+  "--hero-on-cream",
+  "--hero-on-cream-ink",
+] as const;
+
+export type SprayToken = (typeof SPRAY_TOKEN_NAMES)[number];
+
+export function isHousePair(pair: AccessibleColorPair) {
+  return (
+    pair.bg.toLowerCase() === HOUSE_PAIR.bg.toLowerCase() &&
+    pair.text.toLowerCase() === HOUSE_PAIR.text.toLowerCase()
+  );
+}
 
 function channelToLinear(channel: number) {
   const value = channel / 255;
   return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 
-function hexToRgb(hex: string) {
+export function hexToRgb(hex: string) {
   const normalized = hex.replace("#", "");
   const value = Number.parseInt(normalized, 16);
   return {
@@ -21,7 +52,38 @@ function hexToRgb(hex: string) {
   };
 }
 
-function relativeLuminance(hex: string) {
+export function hexToHsl(hex: string) {
+  const { r, g, b } = hexToRgb(hex);
+  const red = r / 255;
+  const green = g / 255;
+  const blue = b / 255;
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const lightness = (max + min) / 2;
+  let hue = 0;
+  let saturation = 0;
+
+  if (max !== min) {
+    const delta = max - min;
+    saturation =
+      lightness > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+    if (max === red) {
+      hue = ((green - blue) / delta + (green < blue ? 6 : 0)) * 60;
+    } else if (max === green) {
+      hue = ((blue - red) / delta + 2) * 60;
+    } else {
+      hue = ((red - green) / delta + 4) * 60;
+    }
+  }
+
+  return {
+    h: hue,
+    s: saturation * 100,
+    l: lightness * 100,
+  };
+}
+
+export function relativeLuminance(hex: string) {
   const { r, g, b } = hexToRgb(hex);
   return (
     0.2126 * channelToLinear(r) +
@@ -30,7 +92,7 @@ function relativeLuminance(hex: string) {
   );
 }
 
-function contrastRatio(first: string, second: string) {
+export function contrastRatio(first: string, second: string) {
   const a = relativeLuminance(first);
   const b = relativeLuminance(second);
   const lighter = Math.max(a, b);
@@ -42,7 +104,7 @@ function toHex(channel: number) {
   return Math.round(channel).toString(16).padStart(2, "0");
 }
 
-function hslToHex(hue: number, saturation: number, lightness: number) {
+export function hslToHex(hue: number, saturation: number, lightness: number) {
   const s = saturation / 100;
   const l = lightness / 100;
   const c = (1 - Math.abs(2 * l - 1)) * s;
@@ -75,6 +137,18 @@ function hslToHex(hue: number, saturation: number, lightness: number) {
   return `#${toHex((r + m) * 255)}${toHex((g + m) * 255)}${toHex((b + m) * 255)}`;
 }
 
+export function mixHex(
+  foreground: string,
+  background: string,
+  foregroundWeight: number,
+) {
+  const fg = hexToRgb(foreground);
+  const bg = hexToRgb(background);
+  const t = Math.min(1, Math.max(0, foregroundWeight));
+  const u = 1 - t;
+  return `#${toHex(fg.r * t + bg.r * u)}${toHex(fg.g * t + bg.g * u)}${toHex(fg.b * t + bg.b * u)}`;
+}
+
 function randomHex(lightnessMin: number, lightnessMax: number) {
   return hslToHex(
     Math.random() * 360,
@@ -83,14 +157,140 @@ function randomHex(lightnessMin: number, lightnessMax: number) {
   );
 }
 
-export function getRandomAccessiblePair(): AccessibleColorPair {
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
-    const bg = randomHex(8, 92);
-    const text = randomHex(4, 96);
-    if (contrastRatio(bg, text) >= WCAG_AA_CONTRAST) {
-      return { bg, text };
+export function fitHueAgainstBackground(
+  background: string,
+  hue: number,
+  saturation: number,
+  preferredLightness: number,
+) {
+  let best = hslToHex(hue, saturation, preferredLightness);
+  let bestScore = Number.NEGATIVE_INFINITY;
+
+  for (let lightness = 4; lightness <= 96; lightness += 1) {
+    const hex = hslToHex(hue, saturation, lightness);
+    const contrast = contrastRatio(hex, background);
+    if (contrast < WCAG_AA_CONTRAST) {
+      continue;
+    }
+    const score = 1000 - Math.abs(lightness - preferredLightness);
+    if (score > bestScore) {
+      best = hex;
+      bestScore = score;
     }
   }
 
-  return { bg: "#13014C", text: "#FFF9E6" };
+  if (bestScore > Number.NEGATIVE_INFINITY) {
+    return best;
+  }
+
+  let maxContrast = contrastRatio(best, background);
+  for (let lightness = 4; lightness <= 96; lightness += 1) {
+    const hex = hslToHex(hue, saturation, lightness);
+    const contrast = contrastRatio(hex, background);
+    if (contrast > maxContrast) {
+      best = hex;
+      maxContrast = contrast;
+    }
+  }
+  return best;
+}
+
+function mutedAgainstBand(pair: AccessibleColorPair) {
+  let bestWeight = 1;
+
+  for (let step = 0; step < 100; step += 1) {
+    const weight = step / 100;
+    const mixed = mixHex(pair.text, pair.bg, weight);
+    if (contrastRatio(mixed, pair.bg) >= WCAG_AA_CONTRAST && weight < bestWeight) {
+      bestWeight = weight;
+    }
+  }
+
+  if (bestWeight === 1) {
+    return pair.text;
+  }
+
+  return mixHex(pair.text, pair.bg, bestWeight);
+}
+
+function onCreamFill(text: string) {
+  if (contrastRatio(text, CREAM) >= WCAG_AA_CONTRAST) {
+    return text;
+  }
+
+  const { h, s, l } = hexToHsl(text);
+  return fitHueAgainstBackground(
+    CREAM,
+    h,
+    Math.min(100, s),
+    Math.max(12, l * 0.7),
+  );
+}
+
+function onCreamInk(pair: AccessibleColorPair, fill: string) {
+  const candidates = [pair.bg, pair.text, CREAM, INK];
+  for (const candidate of candidates) {
+    if (contrastRatio(candidate, fill) >= WCAG_AA_CONTRAST) {
+      return candidate;
+    }
+  }
+
+  return INK;
+}
+
+const HOUSE_TOKENS: Record<SprayToken, string> = {
+  "--hero-bg": "#FF0E00",
+  "--hero-text": "#13014C",
+  "--hero-accent": "#13014C",
+  "--hero-on-accent": "#FF0E00",
+  "--hero-border": "color-mix(in srgb, #13014C 22%, transparent)",
+  "--hero-muted": "#13014C",
+  "--hero-selection-bg": "#13014C",
+  "--hero-selection-fg": "#FF0E00",
+  "--hero-on-cream": "#13014C",
+  "--hero-on-cream-ink": "#FF0E00",
+};
+
+export function deriveSprayTokens(
+  pair: AccessibleColorPair,
+): Record<SprayToken, string> {
+  if (isHousePair(pair)) {
+    return HOUSE_TOKENS;
+  }
+
+  const onCream = onCreamFill(pair.text);
+
+  return {
+    "--hero-bg": pair.bg,
+    "--hero-text": pair.text,
+    "--hero-accent": pair.text,
+    "--hero-on-accent": pair.bg,
+    "--hero-border": `color-mix(in srgb, ${pair.text} 22%, transparent)`,
+    "--hero-muted": mutedAgainstBand(pair),
+    "--hero-selection-bg": pair.text,
+    "--hero-selection-fg": pair.bg,
+    "--hero-on-cream": onCream,
+    "--hero-on-cream-ink": onCreamInk(pair, onCream),
+  };
+}
+
+export function getRandomAccessiblePair(): AccessibleColorPair {
+  let aaFallback: AccessibleColorPair | null = null;
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    const bg = randomHex(8, 92);
+    const text = randomHex(4, 96);
+    const contrast = contrastRatio(bg, text);
+    if (contrast < WCAG_AA_CONTRAST) {
+      continue;
+    }
+    if (contrast >= WCAG_AAA_PREFER) {
+      return { bg, text };
+    }
+    if (!aaFallback) {
+      aaFallback = { bg, text };
+    }
+  }
+
+  return aaFallback ?? HOUSE_PAIR;
 }

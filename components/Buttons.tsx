@@ -5,7 +5,7 @@ export const outlinedControlClass =
   "inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-current px-3 py-1.5 font-sans text-xs font-bold uppercase leading-4 tracking-wider transition-colors duration-[400ms] ease-in-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-current";
 
 const sprayedFillClass =
-  "cursor-pointer bg-[var(--hero-accent)] text-[var(--hero-bg)] shadow-[0_4px_30px_color-mix(in_srgb,var(--hero-accent)_20%,transparent)] transition-[background-color,color,box-shadow,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
+  "cursor-pointer bg-[var(--hero-on-cream)] text-[var(--hero-on-cream-ink)] shadow-[0_4px_30px_color-mix(in_srgb,var(--hero-on-cream)_20%,transparent)] transition-[background-color,color,box-shadow,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
 
 export function CheckAvailabilityButton({
   children = "Check Availability",

@@ -14,7 +14,7 @@ import type { HeroCard } from "@/lib/content";
 const heroCardBase =
   "flex h-full min-h-[280px] w-full flex-col items-start gap-2.5 p-5";
 
-const heroCardNavy = `${heroCardBase} bg-[var(--hero-accent)] text-[var(--hero-bg)] transition-[background-color,color] duration-[400ms] ease-in-out`;
+const heroCardNavy = `${heroCardBase} bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`;
 
 const heroCardOutline = `${heroCardBase} border border-solid border-[var(--hero-accent)] bg-transparent text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out`;
 
@@ -38,7 +38,7 @@ function HeroCardArticle({ card }: { card: HeroCard }) {
 
   if (card.id === "core-philosophy") {
     return (
-      <article className="relative flex h-full min-h-[280px] w-full flex-col overflow-hidden bg-[var(--hero-accent)] text-[var(--hero-bg)] transition-[background-color,color] duration-[400ms] ease-in-out">
+      <article className="relative flex h-full min-h-[280px] w-full flex-col overflow-hidden bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
         <Iridescence className="pointer-events-none absolute inset-0 z-0 opacity-80" />
         <div className="relative z-10 flex h-full min-h-[280px] flex-col items-start gap-2.5 p-5">
           <h2 className={cardTitleClass}>{card.title}</h2>
@@ -117,19 +117,19 @@ export default function Home() {
             <div className="relative z-10 flex min-h-[609px] flex-col justify-end gap-5 px-8 pb-[50px] pt-8 lg:max-w-[660px] lg:px-10">
               <header className="flex flex-col">
                 {careerArc.kicker ? (
-                  <p className="font-sans text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-[var(--hero-bg)]">
+                  <p className="font-sans text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-[var(--hero-on-accent)]">
                     {careerArc.kicker}
                   </p>
                 ) : null}
                 <h2
                   id="career-arc-title"
-                  className="font-display text-[clamp(2.75rem,6vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[var(--hero-bg)]"
+                  className="font-display text-[clamp(2.75rem,6vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[var(--hero-on-accent)]"
                 >
                   {careerArc.title}
                 </h2>
               </header>
               {careerArc.heading ? (
-                <h3 className={`${cardTitleClass} text-[var(--hero-bg)]`}>
+                <h3 className={`${cardTitleClass} text-[var(--hero-on-accent)]`}>
                   {careerArc.heading}
                 </h3>
               ) : null}
@@ -137,7 +137,7 @@ export default function Home() {
                 {careerArc.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className={`${cardBodyClass} text-[var(--hero-bg)]`}
+                    className={`${cardBodyClass} text-[var(--hero-on-accent)]`}
                   >
                     {paragraph}
                   </p>

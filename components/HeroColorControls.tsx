@@ -10,6 +10,9 @@ import { useHeroTokens } from "@/components/HeroTokensProvider";
 
 const SPRAY_DURATION = 1.15;
 
+const compactSprayClass =
+  "relative inline-flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-[4px] border border-current p-0 font-sans text-xs font-bold uppercase leading-4 tracking-wider text-current transition-colors duration-[400ms] ease-in-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-current";
+
 export function HeroColorControls({
   compact = false,
   label = "Spray",
@@ -35,7 +38,11 @@ export function HeroColorControls({
     <button
       type="button"
       aria-label="Spray a new accessible colour palette"
-      className={`${outlinedControlClass} relative overflow-hidden ${compact ? "px-2" : ""}`}
+      className={
+        compact
+          ? compactSprayClass
+          : `${outlinedControlClass} relative overflow-hidden`
+      }
       onClick={randomize}
     >
       <span className="relative z-10 inline-flex items-center gap-2">
@@ -47,7 +54,7 @@ export function HeroColorControls({
           isAnimated
           className="pointer-events-none shrink-0"
         />
-        {label}
+        {compact ? <span className="sr-only">{label}</span> : label}
       </span>
       <span aria-hidden="true" className="spray-shine-wash" />
       <span aria-hidden="true" className="spray-shine-edge" />

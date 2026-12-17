@@ -17,14 +17,26 @@
 }
 
 html {
-  --hero-bg: #ff0e00;
-  --hero-text: #13014c;
-  --hero-accent: #13014c;
+  --hero-bg: #FF0E00;
+  --hero-text: #13014C;
+  --hero-accent: #13014C;
+  --hero-on-accent: #FF0E00;
+  --hero-border: color-mix(in srgb, #13014C 22%, transparent);
+  --hero-muted: #13014C;
+  --hero-selection-bg: #13014C;
+  --hero-selection-fg: #FF0E00;
+  --hero-on-cream: #13014C;
+  --hero-on-cream-ink: #FF0E00;
   background-color: #fff9e6;
   color: #0a0127;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--hero-selection-bg);
+  color: var(--hero-selection-fg);
 }
 
 .hero-canvas {

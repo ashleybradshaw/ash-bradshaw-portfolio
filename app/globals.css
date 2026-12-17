@@ -83,8 +83,35 @@ html {
   border-radius: 0;
 }
 
+@media (min-width: 1024px) {
+  .site-nav.is-lifted {
+    /* Hug the centred 1440px content column; never closer than 12px to the viewport edge. */
+    left: max(12px, calc(50% - 720px));
+    right: max(12px, calc(50% - 720px));
+  }
+
+  .site-nav > nav {
+    transition: padding-inline 400ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  /* Compact inner padding while lifted, so the bar edge sits 24px from the content. */
+  .site-nav.is-lifted > nav {
+    padding-inline: 24px;
+  }
+}
+
+/* Menu open always snaps full bleed, above any lifted inset. */
+.site-nav.is-menu-open {
+  left: 0;
+  right: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-nav {
+    transition: none;
+  }
+
+  .site-nav > nav {
     transition: none;
   }
 }

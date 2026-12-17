@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FogDivider } from "@/components/FogDivider";
+import { PixelDivider } from "@/components/PixelDivider";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function FieldNotesPage() {
         </div>
       </section>
 
-      <FogDivider />
+      <PixelDivider />
 
       <section className="relative -mt-px flex flex-1 flex-col bg-cream-1 px-5 pb-24 pt-8 text-text-dark md:px-[50px]">
         <div className="mx-auto w-full max-w-[1440px]">
@@ -45,7 +45,7 @@ export default function FieldNotesPage() {
         </div>
       </section>
 
-      <FogDivider direction="cream-to-hero" />
+      <PixelDivider direction="cream-to-hero" />
     </>
   );
 }

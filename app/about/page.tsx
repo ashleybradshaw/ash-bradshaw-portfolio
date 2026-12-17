@@ -1,7 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { AboutSection } from "@/components/AboutSection";
 import { JsonLd } from "@/components/JsonLd";
-import { FogDivider } from "@/components/FogDivider";
+import { PixelDivider } from "@/components/PixelDivider";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getAbout } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
@@ -48,11 +48,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <FogDivider />
+      <PixelDivider />
 
       <AboutSection hideHeader />
 
-      <FogDivider direction="cream-to-hero" />
+      <PixelDivider direction="cream-to-hero" />
     </>
   );
 }

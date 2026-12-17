@@ -3,7 +3,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { OutlinedCta } from "@/components/Buttons";
 import { Iridescence } from "@/components/Iridescence";
 import { MotionSection } from "@/components/MotionSection";
-import { FogDivider } from "@/components/FogDivider";
+import { PixelDivider } from "@/components/PixelDivider";
 import { ReferralsSection } from "@/components/ReferralsSection";
 import { DottedRule, SectionHeader } from "@/components/SectionHeader";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
@@ -148,7 +148,7 @@ export default function Home() {
         </div>
       </MotionSection>
 
-      <FogDivider />
+      <PixelDivider />
 
       <ServicesSection />
 
@@ -172,7 +172,7 @@ export default function Home() {
 
       <ReferralsSection />
 
-      <FogDivider direction="cream-to-hero" />
+      <PixelDivider direction="cream-to-hero" />
     </>
   );
 }

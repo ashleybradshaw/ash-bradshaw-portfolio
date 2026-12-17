@@ -405,6 +405,7 @@ export function Nav({
             <button
               ref={menuButtonRef}
               type="button"
+              data-ui-sound=""
               className={menuButtonClassName}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"

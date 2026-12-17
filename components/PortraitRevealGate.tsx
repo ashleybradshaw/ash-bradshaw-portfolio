@@ -11,17 +11,14 @@ export function PortraitRevealGate() {
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
-      setOn(hover.matches && !reduce.matches);
+      setOn(!reduce.matches);
     };
 
     sync();
-    hover.addEventListener("change", sync);
     reduce.addEventListener("change", sync);
     return () => {
-      hover.removeEventListener("change", sync);
       reduce.removeEventListener("change", sync);
     };
   }, []);

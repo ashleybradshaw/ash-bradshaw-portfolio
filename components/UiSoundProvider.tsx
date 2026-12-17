@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { playUiSwitch, preloadUiSounds, unlockUiAudio } from "@/lib/uiSound";
+import { playUiClick, playUiSwitch, preloadUiSounds, unlockUiAudio } from "@/lib/uiSound";
 
 function soundTarget(target: EventTarget | null) {
   if (!(target instanceof Element)) {
@@ -47,16 +47,15 @@ export function UiSoundProvider() {
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      if (event.pointerType === "mouse") {
+      if (event.pointerType === "mouse" && event.button !== 0) {
         return;
       }
       const el = soundTarget(event.target);
       if (!el) {
         return;
       }
-      void unlockUiAudio().then(() => {
-        playUiSwitch();
-      });
+      void unlockUiAudio();
+      playUiClick();
     };
 
     window.addEventListener("pointerdown", onUnlock, { passive: true, once: true });

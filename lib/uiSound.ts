@@ -1,67 +1,97 @@
 "use client";
 
-const SOURCES = [
+const CLICK_SRC = "/sounds/click-005.mp3";
+const SWITCH_SRCS = [
   "/sounds/switch-005.mp3",
   "/sounds/switch-006.mp3",
   "/sounds/switch-007.mp3",
 ] as const;
 
-const MIN_GAP_MS = 80;
-const GAIN = 0.18;
+const HOVER_GAP_MS = 80;
+const CLICK_GAP_MS = 40;
+const HOVER_GAIN = 0.18;
+const CLICK_GAIN = 0.32;
 
-const rawCache: Array<ArrayBuffer | null> = [null, null, null];
-const decoded: Array<AudioBuffer | null> = [null, null, null];
-const decoding: Array<Promise<void> | null> = [null, null, null];
+type Slot = {
+  raw: ArrayBuffer | null;
+  decoded: AudioBuffer | null;
+  decoding: Promise<void> | null;
+};
+
+function emptySlot(): Slot {
+  return { raw: null, decoded: null, decoding: null };
+}
+
+const clickSlot = emptySlot();
+const switchSlots = [emptySlot(), emptySlot(), emptySlot()];
 
 let ctx: AudioContext | null = null;
 let preloadStarted = false;
-let lastPlayedAt = 0;
-let lastIndex = -1;
+let lastHoverAt = 0;
+let lastClickAt = 0;
+let lastSwitchIndex = -1;
 let unlockChain: Promise<void> = Promise.resolve();
 
-async function fetchOne(index: number) {
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+async function fetchSlot(slot: Slot, src: string) {
   try {
-    const response = await fetch(SOURCES[index]);
+    const response = await fetch(src);
     if (!response.ok) {
       return;
     }
-    rawCache[index] = await response.arrayBuffer();
+    slot.raw = await response.arrayBuffer();
     if (ctx && ctx.state === "running") {
-      await decodeIndex(index);
+      await decodeSlot(slot);
     }
   } catch {
     // A missing file must not surface to the page.
   }
 }
 
-function decodeIndex(index: number): Promise<void> {
-  if (decoded[index] || !ctx || !rawCache[index]) {
+function decodeSlot(slot: Slot): Promise<void> {
+  if (slot.decoded || !ctx || !slot.raw) {
     return Promise.resolve();
   }
-  const pending = decoding[index];
-  if (pending) {
-    return pending;
+  if (slot.decoding) {
+    return slot.decoding;
   }
 
   const context = ctx;
-  const raw = rawCache[index];
-  if (!raw) {
-    return Promise.resolve();
-  }
-
+  const raw = slot.raw;
   const task = context
     .decodeAudioData(raw.slice(0))
     .then((buffer) => {
-      decoded[index] = buffer;
+      slot.decoded = buffer;
     })
     .catch(() => {
       // Leave the ArrayBuffer cached so a later gesture can try again.
     })
     .finally(() => {
-      decoding[index] = null;
+      slot.decoding = null;
     });
-  decoding[index] = task;
+  slot.decoding = task;
   return task;
+}
+
+function startBuffer(buffer: AudioBuffer, gainValue: number, rateMin: number, rateMax: number) {
+  if (!ctx) {
+    return;
+  }
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+  source.buffer = buffer;
+  source.playbackRate.value = rateMin + Math.random() * (rateMax - rateMin);
+  gain.gain.value = gainValue;
+  source.connect(gain);
+  gain.connect(ctx.destination);
+  source.onended = () => {
+    source.disconnect();
+    gain.disconnect();
+  };
+  source.start();
 }
 
 export function preloadUiSounds() {
@@ -71,39 +101,49 @@ export function preloadUiSounds() {
   preloadStarted = true;
 
   void (async () => {
-    await fetchOne(0);
-    await Promise.all([fetchOne(1), fetchOne(2)]);
+    await fetchSlot(clickSlot, CLICK_SRC);
+    const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fineHover) {
+      return;
+    }
+    await fetchSlot(switchSlots[0], SWITCH_SRCS[0]);
+    await Promise.all([
+      fetchSlot(switchSlots[1], SWITCH_SRCS[1]),
+      fetchSlot(switchSlots[2], SWITCH_SRCS[2]),
+    ]);
   })();
 }
 
 export function unlockUiAudio(): Promise<void> {
-  unlockChain = unlockChain.then(async () => {
-    const Ctor = window.AudioContext;
-    if (!Ctor) {
-      return;
-    }
-    if (!ctx) {
-      ctx = new Ctor();
-    }
-    if (ctx.state === "suspended") {
-      await ctx.resume();
-    }
-    await decodeIndex(0);
-    await Promise.all([decodeIndex(1), decodeIndex(2)]);
-  }).catch(() => {
-    // Resume or decode can fail before a gesture. The next gesture retries.
-  });
+  unlockChain = unlockChain
+    .then(async () => {
+      const Ctor = window.AudioContext;
+      if (!Ctor) {
+        return;
+      }
+      if (!ctx) {
+        ctx = new Ctor();
+      }
+      if (ctx.state === "suspended") {
+        await ctx.resume();
+      }
+      await decodeSlot(clickSlot);
+      await Promise.all(switchSlots.map((slot) => decodeSlot(slot)));
+    })
+    .catch(() => {
+      // Resume or decode can fail before a gesture. The next gesture retries.
+    });
   return unlockChain;
 }
 
 export function playUiSwitch() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reducedMotion()) {
     return;
   }
 
   const ready: number[] = [];
-  for (let index = 0; index < decoded.length; index += 1) {
-    if (decoded[index]) {
+  for (let index = 0; index < switchSlots.length; index += 1) {
+    if (switchSlots[index]?.decoded) {
       ready.push(index);
     }
   }
@@ -112,7 +152,7 @@ export function playUiSwitch() {
   }
 
   const now = performance.now();
-  if (now - lastPlayedAt < MIN_GAP_MS) {
+  if (now - lastHoverAt < HOVER_GAP_MS) {
     return;
   }
 
@@ -120,29 +160,44 @@ export function playUiSwitch() {
   if (pick === undefined) {
     return;
   }
-  if (ready.length >= 2 && pick === lastIndex) {
-    const pool = ready.filter((index) => index !== lastIndex);
+  if (ready.length >= 2 && pick === lastSwitchIndex) {
+    const pool = ready.filter((index) => index !== lastSwitchIndex);
     pick = pool[Math.floor(Math.random() * pool.length)] ?? pick;
   }
 
-  const buffer = decoded[pick];
+  const buffer = switchSlots[pick]?.decoded;
   if (!buffer) {
     return;
   }
 
-  lastPlayedAt = now;
-  lastIndex = pick;
+  lastHoverAt = now;
+  lastSwitchIndex = pick;
+  startBuffer(buffer, HOVER_GAIN, 0.96, 1.04);
+}
 
-  const source = ctx.createBufferSource();
-  const gain = ctx.createGain();
-  source.buffer = buffer;
-  source.playbackRate.value = 0.96 + Math.random() * 0.08;
-  gain.gain.value = GAIN;
-  source.connect(gain);
-  gain.connect(ctx.destination);
-  source.onended = () => {
-    source.disconnect();
-    gain.disconnect();
-  };
-  source.start();
+export function playUiClick() {
+  if (reducedMotion()) {
+    return;
+  }
+  if (!clickSlot.decoded && !clickSlot.raw) {
+    return;
+  }
+
+  const now = performance.now();
+  if (now - lastClickAt < CLICK_GAP_MS) {
+    return;
+  }
+  lastClickAt = now;
+
+  if (clickSlot.decoded && ctx) {
+    startBuffer(clickSlot.decoded, CLICK_GAIN, 0.98, 1.02);
+    return;
+  }
+
+  void unlockUiAudio().then(() => {
+    if (!clickSlot.decoded || !ctx) {
+      return;
+    }
+    startBuffer(clickSlot.decoded, CLICK_GAIN, 0.98, 1.02);
+  });
 }

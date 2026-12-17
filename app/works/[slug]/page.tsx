@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ExternalProjectCta } from "@/components/Buttons";
 import { JsonLd } from "@/components/JsonLd";
 import { MorphSlider } from "@/components/MorphSlider";
-import { PixelDivider } from "@/components/PixelDivider";
+import { FogDivider } from "@/components/FogDivider";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { getProject, getProjects } from "@/lib/content";
@@ -122,7 +122,7 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      <PixelDivider />
+      <FogDivider />
 
       <div className="relative -mt-px w-full bg-cream-1">
         <div
@@ -188,7 +188,7 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      <PixelDivider direction="cream-to-red" />
+      <FogDivider direction="cream-to-hero" />
     </article>
   );
 }

@@ -21,6 +21,10 @@ export function HeroColorControls({
   const iconRef = useRef<SprayCanIconHandle>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const play = () => iconRef.current?.startAnimation();
     play();
     const timer = window.setInterval(play, SPRAY_DURATION * 1000);

@@ -5,6 +5,8 @@ year: Pitch Concept
 role: Product Design
 service: Feature Concept, App Design
 title: EMMA FINANCE
+seoTitle: "Emma savings concept | Ashley Bradshaw"
+metaDescription: An unsolicited concept for a savings feature in a money management app, designed to add capability without adding cognitive load.
 hookSummary: |
   Pitch Concept. A late-stage feature concept exploring how a major money management app could integrate savings tools without increasing cognitive load.
 headerSubtitle: |
@@ -34,6 +36,6 @@ By restraining interaction density and using a character-led visual system, the 
 
 ## IMPACT
 
-- Savings introduced as a frictionless layer, not a parallel product that required user re-education.
+- Savings introduced as a light layer, not a parallel product that required user re-education.
 - Speculative concept successfully pressure-tested UI hierarchy and interaction density.
-- Visual token system designed to sit seamlessly inside an existing money-management brand.
+- Visual token system designed to sit naturally inside an existing money-management brand.

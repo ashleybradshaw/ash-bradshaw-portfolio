@@ -5,6 +5,8 @@ year: Campaign
 role: Digital Design
 service: Microsites, Digital Lookbooks
 title: REEBOK ZOKU RUNNER
+seoTitle: "Reebok ZOKU Runner | Ashley Bradshaw"
+metaDescription: Three regional microsites and two digital lookbooks for a Reebok campaign across the UK, USA and Australia, delivered in six weeks.
 hookSummary: |
   Global Campaign. Three regional microsites and two digital lookbooks delivered across the UK, USA, and Australia under an intense six-week deadline.
 headerSubtitle: |
@@ -22,8 +24,8 @@ images:
   - /projects/reebok-zoku-runner/slide-8.webp
   - /projects/reebok-zoku-runner/slide-9.webp
 links:
-  - label: Read Product Article
-    href: https://www.behance.net/gallery/49562953/Reebok-ZOKU-Runner?locale=cs_CZ
+  - label: View on Behance
+    href: https://www.behance.net/gallery/49562953/Reebok-ZOKU-Runner
 ---
 
 ## THE PRODUCT CHALLENGE
@@ -39,5 +41,5 @@ A shared grid, typography, and motion language carried the ZOKU story, with regi
 ## IMPACT
 
 - Three regional microsites and two digital lookbooks produced from the exact same component system.
-- Delivered seamlessly inside a highly compressed six-week window.
+- Delivered inside a compressed six-week window.
 - Campaign language held together securely across the UK, USA, and Australia markets.

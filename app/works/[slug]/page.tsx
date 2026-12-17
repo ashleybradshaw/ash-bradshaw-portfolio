@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExternalProjectCta } from "@/components/Buttons";
+import { JsonLd } from "@/components/JsonLd";
 import { MorphSlider } from "@/components/MorphSlider";
 import { PixelDivider } from "@/components/PixelDivider";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { getProject, getProjects } from "@/lib/content";
+import { SITE_NAME } from "@/lib/site";
+import { buildWork } from "@/lib/structuredData";
 import { typeBody, typeDeck } from "@/lib/typography";
 
 const sectionShell =
@@ -21,9 +24,10 @@ export async function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/works/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/works/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
 
@@ -31,9 +35,19 @@ export async function generateMetadata({
     return { title: "Work" };
   }
 
+  const images = (await parent).openGraph?.images;
+
   return {
-    title: `${project.title} — Ashley Bradshaw`,
-    description: project.hookSummary,
+    title: project.seoTitle ?? `${project.title} | Ashley Bradshaw`,
+    description: project.metaDescription ?? project.hookSummary,
+    alternates: { canonical: `/works/${slug}` },
+    openGraph: {
+      type: "article",
+      url: `/works/${slug}`,
+      siteName: SITE_NAME,
+      locale: "en_GB",
+      ...(images ? { images } : {}),
+    },
   };
 }
 
@@ -58,12 +72,17 @@ export default async function ProjectPage({
     { label: "SERVICE", value: project.service },
   ];
 
-  const moreWork = getProjects()
-    .filter((item) => item.slug !== project.slug)
-    .slice(0, 2);
+  const projects = getProjects();
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const count = projects.length;
+  const moreWork = [
+    projects[(index + 1) % count],
+    projects[(index - 1 + count) % count],
+  ];
 
   return (
     <article className="min-w-0 overflow-x-hidden bg-cream-1 text-text-dark">
+      <JsonLd data={buildWork(project)} />
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-10 md:pb-16 lg:pt-12`}>
           <h1 className="max-w-[1320px] font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
@@ -87,7 +106,7 @@ export default async function ProjectPage({
             ))}
           </dl>
 
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl shadow-lg">
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[4px] shadow-lg">
             <Image
               src={project.heroImage}
               alt={`${project.title} hero`}

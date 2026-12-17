@@ -2,7 +2,7 @@
 brand: ASHLEYBRADSHAW
 copyright: © 2026 ASHLEYBRADSHAW LIMITED
 location: Manchester, UK
-timezone: GMT
+timezone: UK time
 availabilityCta: Check Availability
 fieldNotes:
   label: Field Notes

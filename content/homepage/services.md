@@ -4,34 +4,34 @@ title: END-TO-END
 
 items:
   - number: "1."
-    title: END-TO-END PRODUCTION
-    subtitle: Strategy to shipped code.
-    image: /services/end-to-end.png
-    imageAlt: Mobile product screens from an end-to-end production system
-    body: |
-      Closing the loop from raw discovery and UI architecture directly to shipped frontends. Maintaining complete fluency across Figma and live environments to remove handover taxation and protect the product vision.
-
-  - number: "2."
-    title: AI-DRIVEN ENGINEERING
-    subtitle: Green-lit design to PRD execution.
-    image: /services/discovery-ai.png
+    title: DISCOVERY YOU CAN TRACE
+    subtitle: Every screen traces to a finding.
+    image: /services/discovery-ai.webp
     imageAlt: Node-based AI discovery workflow
     body: |
-      Using LLM workflows and automated testing for rapid edge-case resolution. Transforming flat tokens into coded components and comprehensive PRD scaffolding.
+      Research you can follow. Desk and field research, farmed into problem statements, so every screen traces back to a finding and stakeholders can see the "so what".
 
-  - number: "3."
-    title: COMPLEX SYSTEMS & PORTALS
-    subtitle: Architecting enterprise-scale data.
-    image: /services/complex-systems.png
+  - number: "2."
+    title: STRUCTURE FOR BIG PRODUCTS
+    subtitle: Built to hold as products grow.
+    image: /services/complex-systems.webp
     imageAlt: Enterprise portal dashboard
     body: |
-      Translating investor growth markers into actionable product roadmaps. Deep experience mapping 400+ screen clinical tools, multi-tier admin portals, and highly regulated fintech ecosystems.
+      Information architecture, page patterns and token-based design systems that hold up as products grow. At Latus that meant a 400+ screen ecosystem across apps, portals and clinical tools.
+
+  - number: "3."
+    title: DESIGN TO WORKING FRONT END
+    subtitle: Engineers build from a real demo.
+    image: /services/end-to-end.webp
+    imageAlt: Mobile product screens from an end-to-end production system
+    body: |
+      Approved design moves into React. Engineers get a coded demo and a repository, not a pile of screens to interpret.
 
   - number: "4."
-    title: COMMERCIAL METRICS & GROWTH
-    subtitle: Designing for business outcomes.
-    image: /services/growth-scale.png
+    title: OUTCOMES, NOT OUTPUT
+    subtitle: Measured in what changed.
+    image: /services/growth-scale.webp
     imageAlt: Growth and scale product flow map
     body: |
-      Driving measurable commercial value by mapping user behaviour to business goals. Proven track record of crashing application drop-off and scaling paid adoption through targeted UX mechanics.
+      At J3 Debt Solutions, application time fell from four days to under 24 hours for most users, and completion rose from 21% to 43%.
 ---

@@ -1,22 +1,24 @@
 ---
 subtitle: ABOUT
 title: WALKING THE LINE.
-headline: "ASH JON BRADSHAW: THE HARD SELL"
+headline: "ASH BRADSHAW: THE SHORT VERSION"
 availabilityCta: Check Availability
 ---
 
-Product & UX Design Lead based in Manchester. I own the end-to-end digital ecosystem—from raw discovery and system architecture right down to production code.
+I'm a Senior Product Designer and Design Engineer in Manchester. I've spent over 11 years shipping digital products in fintech, health and other regulated services. I take work from discovery and research through to interface design, design systems and a working front end.
 
-My focus is enterprise scale and commercial impact. I operate at the intersection of business strategy and engineering. I take high-level investor growth markers, translate them into actionable business goals, map those to a product roadmap, and execute the UX to hit those exact metrics.
+Most recently I led design on two fixed-scope wealth projects at Lloyds Banking Group, from August 2026 to November 2026. Before that I led design on two growth products at Latus Group: YODHA, a remote health surveillance platform, and a national health and longevity product built with David Lloyd.
 
-Most recently, I led design across two major product streams at Latus Group, contributing to a £10M commercial deal. Before that, I redesigned regulated onboarding at J3 Solutions, crashing completion times from four days to under 24 hours and doubling completion rates. Earlier, I was the founding product designer at CredAbility, scaling the platform from zero to 2.5 million registered users.
+At J3 Debt Solutions I redesigned a phone-heavy, regulated onboarding journey. Application time fell from four days to under 24 hours for most users, and completion rose from 21% to 43%. Earlier, I joined CredAbility as founding product designer and led design as the platform grew to 2.5 million registered users.
 
-I am currently open to senior contract and Head of Design opportunities.
+I also design and ship my own products at ToDo Engineering with my Build Partner. RepDaily, a camera-based press-up tracker, is live on the App Store and Google Play. ReadyGo, a planning app for runners and cyclists, launches in summer 2027.
+
+I'm available from December 2026 for senior and lead product design, design engineering and UX contracts. Outside IR35 roles suit me best.
 
 ## FOUNDATIONS & ORIGINS
 
-It started by taking hardware apart and never quite getting it back together—a fixation on mechanisms that quickly turned into asking uncomfortable questions until the underlying logic revealed itself.
+It started with taking hardware apart and never quite getting it back together. That fixation on how things work turned into asking awkward questions until the underlying logic showed itself.
 
-Hands-on production across radio, TV, web, and animation gave that curiosity real tools, while a First-Class degree in Marketing & Brand Management at Leeds anchored it in human behaviour.
+Hands-on production across radio, TV, web and animation gave that curiosity real tools. A first-class BSc in Marketing and Brand Management at the University of Leeds (2006 to 2009) grounded it in how people behave.
 
-Design was never just visual presentation to me; it is full-stack problem solving and system architecture. Every build I ship today is governed by a strict methodology: mapping edge cases, standardising design tokens, defining interaction states (active, inactive, loading), and ensuring watertight handover pipelines that protect the original business goals.
+Design has never been only about how things look. It's problem solving and system design. Every build I ship follows the same method: map the edge cases, standardise the design tokens, define every interaction state (default, active, loading, error, empty) and hand over a repository that protects the original business goals.

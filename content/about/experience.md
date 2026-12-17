@@ -6,48 +6,45 @@ roles:
   - id: lloyds
     title: SENIOR PRODUCT DESIGNER
     company: Lloyds Banking Group
-    dates: 2026 / 27
-    badges:
-      - contract
-      - current
+    dates: "2026"
+    badges: [contract]
     bullets:
-      - Working with a new product team to rethink and modernise existing digital services—from early ideation and service design through to validation and live production.
-      - Translating complex financial logic into clear, user-focused digital experiences tailored to specific customer behaviours.
-      - Collaborating across product, technology, and wider business teams to turn conceptual roadmaps into real, shipping products.
-      - Helping build a connected, modern digital ecosystem and UI architecture for the next generation of wealth management.
+      - "August 2026 to November 2026. Led design on two fixed-scope wealth projects: a rebuild of the customer education experience and an expansion of the investment platform across pensions, stocks and shares, and digital wealth."
+      - Led desk and field research with research, copy and UX partners to de-risk concepts and align stakeholders.
+      - Designed wealth journeys for different customer profiles within the bank's design system and accessibility standards.
+      - Delivered production-ready design for both projects within fixed delivery windows.
 
   - id: latus
     title: SENIOR PRODUCT DESIGNER
     company: Latus Group
     dates: 2025 / 26
-    badges:
-      - contract
+    badges: [contract]
     bullets:
-      - Led design across two major health tech products, including YODHA—a remote health surveillance platform serving 3,800 UK businesses.
-      - Engineered a bespoke partnership product for David Lloyd, directly contributing to a £10M commercial deal and £500k in government funding.
-      - Architected a 400+ screen ecosystem across B2B portals, clinical tooling, and B2C mobile, utilizing strict component systems to ensure scalability for a projected 400,000 users.
+      - September 2025 to March 2026. Led design on YODHA, a remote health surveillance platform serving 3,800 UK businesses, and a national health and longevity product built with David Lloyd.
+      - "YODHA: admin, clinician, engineer and CMS portals, a companion app and a tablet interface for hardware-guided clinical sessions. The work helped secure £500k in government funding."
+      - "David Lloyd product: from B2B sign-up to results and booking. Launched as an MVP in 6 locations and rolled out to 100, contributing to a £10M multi-year commercial deal."
+      - A 400+ screen ecosystem across B2B portals, clinical tooling and B2C mobile, built on a token-based design system to scale for a projected 400,000 users.
 
   - id: j3
-    title: SENIOR UX DESIGNER
-    company: J3 Solutions
+    title: SENIOR PRODUCT DESIGNER
+    company: J3 Debt Solutions
     dates: 2023 / 25
-    badges:
-      - contract
+    badges: [contract]
     bullets:
-      - Overhauled a heavily broken onboarding and application system within a regulated debt solutions business.
-      - Mapped complex edge cases and compliance rules to cut completion times from 4 days to under 24 hours.
-      - Scaled monthly new users up to 50,000 and drastically improved application completion rates.
-      - Delivered across two phases (MVP to full release) while scaffolding the UX practices for the internal team's transition to in-house design.
+      - June 2023 to March 2025. Redesigned a high drop-off, phone-heavy onboarding journey in a regulated debt business.
+      - Application time cut from four days to under 24 hours for most users.
+      - Completion up from 21% to 43%. Monthly new users grew from about 12,000 to 40,000 to 50,000.
+      - Set up the team's first UX research and usability testing practice.
 
   - id: credability
-    title: LEAD PRODUCT DESIGNER
+    title: SENIOR PRODUCT DESIGNER
     company: CredAbility
     dates: 2019 / 22
     badges: []
     bullets:
-      - Founding product designer on a fintech platform, scaling the ecosystem from day one to 2.5 million registered users and 500k+ weekly active users.
-      - Designed complex feature sets across credit tools, open banking, DarkWeb Shield, and subscription services—driving consistent year-on-year growth in paid adoption.
-      - Embedded across strategy, growth, compliance, and delivery, ensuring that strict regulatory requirements never compromised the user experience.
+      - May 2019 to November 2022. Joined at the start as founding product designer and led design across strategy, growth and compliance.
+      - The platform grew to 2.5 million registered users and more than 500,000 weekly active users.
+      - Designed automated credit broker journeys and DarkWeb Shield, supporting 4% to 8% year-on-year growth in paid adoption.
 
   - id: desap
     title: DESIGN MANAGER

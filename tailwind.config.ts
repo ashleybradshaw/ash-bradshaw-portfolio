@@ -15,9 +15,9 @@ const config: Config = {
         "cream-3": "#E1DBC8",
         "text-dark": "#0A0127",
         taupe: "#A59F8A",
+        "taupe-ink": "#6E6855",
         "badge-current": "#78FC00",
         "badge-current-ink": "#1B3500",
-        "calm-light": "#FFF9E6",
       },
       fontFamily: {
         display: ["var(--font-palanquin-dark)", "sans-serif"],

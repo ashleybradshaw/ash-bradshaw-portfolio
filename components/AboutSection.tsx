@@ -1,4 +1,5 @@
 import { CheckAvailabilityButton } from "@/components/Buttons";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MotionSection } from "@/components/MotionSection";
 import { RoleBreakdown } from "@/components/RoleBreakdown";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -43,8 +44,9 @@ export function AboutSection({ hideHeader = false }: AboutSectionProps) {
                 {paragraph}
               </p>
             ))}
-            <div id="availability">
+            <div id="availability" className="flex flex-wrap items-center gap-3">
               <CheckAvailabilityButton>{about.availabilityCta}</CheckAvailabilityButton>
+              <CopyEmailButton />
             </div>
             <Subheading className={`${typeKicker} text-text-dark`}>
               {about.originsTitle}
@@ -60,8 +62,8 @@ export function AboutSection({ hideHeader = false }: AboutSectionProps) {
 
           <div className="flex w-full max-w-[620px] shrink-0 flex-col lg:pt-5">
             <header className="flex flex-col pb-8">
-              <p className={`${typeKicker} text-taupe`}>{experience.subtitle}</p>
-              <Subheading className={`${typeDeck} text-taupe`}>
+              <p className={`${typeKicker} text-taupe-ink`}>{experience.subtitle}</p>
+              <Subheading className={`${typeDeck} text-taupe-ink`}>
                 {experience.title}
               </Subheading>
             </header>

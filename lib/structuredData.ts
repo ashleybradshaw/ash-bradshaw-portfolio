@@ -1,0 +1,131 @@
+import type { Project } from "@/lib/content/types";
+import { CONTENT_UPDATED, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const knowsAbout = [
+  "Product design",
+  "UX design",
+  "Design engineering",
+  "Discovery and user research",
+  "Information architecture",
+  "Service design",
+  "Design systems",
+  "Accessibility (WCAG)",
+  "Prototyping",
+  "React",
+  "Fintech",
+  "Health tech",
+  "AI-assisted product design",
+];
+
+function personNode() {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: SITE_NAME,
+    jobTitle: "Senior Product Designer and Design Engineer",
+    description:
+      "Senior Product Designer and Design Engineer in Manchester with over 11 years in fintech, health and other regulated services. Takes products from discovery to a working front end.",
+    url: SITE_URL,
+    image: `${SITE_URL}/opengraph-image.png`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Manchester",
+      addressCountry: "GB",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Leeds",
+    },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: "BSc (1st Class) Marketing and Brand Management",
+      recognizedBy: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Leeds",
+      },
+    },
+    knowsAbout,
+    worksFor: {
+      "@type": "Organization",
+      name: "ASHLEYBRADSHAW LIMITED",
+    },
+    sameAs: [
+      "https://www.linkedin.com/in/ashleyjohnbradshaw",
+      "https://github.com/ashleybradshaw",
+      "https://x.com/ashjonbradshaw",
+    ],
+  };
+}
+
+export function buildSiteGraph(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE_NAME,
+        inLanguage: "en-GB",
+        publisher: { "@id": PERSON_ID },
+      },
+      personNode(),
+    ],
+  };
+}
+
+export function buildProfilePage(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: { "@id": PERSON_ID },
+    dateModified: CONTENT_UPDATED,
+  };
+}
+
+function absoluteUrl(path: string) {
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+function dateCreatedFromYear(year: string) {
+  const match = /^(\d{4})/.exec(year.trim());
+  return match?.[1];
+}
+
+export function buildWork(project: Project): Record<string, unknown> {
+  const description = project.metaDescription ?? project.hookSummary;
+  const dateCreated = dateCreatedFromYear(project.year);
+  const shared = {
+    "@context": "https://schema.org",
+    "@id": `${SITE_URL}/works/${project.slug}#work`,
+    name: project.title,
+    headline: project.title,
+    description,
+    creator: { "@id": PERSON_ID },
+    inLanguage: "en-GB",
+    image: absoluteUrl(project.heroImage),
+    ...(dateCreated ? { dateCreated } : {}),
+  };
+
+  if (project.slug === "repdaily") {
+    return {
+      ...shared,
+      "@type": "SoftwareApplication",
+      url: "https://repdaily.app",
+      applicationCategory: "HealthApplication",
+      operatingSystem: "iOS, Android",
+    };
+  }
+
+  return {
+    ...shared,
+    "@type": "CreativeWork",
+    url: `${SITE_URL}/works/${project.slug}`,
+  };
+}

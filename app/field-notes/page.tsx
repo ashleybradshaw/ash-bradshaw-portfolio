@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PixelDivider } from "@/components/PixelDivider";
 import { SectionHeader } from "@/components/SectionHeader";
+
+export const metadata: Metadata = {
+  title: "Field Notes | Ashley Bradshaw",
+  description:
+    "Process notes and build logs from Ashley Bradshaw, a product designer and design engineer in Manchester. Coming soon.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/field-notes" },
+};
 
 export default function FieldNotesPage() {
   return (
@@ -29,7 +38,7 @@ export default function FieldNotesPage() {
           </p>
           <Link
             href="/#works"
-            className="mt-10 inline-flex font-sans text-base font-bold uppercase tracking-[-0.01em] text-[var(--hero-bg)] underline decoration-wavy underline-offset-4 transition-colors duration-[400ms] ease-in-out focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+            className="mt-10 inline-flex font-sans text-base font-bold uppercase tracking-[-0.01em] text-brand-blue underline decoration-wavy underline-offset-4 transition-colors duration-[400ms] ease-in-out focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
           >
             Back to works
           </Link>

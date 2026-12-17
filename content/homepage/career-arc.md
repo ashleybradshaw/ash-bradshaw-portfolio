@@ -1,5 +1,9 @@
 ---
-title: SCALING THE STACK
+title: HOW I WORK WITH AI
 ---
 
-Today, I build for enterprise scale and velocity. By deploying advanced LLM workflows and agentic pipelines, I collapse the discovery-to-code process. I deliver complete, production-ready frontends and functional flow maps, allowing engineering teams to focus entirely on backend services. No prototyping friction, just watertight execution.
+I use AI to go deeper into the problem, not to skip the thinking. The aim is a clearer brief, a tighter prototype and a handover engineering can use.
+
+Ideation, requirements, user flows and edge cases come first. Then planned prompt-and-review cycles move approved design into a React front end, so teams test a real interface, not a click-through.
+
+Engineering gets front-end code and service notes, not only design files. On RepDaily, my Build Partner used that repository to build the production app on iOS and Android.

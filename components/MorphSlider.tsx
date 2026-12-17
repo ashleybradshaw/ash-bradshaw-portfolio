@@ -247,14 +247,14 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
                   {src ? (
                     <Image
                       src={src}
-                      alt={`${title} — slide ${index + 1} of ${slideCount}`}
+                      alt={`${title}, slide ${index + 1} of ${slideCount}`}
                       fill
                       className="object-cover object-center"
                       sizes="(max-width: 1024px) 85vw, 600px"
                     />
                   ) : (
                     <span className="sr-only">
-                      {title} — placeholder {index + 1} of {slideCount}
+                      {title}, placeholder {index + 1} of {slideCount}
                     </span>
                   )}
                 </article>

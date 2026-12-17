@@ -1,0 +1,27 @@
+# Ashley Bradshaw
+
+> Senior Product Designer and Design Engineer based in Manchester, UK. Over 11 years shipping digital products in fintech, wealth, health and other regulated services. Takes work from discovery and research through interface design and design systems to a working front end. Available from December 2026 for senior and lead product design, design engineering and UX contracts. Outside IR35 roles suit him best.
+
+## About
+- [About Ashley Bradshaw](https://www.ashleybradshaw.co.uk/about): experience, education and availability.
+
+## Experience (most recent first)
+- Lloyds Banking Group, Senior Product Designer (contract), August 2026 to November 2026: led design on two fixed-scope wealth projects, a customer education rebuild and an investment platform expansion across pensions, stocks and shares, and digital wealth.
+- Latus Group, Senior Product Designer (contract), September 2025 to March 2026: YODHA, a remote health surveillance platform, and a national health and longevity product built with David Lloyd.
+- J3 Debt Solutions, Senior Product Designer (contract), June 2023 to March 2025: rebuilt a regulated onboarding journey, cutting application time from four days to under 24 hours for most users.
+- CredAbility, founding product designer (Senior Product Designer), May 2019 to November 2022: the platform grew to 2.5 million registered users and more than 500,000 weekly active users.
+
+## Work
+- [CREDABILITY](https://www.ashleybradshaw.co.uk/works/credability): regulated fintech, founding product designer.
+- [RepDaily](https://www.ashleybradshaw.co.uk/works/repdaily): own product, a camera-based press-up tracker, live on iOS and Android.
+- [ReadyGo](https://www.ashleybradshaw.co.uk/works/readygo): own product, a planning app for runners and cyclists, launching summer 2027.
+- [Gamer Wager](https://www.ashleybradshaw.co.uk/works/gamer-wager): product design for a peer-to-peer esports wagering platform.
+- [Emma savings concept](https://www.ashleybradshaw.co.uk/works/emma-finance): an unsolicited savings feature concept.
+- [Reebok ZOKU Runner](https://www.ashleybradshaw.co.uk/works/reebok-zoku-runner): three regional microsites and two digital lookbooks.
+
+## Skills
+Product strategy, discovery, service design, journey mapping, information architecture, interaction design, prototyping, usability testing, accessibility (WCAG), design systems, stakeholder management, mentoring, analytics-informed iteration. Tools: Figma, React, Cursor, Claude, Gemini, Grok.
+
+## Contact
+- Book a call: https://cal.com/ashley-bradshaw-58q0ny/30min
+- LinkedIn: https://www.linkedin.com/in/ashleyjohnbradshaw

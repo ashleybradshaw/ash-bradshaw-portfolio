@@ -5,9 +5,11 @@ import { AvailabilityProvider } from "@/components/AvailabilityModal";
 import { FieldNotesProvider } from "@/components/FieldNotesModal";
 import { Footer } from "@/components/Footer";
 import { HeroTokensProvider } from "@/components/HeroTokensProvider";
+import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { getNav } from "@/lib/content";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { buildSiteGraph } from "@/lib/structuredData";
 import "./globals.css";
 
 const palanquinDark = Palanquin_Dark({
@@ -26,8 +28,16 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Ashley Bradshaw",
-  description: "Product designer and builder. Selected works, services, and field notes.",
+  title: "Ashley Bradshaw | Senior Product Designer, Manchester",
+  description:
+    "Senior Product Designer and Design Engineer in Manchester. Fintech, wealth and health, from discovery to a working front end. Available for contract.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_GB",
+  },
   verification: {
     google: "8txJZflvvG6xWCBHpgXBkijL1y6mxRtya5mCB16swTg",
   },
@@ -43,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
+        <JsonLd data={buildSiteGraph()} />
         <HeroTokensProvider>
           <FieldNotesProvider>
             <AvailabilityProvider>

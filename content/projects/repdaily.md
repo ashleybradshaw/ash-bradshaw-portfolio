@@ -5,10 +5,12 @@ year: 2026
 role: Product Design
 service: App Design, AI Workflow Integration
 title: REPDAILY
+seoTitle: "RepDaily case study | Ashley Bradshaw"
+metaDescription: Designing RepDaily, a press-up tracker that counts reps with the phone camera, from first idea to a live app on the App Store and Google Play.
 hookSummary: |
-  103 Days to Launch. A camera-based fitness tracker built by a two-person team using an AI-assisted engineering workflow. Currently handling 300 active users with a 15% paid conversion rate as we transition into the v1.5 build.
+  Live on the App Store and Google Play. A camera-based press-up tracker I took from first idea to a live app with my Build Partner, now at around 500 users.
 headerSubtitle: |
-  A two-person team. 103 days from concept to launch-ready product. RepDaily is a computer-vision tracking app that automatically counts reps via the front camera, allowing users to focus entirely on effort and form.
+  A two-person team, 103 days from concept to a fully designed product. RepDaily counts press-ups with the phone's front camera, on the device, so you can focus on effort and form.
 heroImage: /projects/repdaily/hero-1.webp
 images:
   - /projects/repdaily/slide-1.webp
@@ -30,15 +32,15 @@ links:
 
 The tracking mechanic was technically achievable, but the real brief was user retention.
 
-Most fitness apps hemorrhage users within two weeks because they fail to provide a compelling reason to return.
+Most fitness apps lose people within two weeks because they give them no reason to come back.
 
-Additionally, the camera-based calibration had to be flawless—if the initial setup states felt awkward, the product would fail at the exact moment it needed to work.
+The camera setup also had to feel right first time. If calibration felt awkward, the product would fail at the exact moment it needed to work.
 
 ## UX STRATEGY & PRODUCT THINKING
 
 Before any UI was designed, I mapped the complete product ecosystem across six functional flow maps: onboarding, calibration, core training loop, progression, dashboard states, and CRM lifecycle.
 
-To de-risk the build, a beta committee of personal trainers and early users ran structured feedback loops.
+To de-risk the build, early testers ran structured feedback loops.
 
 This live testing directly reshaped the calibration flow and dashboard hierarchy.
 
@@ -52,13 +54,13 @@ Alongside Figma for system design and token management, I used a cross-LLM promp
 
 Crucially, Cursor was deployed to rapidly prototype test sandbox modules.
 
-By exploring live-coded design concepts, edge cases, and UI interaction states directly in code, we bypassed the taxation of traditional wireframing.
+By exploring design concepts, edge cases and interaction states directly in code, we skipped most of the traditional wireframe stage.
 
-This AI stack was not a shortcut; it was a watertight pipeline that allowed a two-person team to execute at the scale of five.
+The AI stack wasn't a shortcut. It let a two-person team move from design to a working front end without a long handover.
 
 ## IMPACT & PROGRESSION
 
-- Velocity: 103 days from initial concept to launch-ready MVP.
+- Velocity: 103 days from first concept to a fully designed MVP.
 - Design Architecture: 40+ screens designed across iOS and Android, backed by a fully coded design system.
-- Commercial Traction: Currently handling 300 active users with a highly successful 15% paid conversion rate.
-- Scalability: V1 architecture was explicitly structured to scale seamlessly without requiring a rebuild, which is currently enabling our rapid transition into the v1.5 feature set.
+- Status: Live on the App Store and Google Play, with around 500 users.
+- Scalability: The V1 architecture was built to grow without a rebuild.

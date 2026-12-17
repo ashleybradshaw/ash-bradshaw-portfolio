@@ -2,17 +2,15 @@
 
 import { useEffect, useState } from "react";
 
-function pad(value: number) {
-  return String(value).padStart(2, "0");
-}
-
-function formatGmtStamp(
-  date: Date,
-  location: string,
-  timezone: string,
-) {
-  const hours = pad(date.getUTCHours());
-  const minutes = pad(date.getUTCMinutes());
+function formatUkStamp(date: Date, location: string, timezone: string) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const hours = parts.find((part) => part.type === "hour")?.value ?? "00";
+  const minutes = parts.find((part) => part.type === "minute")?.value ?? "00";
 
   return `${location} • ${timezone} • ${hours}:${minutes}`;
 }
@@ -34,7 +32,7 @@ export function LiveClock({
   }, []);
 
   const stamp = now
-    ? formatGmtStamp(now, location, timezone)
+    ? formatUkStamp(now, location, timezone)
     : `${location} • ${timezone} • 00:00`;
 
   return (

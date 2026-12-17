@@ -1,5 +1,5 @@
 ---
-subtitle: Product Lead & Design Engineer
+subtitle: Senior Product Designer & Design Engineer
 title: Ash Bradshaw
 
 cards:
@@ -8,26 +8,26 @@ cards:
     cta: About
     href: "#about"
     body: |
-      Product Lead and Design Engineer with 11+ years scaling enterprise SaaS, fintech, and health tech. I close the gap between discovery and production, shipping coded frontends and design systems to eliminate the handover tax.
+      I'm a product designer who builds. I've spent over 11 years in fintech, health and other regulated services, where the details carry real weight for the people using them.
 
   - id: where-i-am
-    title: Where I Am
-    cta: LinkedIn
-    href: "https://www.linkedin.com/in/ashleyjohnbradshaw/"
+    title: Right Now
+    cta: Check availability
+    href: "#availability"
     body: |
-      Leading product design with a new team at Lloyds Banking Group, modernising stocks, shares, and pension platforms from early validation through to live service architecture.
+      Available from December 2026 for Senior and Lead Product Designer or Design Engineer contracts. Building products at //TODO Engineering, fresh off a fixed-scope wealth contract at Lloyds Banking Group (August to November 2026).
 
   - id: core-philosophy
     title: Core Philosophy
     cta: Field Notes
     href: "/field-notes"
     body: |
-      Designing in the exact space where product strategy meets production. I bypass wireframe overhead, translating green-lit UI straight into coded component libraries, active states, and PRD scaffolding.
+      I use AI to go deeper into the problem, not to skip the thinking. Approved design moves into a coded front end, so engineers build from a real demo.
 
   - id: case-study
     title: Case Study Highlight
     cta: Open Project
     href: "/works/credability"
     body: |
-      Founding product designer leading creative for almost four years, building the full product ecosystem and scaling the app to over 2.5 million users.
+      Founding product designer from May 2019 to November 2022. I led design across strategy, growth and compliance as the platform grew to 2.5 million registered users.
 ---

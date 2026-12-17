@@ -1,20 +1,39 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { AboutSection } from "@/components/AboutSection";
+import { JsonLd } from "@/components/JsonLd";
 import { PixelDivider } from "@/components/PixelDivider";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getAbout } from "@/lib/content";
+import { SITE_NAME } from "@/lib/site";
+import { buildProfilePage } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
-  title: "About — Ashley Bradshaw",
-  description:
-    "Product Lead and Design Engineer. About Ashley Bradshaw, services, and availability.",
-};
+export async function generateMetadata(
+  _props: PageProps<"/about">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const images = (await parent).openGraph?.images;
+
+  return {
+    title: "About Ashley Bradshaw | Product Designer, Manchester",
+    description:
+      "Over 11 years in fintech, health and regulated services. Founding designer at CredAbility, then J3 Debt Solutions, Latus Group and Lloyds.",
+    alternates: { canonical: "/about" },
+    openGraph: {
+      type: "profile",
+      url: "/about",
+      siteName: SITE_NAME,
+      locale: "en_GB",
+      ...(images ? { images } : {}),
+    },
+  };
+}
 
 export default function AboutPage() {
   const about = getAbout();
 
   return (
     <>
+      <JsonLd data={buildProfilePage()} />
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-8 sm:px-8 md:pb-16 lg:px-[50px]">
           <SectionHeader

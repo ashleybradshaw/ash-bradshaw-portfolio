@@ -358,6 +358,8 @@ function loadProject(filename: string): Project {
     title: asString(data.title),
     hookSummary: asString(data.hookSummary),
     headerSubtitle,
+    seoTitle: asOptionalString(data.seoTitle),
+    metaDescription: asOptionalString(data.metaDescription),
     heroImage: asString(data.heroImage),
     objectPosition: asOptionalString(data.objectPosition),
     images: asStringArray(data.images),

@@ -13,7 +13,7 @@ function Badge({ type }: { type: RoleBadge }) {
   }
 
   return (
-    <span className="inline-flex shrink-0 items-center justify-center rounded-[4px] bg-taupe px-[10px] font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-cream-1">
+    <span className="inline-flex shrink-0 items-center justify-center rounded-[4px] bg-taupe-ink px-[10px] font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-cream-1">
       Contract
     </span>
   );
@@ -130,7 +130,7 @@ function RoleItem({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onToggle}
-        className={`flex w-full flex-col text-left text-taupe transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 ${
+        className={`flex w-full flex-col text-left text-taupe-ink transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 ${
           open ? "gap-[30px]" : "gap-2.5"
         }`}
       >
@@ -168,7 +168,7 @@ function RoleItem({
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <ul className="w-full max-w-[65ch] space-y-5 pt-[30px] font-sans text-base font-normal leading-[1.7] tracking-[-0.01em] text-taupe">
+          <ul className="w-full max-w-[65ch] space-y-5 pt-[30px] font-sans text-base font-normal leading-[1.7] tracking-[-0.01em] text-taupe-ink">
             {role.bulletPoints.map((item) => (
               <li key={item} className="grid grid-cols-[1.25em_minmax(0,1fr)]">
                 <span className="shrink-0" aria-hidden="true">

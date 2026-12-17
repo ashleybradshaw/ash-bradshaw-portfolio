@@ -130,6 +130,8 @@ export type Project = {
   title: string;
   hookSummary: string;
   headerSubtitle: string;
+  seoTitle?: string;
+  metaDescription?: string;
   sections: ProjectSection[];
   heroImage: string;
   objectPosition?: string;

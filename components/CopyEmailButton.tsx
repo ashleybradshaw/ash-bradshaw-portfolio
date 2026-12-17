@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 const ADDRESS_CODES = [
   97, 115, 104, 108, 101, 121, 106, 111, 104, 110, 98, 114, 97, 100, 115, 104,
@@ -22,9 +21,58 @@ const LIVE: Record<CopyState, string> = {
   failed: "Couldn't copy the email address",
 };
 
+const CREAM = "#FFF9E6";
+const FALLBACK_COLORS = ["#FF0E00", "#13014C", CREAM] as const;
+
+function randomInRange(min: number, max: number) {
+  return Math.random() * (max - min) + min;
+}
+
+function readSprayColors(): string[] {
+  const styles = getComputedStyle(document.documentElement);
+  const colors = ["--hero-bg", "--hero-accent", "--hero-on-accent"]
+    .map((name) => styles.getPropertyValue(name).trim())
+    .filter(Boolean);
+  colors.push(CREAM);
+  return colors.length > 1 ? colors : [...FALLBACK_COLORS];
+}
+
+async function fireConfetti(origin: { x: number; y: number }) {
+  const confetti = (await import("canvas-confetti")).default;
+  const count = 200;
+  const angle = randomInRange(55, 125);
+  const colors = readSprayColors();
+
+  const fire = (
+    particleRatio: number,
+    opts: {
+      spread: number;
+      startVelocity?: number;
+      decay?: number;
+      scalar?: number;
+    },
+  ) => {
+    confetti({
+      ...opts,
+      particleCount: Math.floor(count * particleRatio),
+      angle,
+      origin,
+      colors,
+      disableForReducedMotion: true,
+    });
+  };
+
+  fire(0.25, { spread: 26, startVelocity: 55 });
+  fire(0.2, { spread: 60 });
+  fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+  fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+  fire(0.1, { spread: 120, startVelocity: 45 });
+}
+
 export function CopyEmailButton() {
   const [state, setState] = useState<CopyState>("idle");
   const timerRef = useRef<number | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     return () => {
@@ -45,7 +93,7 @@ export function CopyEmailButton() {
     }, 2000);
   }
 
-  async function onCopy() {
+  async function onCopy(event: MouseEvent<HTMLButtonElement>) {
     const clipboard = navigator.clipboard;
     if (!clipboard?.writeText) {
       flash("failed");
@@ -56,6 +104,14 @@ export function CopyEmailButton() {
       const address = String.fromCharCode(...ADDRESS_CODES);
       await clipboard.writeText(address);
       flash("copied");
+
+      const button = buttonRef.current ?? event.currentTarget;
+      const rect = button.getBoundingClientRect();
+      const origin = {
+        x: (rect.left + rect.width / 2) / window.innerWidth,
+        y: (rect.top + rect.height / 2) / window.innerHeight,
+      };
+      void fireConfetti(origin);
     } catch {
       flash("failed");
     }
@@ -63,16 +119,12 @@ export function CopyEmailButton() {
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       aria-label="Copy email address"
       onClick={onCopy}
-      className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-brand-blue bg-transparent px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] text-brand-blue transition-[background-color,color,transform] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:bg-brand-blue hover:text-cream-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+      className="inline-flex items-center justify-center rounded-[4px] border border-[var(--hero-on-cream)] bg-cream-1 px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-on-cream)] shadow-[0_4px_30px_color-mix(in_srgb,var(--hero-on-cream)_20%,transparent)] transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:bg-[var(--hero-on-cream)] hover:text-[var(--hero-on-cream-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
     >
-      {state === "copied" ? (
-        <Check size={16} aria-hidden="true" />
-      ) : (
-        <Copy size={16} aria-hidden="true" />
-      )}
       <span className="grid">
         {(Object.keys(LABELS) as CopyState[]).map((key) => (
           <span

@@ -16,6 +16,7 @@ export function CheckAvailabilityButton({
     <a
       href="#availability"
       data-availability-modal=""
+      data-ui-sound=""
       aria-haspopup="dialog"
       className={`inline-flex items-center justify-center rounded-[4px] px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] ${sprayedFillClass}`}
     >
@@ -58,6 +59,7 @@ export function OutlinedCta({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        data-ui-sound=""
         className={classNameFull}
       >
         {children}
@@ -67,14 +69,14 @@ export function OutlinedCta({
 
   if (href.startsWith("#")) {
     return (
-      <a href={href} className={classNameFull}>
+      <a href={href} data-ui-sound="" className={classNameFull}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classNameFull}>
+    <Link href={href} data-ui-sound="" className={classNameFull}>
       {children}
     </Link>
   );
@@ -94,6 +96,7 @@ export function OpenProjectLink({
   return (
     <Link
       href={href}
+      data-ui-sound=""
       className={`${outlinedControlClass} ${creamCardClass} ${className}`}
     >
       {children}
@@ -115,6 +118,7 @@ export function ExternalProjectCta({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      data-ui-sound=""
       aria-label={`${typeof children === "string" ? children : "Open website"} (opens in a new tab)`}
       className={`inline-flex w-fit items-center justify-center rounded-[4px] px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider ${sprayedFillClass}`}
     >

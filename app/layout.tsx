@@ -8,6 +8,7 @@ import { HeroTokensProvider } from "@/components/HeroTokensProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { getNav } from "@/lib/content";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={buildSiteGraph()} />
         <HeroTokensProvider>
           <SmoothScroll />
+          <UiSoundProvider />
           <FieldNotesProvider>
             <AvailabilityProvider>
               <Nav

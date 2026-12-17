@@ -121,6 +121,7 @@ export function CopyEmailButton() {
     <button
       ref={buttonRef}
       type="button"
+      data-ui-sound=""
       aria-label="Copy email address"
       onClick={onCopy}
       className="inline-flex items-center justify-center rounded-[4px] border border-[var(--hero-on-cream)] bg-cream-1 px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-on-cream)] shadow-[0_4px_30px_color-mix(in_srgb,var(--hero-on-cream)_20%,transparent)] transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:bg-[var(--hero-on-cream)] hover:text-[var(--hero-on-cream-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"

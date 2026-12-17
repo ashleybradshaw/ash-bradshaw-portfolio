@@ -392,12 +392,16 @@ export function Nav({
                 linkClassName={linkClassName}
               />
 
-              <HeroColorControls label={sprayLabel} />
+              <span data-ui-sound="" className="contents">
+                <HeroColorControls label={sprayLabel} />
+              </span>
             </div>
           </LayoutGroup>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
-            <HeroColorControls compact label={sprayLabel} />
+            <span data-ui-sound="" className="contents">
+              <HeroColorControls compact label={sprayLabel} />
+            </span>
             <button
               ref={menuButtonRef}
               type="button"
@@ -462,7 +466,9 @@ export function Nav({
                 variants={reduceMotion ? undefined : itemVariants}
                 className="pt-4"
               >
+                <span data-ui-sound="" className="contents">
                 <HeroColorControls label={sprayLabel} />
+              </span>
               </motion.li>
             </motion.ul>
           </motion.div>

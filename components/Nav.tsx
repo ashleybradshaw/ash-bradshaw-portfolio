@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import { BrandMark } from "@/components/BrandMark";
 import { HeroColorControls } from "@/components/HeroColorControls";
 import type { NavLink } from "@/lib/content/types";
@@ -32,6 +38,28 @@ const itemVariants = {
     transition: { duration: 0.32, ease: "easeOut" as const },
   },
 };
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function isVisibleFocusable(element: HTMLElement) {
+  if (element.closest("[inert]")) {
+    return false;
+  }
+
+  const style = window.getComputedStyle(element);
+  return style.display !== "none" && style.visibility !== "hidden";
+}
+
+function focusableIn(root: ParentNode | null) {
+  if (!root) {
+    return [];
+  }
+
+  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    isVisibleFocusable,
+  );
+}
 
 const pillSpring = {
   type: "spring" as const,
@@ -171,13 +199,18 @@ export function Nav({
   secondary: readonly NavLink[];
   sprayLabel: string;
 }) {
+  const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathnameRef = useRef(pathname);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 48);
     };
 
     onScroll();
@@ -185,12 +218,21 @@ export function Nav({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (pathnameRef.current === pathname) {
+      return;
+    }
+
+    pathnameRef.current = pathname;
+    setIsOpen(false);
+  }, [pathname]);
+
   const headerClassName = [
-    "fixed top-0 left-0 z-50 w-full text-[var(--hero-text)] transition-[background-color,color,backdrop-filter,border-color,box-shadow] duration-[400ms] ease-in-out",
-    scrolled
-      ? "border-b border-[color-mix(in_srgb,var(--hero-accent)_22%,transparent)] bg-[color-mix(in_srgb,var(--hero-bg)_82%,transparent)] shadow-[0_8px_30px_rgb(10_1_39/0.12)] backdrop-blur-xl"
-      : "border-b border-transparent bg-transparent",
-  ].join(" ");
+    "site-nav",
+    isOpen ? "is-menu-open" : scrolled ? "is-lifted" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const logoClassName =
     "flex shrink-0 items-center font-display text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
@@ -218,9 +260,57 @@ export function Nav({
       return;
     }
 
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>("#mobile-navigation a")
+        ?.focus({ preventScroll: true });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const focusMenuButton = () => {
+      menuButtonRef.current?.focus({ preventScroll: true });
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         setIsOpen(false);
+        focusMenuButton();
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const nodes = [
+        ...focusableIn(headerRef.current),
+        ...focusableIn(document.getElementById("mobile-navigation")),
+      ];
+      if (nodes.length === 0) {
+        return;
+      }
+
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !nodes.includes(active as HTMLElement))) {
+        event.preventDefault();
+        last.focus();
+        return;
+      }
+
+      if (!event.shiftKey && (active === last || !nodes.includes(active as HTMLElement))) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -228,8 +318,18 @@ export function Nav({
     const onViewportChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setIsOpen(false);
+        focusMenuButton();
       }
     };
+
+    const main = document.querySelector("main");
+    const footer = document.querySelector("footer");
+    if (main instanceof HTMLElement) {
+      main.inert = true;
+    }
+    if (footer instanceof HTMLElement) {
+      footer.inert = true;
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -237,6 +337,12 @@ export function Nav({
     media.addEventListener("change", onViewportChange);
 
     return () => {
+      if (main instanceof HTMLElement) {
+        main.inert = false;
+      }
+      if (footer instanceof HTMLElement) {
+        footer.inert = false;
+      }
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
       media.removeEventListener("change", onViewportChange);
@@ -248,7 +354,7 @@ export function Nav({
 
   return (
     <>
-      <header className={headerClassName}>
+      <header ref={headerRef} className={headerClassName}>
         <nav
           aria-label="Primary"
           className="mx-auto flex w-full max-w-[1440px] items-center gap-5 px-5 py-4 md:px-[50px] md:py-5"
@@ -291,12 +397,21 @@ export function Nav({
           <div className="ml-auto flex items-center gap-3 lg:hidden">
             <HeroColorControls compact label={sprayLabel} />
             <button
+              ref={menuButtonRef}
               type="button"
               className={menuButtonClassName}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               aria-label={isOpen ? "Close menu" : "Open menu"}
-              onClick={() => setIsOpen((open) => !open)}
+              onClick={() => {
+                if (isOpen) {
+                  setIsOpen(false);
+                  menuButtonRef.current?.focus({ preventScroll: true });
+                  return;
+                }
+
+                setIsOpen(true);
+              }}
             >
               <MenuIcon open={isOpen} />
             </button>
@@ -313,20 +428,27 @@ export function Nav({
             aria-modal="true"
             aria-label="Mobile navigation"
             className={overlayClassName}
-            variants={overlayVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            transition={{ duration: 0.22, ease: "easeOut" }}
+            variants={reduceMotion ? undefined : overlayVariants}
+            initial={reduceMotion ? false : "hidden"}
+            animate={reduceMotion ? undefined : "visible"}
+            exit={reduceMotion ? undefined : "exit"}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { duration: 0.22, ease: "easeOut" }
+            }
           >
             <motion.ul
               className="flex h-full flex-col gap-6 px-5 pb-10 pt-28"
-              variants={listVariants}
-              initial="hidden"
-              animate="visible"
+              variants={reduceMotion ? undefined : listVariants}
+              initial={reduceMotion ? false : "hidden"}
+              animate={reduceMotion ? undefined : "visible"}
             >
               {allLinks.map((item) => (
-                <motion.li key={item.href} variants={itemVariants}>
+                <motion.li
+                  key={item.href}
+                  variants={reduceMotion ? undefined : itemVariants}
+                >
                   <NavAnchor
                     item={item}
                     onClick={closeMenu}
@@ -334,7 +456,10 @@ export function Nav({
                   />
                 </motion.li>
               ))}
-              <motion.li variants={itemVariants} className="pt-4">
+              <motion.li
+                variants={reduceMotion ? undefined : itemVariants}
+                className="pt-4"
+              >
                 <HeroColorControls label={sprayLabel} />
               </motion.li>
             </motion.ul>

@@ -45,6 +45,50 @@ html {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+.site-nav {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: var(--hero-text);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    top 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    left 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    right 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    background-color 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    border-color 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    border-radius 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    color 400ms ease-in-out;
+}
+
+.site-nav.is-lifted {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  background-color: var(--hero-bg);
+  border-color: var(--hero-border);
+  border-radius: 4px;
+}
+
+.site-nav.is-menu-open {
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--hero-bg);
+  border-color: transparent;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
+}
+
 body {
   background-color: #fff9e6;
   color: #0a0127;

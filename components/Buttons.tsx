@@ -30,6 +30,9 @@ const accentCardClass =
 const outlineCardClass =
   "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-accent)] hover:text-[var(--hero-on-accent)] hover:border-[var(--hero-accent)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]! focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
 
+const creamCardClass =
+  "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-on-cream)] hover:text-[var(--hero-on-cream-ink)] hover:border-[var(--hero-on-cream)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)]! focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
+
 type OutlinedCtaProps = {
   href: string;
   children: ReactNode;
@@ -91,7 +94,7 @@ export function OpenProjectLink({
   return (
     <Link
       href={href}
-      className={`${outlinedControlClass} ${className}`}
+      className={`${outlinedControlClass} ${creamCardClass} ${className}`}
     >
       {children}
     </Link>

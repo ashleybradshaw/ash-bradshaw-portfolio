@@ -8,7 +8,7 @@ title: REEBOK ZOKU RUNNER
 seoTitle: "Reebok ZOKU Runner | Ashley Bradshaw"
 metaDescription: Three regional microsites and two digital lookbooks for a Reebok campaign across the UK, USA and Australia, delivered in six weeks.
 hookSummary: |
-  Global Campaign. Three regional microsites and two digital lookbooks delivered across the UK, USA, and Australia under an intense six-week deadline.
+  Global campaign delivering three microsites and two lookbooks across the UK, USA and Australia in six weeks.
 headerSubtitle: |
   Three regional microsites and two digital lookbooks delivered across the UK, USA, and Australia under an intense six-week deadline.
 heroImage: /projects/reebok-zoku-runner/hero-1.webp

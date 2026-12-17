@@ -8,7 +8,7 @@ title: READYGO
 seoTitle: "ReadyGo case study | Ashley Bradshaw"
 metaDescription: ReadyGo puts route, traffic and 7-day weather in one place for runners and cyclists, so planning takes one app, not three. Launching summer 2027.
 hookSummary: |
-  Launching summer 2027. A pre-activity planning app for runners and cyclists, designed and built with my Build Partner using an AI-assisted workflow.
+  Launching summer 2027. Pre-activity planner for runners and cyclists, built with my Build Partner and AI.
 headerSubtitle: |
   From a single friction insight to a working product. ReadyGo closes the gap between deciding to go out and actually going. Launching summer 2027.
 heroImage: /projects/readygo/hero-1.webp

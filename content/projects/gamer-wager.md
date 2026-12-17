@@ -8,7 +8,7 @@ title: GAMER WAGER
 seoTitle: "Gamer Wager case study | Ashley Bradshaw"
 metaDescription: Product design for a peer-to-peer esports wagering platform, covering onboarding, wallets, live matches and disputes.
 hookSummary: |
-  Fully Shipped Ecosystem. A peer-to-peer esports wagering platform. Bridging authentic competitive gaming culture with the strict compliance and token architecture of a real-money fintech product.
+  Shipped peer-to-peer esports wagering platform pairing gaming culture with real-money fintech compliance.
 headerSubtitle: |
   A peer-to-peer esports wagering platform. Bridging authentic competitive gaming culture with the strict compliance of a real-money fintech product.
 heroImage: /projects/gamer-wager/hero-1.webp

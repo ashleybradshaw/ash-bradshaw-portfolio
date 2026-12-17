@@ -8,7 +8,7 @@ title: CREDABILITY
 seoTitle: "CREDABILITY case study | Ashley Bradshaw"
 metaDescription: Founding product designer on a regulated fintech platform that grew to 2.5 million registered users and more than 500,000 weekly active users.
 hookSummary: |
-  0 to 2.5 Million Users. Founding product designer for a regulated fintech platform. Led the end-to-end design ecosystem from day zero through to mass market scale.
+  Founding product designer for a regulated fintech, leading end-to-end design from zero to 2.5 million users.
 headerSubtitle: |
   From zero to 2.5 million registered users. Joining at day one as the founding product designer, I spent four years embedded across strategy, growth, compliance, and delivery to scale the platform.
 heroImage: /projects/credability/hero-1.webp

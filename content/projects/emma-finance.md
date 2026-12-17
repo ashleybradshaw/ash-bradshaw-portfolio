@@ -8,7 +8,7 @@ title: EMMA FINANCE
 seoTitle: "Emma savings concept | Ashley Bradshaw"
 metaDescription: An unsolicited concept for a savings feature in a money management app, designed to add capability without adding cognitive load.
 hookSummary: |
-  Pitch Concept. A late-stage feature concept exploring how a major money management app could integrate savings tools without increasing cognitive load.
+  Pitch concept showing how a major money app can add savings tools without adding cognitive load.
 headerSubtitle: |
   A late-stage pitch concept exploring how a major money management app could integrate savings tools without increasing cognitive load.
 heroImage: /projects/emma-finance/hero-1.webp

@@ -27,7 +27,7 @@ function personNode() {
     name: SITE_NAME,
     jobTitle: "Senior Product Designer and Design Engineer",
     description:
-      "Senior Product Designer and Design Engineer in Manchester with over 11 years in fintech, health and other regulated services. Takes products from discovery to a working front end.",
+      "Senior Product Designer and Design Engineer in Manchester with over 11 years owning design end to end across large enterprise systems and consumer products, from discovery to working code.",
     url: SITE_URL,
     image: `${SITE_URL}/opengraph-image.png`,
     address: {

@@ -16,7 +16,7 @@ export async function generateMetadata(
   return {
     title: "About Ashley Bradshaw | Product Designer, Manchester",
     description:
-      "Over 11 years in fintech, health and regulated services. Founding designer at CredAbility, then J3 Debt Solutions, Latus Group and Lloyds.",
+      "Over 11 years owning design end to end across large enterprise systems and consumer products. Founding designer at CredAbility, plus J3 Debt Solutions, Latus Group and Lloyds.",
     alternates: { canonical: "/about" },
     openGraph: {
       type: "profile",

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Ashley Bradshaw | Senior Product Designer, Manchester",
   description:
-    "Senior Product Designer and Design Engineer in Manchester. Fintech, wealth and health, from discovery to a working front end. Available for contract.",
+    "Senior Product Designer and Design Engineer in Manchester. Owning design end to end across large enterprise systems and consumer products, from discovery to working code.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

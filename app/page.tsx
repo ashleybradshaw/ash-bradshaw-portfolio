@@ -4,6 +4,7 @@ import { OutlinedCta } from "@/components/Buttons";
 import { Iridescence } from "@/components/Iridescence";
 import { MotionSection } from "@/components/MotionSection";
 import { PixelDivider } from "@/components/PixelDivider";
+import { PortraitRevealGate } from "@/components/PortraitRevealGate";
 import { ReferralsSection } from "@/components/ReferralsSection";
 import { DottedRule, SectionHeader } from "@/components/SectionHeader";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
@@ -31,7 +32,12 @@ function isExternalHref(href: string) {
 function HeroCardArticle({ card }: { card: HeroCard }) {
   const external = isExternalHref(card.href);
   const cta = (
-    <OutlinedCta href={card.href} external={external} className="mt-auto">
+    <OutlinedCta
+      href={card.href}
+      external={external}
+      className="mt-auto"
+      variant={card.id === "where-i-am" ? "outline-card" : "accent-card"}
+    >
       {card.cta}
     </OutlinedCta>
   );
@@ -110,6 +116,7 @@ export default function Home() {
               sizes="(min-width: 1440px) 1340px, 100vw"
               className="object-cover object-[50%_68%]"
             />
+            <PortraitRevealGate />
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[linear-gradient(24deg,var(--hero-accent)_30.5%,transparent_69.5%)] mix-blend-multiply"

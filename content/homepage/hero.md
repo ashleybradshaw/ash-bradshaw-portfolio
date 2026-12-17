@@ -8,14 +8,14 @@ cards:
     cta: About
     href: "#about"
     body: |
-      I'm a product designer who builds. I've spent over 11 years in fintech, health and other regulated services, where the details carry real weight for the people using them.
+      I'm a product designer who builds. I've spent over 11 years owning design end to end across large enterprise systems and consumer products, from early discovery to working code.
 
   - id: where-i-am
     title: Right Now
     cta: Check availability
     href: "#availability"
     body: |
-      Available from December 2026 for Senior and Lead Product Designer or Design Engineer contracts. Building products at //TODO Engineering, fresh off a fixed-scope wealth contract at Lloyds Banking Group (August to November 2026).
+      Available from January 2027 for Senior or Lead Product Designer and Design Engineer contracts. Fresh off two wealth projects at Lloyds Banking Group.
 
   - id: core-philosophy
     title: Core Philosophy

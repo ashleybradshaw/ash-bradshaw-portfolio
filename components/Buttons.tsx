@@ -24,11 +24,18 @@ export function CheckAvailabilityButton({
   );
 }
 
+const accentCardClass =
+  "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-on-accent)] hover:text-[var(--hero-accent)] hover:border-[var(--hero-on-accent)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-accent)]! focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-accent)]";
+
+const outlineCardClass =
+  "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-accent)] hover:text-[var(--hero-on-accent)] hover:border-[var(--hero-accent)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]! focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
+
 type OutlinedCtaProps = {
   href: string;
   children: ReactNode;
   className?: string;
   external?: boolean;
+  variant?: "accent-card" | "outline-card";
 };
 
 export function OutlinedCta({
@@ -36,8 +43,11 @@ export function OutlinedCta({
   children,
   className = "",
   external = false,
+  variant,
 }: OutlinedCtaProps) {
-  const classNameFull = `${outlinedControlClass} ${className}`;
+  const classNameFull = variant
+    ? `${outlinedControlClass} ${variant === "accent-card" ? accentCardClass : outlineCardClass} ${className}`
+    : `${outlinedControlClass} ${className}`;
 
   if (external) {
     return (

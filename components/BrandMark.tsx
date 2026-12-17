@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import { scrollToWithLenis } from "@/lib/lenisBridge";
 
 const MARK = "ASHLEYBRADSHAW";
 
@@ -23,7 +24,9 @@ export function BrandMark({ className, onClick }: BrandMarkProps) {
         onClick?.();
         if (pathname === "/") {
           event.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (!scrollToWithLenis(0)) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
         }
       }}
       aria-label="Ashley Bradshaw home"

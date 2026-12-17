@@ -333,6 +333,7 @@ export function Nav({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "lock" }));
     window.addEventListener("keydown", onKeyDown);
     media.addEventListener("change", onViewportChange);
 
@@ -344,6 +345,7 @@ export function Nav({
         footer.inert = false;
       }
       document.body.style.overflow = previousOverflow;
+      window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "unlock" }));
       window.removeEventListener("keydown", onKeyDown);
       media.removeEventListener("change", onViewportChange);
     };

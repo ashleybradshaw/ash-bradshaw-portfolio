@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { HeroTokensProvider } from "@/components/HeroTokensProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { getNav } from "@/lib/content";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
         <JsonLd data={buildSiteGraph()} />
         <HeroTokensProvider>
+          <SmoothScroll />
           <FieldNotesProvider>
             <AvailabilityProvider>
               <Nav

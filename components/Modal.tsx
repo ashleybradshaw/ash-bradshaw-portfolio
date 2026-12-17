@@ -90,6 +90,7 @@ export function Modal({
     if (scrollbarGap > 0) {
       body.style.paddingRight = `${scrollbarGap}px`;
     }
+    window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "lock" }));
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -107,6 +108,7 @@ export function Modal({
       body.style.overflow = "";
       body.style.paddingRight = "";
       window.scrollTo(0, scrollY);
+      window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "unlock" }));
       previousFocus.current?.focus();
     };
   }, [open, onClose]);

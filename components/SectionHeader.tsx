@@ -55,6 +55,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const Heading = as;
   const inkClass = tone === "red" ? "text-[var(--hero-text)]" : "text-text-dark";
+  const heroBreak = size === "hero" ? subtitle.indexOf(" & ") : -1;
   const titleClass =
     size === "hero"
       ? "w-full font-display text-[clamp(4rem,11vw,10rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em]"
@@ -68,8 +69,19 @@ export function SectionHeader({
           rule === "before" ? "pb-[50px]" : ""
         }`}
       >
-        <p className="w-full font-sans text-[clamp(1.125rem,2.2vw,1.75rem)] font-bold uppercase leading-9 tracking-[-0.01em]">
-          {subtitle}
+        <p
+          className={`w-full font-sans text-[clamp(1.125rem,2.2vw,1.75rem)] font-bold uppercase leading-9 tracking-[-0.01em] ${
+            size === "hero" ? "max-md:leading-[1.3]" : ""
+          }`}
+        >
+          {heroBreak > 0 ? (
+            <>
+              <span className="max-md:block">{subtitle.slice(0, heroBreak)}</span>{" "}
+              <span className="max-md:block">{subtitle.slice(heroBreak + 1)}</span>
+            </>
+          ) : (
+            subtitle
+          )}
         </p>
         {maskedTitle && Heading === "h2" ? (
           <MaskedTitle as="h2" id={titleId} className={titleClass} text={title} />

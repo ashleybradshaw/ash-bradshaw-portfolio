@@ -30,9 +30,41 @@ function ballCountFor(width: number) {
   return 48;
 }
 
+/** Below md (768px viewport) the pool uses smaller balls sized from the panel width. */
+const MOBILE_QUERY = "(max-width: 767px)";
+/** Largest mobile ball diameter as a share of the panel width (about 59px at 390). */
+const MOBILE_MAX_DIAMETER_RATIO = 0.17;
+const MOBILE_MIN_RADIUS_RATIO = 0.5;
+
+function isMobileViewport() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+/** Cap keeps balls modest on wide stacked panels (for example 767px). */
+const MOBILE_MAX_DIAMETER_CAP = 68;
+
+function mobileMaxRadius(width: number) {
+  return Math.min(width * MOBILE_MAX_DIAMETER_RATIO, MOBILE_MAX_DIAMETER_CAP) / 2;
+}
+
 function radiusFor(width: number) {
+  if (isMobileViewport()) {
+    const max = mobileMaxRadius(width);
+    return max * (MOBILE_MIN_RADIUS_RATIO + Math.random() * (1 - MOBILE_MIN_RADIUS_RATIO));
+  }
   const base = width < 640 ? 16 : 24;
   return base * (0.65 + Math.random() * 0.8);
+}
+
+/** Ball count for a panel: on mobile, enough small balls to fill roughly the bottom half. */
+function targetCountFor(width: number, height: number) {
+  if (isMobileViewport()) {
+    const max = mobileMaxRadius(width);
+    const meanRadius = max * ((MOBILE_MIN_RADIUS_RATIO + 1) / 2);
+    const meanArea = Math.PI * meanRadius * meanRadius * 1.3;
+    return Math.max(12, Math.min(60, Math.round((width * height * 0.42) / meanArea)));
+  }
+  return ballCountFor(width);
 }
 
 /**
@@ -58,6 +90,7 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
   let destroyed = false;
   let visible = true;
   let ballTotal = 0;
+  let mobileMode = isMobileViewport();
 
   const engine = Engine.create();
   const render = Render.create({
@@ -139,7 +172,7 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
   };
 
   buildWalls();
-  dropBalls(ballCountFor(width));
+  dropBalls(targetCountFor(width, height));
 
   // Drag with mouse or touch.
   const mouse = Mouse.create(render.canvas);
@@ -156,6 +189,23 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
   };
   wheelTarget.element.removeEventListener("wheel", wheelTarget.mousewheel);
   wheelTarget.element.removeEventListener("DOMMouseScroll", wheelTarget.mousewheel);
+  // Matter also calls preventDefault on touch events, which blocks touch scrolling.
+  // Re-bind them as passive so a swipe over the pool scrolls the page (touch-action: pan-y).
+  const touchTarget = mouse as unknown as {
+    element: HTMLElement;
+    mousemove: EventListener;
+    mousedown: EventListener;
+    mouseup: EventListener;
+  };
+  const touchEvents: [string, EventListener][] = [
+    ["touchmove", touchTarget.mousemove],
+    ["touchstart", touchTarget.mousedown],
+    ["touchend", touchTarget.mouseup],
+  ];
+  for (const [type, listener] of touchEvents) {
+    touchTarget.element.removeEventListener(type, listener);
+    touchTarget.element.addEventListener(type, listener, { passive: true });
+  }
 
   // Keep balls inside if the window shrinks mid-play.
   Events.on(engine, "beforeUpdate", () => {
@@ -210,12 +260,67 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
     height = nextHeight;
     Render.setSize(render, width, height);
     buildWalls();
+    rescaleForBreakpoint();
+    fitMobileBalls();
+    keepInside();
   };
+
+  /** On mobile, keep ball sizes in proportion when the panel width changes. */
+  const fitMobileBalls = () => {
+    if (!mobileMode) return;
+    const max = mobileMaxRadius(width);
+    for (const ball of balls()) {
+      const radius = ball.circleRadius ?? 0;
+      if (radius > max * 1.02) {
+        const factor = max / radius;
+        Body.scale(ball, factor, factor);
+      }
+    }
+    // If the balls were capped earlier and the panel grew again, respawn at the right size.
+    const largest = Math.max(0, ...balls().map((ball) => ball.circleRadius ?? 0));
+    if (largest > 0 && largest < max * MOBILE_MIN_RADIUS_RATIO * 0.98) {
+      Composite.remove(engine.world, balls());
+      ballTotal = 0;
+      dropBalls(targetCountFor(width, height));
+    }
+  };
+
+  /** Crossing the md breakpoint swaps between mobile and larger balls: respawn at the right size. */
+  const rescaleForBreakpoint = () => {
+    const nextMobile = isMobileViewport();
+    if (nextMobile === mobileMode) return;
+    mobileMode = nextMobile;
+    Composite.remove(engine.world, balls());
+    ballTotal = 0;
+    dropBalls(targetCountFor(width, height));
+  };
+  // When the panel changes size, keep every settled ball inside the new bounds.
+  const keepInside = () => {
+    for (const ball of balls()) {
+      const radius = ball.circleRadius ?? 0;
+      const x = Math.min(Math.max(ball.position.x, radius), Math.max(radius, width - radius));
+      const y = Math.min(ball.position.y, height - radius);
+      if (x !== ball.position.x || y !== ball.position.y) {
+        Body.setPosition(ball, { x, y });
+        Body.setVelocity(ball, { x: 0, y: 0 });
+      }
+    }
+  };
+
   const resizeObserver = new ResizeObserver(() => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(applyResize, RESIZE_DEBOUNCE_MS);
   });
   resizeObserver.observe(container);
+
+  // A viewport breakpoint change can leave the panel size untouched, so watch it directly.
+  const mobileMedia = window.matchMedia(MOBILE_QUERY);
+  const onBreakpointChange = () => {
+    // Wait for the layout to settle so the new balls are sized from the new panel.
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(applyResize, RESIZE_DEBOUNCE_MS);
+  };
+  mobileMedia.addEventListener("change", onBreakpointChange);
 
   Render.run(render);
   Runner.run(runner, engine);
@@ -243,6 +348,7 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
       intersection.disconnect();
       sprayObserver.disconnect();
       resizeObserver.disconnect();
+      mobileMedia.removeEventListener("change", onBreakpointChange);
       document.removeEventListener("visibilitychange", onVisibility);
       Events.off(engine, "beforeUpdate");
       Runner.stop(runner);

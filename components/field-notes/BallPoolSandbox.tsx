@@ -14,7 +14,7 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 const controlClass =
-  "inline-flex h-9 items-center rounded-[4px] border border-[var(--hero-text)] px-3.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-[var(--hero-text)] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[var(--hero-text)] hover:text-[var(--hero-bg)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100";
+  "inline-flex h-9 items-center whitespace-nowrap rounded-[4px] border border-[var(--hero-text)] px-2.5 sm:px-3.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-[var(--hero-text)] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[var(--hero-text)] hover:text-[var(--hero-bg)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100";
 
 /** Decorative preview balls shown before play and while paused. Pure CSS, no physics. */
 const PREVIEW_BALLS = [
@@ -33,11 +33,11 @@ function PreviewBalls() {
       {PREVIEW_BALLS.map((ball) => (
         <span
           key={ball.left}
-          className="absolute bottom-0 rounded-full transition-[background-color,border-color] duration-[400ms] ease-in-out"
+          className="absolute bottom-0 rounded-full transition-[background-color,border-color] duration-[400ms] ease-in-out [--ball-pool-preview-scale:0.6] md:[--ball-pool-preview-scale:1]"
           style={{
             left: ball.left,
-            width: ball.size,
-            height: ball.size,
+            width: `calc(${ball.size}px * var(--ball-pool-preview-scale, 1))`,
+            height: `calc(${ball.size}px * var(--ball-pool-preview-scale, 1))`,
             marginBottom: ball.outline ? 10 : 0,
             backgroundColor: ball.outline ? "var(--hero-bg)" : "var(--hero-text)",
             border: ball.outline ? "3px solid var(--hero-text)" : "none",
@@ -49,7 +49,7 @@ function PreviewBalls() {
 }
 
 /**
- * Ball pool playground at the foot of /field-notes.
+ * Ball pool playground beside the featured note on /field-notes.
  * matter-js is only dynamically imported after "Click to play".
  */
 export function BallPoolSandbox() {
@@ -109,12 +109,11 @@ export function BallPoolSandbox() {
       aria-label="Ball pool playground"
       data-ball-pool=""
       data-ball-pool-status={shown}
-      className="w-full bg-cream-1 pb-20 pt-4 lg:pb-28"
+      className="flex h-full w-full flex-col"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
-        <div className="overflow-hidden rounded-[4px] border border-cream-3 bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hero-border)] px-4 py-3 transition-colors duration-[400ms] ease-in-out md:px-5">
-            <p className="flex items-center gap-3 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em]">
+        <div className="flex h-full flex-col overflow-hidden rounded-[4px] border border-cream-3 bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out">
+          <div className="flex min-h-[61px] flex-nowrap items-center justify-between gap-2 border-b border-[var(--hero-border)] px-4 py-2 transition-colors duration-[400ms] ease-in-out md:px-5">
+            <p className="flex shrink-0 items-center gap-2 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] sm:gap-3">
               <span>Ball pool</span>
               <span
                 aria-hidden="true"
@@ -131,7 +130,8 @@ export function BallPoolSandbox() {
                   <button
                     type="button"
                     data-ui-sound=""
-                    className={controlClass}
+                    data-ball-pool-add=""
+                    className={`${controlClass} max-md:hidden`}
                     onClick={() => handleRef.current?.addBalls(6)}
                   >
                     Add balls
@@ -139,7 +139,7 @@ export function BallPoolSandbox() {
                   <button
                     type="button"
                     data-ui-sound=""
-                    className={controlClass}
+                    className={`${controlClass} max-md:h-11 max-md:min-w-11 max-md:justify-center`}
                     onClick={() => handleRef.current?.reset()}
                   >
                     Reset
@@ -151,7 +151,7 @@ export function BallPoolSandbox() {
 
           <div
             ref={stageRef}
-            className="relative h-[360px] w-full md:h-[460px] lg:h-[520px] [&_canvas]:[touch-action:pan-y]"
+            className="relative h-[280px] w-full md:h-[360px] lg:h-auto lg:min-h-0 lg:flex-1 [&_canvas]:[touch-action:pan-y]"
           >
             {!live ? <PreviewBalls /> : null}
 
@@ -182,7 +182,6 @@ export function BallPoolSandbox() {
             ) : null}
           </div>
         </div>
-      </div>
     </section>
   );
 }

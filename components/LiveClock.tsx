@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-function formatUkStamp(date: Date, location: string, timezone: string) {
+function formatUkTime(date: Date) {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",
     hour: "2-digit",
@@ -12,7 +12,18 @@ function formatUkStamp(date: Date, location: string, timezone: string) {
   const hours = parts.find((part) => part.type === "hour")?.value ?? "00";
   const minutes = parts.find((part) => part.type === "minute")?.value ?? "00";
 
-  return `${location} • ${timezone} • ${hours}:${minutes}`;
+  return `${hours}:${minutes}`;
+}
+
+/** Small round separator, optically centred on the cap height of the uppercase text. */
+function Dot() {
+  return (
+    <span
+      aria-hidden="true"
+      data-footer-dot
+      className="mx-[0.5em] inline-block size-[3px] shrink-0 rounded-full bg-current"
+    />
+  );
 }
 
 export function LiveClock({
@@ -31,9 +42,7 @@ export function LiveClock({
     return () => window.clearInterval(id);
   }, []);
 
-  const stamp = now
-    ? formatUkStamp(now, location, timezone)
-    : `${location} • ${timezone} • 00:00`;
+  const stamp = now ? formatUkTime(now) : "00:00";
 
   return (
     <time
@@ -41,7 +50,11 @@ export function LiveClock({
       aria-label={`Current time in ${location} (${timezone})`}
       suppressHydrationWarning
     >
-      {stamp}
+      <span className="inline-flex items-center">
+        <span>{location}</span>
+        <Dot />
+        <span suppressHydrationWarning>{stamp}</span>
+      </span>
     </time>
   );
 }

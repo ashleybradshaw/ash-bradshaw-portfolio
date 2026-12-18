@@ -23,24 +23,57 @@ const overlayVariants = {
   exit: { opacity: 0 },
 };
 
-const listVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
-    },
-  },
-};
+// House timing: the menu fade and the whole link stagger finish within 400ms.
+const MENU_MOTION_S = 0.4;
+const MENU_ITEM_S = 0.24;
 
 const itemVariants = {
   hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.32, ease: "easeOut" as const },
+    transition: { duration: MENU_ITEM_S, ease: "easeOut" as const },
   },
 };
+
+/** Stagger and delay sized so the last menu item lands at 400ms. */
+function menuListVariants(itemCount: number) {
+  const delayChildren = 0.04;
+  const gaps = Math.max(1, itemCount - 1);
+  return {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren,
+        staggerChildren: (MENU_MOTION_S - MENU_ITEM_S - delayChildren) / gaps,
+      },
+    },
+  };
+}
+
+/** Marks the nav link for the current route. Home section links are never current. */
+function isCurrentRoute(item: NavLink, pathname: string) {
+  if (item.external) {
+    return false;
+  }
+
+  const href = resolveHref(item);
+  const within = (route: string) =>
+    pathname === route || pathname.startsWith(`${route}/`);
+
+  if (href.includes("#")) {
+    const section = href.slice(href.indexOf("#"));
+    if (section === "#about") {
+      return within("/about");
+    }
+    if (section === "#works") {
+      return pathname.startsWith("/works/");
+    }
+    return false;
+  }
+
+  return within(href);
+}
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -87,7 +120,7 @@ function MenuIcon({ open }: { open: boolean }) {
     borderRadius: 9999,
     backgroundColor: "currentColor",
     transform: open ? openTransform : closedTransform,
-    transition: "transform 200ms ease-out",
+    transition: "transform 400ms ease-out",
   });
 
   return (
@@ -115,12 +148,15 @@ function NavAnchor({
   item,
   className,
   onClick,
+  current,
 }: {
   item: NavLink;
   className: string;
   onClick?: () => void;
+  current?: boolean;
 }) {
   const href = resolveHref(item);
+  const currentProps = current ? ({ "aria-current": "page" } as const) : {};
 
   if (item.external) {
     return (
@@ -130,6 +166,7 @@ function NavAnchor({
         rel="noopener noreferrer"
         className={className}
         onClick={onClick}
+        {...currentProps}
       >
         {item.label}
       </a>
@@ -144,14 +181,20 @@ function NavAnchor({
 
   if (!href.includes("#")) {
     return (
-      <Link href={href} onClick={onClick} className={className}>
+      <Link href={href} onClick={onClick} className={className} {...currentProps}>
         {item.label}
       </Link>
     );
   }
 
   return (
-    <a href={href} className={className} onClick={onClick} {...availabilityProps}>
+    <a
+      href={href}
+      className={className}
+      onClick={onClick}
+      {...availabilityProps}
+      {...currentProps}
+    >
       {item.label}
     </a>
   );
@@ -163,9 +206,13 @@ function NavCluster({
   onHover,
   pillClassName,
   linkClassName,
+  reduceMotion,
+  pathname,
 }: {
   items: readonly NavLink[];
   hovered: string | null;
+  reduceMotion: boolean;
+  pathname: string;
   onHover: (href: string | null) => void;
   pillClassName: string;
   linkClassName: string;
@@ -182,11 +229,19 @@ function NavCluster({
           {hovered === item.href ? (
             <motion.span
               layoutId="nav-hover-pill"
+              // Only re-run the shared layout animation when the hovered link changes.
+              // Otherwise a route change that jumps the page scroll makes the pill
+              // animate from its old scroll-offset position up the screen.
+              layoutDependency={hovered}
               className={`${pillClassName} pointer-events-none`}
-              transition={pillSpring}
+              transition={reduceMotion ? { duration: 0 } : pillSpring}
             />
           ) : null}
-          <NavAnchor item={item} className={linkClassName} />
+          <NavAnchor
+            item={item}
+            className={linkClassName}
+            current={isCurrentRoute(item, pathname)}
+          />
         </li>
       ))}
     </ul>
@@ -242,7 +297,7 @@ export function Nav({
     "flex shrink-0 items-center font-display text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
 
   const linkClassName =
-    "relative z-10 inline-flex px-3 py-1.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2";
+    "relative z-10 inline-flex px-3 py-1.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
 
   const pillClassName =
     "absolute inset-0 rounded-[4px] bg-[color-mix(in_srgb,var(--hero-text)_18%,transparent)]";
@@ -370,6 +425,24 @@ export function Nav({
           aria-label="Primary"
           className="relative mx-auto flex w-full max-w-[1440px] items-center gap-5 px-5 py-4 md:px-[50px] md:py-5"
           onMouseLeave={() => setHovered(null)}
+          onBlur={(event) => {
+            // Keyboard focus leaving the nav clears the pill, unless the pointer
+            // is still resting on a link.
+            if (
+              !event.currentTarget.contains(event.relatedTarget as Node | null) &&
+              !event.currentTarget.matches(":hover")
+            ) {
+              setHovered(null);
+            }
+          }}
+          onFocusCapture={(event) => {
+            // Focus on a nav control that is not a link (Spray, menu button)
+            // clears the pill left behind by the last focused link.
+            const target = event.target as HTMLElement;
+            if (!target.closest("a[href]") && !target.closest("li")?.querySelector("a[href]")) {
+              setHovered(null);
+            }
+          }}
         >
           <BrandMark className={logoClassName} onClick={closeMenu} />
 
@@ -394,6 +467,8 @@ export function Nav({
                 hovered={hovered}
                 onHover={setHovered}
                 pillClassName={pillClassName}
+                reduceMotion={Boolean(reduceMotion)}
+                pathname={pathname}
                 linkClassName={linkClassName}
               />
 
@@ -407,6 +482,8 @@ export function Nav({
                 hovered={hovered}
                 onHover={setHovered}
                 pillClassName={pillClassName}
+                reduceMotion={Boolean(reduceMotion)}
+                pathname={pathname}
                 linkClassName={linkClassName}
               />
 
@@ -464,12 +541,14 @@ export function Nav({
             transition={
               reduceMotion
                 ? { duration: 0 }
-                : { duration: 0.22, ease: "easeOut" }
+                : { duration: MENU_MOTION_S, ease: "easeOut" }
             }
           >
             <motion.ul
               className="flex h-full flex-col gap-6 px-5 pb-10 pt-28"
-              variants={reduceMotion ? undefined : listVariants}
+              variants={
+                reduceMotion ? undefined : menuListVariants(allLinks.length + 1)
+              }
               initial={reduceMotion ? false : "hidden"}
               animate={reduceMotion ? undefined : "visible"}
             >
@@ -482,6 +561,7 @@ export function Nav({
                     item={item}
                     onClick={closeMenu}
                     className={mobileLinkClassName}
+                    current={isCurrentRoute(item, pathname)}
                   />
                 </motion.li>
               ))}

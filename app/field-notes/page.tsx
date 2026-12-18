@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
-import { BallPoolSandbox } from "@/components/field-notes/BallPoolSandbox";
 import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
 import { PixelDivider } from "@/components/PixelDivider";
 import { DottedRule } from "@/components/SectionHeader";
@@ -67,7 +66,7 @@ export default function FieldNotesPage() {
 
       <section
         aria-label="Field Notes list"
-        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark md:pt-12"
+        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark max-md:-mt-[155px] md:pt-12"
       >
         <div className={sectionShell}>
           <FieldNotesIndex notes={notes} categories={categories} />
@@ -83,8 +82,6 @@ export default function FieldNotesPage() {
           <FieldNotesMoreWork projects={getProjects()} />
         </div>
       </section>
-
-      <BallPoolSandbox />
 
       <PixelDivider direction="cream-to-hero" />
     </>

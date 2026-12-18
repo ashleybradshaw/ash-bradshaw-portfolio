@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { FieldNoteCard, FieldNoteFeatured } from "@/components/field-notes/FieldNoteCards";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
+import { BallPoolSandbox } from "@/components/field-notes/BallPoolSandbox";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import type {
   FieldNoteCategory,
@@ -87,15 +88,30 @@ export function FieldNotesIndex({
       </div>
 
       <div ref={listRef} className="flex flex-col gap-8 md:gap-10">
-        {featured ? (
-          <ScrollFocal key={`featured-${featured.slug}`}>
-            <FieldNoteFeatured note={featured} index={order.get(featured.slug) ?? 0} />
-          </ScrollFocal>
-        ) : (
-          <p className="font-sans text-base font-normal leading-6 text-taupe-ink">
-            No notes in this category yet.
-          </p>
-        )}
+        {/* Featured note (1/3) left, ball pool (2/3) right from lg; stacked below lg. */}
+        <div
+          data-field-notes-featured-row
+          className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch"
+        >
+          <div className="min-w-0 lg:col-span-1">
+            {featured ? (
+              <ScrollFocal key={`featured-${featured.slug}`} className="h-full [&>article]:h-full">
+                <FieldNoteFeatured
+                  note={featured}
+                  index={order.get(featured.slug) ?? 0}
+                  besidePool
+                />
+              </ScrollFocal>
+            ) : (
+              <p className="font-sans text-base font-normal leading-6 text-taupe-ink">
+                No notes in this category yet.
+              </p>
+            )}
+          </div>
+          <div className="min-w-0 lg:col-span-2 lg:h-full">
+            <BallPoolSandbox />
+          </div>
+        </div>
 
         {rest.length > 0 ? (
           <ul className="grid grid-cols-1 gap-6 min-[834px]:grid-cols-2 xl:grid-cols-3">

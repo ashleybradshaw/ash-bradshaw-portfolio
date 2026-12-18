@@ -57,23 +57,40 @@ export function FieldNoteCard({
 export function FieldNoteFeatured({
   note,
   index,
+  besidePool = false,
 }: {
   note: FieldNoteSummary;
   index: number;
+  /** Stack image over text and, from md, use the compact grid-card scale so the card fits the one-third column beside the ball pool. */
+  besidePool?: boolean;
 }) {
   return (
     <article
-      className={`${plateClass} xl:grid xl:grid-cols-[55%_1fr]`}
+      className={`${plateClass} ${besidePool ? "" : "xl:grid xl:grid-cols-[55%_1fr]"}`}
       data-field-note-featured={note.slug}
     >
       <FieldNoteCover
         note={note}
         index={index}
         priority
-        sizes="(max-width: 1280px) 100vw, 740px"
-        className="rounded-b-none xl:h-full xl:rounded-b-[4px] xl:rounded-r-none xl:aspect-auto xl:min-h-[380px]"
+        sizes={
+          besidePool
+            ? "(max-width: 1023px) 100vw, (max-width: 1280px) 33vw, 430px"
+            : "(max-width: 1280px) 100vw, 740px"
+        }
+        className={
+          besidePool
+            ? "rounded-b-none"
+            : "rounded-b-none xl:h-full xl:rounded-b-[4px] xl:rounded-r-none xl:aspect-auto xl:min-h-[380px]"
+        }
       />
-      <div className="flex flex-1 flex-col gap-5 p-5 sm:p-8 xl:justify-center xl:p-10">
+      <div
+        className={
+          besidePool
+            ? "flex flex-1 flex-col gap-5 p-5 sm:p-8 lg:gap-4 lg:p-5"
+            : "flex flex-1 flex-col gap-5 p-5 sm:p-8 xl:justify-center xl:p-10"
+        }
+      >
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex w-fit items-center rounded-[4px] bg-[var(--hero-on-cream)] px-2.5 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-on-cream-ink)] transition-[background-color,color] duration-[400ms] ease-in-out">
             Featured
@@ -82,7 +99,13 @@ export function FieldNoteFeatured({
           {note.subject ? <SubjectChip>{note.subject}</SubjectChip> : null}
           {note.demo ? <DemoChip /> : null}
         </div>
-        <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-[1.1] tracking-[-0.02em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
+        <h2
+          className={`font-display font-bold uppercase text-text-dark ${
+            besidePool
+              ? "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em] lg:text-[20px] lg:leading-[1.2] lg:tracking-[-0.01em]"
+              : "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em]"
+          } transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]`}
+        >
           <Link
             href={`/field-notes/${note.slug}`}
             data-ui-sound=""
@@ -92,7 +115,11 @@ export function FieldNoteFeatured({
             {note.cardTitle ?? note.title}
           </Link>
         </h2>
-        <p className="line-clamp-2 max-w-[52ch] font-sans text-[17px] font-normal leading-[1.6] tracking-[-0.01em] text-taupe-ink">
+        <p
+          className={`line-clamp-2 max-w-[52ch] font-sans font-normal leading-[1.6] tracking-[-0.01em] text-taupe-ink ${
+            besidePool ? "text-[17px] lg:text-base" : "text-[17px]"
+          }`}
+        >
           {note.summary}
         </p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">

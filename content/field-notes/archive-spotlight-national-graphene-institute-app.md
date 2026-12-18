@@ -1,5 +1,6 @@
 ---
 title: "National Graphene Institute: Facility App & CMS Case Study"
+seoTitle: "NGI facility app and CMS case study"
 slug: "archive-spotlight-national-graphene-institute-app"
 summary: "How I led an eight-month research-driven UX and CMS project for the National Graphene Institute in Manchester across mobile, tablet and desktop."
 publishedAt: "2025-07-07"

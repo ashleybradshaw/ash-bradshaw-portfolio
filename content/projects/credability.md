@@ -44,7 +44,7 @@ Data identified severe friction in the core sign-up process. To solve this, I ma
 
 Furthermore, CRM data revealed a heavy drop-off of users whose sole intent was acquiring a credit card. Rather than forcing them through the heavy, generalised onboarding, I designed a dedicated 'Credit Card First' lightweight journey.
 
-Full onboarding was deferred until after their application was successful. This single strategic shift aligning user intent with business goals drove a massive improvement in completion rates.
+Full onboarding was deferred until after their application was successful. This strategic shift aligned user intent with business goals. Targeted application completion rates improved 3 to 4x.
 
 ## SYSTEM ARCHITECTURE & EXECUTION
 

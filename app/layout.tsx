@@ -13,7 +13,7 @@ import { NavTrailProvider } from "@/components/nav/NavTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { getNav } from "@/lib/content";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
 import "./globals.css";
 
@@ -33,9 +33,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Ashley Bradshaw | Senior Product Designer, Manchester",
+  title: {
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    "Senior Product Designer and Design Engineer in Manchester. Owning design end to end across large enterprise systems and consumer products, from discovery to working code.",
+    "Senior Product Designer and Design Engineer in Manchester. Over 11 years owning design end to end, from discovery to working code.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

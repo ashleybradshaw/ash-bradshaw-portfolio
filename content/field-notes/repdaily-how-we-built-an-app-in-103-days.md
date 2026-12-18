@@ -1,5 +1,6 @@
 ---
 title: "RepDaily: How we built a mobile app in 103 days"
+seoTitle: "RepDaily: how we built an app in 103 days"
 slug: "repdaily-how-we-built-an-app-in-103-days"
 summary: "How two of us took RepDaily from a camera press-up counter idea to a 40+ screen mobile product, brand and habit loop in 103 days."
 publishedAt: "2026-04-27"
@@ -100,4 +101,4 @@ Designing the habit loop before the feature list kept scope sharp. Treating came
 
 ![Tall RepDaily landing page section with the Show up. Push up. hero over two people doing press-ups, a six-card Features that keep you moving grid, six angled phone screens, and the Ultra Tasks section with a phone and feature cards.](/field-notes/repdaily-how-we-built-an-app-in-103-days/12-landing-long-scroll.webp "Landing page: Show up. Push up., the features grid, app screens and Ultra Tasks.")
 
-> NOTE: Update (December 2026): RepDaily is now live on the App Store and Google Play, with around 500 users.
+> NOTE: Update (December 2026): RepDaily is now live on the App Store and Google Play, with {{REPDAILY_USERS}}.

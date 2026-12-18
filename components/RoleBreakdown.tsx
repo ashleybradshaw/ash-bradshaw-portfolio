@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import { TextSeparator } from "@/components/TextSeparator";
 import type { EarlyCareer, ExperienceRole, RoleBadge } from "@/lib/content/types";
 
 function Badge({ type }: { type: RoleBadge }) {
@@ -78,7 +79,10 @@ function RoleItem({
               {role.title}
             </span>
             {role.badges.map((badge) => (
-              <Badge key={badge} type={badge} />
+              <Fragment key={badge}>
+                <TextSeparator />
+                <Badge type={badge} />
+              </Fragment>
             ))}
           </div>
           <p className="w-[72px] shrink-0 text-right font-sans text-base font-bold leading-6 tracking-[-0.01em]">

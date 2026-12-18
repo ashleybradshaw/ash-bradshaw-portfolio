@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
 import { formatFieldNoteDate } from "@/lib/content/fieldNoteDates";
+import { applyContentTokens } from "@/lib/site";
 
 export { formatFieldNoteDate };
 import {
@@ -32,7 +33,7 @@ export type FieldNoteAuthor = {
 
 export const DEFAULT_AUTHOR: FieldNoteAuthor = {
   name: "Ashley Bradshaw",
-  role: "Product Designer and Design Engineer",
+  role: "Senior Product Designer and Design Engineer",
   initials: "AB",
   isGuest: false,
 };
@@ -50,6 +51,8 @@ export type FieldNote = {
   subject?: string;
   /** Short hook-only title for preview cards. Falls back to title. */
   cardTitle?: string;
+  /** Shorter title for <title> and social cards. Falls back to title. */
+  seoTitle?: string;
   coverImage?: string;
   coverAlt?: string;
   author: FieldNoteAuthor;
@@ -122,7 +125,9 @@ function parseAuthor(value: unknown, file: string): FieldNoteAuthor {
 }
 
 function parseFile(file: string): FieldNote {
-  const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
+  const raw = applyContentTokens(
+    fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"),
+  );
   const parsed = matter(raw);
   const data = parsed.data as Record<string, unknown>;
   const fileSlug = file.replace(/\.md$/, "");
@@ -154,6 +159,7 @@ function parseFile(file: string): FieldNote {
 
   const subject = asString(data.subject) || undefined;
   const cardTitle = asString(data.cardTitle) || undefined;
+  const seoTitle = asString(data.seoTitle) || undefined;
 
   const tags = Array.isArray(data.tags)
     ? data.tags.map(asString).filter(Boolean)
@@ -173,6 +179,7 @@ function parseFile(file: string): FieldNote {
     featured: asBoolean(data.featured),
     ...(subject ? { subject } : {}),
     ...(cardTitle ? { cardTitle } : {}),
+    ...(seoTitle ? { seoTitle } : {}),
     ...(coverImage ? { coverImage, coverAlt: asString(data.coverAlt) || title } : {}),
     author: parseAuthor(data.author, file),
     draft: asBoolean(data.draft),

@@ -1,5 +1,6 @@
 ---
 title: "Archive Spotlight: Rebranding Car Craft in a 10-day sprint"
+seoTitle: "Car Craft rebrand in a 10-day sprint"
 slug: "archive-spotlight-car-craft-rebrand-in-10-days"
 summary: "How a 10-day brand sprint for UK car auction site Car Craft used behavioural insights to turn everyday car-owner habits into a full identity concept."
 publishedAt: "2025-07-01"

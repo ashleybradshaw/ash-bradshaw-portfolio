@@ -1,5 +1,6 @@
 ---
 title: "LANX Brand Design: What Missing Deadlines Taught Me"
+seoTitle: "LANX brand design: missing deadlines"
 slug: "archive-spotlight-lanx-shoe-brand-with-soul"
 summary: "Looking back at building the brand world for British shoe company LANX, where strong creative work collided with weak delivery discipline."
 publishedAt: "2025-07-18"

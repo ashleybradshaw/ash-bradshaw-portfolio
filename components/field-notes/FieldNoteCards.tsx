@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TextSeparator } from "@/components/TextSeparator";
 import { ArrowRight } from "lucide-react";
 import {
   AuthorByline,
@@ -54,8 +55,18 @@ export function FieldNoteCard({
       >
         <div className="flex flex-wrap items-center gap-2">
           <CategoryChip>{note.category}</CategoryChip>
-          {note.subject ? <SubjectChip>{note.subject}</SubjectChip> : null}
-          {note.demo ? <DemoChip /> : null}
+          {note.subject ? (
+            <>
+              <TextSeparator />
+              <SubjectChip>{note.subject}</SubjectChip>
+            </>
+          ) : null}
+          {note.demo ? (
+            <>
+              <TextSeparator />
+              <DemoChip />
+            </>
+          ) : null}
         </div>
         <h3 className="font-display text-deck-sm font-bold uppercase leading-[1.2] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
           <Link
@@ -120,9 +131,20 @@ export function FieldNoteFeatured({
           <span className="inline-flex w-fit items-center rounded-[4px] bg-[var(--hero-on-cream)] px-2.5 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-on-cream-ink)] transition-[background-color,color] duration-[400ms] ease-in-out">
             Featured
           </span>
+          <TextSeparator />
           <CategoryChip>{note.category}</CategoryChip>
-          {note.subject ? <SubjectChip>{note.subject}</SubjectChip> : null}
-          {note.demo ? <DemoChip /> : null}
+          {note.subject ? (
+            <>
+              <TextSeparator />
+              <SubjectChip>{note.subject}</SubjectChip>
+            </>
+          ) : null}
+          {note.demo ? (
+            <>
+              <TextSeparator />
+              <DemoChip />
+            </>
+          ) : null}
         </div>
         <h2
           className={`font-display font-bold uppercase text-text-dark ${

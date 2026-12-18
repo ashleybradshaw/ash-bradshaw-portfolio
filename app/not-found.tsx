@@ -7,7 +7,7 @@ const DESCRIPTION =
   "The page you are looking for doesn't exist or has moved.";
 
 export const metadata: Metadata = {
-  title: "Page not found | Ashley Bradshaw",
+  title: "Page not found",
   description: DESCRIPTION,
   alternates: { canonical: null },
   robots: { index: false, follow: true },

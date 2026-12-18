@@ -11,7 +11,7 @@ Most recently I led design on two fixed-scope wealth projects at Lloyds Banking 
 
 At J3 Debt Solutions I redesigned a phone-heavy, regulated onboarding journey. Application time fell from four days to under 24 hours for most users, and completion rose from 21% to 43%. Earlier, I joined CredAbility as founding product designer and led design as the platform grew to 2.5 million registered users.
 
-I also design and ship my own products at ToDo Engineering with my Build Partner. RepDaily, a camera-based press-up tracker, is live on the App Store and Google Play with around 500 users. ReadyGo, a planning app for runners and cyclists, launches in summer 2027.
+I also design and ship my own products at //TODO Engineering with my Build Partner. RepDaily, a camera-based press-up tracker, is live on the App Store and Google Play with {{REPDAILY_USERS}}. ReadyGo, a planning app for runners and cyclists, launches in summer 2027.
 
 I'm available from January 2027 for senior and lead product design, design engineering and UX contracts. Outside IR35 roles suit me best.
 

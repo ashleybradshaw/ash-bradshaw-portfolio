@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { LiveClock } from "@/components/LiveClock";
+import { TextSeparator } from "@/components/TextSeparator";
 import { getFooter } from "@/lib/content";
 
 const metaClass =
@@ -34,9 +36,11 @@ export function Footer() {
         <div aria-hidden="true" className={spacerClass} />
 
         <div className="flex flex-wrap items-center gap-5 lg:shrink-0">
-          {footer.social.map((item) => (
+          {footer.social.map((item, index) => (
+            <Fragment key={item.label}>
+            {index > 0 ? <TextSeparator /> : null}
             <a
-              key={item.label}
+
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -45,12 +49,17 @@ export function Footer() {
             >
               {item.label}
             </a>
+            </Fragment>
           ))}
           {footer.fieldNotes ? (
+            <>
+            <TextSeparator />
             <Link href={footer.fieldNotes.href} className={linkClass}>
               {footer.fieldNotes.label}
             </Link>
+            </>
           ) : null}
+          <TextSeparator />
           <Link
             href="/#availability"
             aria-haspopup="dialog"

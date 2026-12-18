@@ -8,7 +8,7 @@ title: REPDAILY
 seoTitle: "RepDaily case study | Ashley Bradshaw"
 metaDescription: Designing RepDaily, a press-up tracker that counts reps with the phone camera, from first idea to a live app on the App Store and Google Play.
 hookSummary: |
-  Camera-based press-up tracker built with my Build Partner. Live on iOS and Android, around 500 users.
+  Camera-based press-up tracker built with my Build Partner. Live on iOS and Android, {{REPDAILY_USERS}}.
 headerSubtitle: |
   A two-person team, 103 days from concept to a fully designed product. RepDaily counts press-ups with the phone's front camera, on the device, so you can focus on effort and form.
 heroImage: /projects/repdaily/hero-1.webp
@@ -62,5 +62,5 @@ The AI stack wasn't a shortcut. It let a two-person team move from design to a w
 
 - Velocity: 103 days from first concept to a fully designed MVP.
 - Design Architecture: 40+ screens designed across iOS and Android, backed by a fully coded design system.
-- Status: Live on the App Store and Google Play, with around 500 users.
+- Status: Live on the App Store and Google Play, with {{REPDAILY_USERS}}.
 - Scalability: The V1 architecture was built to grow without a rebuild.

@@ -12,11 +12,11 @@
 /** Section header copy. The headline is a placeholder for Ashley to change. */
 export const activitySection = {
   eyebrow: "ACTIVITY",
-  headline: "BUILDING IN PUBLIC.",
+  headline: "FROM THE WORKBENCH.",
 };
 
 /** One-line bio on the desktop contributions card. Placeholder for Ashley to change. */
-export const githubBio = "Designer who ships. Product, design systems and frontend.";
+export const githubBio = "Senior Product Designer and Design Engineer. Product, design systems and front end.";
 
 export type ActivityPlatform = "x" | "instagram";
 

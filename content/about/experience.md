@@ -22,7 +22,7 @@ roles:
     bullets:
       - September 2025 to March 2026. Led design on YODHA, a remote health surveillance platform, and a national health and longevity product built with David Lloyd.
       - "YODHA: admin, clinician, engineer and CMS portals, a companion app and a tablet interface for hardware-guided clinical sessions. The work helped secure £500k in government funding."
-      - "David Lloyd product: from B2B sign-up to results and booking. Launched as an MVP in 6 locations and rolled out to 100, contributing to a £10M multi-year commercial deal."
+      - "David Lloyd product: from B2B sign-up to results and booking. Launched as an MVP in 6 locations and rolled out to 100 locations, contributing to a £10M multi-year commercial deal."
       - A 400+ screen ecosystem across B2B portals, clinical tooling and B2C mobile, built on a token-based design system.
 
   - id: j3
@@ -48,7 +48,7 @@ roles:
 
   - id: desap
     title: DESIGN MANAGER
-    company: Desap
+    company: DesApp
     dates: 2018 / 19
     badges: []
     bullets:

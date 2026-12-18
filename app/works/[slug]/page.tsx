@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExternalProjectCta } from "@/components/Buttons";
+import { TextSeparator } from "@/components/TextSeparator";
 import { JsonLd } from "@/components/JsonLd";
 import { MorphSlider } from "@/components/MorphSlider";
 import { PixelDivider } from "@/components/PixelDivider";
@@ -10,7 +12,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
 import { getProject, getProjects } from "@/lib/content";
-import { SITE_NAME } from "@/lib/site";
+import { projectHeroAlt } from "@/lib/projectHeroAlt";
+import { SITE_NAME, pageTitle } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
 import { typeBody, typeDeck } from "@/lib/typography";
 
@@ -21,20 +24,14 @@ const typeProjectBody =
 const sectionShell =
   "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 
-/** Descriptive hero alt text per project, written from the hero image itself. */
-const heroAltBySlug: Record<string, string> = {
-  credability:
-    "Five phones showing CredAbility app screens, including a credit score of 409 marked Needs attention, on a purple background with colourful 3D shapes",
-  "emma-finance":
-    "Emma Acorns concept artwork: a blue squirrel mascot beside the Emma Acorns logo on a pink, blue and purple gradient",
-  "gamer-wager":
-    "Gamer Wager logo, a gold game controller wearing a crown, on a dark purple background with orange arcs",
-  readygo:
-    "A cyclist adjusting his bike shoe and a runner tying her laces in black kit, getting ready in a bright studio",
-  "reebok-zoku-runner":
-    "Reebok Classic and ZOKU Runner branding over a framed image of a dark Reebok trainer on pink marble",
-  repdaily:
-    "A phone showing the RepDaily dashboard with a Reptier Progression card and weekly stats, resting on a black dumbbell against a lime background",
+/** Title case project names for <title> and social cards (page titles are uppercase). */
+const projectSeoNameBySlug: Record<string, string> = {
+  credability: "CredAbility",
+  "emma-finance": "Emma Finance",
+  "gamer-wager": "Gamer Wager",
+  readygo: "ReadyGo",
+  "reebok-zoku-runner": "Reebok ZOKU Runner",
+  repdaily: "RepDaily",
 };
 
 type MetadataMarker = {
@@ -56,11 +53,13 @@ export async function generateMetadata(
     return { title: "Work" };
   }
 
-  const title = project.seoTitle ?? project.title + " | Ashley Bradshaw";
+  const title = pageTitle(
+    projectSeoNameBySlug[project.slug] ?? project.title,
+  );
   const description = project.metaDescription ?? project.hookSummary;
 
   return {
-    title,
+    title: projectSeoNameBySlug[project.slug] ?? project.title,
     description,
     alternates: { canonical: `/works/${slug}` },
     openGraph: {
@@ -150,7 +149,7 @@ export default async function ProjectPage({
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[4px] shadow-lg">
             <Image
               src={project.heroImage}
-              alt={heroAltBySlug[project.slug] ?? `${project.title} project image`}
+              alt={projectHeroAlt(project.slug, project.title)}
               fill
               priority
               className="object-cover"
@@ -203,10 +202,13 @@ export default async function ProjectPage({
               )}
               {sectionIndex === 0 && project.links.length > 0 ? (
                 <div className="mt-2 flex flex-wrap items-center gap-3">
-                  {project.links.map((link) => (
-                    <ExternalProjectCta key={link.href} href={link.href}>
-                      {link.label}
-                    </ExternalProjectCta>
+                  {project.links.map((link, linkIndex) => (
+                    <Fragment key={link.href}>
+                      {linkIndex > 0 ? <TextSeparator /> : null}
+                      <ExternalProjectCta href={link.href}>
+                        {link.label}
+                      </ExternalProjectCta>
+                    </Fragment>
                   ))}
                 </div>
               ) : null}

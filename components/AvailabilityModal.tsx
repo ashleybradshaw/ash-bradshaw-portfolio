@@ -155,8 +155,8 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
               id={DESC_ID}
               className="font-sans text-base font-normal leading-6 tracking-[-0.01em] text-cream-1/85"
             >
-              Grab 30 minutes to discuss your roadmap, bottlenecks, or how
-              bridging design to production code can accelerate your solution.
+              Book 30 minutes to talk through your roadmap, where things are
+              stuck, or how design that reaches production code can help.
             </p>
           </header>
 

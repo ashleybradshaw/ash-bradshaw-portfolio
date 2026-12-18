@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
+import { TextSeparator } from "@/components/TextSeparator";
 import { FieldNoteCard, FieldNoteFeatured } from "@/components/field-notes/FieldNoteCards";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
 import { BallPoolSandbox } from "@/components/field-notes/BallPoolSandbox";
@@ -54,11 +55,12 @@ export function FieldNotesIndex({
           aria-label="Filter Field Notes by category"
           className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 min-[834px]:mx-0 min-[834px]:flex-wrap min-[834px]:overflow-visible min-[834px]:px-0 lg:-mx-0"
         >
-          {filters.map((item) => {
+          {filters.map((item, index) => {
             const active = item === filter;
             return (
+              <Fragment key={item}>
+              {index > 0 ? <TextSeparator /> : null}
               <button
-                key={item}
                 type="button"
                 role="radio"
                 aria-checked={active}
@@ -73,6 +75,7 @@ export function FieldNotesIndex({
               >
                 {item}
               </button>
+              </Fragment>
             );
           })}
         </div>

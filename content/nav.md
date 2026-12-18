@@ -13,7 +13,7 @@ secondary:
   - label: LinkedIn
     href: "https://www.linkedin.com/in/ashleyjohnbradshaw/"
     external: true
-  - label: GITHUB
+  - label: GitHub
     href: "https://github.com/ashleybradshaw"
     external: true
   - label: X

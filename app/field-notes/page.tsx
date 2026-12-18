@@ -11,7 +11,7 @@ import {
 } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Field Notes | Ashley Bradshaw",
+  title: "Field Notes",
   description:
     "Stories from shipping products, testing AI workflows and revisiting archive projects, with the messy bits left in.",
   robots: { index: true, follow: true },

@@ -2,6 +2,20 @@
 
 import { useEffect, useState } from "react";
 
+/** GMT in winter, BST in summer. Some browsers label winter as "GMT+0" rather than "GMT". */
+function formatLondonZone(date: Date) {
+  const offset = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    timeZoneName: "shortOffset",
+  })
+    .formatToParts(date)
+    .find((part) => part.type === "timeZoneName")?.value;
+
+  if (offset === "GMT" || offset === "GMT+0") return "GMT";
+  if (offset === "GMT+1") return "BST";
+  return "UK time";
+}
+
 function formatUkTime(date: Date) {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",
@@ -42,18 +56,27 @@ export function LiveClock({
     return () => window.clearInterval(id);
   }, []);
 
-  const stamp = now ? formatUkTime(now) : "00:00";
+  const stamp = now ? formatUkTime(now) : "";
+  const zone = now ? formatLondonZone(now) : timezone;
 
   return (
     <time
       dateTime={now ? now.toISOString() : undefined}
-      aria-label={`Current time in ${location} (${timezone})`}
+      aria-label={now ? `Current time in ${location} (${zone})` : `Local time in ${location}`}
+      aria-hidden={now ? undefined : true}
       suppressHydrationWarning
     >
       <span className="inline-flex items-center">
         <span>{location}</span>
         <Dot />
-        <span suppressHydrationWarning>{stamp}</span>
+        {/* Empty until mounted, so the server HTML never shows a placeholder 00:00.
+            The 5ch minimum keeps the footer from shifting when the time appears. */}
+        <span
+          suppressHydrationWarning
+          className="inline-block min-w-[5ch] tabular-nums"
+        >
+          {stamp}
+        </span>
       </span>
     </time>
   );

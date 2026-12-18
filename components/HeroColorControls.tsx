@@ -54,7 +54,14 @@ export function HeroColorControls({
           isAnimated
           className="pointer-events-none shrink-0"
         />
-        {compact ? <span className="sr-only">{label}</span> : label}
+        {/* The button is named by its aria-label, so the visible or sr-only label is decorative. */}
+        {compact ? (
+          <span aria-hidden="true" className="sr-only">
+            {label}
+          </span>
+        ) : (
+          <span aria-hidden="true">{label}</span>
+        )}
       </span>
       <span aria-hidden="true" className="spray-shine-wash" />
       <span aria-hidden="true" className="spray-shine-edge" />

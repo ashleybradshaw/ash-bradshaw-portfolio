@@ -14,9 +14,9 @@ export async function generateMetadata(
   const images = (await parent).openGraph?.images;
 
   return {
-    title: "About Ashley Bradshaw | Product Designer, Manchester",
+    title: { absolute: "About Ashley Bradshaw | Senior Product Designer and Design Engineer, Manchester" },
     description:
-      "Over 11 years owning design end to end across large enterprise systems and consumer products. Founding designer at CredAbility, plus J3 Debt Solutions, Latus Group and Lloyds.",
+      "Over 11 years owning design end to end, from founding designer at CredAbility to J3 Debt Solutions, Latus Group and Lloyds.",
     alternates: { canonical: "/about" },
     openGraph: {
       type: "profile",

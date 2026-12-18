@@ -10,6 +10,7 @@ import { ArticleBody } from "@/components/field-notes/ArticleBody";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCards";
 import { ShareButtons } from "@/components/field-notes/ShareButtons";
+import { TextSeparator } from "@/components/TextSeparator";
 import {
   AuthorByline,
   CategoryChip,
@@ -49,7 +50,7 @@ export async function generateMetadata(
   if (!note) return { title: "Field Notes" };
 
   return {
-    title: `${note.title} | Ashley Bradshaw`,
+    title: note.seoTitle ?? note.title,
     description: note.summary,
     alternates: { canonical: `/field-notes/${slug}` },
     ...(note.demo ? { robots: { index: false, follow: true } } : {}),
@@ -60,7 +61,7 @@ export async function generateMetadata(
       url: `/field-notes/${slug}`,
       siteName: SITE_NAME,
       locale: "en_GB",
-      title: note.title,
+      title: note.seoTitle ?? note.title,
       description: note.summary,
       publishedTime: note.publishedAt,
       modifiedTime: note.updatedAt ?? note.publishedAt,
@@ -243,8 +244,18 @@ export default async function FieldNoteArticlePage({
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <CategoryChip tone="hero">{note.category}</CategoryChip>
-              {note.subject ? <SubjectChip tone="hero">{note.subject}</SubjectChip> : null}
-              {note.demo ? <DemoChip tone="hero" /> : null}
+              {note.subject ? (
+                <>
+                  <TextSeparator />
+                  <SubjectChip tone="hero">{note.subject}</SubjectChip>
+                </>
+              ) : null}
+              {note.demo ? (
+                <>
+                  <TextSeparator />
+                  <DemoChip tone="hero" />
+                </>
+              ) : null}
             </div>
 
             <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">

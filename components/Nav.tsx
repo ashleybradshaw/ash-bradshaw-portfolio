@@ -14,6 +14,7 @@ import { HeroColorControls } from "@/components/HeroColorControls";
 import { NavCrumb } from "@/components/nav/NavCrumb";
 import { useNavTrail } from "@/components/nav/NavTrail";
 import { ReadingRunner } from "@/components/nav/ReadingRunner";
+import { TextSeparator } from "@/components/TextSeparator";
 import type { NavLink } from "@/lib/content/types";
 import { isAvailabilityHref } from "@/lib/site";
 
@@ -221,7 +222,7 @@ function NavCluster({
 }) {
   return (
     <ul className="flex items-center gap-1">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li
           key={item.href}
           className="relative"
@@ -239,6 +240,7 @@ function NavCluster({
               transition={reduceMotion ? { duration: 0 } : pillSpring}
             />
           ) : null}
+          {index > 0 ? <TextSeparator /> : null}
           <NavAnchor
             item={item}
             className={linkClassName}
@@ -554,11 +556,12 @@ export function Nav({
               initial={reduceMotion ? false : "hidden"}
               animate={reduceMotion ? undefined : "visible"}
             >
-              {allLinks.map((item) => (
+              {allLinks.map((item, index) => (
                 <motion.li
                   key={item.href}
                   variants={reduceMotion ? undefined : itemVariants}
                 >
+                  {index > 0 ? <TextSeparator /> : null}
                   <NavAnchor
                     item={item}
                     onClick={closeMenu}

@@ -1,5 +1,6 @@
 ---
 title: "ReadyGo: It's not a coach. It's not a tracker."
+seoTitle: "ReadyGo: not a coach, not a tracker"
 slug: "readygo-not-a-coach-not-a-tracker"
 summary: "How I designed and prototyped ReadyGo using a parallel AI workflow, LLM-ready design tokens and strict MVP scope control."
 publishedAt: "2026-07-14"
@@ -76,7 +77,7 @@ That distinction mattered. If the product exists for the ten minutes before you 
 
 At the time of writing in July 2026, ReadyGo is in public beta on Google Play at V0.1, with iOS in review. Eight early users are three weeks into a structured four-week usability programme across Android and iOS, covering onboarding, session generation, route usability and repeat behaviour.
 
-Feedback is collected directly inside the app, tied to the exact screen and session stage where friction happens, alongside video interviews and prototype testing sessions. Alongside the beta, a six-week rollout across Instagram, X, Reddit, blog and email is live, targeting 1,500 users before full public release and a build-in-public phase.
+Feedback is collected directly inside the app, tied to the exact screen and session stage where friction happens, alongside video interviews and prototype testing sessions. Alongside the beta, a six-week rollout across Instagram, X, Reddit, blog and email was under way, targeting 1,500 users before full public release and a build-in-public phase.
 
 ![Low-fidelity blueprint titled ReadyGo app flow part 4, showing saved session and profile screens, help and settings panels including a feedback form, beside swatches for the feedback system colours and product feature colours and a live render of the READY to map screen.](/field-notes/readygo-not-a-coach-not-a-tracker/04-app-flow-part-4.webp "App flow, part 4: saved sessions and settings, with the feedback system colours, product feature colours and a live render of the READY to map screen.")
 
@@ -88,6 +89,6 @@ AI tools give you speed, which only helps if you're shipping the right thing. Th
 - **Structure tokens before chasing velocity.** Tokenising spacing, colour and motion upfront stopped rapid code builds from drifting away from the design system.
 - **Collect feedback in context.** Capturing reactions inside the live flow gave us sharper evidence than surveys sent days later.
 
-ReadyGo sits in my portfolio as a live product case study and as proof of what a modern design and AI workflow looks like when real users are tapping through it.
+ReadyGo sits in my portfolio as proof of what a modern design and AI workflow looks like when real users are tapping through it.
 
 > NOTE: Update (December 2026): ReadyGo is an outdoor app, so we've lined up the full public launch for summer 2027.

@@ -44,7 +44,7 @@ As the second product out of //TODO Engineering, ReadyGo was a deliberate stress
 
 Rather than moving sequentially from design to handoff, the pipeline ran in parallel.
 
-Figma was used strictly for system design and token management, while Cursor and Claude Code handled prototyping and frontend scaffolding.
+Figma was used strictly for system design and token management, while Cursor and Claude Code handled prototyping and front-end scaffolding.
 
 Skipping the traditional wireframe phase cut out most of the usual handover.
 
@@ -63,4 +63,3 @@ Additionally, Adobe Firefly was deployed to generate a consistent visual library
 - Velocity: Full screen design mapped and completed in 2 days.
 - Live Testing: Feature prototypes coded and ready for user testing in 1.5 days.
 - Status: In testing with my Build Partner, launching summer 2027.
-- Next: Public launch in summer 2027.

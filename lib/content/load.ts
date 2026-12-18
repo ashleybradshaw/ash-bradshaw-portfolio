@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { applyContentTokens } from "@/lib/site";
 import { cache } from "react";
 import type {
   AboutContent,
@@ -47,7 +48,7 @@ const PROJECT_SLUGS: readonly ProjectSlug[] = [
 
 function readMarkdown(relativePath: string) {
   const filePath = path.join(CONTENT_DIR, relativePath);
-  const raw = fs.readFileSync(filePath, "utf8");
+  const raw = applyContentTokens(fs.readFileSync(filePath, "utf8"));
   const parsed = matter(raw);
 
   return {

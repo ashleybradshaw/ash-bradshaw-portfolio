@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/lib/content/types";
 import { OpenProjectLink } from "@/components/Buttons";
+import { projectHeroAlt } from "@/lib/projectHeroAlt";
 import { typeBodyFlush, typeDeck } from "@/lib/typography";
 
 type ProjectCardProps = {
@@ -13,7 +14,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="relative aspect-[547/271] w-full overflow-hidden rounded-sm">
         <Image
           src={project.heroImage}
-          alt={`${project.title} thumbnail`}
+          alt={projectHeroAlt(project.slug, project.title)}
           fill
           className="object-cover object-center"
           style={{

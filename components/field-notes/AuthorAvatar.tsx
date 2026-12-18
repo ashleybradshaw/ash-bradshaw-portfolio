@@ -1,12 +1,15 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 
 /**
- * AuthorAvatar: round monogram for Field Notes bylines and author bands.
+ * AuthorAvatar: round avatar for Field Notes bylines and author bands.
  *
- * Swap slot: to replace the monogram with a 3D head or an AI orb later, either
- * change AUTHOR_AVATAR_VARIANT to "custom" and set AUTHOR_AVATAR_CUSTOM below,
- * or pass variant="custom" with a custom node. Nothing outside this file needs
- * to change. Any future animation must respect prefers-reduced-motion.
+ * Image slot: when AUTHOR_AVATAR_IMAGE_ENABLED is true, Ashley's transparent
+ * head cutout (AUTHOR_AVATAR_IMAGE_SRC, WebP with alpha) sits on a circle
+ * filled with the Spray accent (--hero-accent), so the circle follows Spray
+ * while the head stays. Set the flag to false to fall back to the "AB"
+ * monogram. Guests always get their initials. The custom variant slot stays
+ * available for a 3D head or AI orb later.
  */
 
 export type AuthorAvatarSize = 32 | 40 | 64;
@@ -14,6 +17,10 @@ export type AuthorAvatarVariant = "monogram" | "custom";
 
 export const AUTHOR_AVATAR_VARIANT: AuthorAvatarVariant = "monogram";
 const AUTHOR_AVATAR_CUSTOM: ReactNode = null;
+
+/** Turn off to show the "AB" initials instead of the head cutout. */
+export const AUTHOR_AVATAR_IMAGE_ENABLED = true;
+export const AUTHOR_AVATAR_IMAGE_SRC = "/field-notes/authors/ashley-avatar.webp";
 
 export type AuthorAvatarProps = {
   /** Default "Ashley Bradshaw". */
@@ -24,6 +31,8 @@ export type AuthorAvatarProps = {
   variant?: AuthorAvatarVariant;
   /** Slot for a 3D head or AI orb later. */
   custom?: ReactNode;
+  /** Guest authors never show Ashley's head. */
+  isGuest?: boolean;
   className?: string;
 };
 
@@ -39,14 +48,35 @@ export function AuthorAvatar({
   size = 40,
   variant = AUTHOR_AVATAR_VARIANT,
   custom = AUTHOR_AVATAR_CUSTOM,
+  isGuest = false,
   className = "",
 }: AuthorAvatarProps) {
-  const base = `inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ${SIZE_CLASS[size]} ${className}`;
+  const base = `relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ${SIZE_CLASS[size]} ${className}`;
 
   if (variant === "custom" && custom) {
     return (
       <span aria-hidden="true" data-author-avatar="custom" data-author-name={name} className={base}>
         {custom}
+      </span>
+    );
+  }
+
+  if (AUTHOR_AVATAR_IMAGE_ENABLED && !isGuest && initials === "AB") {
+    return (
+      <span
+        aria-hidden="true"
+        data-author-avatar="image"
+        data-author-name={name}
+        className={`${base} bg-[var(--hero-accent)] ring-1 ring-[color-mix(in_srgb,var(--hero-accent)_35%,transparent)] transition-[background-color] duration-[400ms] ease-in-out`}
+      >
+        <Image
+          src={AUTHOR_AVATAR_IMAGE_SRC}
+          alt=""
+          width={256}
+          height={256}
+          sizes={`${size * 2}px`}
+          className="h-full w-full object-cover"
+        />
       </span>
     );
   }

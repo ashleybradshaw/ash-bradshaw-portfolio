@@ -82,6 +82,7 @@ export function AuthorByline({
   size = 32,
   tone = "cream",
   showRole = false,
+  layout = "stacked",
 }: {
   author: FieldNoteAuthor;
   publishedAt: string;
@@ -90,9 +91,54 @@ export function AuthorByline({
   size?: AuthorAvatarSize;
   tone?: "cream" | "hero";
   showRole?: boolean;
+  /** "pills" is the article intro: name and role on one line, dates and read time as small outline pills. */
+  layout?: "stacked" | "pills";
 }) {
   const ink = tone === "hero" ? "text-[var(--hero-text)]" : "text-text-dark";
   const muted = tone === "hero" ? "text-[var(--hero-text)] opacity-80" : "text-taupe-ink";
+  const showUpdated = Boolean(updatedAt && updatedAt !== publishedAt);
+
+  if (layout === "pills") {
+    const pill =
+      "inline-flex w-fit items-center whitespace-nowrap rounded-[4px] border border-[color-mix(in_srgb,var(--hero-text)_55%,transparent)] px-2 py-0.5 font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out";
+    return (
+      <div className="flex items-center gap-3" data-author-byline data-byline-layout="pills">
+        <AuthorAvatar
+          name={author.name}
+          initials={author.initials}
+          isGuest={author.isGuest}
+          size={size}
+        />
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <p className={`font-sans text-[13px] leading-[18px] tracking-[-0.01em] ${ink}`}>
+            <span className="font-bold">{author.name}</span>
+            {showRole ? (
+              <span className={`block font-normal sm:inline ${muted}`}>
+                <span className="hidden sm:inline"> | </span>
+                {author.role}
+              </span>
+            ) : null}
+          </p>
+          <ul className="flex flex-wrap items-center gap-1.5" data-meta-pills>
+            <li className={pill} data-meta-pill>
+              <time dateTime={publishedAt}>Published {formatFieldNoteDate(publishedAt)}</time>
+            </li>
+            {showUpdated && updatedAt ? (
+              <li className={pill} data-meta-pill>
+                <time dateTime={updatedAt}>Updated {formatFieldNoteDate(updatedAt)}</time>
+              </li>
+            ) : null}
+            {readingTime ? (
+              <li className={pill} data-meta-pill>
+                {readingTime} min read
+              </li>
+            ) : null}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
   const items: { label: string; value: string; dateTime?: string }[] = [
     { label: "Published", value: formatFieldNoteDate(publishedAt), dateTime: publishedAt },
   ];
@@ -105,7 +151,7 @@ export function AuthorByline({
 
   return (
     <div className="flex items-center gap-3" data-author-byline>
-      <AuthorAvatar name={author.name} initials={author.initials} size={size} />
+      <AuthorAvatar name={author.name} initials={author.initials} isGuest={author.isGuest} size={size} />
       <div className="flex min-w-0 flex-col gap-0.5">
         <p className={`font-sans text-sm font-bold leading-5 tracking-[-0.01em] ${ink}`}>
           {author.name}

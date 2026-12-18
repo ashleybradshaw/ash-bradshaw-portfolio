@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CheckAvailabilityButton } from "@/components/Buttons";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { RetractUnderlineLink } from "@/components/RetractUnderlineLink";
 import { ArticleBody } from "@/components/field-notes/ArticleBody";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCards";
@@ -117,6 +118,13 @@ function buildArticleJsonLd(note: FieldNote) {
   };
 }
 
+/** Split "Project: Hook" at the first ": " so the hook can sit a size down. */
+function splitFieldNoteTitle(title: string) {
+  const index = title.indexOf(": ");
+  if (index === -1) return null;
+  return { main: title.slice(0, index + 1), hook: title.slice(index + 2) };
+}
+
 function AdjacentCell({
   note,
   direction,
@@ -172,6 +180,7 @@ export default async function FieldNoteArticlePage({
   const { slug } = await params;
   const note = getFieldNote(slug);
   if (!note) notFound();
+  const titleParts = splitFieldNoteTitle(note.title);
 
   const all = getFieldNoteSummaries();
   const order = new Map(all.map((item, i) => [item.slug, i]));
@@ -216,7 +225,21 @@ export default async function FieldNoteArticlePage({
             </div>
 
             <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
-              {note.title}
+              {titleParts ? (
+                <>
+                  <span className="block" data-title-main>
+                    {titleParts.main}
+                  </span>{" "}
+                  <span
+                    className="mt-1 block text-[clamp(1.875rem,4.4vw,3.25rem)] leading-[1.08] md:mt-1.5"
+                    data-title-hook
+                  >
+                    {titleParts.hook}
+                  </span>
+                </>
+              ) : (
+                note.title
+              )}
             </h1>
 
             <div className="mt-6">
@@ -225,9 +248,10 @@ export default async function FieldNoteArticlePage({
                 publishedAt={note.publishedAt}
                 updatedAt={note.updatedAt}
                 readingTime={note.readingTime}
-                size={40}
+                size={32}
                 tone="hero"
                 showRole
+                layout="pills"
               />
             </div>
 
@@ -260,7 +284,7 @@ export default async function FieldNoteArticlePage({
                 data-author-band
                 className="flex flex-col gap-5 rounded-[4px] border border-cream-3 bg-cream-2 p-6 sm:flex-row sm:items-start"
               >
-                <AuthorAvatar name={note.author.name} initials={note.author.initials} size={64} />
+                <AuthorAvatar name={note.author.name} initials={note.author.initials} isGuest={note.author.isGuest} size={64} />
                 <div className="flex min-w-0 flex-col gap-2">
                   <p className="font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink">
                     {note.author.isGuest ? "Guest author" : "Written by"}
@@ -282,14 +306,12 @@ export default async function FieldNoteArticlePage({
                       ? note.author.role
                       : "Senior Product Designer and Design Engineer in Manchester, owning design end to end across enterprise systems and consumer products."}
                   </p>
-                  <Link
+                  <RetractUnderlineLink
                     href="/field-notes"
-                    data-ui-sound=""
-                    className={`mt-1 inline-flex w-fit items-center gap-1.5 rounded-[4px] font-sans text-sm font-bold uppercase leading-5 tracking-[0.04em] text-text-dark underline underline-offset-4 ${focusRingCream}`}
+                    className={`mt-1 font-sans text-sm font-bold uppercase leading-5 tracking-[0.04em] text-text-dark ${focusRingCream}`}
                   >
                     More Field Notes
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </Link>
+                  </RetractUnderlineLink>
                 </div>
               </section>
             </ScrollFocal>
@@ -331,15 +353,15 @@ export default async function FieldNoteArticlePage({
           <div className={sectionShell}>
             <h2
               id="more-field-notes-title"
-              className="mb-6 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] text-taupe-ink"
+              className="mb-8 font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark md:mb-10 md:text-[36px] md:leading-[1.1]"
             >
               More Field Notes
             </h2>
-            <ul className="grid grid-cols-1 gap-6 min-[834px]:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {more.map((item) => (
                 <li key={item.slug} className="min-w-0">
                   <ScrollFocal className="h-full" entryEnd="start 88%">
-                    <FieldNoteCard note={item} index={order.get(item.slug) ?? 0} />
+                    <FieldNoteCard note={item} index={order.get(item.slug) ?? 0} matchedToMoreWork />
                   </ScrollFocal>
                 </li>
               ))}

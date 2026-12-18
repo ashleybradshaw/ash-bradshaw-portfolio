@@ -21,10 +21,45 @@ export type MarkdownBlock =
   | { type: "blockquote"; children: InlineNode[] }
   | { type: "note"; children: InlineNode[] }
   | { type: "code"; lang?: string; value: string }
-  | { type: "image"; src: string; alt: string }
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      /** Optional caption from the markdown title: ![alt](/path.webp "Caption") */
+      caption?: string;
+      width: number;
+      height: number;
+    }
   | { type: "rule" };
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
+
+/** Intrinsic size of a WebP file (VP8, VP8L or VP8X), used to reserve layout space. */
+function readWebpSize(file: string): { width: number; height: number } {
+  const buf = fs.readFileSync(file);
+  if (
+    buf.length < 30 ||
+    buf.toString("ascii", 0, 4) !== "RIFF" ||
+    buf.toString("ascii", 8, 12) !== "WEBP"
+  ) {
+    throw new Error(`not a WebP file: ${file}`);
+  }
+  const chunk = buf.toString("ascii", 12, 16);
+  if (chunk === "VP8X") {
+    return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+  }
+  if (chunk === "VP8L") {
+    const bits = buf.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  if (chunk === "VP8 ") {
+    return {
+      width: buf.readUInt16LE(26) & 0x3fff,
+      height: buf.readUInt16LE(28) & 0x3fff,
+    };
+  }
+  throw new Error(`unsupported WebP chunk ${chunk}: ${file}`);
+}
 
 export function slugifyHeading(title: string) {
   return title
@@ -147,7 +182,7 @@ export function inlineToText(nodes: InlineNode[]): string {
 }
 
 const FENCE = /^```\s*([\w-]*)\s*$/;
-const IMAGE = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
+const IMAGE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/;
 const HEADING = /^(#{2,3})\s+(.+?)\s*#*\s*$/;
 const RULE = /^(-{3,}|\*{3,}|_{3,})\s*$/;
 const BULLET = /^[-*+]\s+(.*)$/;
@@ -219,7 +254,14 @@ export function parseFieldNoteMarkdown(
       if (!fs.existsSync(path.join(PUBLIC_DIR, src))) {
         throw new Error(`${context}: image not found in public: ${src}`);
       }
-      blocks.push({ type: "image", src, alt: image[1].trim() });
+      const caption = image[3]?.trim();
+      blocks.push({
+        type: "image",
+        src,
+        alt: image[1].trim(),
+        ...(caption ? { caption } : {}),
+        ...readWebpSize(path.join(PUBLIC_DIR, src)),
+      });
       i += 1;
       continue;
     }

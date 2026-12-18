@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { ArticleFigure } from "@/components/field-notes/ArticleFigure";
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import type { InlineNode, MarkdownBlock } from "@/lib/content/fieldNotesMarkdown";
@@ -151,15 +151,13 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
     case "image":
       return (
         <ScrollFocal key={key}>
-          <figure className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[4px]">
-            <Image
-              src={block.src}
-              alt={block.alt}
-              fill
-              sizes="(max-width: 768px) 100vw, 688px"
-              className="object-cover"
-            />
-          </figure>
+          <ArticleFigure
+            src={block.src}
+            alt={block.alt}
+            caption={block.caption}
+            width={block.width}
+            height={block.height}
+          />
         </ScrollFocal>
       );
     case "rule":

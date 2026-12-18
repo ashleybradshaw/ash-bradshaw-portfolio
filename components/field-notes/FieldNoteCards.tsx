@@ -19,14 +19,39 @@ const titleLinkClass =
 export function FieldNoteCard({
   note,
   index,
+  matchedToMoreWork = false,
 }: {
   note: FieldNoteSummary;
   index: number;
+  /** Article "More Field Notes": frame the card like the Selected Works card in "More of the work" (inset cover at 547/271, same padding and surface). */
+  matchedToMoreWork?: boolean;
 }) {
   return (
-    <article className={plateClass} data-field-note-card={note.slug}>
-      <FieldNoteCover note={note} index={index} sizes="(max-width: 834px) 100vw, (max-width: 1280px) 50vw, 33vw" className="rounded-b-none" />
-      <div className="flex flex-1 flex-col gap-4 p-5">
+    <article
+      className={
+        matchedToMoreWork
+          ? `${plateClass} bg-cream-2 p-7 lg:px-14 lg:py-7`
+          : plateClass
+      }
+      data-field-note-card={note.slug}
+    >
+      <FieldNoteCover
+        note={note}
+        index={index}
+        sizes={
+          matchedToMoreWork
+            ? "(min-width: 1024px) 547px, 100vw"
+            : "(max-width: 834px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        }
+        className={matchedToMoreWork ? "aspect-[547/271]!" : "rounded-b-none"}
+      />
+      <div
+        className={
+          matchedToMoreWork
+            ? "flex flex-1 flex-col gap-4 pt-4"
+            : "flex flex-1 flex-col gap-4 p-5"
+        }
+      >
         <div className="flex flex-wrap items-center gap-2">
           <CategoryChip>{note.category}</CategoryChip>
           {note.subject ? <SubjectChip>{note.subject}</SubjectChip> : null}

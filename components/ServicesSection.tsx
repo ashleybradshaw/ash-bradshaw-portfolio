@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CrosshairRail } from "@/components/CrosshairRail";
+import { ScrollFocal } from "@/components/ScrollFocal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getServices } from "@/lib/content";
 import { typeDeck, typeBodyFlush } from "@/lib/typography";
@@ -18,11 +19,13 @@ export function ServicesSection() {
           titleId="capabilities-title"
           subtitle={services.subtitle}
           title={services.title}
+          maskedTitle
         />
 
         {services.items.map((item, index) => (
           <div key={item.number}>
             {index > 0 ? <CrosshairRail /> : null}
+            <ScrollFocal>
             <article className="grid grid-cols-1 items-center gap-8 py-8 lg:grid-cols-[minmax(0,463px)_minmax(0,322px)_minmax(0,428px)] lg:gap-[46px] lg:py-10 lg:min-h-[209px]">
               <div className="flex flex-col justify-center">
                 <p className="font-sans text-base font-bold leading-6 tracking-[-0.01em]">
@@ -44,6 +47,7 @@ export function ServicesSection() {
                 />
               </div>
             </article>
+            </ScrollFocal>
           </div>
         ))}
       </div>

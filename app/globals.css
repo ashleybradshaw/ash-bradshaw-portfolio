@@ -210,3 +210,12 @@ body {
     transform: scaleX(1);
   }
 }
+
+/* Scroll motion prototype: stay fully static and visible for reduced motion,
+   including before hydration (framer-motion writes inline opacity/transform). */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

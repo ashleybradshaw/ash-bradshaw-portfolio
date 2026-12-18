@@ -1,3 +1,5 @@
+import { MaskedTitle } from "@/components/MaskedTitle";
+
 type HeaderTone = "cream" | "red";
 
 type SectionHeaderProps = {
@@ -8,6 +10,8 @@ type SectionHeaderProps = {
   size?: "section" | "hero";
   tone?: HeaderTone;
   rule?: "before" | "after" | "none";
+  /** Use the Masked Whip-Fade word reveal (homepage prototype). */
+  maskedTitle?: boolean;
 };
 
 export function DottedRule({
@@ -47,6 +51,7 @@ export function SectionHeader({
   size = "section",
   tone = "cream",
   rule = "before",
+  maskedTitle = false,
 }: SectionHeaderProps) {
   const Heading = as;
   const inkClass = tone === "red" ? "text-[var(--hero-text)]" : "text-text-dark";
@@ -66,9 +71,13 @@ export function SectionHeader({
         <p className="w-full font-sans text-[clamp(1.125rem,2.2vw,1.75rem)] font-bold uppercase leading-9 tracking-[-0.01em]">
           {subtitle}
         </p>
-        <Heading id={titleId} className={titleClass}>
-          {title}
-        </Heading>
+        {maskedTitle && Heading === "h2" ? (
+          <MaskedTitle as="h2" id={titleId} className={titleClass} text={title} />
+        ) : (
+          <Heading id={titleId} className={titleClass}>
+            {title}
+          </Heading>
+        )}
       </header>
       {rule === "after" ? <DottedRule tone={tone} /> : null}
     </div>

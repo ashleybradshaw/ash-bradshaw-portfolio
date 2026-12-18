@@ -2,7 +2,8 @@ import Image from "next/image";
 import { AboutSection } from "@/components/AboutSection";
 import { OutlinedCta } from "@/components/Buttons";
 import { Iridescence } from "@/components/Iridescence";
-import { MotionSection } from "@/components/MotionSection";
+import { MaskedTitle } from "@/components/MaskedTitle";
+import { ScrollFocal } from "@/components/ScrollFocal";
 import { PixelDivider } from "@/components/PixelDivider";
 import { PortraitRevealGate } from "@/components/PortraitRevealGate";
 import { ReferralsSection } from "@/components/ReferralsSection";
@@ -101,12 +102,13 @@ export default function Home() {
         </div>
       </section>
 
-      <MotionSection
+      <section
         id="career-arc"
         aria-labelledby="career-arc-title"
         className="hero-canvas m-0 w-full"
       >
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 sm:px-8 md:pb-16 lg:px-[50px]">
+          <ScrollFocal>
           <div className="relative min-h-[609px] overflow-hidden rounded-sm bg-[var(--hero-accent)] shadow-[0_4px_60px_20px_rgb(0_0_85/0.2)] transition-colors duration-[400ms] ease-in-out">
             <Image
               src="/ashley-portrait.webp"
@@ -128,12 +130,12 @@ export default function Home() {
                     {careerArc.kicker}
                   </p>
                 ) : null}
-                <h2
+                <MaskedTitle
+                  as="h2"
                   id="career-arc-title"
                   className="font-display text-[clamp(2.75rem,6vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[var(--hero-on-accent)]"
-                >
-                  {careerArc.title}
-                </h2>
+                  text={careerArc.title}
+                />
               </header>
               {careerArc.heading ? (
                 <h3 className={`${cardTitleClass} text-[var(--hero-on-accent)]`}>
@@ -152,14 +154,15 @@ export default function Home() {
               </div>
             </div>
           </div>
+          </ScrollFocal>
         </div>
-      </MotionSection>
+      </section>
 
       <PixelDivider />
 
       <ServicesSection />
 
-      <MotionSection
+      <section
         id="works"
         aria-labelledby="selected-works-title"
         className="m-0 w-full bg-cream-1 text-text-dark"
@@ -169,13 +172,14 @@ export default function Home() {
             titleId="selected-works-title"
             subtitle={selectedWorks.subtitle}
             title={selectedWorks.title}
+            maskedTitle
           />
 
           <SelectedWorksGrid projects={projects} />
         </div>
-      </MotionSection>
+      </section>
 
-      <AboutSection />
+      <AboutSection focalMotion />
 
       <ReferralsSection />
 

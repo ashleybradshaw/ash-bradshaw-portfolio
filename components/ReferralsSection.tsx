@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CrosshairRail } from "@/components/CrosshairRail";
-import { MotionSection } from "@/components/MotionSection";
+import { ScrollFocal } from "@/components/ScrollFocal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getReferrals } from "@/lib/content";
 import { typeBody, typeBodyFlush } from "@/lib/typography";
@@ -46,7 +46,7 @@ export function ReferralsSection() {
   const referrals = getReferrals();
 
   return (
-    <MotionSection
+    <section
       aria-labelledby="referrals-title"
       className="m-0 w-full bg-cream-1 text-text-dark"
     >
@@ -55,12 +55,13 @@ export function ReferralsSection() {
           titleId="referrals-title"
           subtitle={referrals.subtitle}
           title={referrals.title}
+          maskedTitle
         />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-5">
           {referrals.items.map((item) => (
+            <ScrollFocal key={item.name} entryEnd="start 78%">
             <figure
-              key={item.name}
               className="flex flex-col items-start justify-center px-5"
             >
               <div className="flex items-center py-5">
@@ -89,11 +90,12 @@ export function ReferralsSection() {
                 </span>
               </figcaption>
             </figure>
+            </ScrollFocal>
           ))}
         </div>
 
         <CrosshairRail />
       </div>
-    </MotionSection>
+    </section>
   );
 }

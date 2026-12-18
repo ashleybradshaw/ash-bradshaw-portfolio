@@ -38,8 +38,8 @@ export type AuthorAvatarProps = {
 
 const SIZE_CLASS: Record<AuthorAvatarSize, string> = {
   32: "h-8 w-8 text-[13px]",
-  40: "h-10 w-10 text-[15px]",
-  64: "h-16 w-16 text-[24px]",
+  40: "h-10 w-10 text-md",
+  64: "h-16 w-16 text-[1.75rem]",
 };
 
 export function AuthorAvatar({

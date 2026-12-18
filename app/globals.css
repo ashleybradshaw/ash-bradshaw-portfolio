@@ -14,6 +14,17 @@
   --color-badge-current-ink: #1b3500;
   --font-display: var(--font-palanquin-dark);
   --font-sans: var(--font-plus-jakarta);
+
+  /* Type scale: 10 steps, rem based. xs, base and md-equivalent steps reuse
+     Tailwind defaults where they match (text-xs 0.75rem, text-base 1rem). */
+  --text-type-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lead: clamp(1.0625rem, 1.0394rem + 0.0952vw, 1.125rem);
+  --text-deck-sm: 1.25rem;
+  --text-deck: clamp(1.5rem, 1.4071rem + 0.381vw, 1.75rem);
+  --text-title: clamp(1.75rem, 1.5643rem + 0.7619vw, 2.25rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
+  --text-display: clamp(4rem, 1rem + 11vw, 10rem);
 }
 
 html {
@@ -379,5 +390,313 @@ body {
      12px before it (was 776px + 20px). */
   .site-nav[data-nav-trail="true"] .nav-crumb {
     right: calc(615px + 12px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Button system. One base (.btn), three sizes, five variants.
+   Padding and tracking are in em, so they scale with the button font size.
+   Motion: hover lift -2px over 400ms (mouse only), press settles to 0 with
+   scale 0.98 over 120ms. Focus is a 3px outline with 2px offset, so no
+   box-shadow can hide it.
+--------------------------------------------------------------------------- */
+.btn {
+  --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    background-color 400ms var(--btn-ease),
+    color 400ms var(--btn-ease),
+    border-color 400ms var(--btn-ease),
+    opacity 400ms var(--btn-ease),
+    translate 400ms var(--btn-ease),
+    scale 400ms var(--btn-ease);
+}
+
+.btn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Sizes. Outline, basic, icon and labelled carry a 1px border; filled has none,
+   so filled padding adds 1px to match the outline height. */
+.btn-sm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  padding: 0.5em 1em;
+}
+
+.btn-md {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.04em;
+  padding: 0.643em 1.143em;
+}
+
+.btn-lg {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.02em;
+  padding: 0.625em 1.25em;
+}
+
+.btn-filled.btn-sm {
+  border-width: 0;
+  padding: calc(0.5em + 1px) calc(1em + 1px);
+}
+
+.btn-filled.btn-md {
+  border-width: 0;
+  padding: calc(0.643em + 1px) calc(1.143em + 1px);
+}
+
+.btn-filled.btn-lg {
+  border-width: 0;
+  padding: calc(0.625em + 1px) calc(1.25em + 1px);
+}
+
+/* Variants */
+.btn-outline {
+  border-color: currentColor;
+}
+
+.btn-outline:hover {
+  opacity: 0.8;
+}
+
+.btn-basic {
+  border-color: #e1dbc8;
+  background-color: #fffff0;
+  color: #0a0127;
+}
+
+.btn-basic:hover {
+  border-color: #0a0127;
+  background-color: #fff9e6;
+}
+
+.btn-icon {
+  aspect-ratio: 1;
+  padding: 0.5em;
+  border-color: #e1dbc8;
+  background-color: #fffff0;
+  color: #0a0127;
+}
+
+.btn-icon:hover {
+  border-color: #0a0127;
+  background-color: #fff9e6;
+}
+
+.btn-labelled {
+  border-color: currentColor;
+}
+
+.btn-labelled:hover {
+  opacity: 0.8;
+}
+
+/* Tones: the full colour swap used by the liked outline CTAs. */
+.btn-tone-accent-card:hover {
+  opacity: 1;
+  background-color: var(--hero-on-accent);
+  color: var(--hero-accent);
+  border-color: var(--hero-on-accent);
+}
+
+.btn-tone-outline-card:hover {
+  opacity: 1;
+  background-color: var(--hero-accent);
+  color: var(--hero-on-accent);
+  border-color: var(--hero-accent);
+}
+
+.btn-tone-cream-card:hover {
+  opacity: 1;
+  background-color: var(--hero-on-cream);
+  color: var(--hero-on-cream-ink);
+  border-color: var(--hero-on-cream);
+}
+
+/* Body pair and project external CTA on cream. */
+.btn-tone-cream.btn-filled {
+  background-color: var(--hero-on-cream);
+  color: var(--hero-on-cream-ink);
+}
+
+.btn-tone-cream.btn-filled:hover {
+  background-color: #fff9e6;
+  color: var(--hero-on-cream);
+  box-shadow: inset 0 0 0 1px var(--hero-on-cream);
+}
+
+.btn-tone-cream.btn-filled:focus-visible {
+  outline-color: var(--hero-on-cream);
+}
+
+.btn-tone-cream.btn-outline {
+  border-color: var(--hero-on-cream);
+  background-color: #fff9e6;
+  color: var(--hero-on-cream);
+}
+
+.btn-tone-cream.btn-outline:hover {
+  opacity: 1;
+  background-color: var(--hero-on-cream);
+  color: var(--hero-on-cream-ink);
+}
+
+.btn-tone-cream.btn-outline:focus-visible {
+  outline-color: var(--hero-on-cream);
+}
+
+/* 404 Back Home on the hero canvas. */
+.btn-tone-hero.btn-filled {
+  background-color: var(--hero-accent);
+  color: var(--hero-on-accent);
+}
+
+.btn-tone-hero.btn-filled:hover {
+  background-color: var(--hero-on-accent);
+  color: var(--hero-accent);
+  box-shadow: inset 0 0 0 1px var(--hero-accent);
+}
+
+.btn-tone-hero:focus-visible {
+  outline-color: var(--hero-text);
+}
+
+.btn-fixed-44 {
+  height: 2.75rem;
+}
+
+/* Invisible 44px minimum hit area for the 30px outline CTAs. */
+.btn-hit::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: max(100%, 2.75rem);
+  translate: 0 -50%;
+}
+
+/* Labelled Spray: clip the shine without clipping the hit area. */
+.btn-clip .spray-shine-wash,
+.btn-clip .spray-shine-edge {
+  overflow: hidden;
+}
+
+/* Motion */
+@media (hover: hover) {
+  .btn:hover {
+    translate: 0 -2px;
+  }
+}
+
+.btn:active {
+  translate: 0 0;
+  scale: 0.98;
+  transition-duration: 400ms, 400ms, 400ms, 400ms, 120ms, 120ms;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: default;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Loader: label stays in flow (invisible) so the width does not jump. */
+.btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.btn[data-loading="true"] .btn-label {
+  opacity: 0;
+}
+
+.btn-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.15em;
+  height: 1.15em;
+  animation: btn-spin 800ms linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes btn-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active {
+    translate: 0 0;
+    scale: 1;
+    transition-property: background-color, color, border-color, opacity;
+  }
+
+  .btn-spinner {
+    animation: btn-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+/* Copy email icon: only the front square tilts -20deg on hover or focus. */
+.copy-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.copy-icon-front {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:focus-visible .copy-icon-front {
+  transform: rotate(-20deg);
+}
+
+@media (hover: hover) {
+  .btn:hover .copy-icon-front {
+    transform: rotate(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-icon-front,
+  .btn:hover .copy-icon-front,
+  .btn:focus-visible .copy-icon-front {
+    transform: none;
+    transition: none;
   }
 }

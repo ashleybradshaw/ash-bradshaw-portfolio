@@ -183,7 +183,7 @@ function AdjacentCell({
               {titleParts.main}
             </span>{" "}
             <span
-              className="mt-0.5 block text-[18px] leading-[1.2] text-taupe-ink"
+              className="mt-0.5 block text-[1.125rem] leading-[1.2] text-taupe-ink"
               data-adjacent-title-hook=""
             >
               {titleParts.hook}
@@ -254,7 +254,7 @@ export default async function FieldNoteArticlePage({
                     {titleParts.main}
                   </span>{" "}
                   <span
-                    className="mt-1 block text-[clamp(1.875rem,4.4vw,3.25rem)] leading-[1.08] md:mt-1.5"
+                    className="mt-1 block text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.08] md:mt-1.5"
                     data-title-hook
                   >
                     {titleParts.hook}
@@ -295,7 +295,7 @@ export default async function FieldNoteArticlePage({
       <div className="relative -mt-px w-full bg-cream-1">
         <div className={`${sectionShell} pb-16 pt-1 lg:pb-24 lg:pt-3`}>
           <ShareButtons slug={note.slug} title={note.title} placement="top" />
-          <p className="mx-auto w-full max-w-[688px] pt-8 font-sans text-[19px] font-normal leading-[1.6] tracking-[-0.005em] text-text-dark md:text-[21px] lg:pt-10">
+          <p className="mx-auto w-full max-w-[688px] pt-8 font-sans text-[1.125rem] font-normal leading-[1.6] tracking-[-0.005em] text-text-dark md:text-deck-sm lg:pt-10">
             {note.summary}
           </p>
 
@@ -322,7 +322,7 @@ export default async function FieldNoteArticlePage({
                   </p>
                   <h2
                     id="author-band-title"
-                    className="font-display text-[24px] font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
+                    className="font-display text-[1.75rem] font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
                   >
                     {note.author.url ? (
                       <a href={note.author.url} target="_blank" rel="noopener noreferrer" data-ui-sound="" className={`rounded-[4px] ${focusRingCream}`}>

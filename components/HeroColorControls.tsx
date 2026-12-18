@@ -41,7 +41,7 @@ export function HeroColorControls({
       className={
         compact
           ? compactSprayClass
-          : `${outlinedControlClass} relative overflow-hidden`
+          : `${outlinedControlClass} btn-clip relative`
       }
       onClick={randomize}
     >

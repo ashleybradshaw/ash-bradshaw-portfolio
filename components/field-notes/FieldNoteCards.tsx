@@ -57,7 +57,7 @@ export function FieldNoteCard({
           {note.subject ? <SubjectChip>{note.subject}</SubjectChip> : null}
           {note.demo ? <DemoChip /> : null}
         </div>
-        <h3 className="font-display text-[20px] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
+        <h3 className="font-display text-deck-sm font-bold uppercase leading-[1.2] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
           <Link
             href={`/field-notes/${note.slug}`}
             data-ui-sound=""
@@ -127,7 +127,7 @@ export function FieldNoteFeatured({
         <h2
           className={`font-display font-bold uppercase text-text-dark ${
             besidePool
-              ? "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em] lg:text-[20px] lg:leading-[1.2] lg:tracking-[-0.01em]"
+              ? "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em] lg:text-deck-sm lg:leading-[1.2] lg:tracking-[-0.01em]"
               : "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em]"
           } transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]`}
         >
@@ -142,7 +142,7 @@ export function FieldNoteFeatured({
         </h2>
         <p
           className={`line-clamp-2 max-w-[52ch] font-sans font-normal leading-[1.6] tracking-[-0.01em] text-taupe-ink ${
-            besidePool ? "text-[17px] lg:text-base" : "text-[17px]"
+            besidePool ? "text-lead lg:text-base" : "text-lead"
           }`}
         >
           {note.summary}

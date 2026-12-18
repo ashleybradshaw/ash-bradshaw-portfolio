@@ -54,7 +54,7 @@ export default function FieldNotesPage() {
               <br />
               the build
             </h1>
-            <p className="mt-5 max-w-[34rem] font-sans text-[17px] font-normal leading-[1.6] tracking-[-0.01em]">
+            <p className="mt-5 max-w-[34rem] font-sans text-lead font-normal leading-[1.6] tracking-[-0.01em]">
               Stories from shipping products, testing AI workflows and
               revisiting archive projects, with the messy bits left in.
             </p>

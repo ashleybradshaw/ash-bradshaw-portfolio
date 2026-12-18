@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buttonClasses } from "@/components/Buttons";
 import { ArrowRightFromLine } from "lucide-react";
 
 const DESCRIPTION =
@@ -30,7 +31,11 @@ export default function NotFound() {
         <Link
           href="/"
           data-ui-sound=""
-          className="mt-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[var(--hero-accent)] px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-on-accent)] transition-[background-color,color,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          className={buttonClasses({
+            size: "lg",
+            variant: "filled",
+            className: "btn-tone-hero mt-10",
+          })}
         >
           Back Home
           <ArrowRightFromLine size={16} strokeWidth={2} aria-hidden="true" />

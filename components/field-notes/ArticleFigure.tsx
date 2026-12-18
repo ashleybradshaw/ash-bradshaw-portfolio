@@ -30,7 +30,7 @@ export function ArticleFigure({
         className="block h-auto w-full rounded-[4px] border border-cream-3 bg-cream-2"
       />
       {caption ? (
-        <figcaption className="mt-3 font-sans text-[13px] font-normal leading-5 text-taupe-ink md:text-[14px]">
+        <figcaption className="mt-3 font-sans text-[13px] font-normal leading-5 text-taupe-ink md:text-md">
           {caption}
         </figcaption>
       ) : null}

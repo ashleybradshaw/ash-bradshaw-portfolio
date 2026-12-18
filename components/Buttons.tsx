@@ -1,38 +1,158 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-export const outlinedControlClass =
-  "inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-current px-3 py-1.5 font-sans text-xs font-bold uppercase leading-4 tracking-wider transition-colors duration-[400ms] ease-in-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-current";
+/**
+ * Shared button system (Semantic UI style: padding and tracking in em, so they
+ * scale with the button's font size). Look and motion live in app/globals.css
+ * under .btn, .btn-sm, .btn-md, .btn-lg and the .btn-* variants.
+ *
+ * Sizes:    sm 0.75rem, md 0.875rem, lg 1rem.
+ * Variants: filled, outline, basic (cream tile), icon, labelled.
+ * Motion:   hover lift -2px (hover: hover only), press scale 0.98, 400ms house curve.
+ */
 
-const sprayedFillClass =
-  "cursor-pointer bg-[var(--hero-on-cream)] text-[var(--hero-on-cream-ink)] shadow-[0_4px_30px_color-mix(in_srgb,var(--hero-on-cream)_20%,transparent)] transition-[background-color,color,box-shadow,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
+export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonVariant = "filled" | "outline" | "basic" | "icon" | "labelled";
 
-export function CheckAvailabilityButton({
-  children = "Check Availability",
+export function buttonClasses({
+  size = "md",
+  variant = "outline",
+  className = "",
 }: {
-  children?: ReactNode;
-}) {
+  size?: ButtonSize;
+  variant?: ButtonVariant;
+  className?: string;
+} = {}) {
+  return ["btn", "btn-" + size, "btn-" + variant, className]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** Inline Lucide loader-circle. Spins while loading; pulses under reduced motion. */
+export function ButtonSpinner() {
   return (
-    <a
-      href="#availability"
-      data-availability-modal=""
-      data-ui-sound=""
-      aria-haspopup="dialog"
-      className={`inline-flex items-center justify-center rounded-[4px] px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] ${sprayedFillClass}`}
+    <svg
+      className="btn-spinner"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      {children}
-    </a>
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+    </svg>
   );
 }
 
+type ButtonProps = {
+  children: ReactNode;
+  size?: ButtonSize;
+  variant?: ButtonVariant;
+  className?: string;
+  /** Shows the spinner over the label, sets aria-busy and disables the control. */
+  loading?: boolean;
+  href?: string;
+  external?: boolean;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  onClick?: () => void;
+  "aria-label"?: string;
+};
+
+/**
+ * Generic Button. Renders a <button>, an internal <Link>, or an external <a>.
+ * No control on the site is async today, so loading is built but not applied.
+ */
+export function Button({
+  children,
+  size = "md",
+  variant = "outline",
+  className = "",
+  loading = false,
+  href,
+  external = false,
+  type = "button",
+  disabled = false,
+  onClick,
+  "aria-label": ariaLabel,
+}: ButtonProps) {
+  const cls = buttonClasses({ size, variant, className });
+  const content = (
+    <>
+      <span className="btn-label">{children}</span>
+      {loading ? <ButtonSpinner /> : null}
+    </>
+  );
+  const state = {
+    "data-loading": loading ? "true" : undefined,
+    "aria-busy": loading ? true : undefined,
+    "aria-label": ariaLabel,
+  };
+
+  if (href) {
+    const linkState = loading
+      ? { ...state, "aria-disabled": true, tabIndex: -1 }
+      : state;
+    if (external || href.startsWith("http")) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ui-sound=""
+          className={cls}
+          {...linkState}
+        >
+          {content}
+        </a>
+      );
+    }
+    if (href.startsWith("#")) {
+      return (
+        <a href={href} data-ui-sound="" className={cls} {...linkState}>
+          {content}
+        </a>
+      );
+    }
+    return (
+      <Link href={href} data-ui-sound="" className={cls} {...linkState}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      data-ui-sound=""
+      className={cls}
+      disabled={disabled || loading}
+      onClick={onClick}
+      {...state}
+    >
+      {content}
+    </button>
+  );
+}
+
+/** Liked 30px outline control (hero intro cards, Open Project, labelled Spray). */
+export const outlinedControlClass = buttonClasses({
+  size: "sm",
+  variant: "outline",
+  className: "btn-hit",
+});
+
 const accentCardClass =
-  "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-on-accent)] hover:text-[var(--hero-accent)] hover:border-[var(--hero-on-accent)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-accent)]! focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-accent)]";
+  "btn-tone-accent-card focus-visible:outline-[var(--hero-on-accent)]!";
 
 const outlineCardClass =
-  "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-accent)] hover:text-[var(--hero-on-accent)] hover:border-[var(--hero-accent)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]! focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
+  "btn-tone-outline-card focus-visible:outline-[var(--hero-accent)]!";
 
 const creamCardClass =
-  "transition-[background-color,color,border-color]! duration-[400ms] ease-in-out hover:opacity-100 hover:bg-[var(--hero-on-cream)] hover:text-[var(--hero-on-cream-ink)] hover:border-[var(--hero-on-cream)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)]! focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
+  "btn-tone-cream-card focus-visible:outline-[var(--hero-on-cream)]!";
 
 type OutlinedCtaProps = {
   href: string;
@@ -49,9 +169,14 @@ export function OutlinedCta({
   external = false,
   variant,
 }: OutlinedCtaProps) {
-  const classNameFull = variant
-    ? `${outlinedControlClass} ${variant === "accent-card" ? accentCardClass : outlineCardClass} ${className}`
-    : `${outlinedControlClass} ${className}`;
+  const tone = variant
+    ? variant === "accent-card"
+      ? accentCardClass
+      : outlineCardClass
+    : "";
+  const classNameFull = [outlinedControlClass, tone, className]
+    .filter(Boolean)
+    .join(" ");
 
   if (external) {
     return (
@@ -97,10 +222,34 @@ export function OpenProjectLink({
     <Link
       href={href}
       data-ui-sound=""
-      className={`${outlinedControlClass} ${creamCardClass} ${className}`}
+      className={[outlinedControlClass, creamCardClass, className]
+        .filter(Boolean)
+        .join(" ")}
     >
       {children}
     </Link>
+  );
+}
+
+export function CheckAvailabilityButton({
+  children = "Check Availability",
+}: {
+  children?: ReactNode;
+}) {
+  return (
+    <a
+      href="#availability"
+      data-availability-modal=""
+      data-ui-sound=""
+      aria-haspopup="dialog"
+      className={buttonClasses({
+        size: "md",
+        variant: "filled",
+        className: "btn-tone-cream btn-fixed-44",
+      })}
+    >
+      {children}
+    </a>
   );
 }
 
@@ -109,6 +258,7 @@ type ExternalProjectCtaProps = {
   children: ReactNode;
 };
 
+/** Project external link: filled sm, with a 44px hit area. */
 export function ExternalProjectCta({
   href,
   children,
@@ -119,8 +269,12 @@ export function ExternalProjectCta({
       target="_blank"
       rel="noopener noreferrer"
       data-ui-sound=""
-      aria-label={`${typeof children === "string" ? children : "Open website"} (opens in a new tab)`}
-      className={`inline-flex w-fit items-center justify-center rounded-[4px] px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider ${sprayedFillClass}`}
+      aria-label={(typeof children === "string" ? children : "Open website") + " (opens in a new tab)"}
+      className={buttonClasses({
+        size: "sm",
+        variant: "filled",
+        className: "btn-tone-cream btn-hit",
+      })}
     >
       {children}
     </a>

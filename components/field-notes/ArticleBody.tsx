@@ -9,7 +9,7 @@ import type { InlineNode, MarkdownBlock } from "@/lib/content/fieldNotesMarkdown
  * Long-form reading styles: Plus Jakarta regular (400), 17 to 18px, 1.7 leading.
  */
 const prose =
-  "font-sans text-[17px] font-normal leading-[1.7] tracking-[-0.005em] text-text-dark md:text-[18px]";
+  "font-sans text-lead font-normal leading-[1.7] tracking-[-0.005em] text-text-dark";
 
 function renderInline(nodes: InlineNode[], keyPrefix = "i"): ReactNode {
   return nodes.map((node, index) => {
@@ -85,7 +85,7 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
         <h3
           key={key}
           id={block.id}
-          className="mt-8 scroll-mt-28 font-display text-[20px] font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
+          className="mt-8 scroll-mt-28 font-display text-deck-sm font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
         >
           {renderInline(block.children)}
         </h3>
@@ -116,7 +116,7 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
     case "blockquote":
       return (
         <ScrollFocal key={key}>
-          <blockquote className="mt-8 border-l-2 border-[var(--hero-accent)] py-1 pl-5 font-display text-[24px] font-bold uppercase leading-[1.25] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out md:text-[28px]">
+          <blockquote className="mt-8 border-l-2 border-[var(--hero-accent)] py-1 pl-5 font-display text-[1.75rem] font-bold uppercase leading-[1.25] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out">
             {renderInline(block.children)}
           </blockquote>
         </ScrollFocal>
@@ -143,7 +143,7 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
         <pre
           key={key}
           data-lang={block.lang}
-          className="mt-6 overflow-x-auto rounded-[4px] border border-cream-3 bg-cream-3/60 p-4 font-mono text-[14px] font-normal leading-[1.6] text-text-dark"
+          className="mt-6 overflow-x-auto rounded-[4px] border border-cream-3 bg-cream-3/60 p-4 font-mono text-md font-normal leading-[1.6] text-text-dark"
         >
           <code>{block.value}</code>
         </pre>

@@ -147,7 +147,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
             </p>
             <h2
               id={TITLE_ID}
-              className="font-display text-[28px] font-bold leading-9 tracking-[-0.02em] text-cream-1 md:text-[32px]"
+              className="font-display text-[28px] font-bold leading-9 tracking-[-0.02em] text-cream-1 md:text-[36px]"
             >
               Book a Discovery Chat
             </h2>

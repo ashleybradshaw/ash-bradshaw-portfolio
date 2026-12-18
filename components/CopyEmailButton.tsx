@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { buttonClasses } from "@/components/Buttons";
 
 const ADDRESS_CODES = [
   97, 115, 104, 108, 101, 121, 106, 111, 104, 110, 98, 114, 97, 100, 115, 104,
@@ -124,8 +125,36 @@ export function CopyEmailButton() {
       data-ui-sound="copy-email"
       aria-label="Copy email address"
       onClick={onCopy}
-      className="inline-flex items-center justify-center rounded-[4px] border border-[var(--hero-on-cream)] bg-cream-1 px-5 py-2.5 font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-on-cream)] shadow-[0_4px_30px_color-mix(in_srgb,var(--hero-on-cream)_20%,transparent)] transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:bg-[var(--hero-on-cream)] hover:text-[var(--hero-on-cream-ink)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+      className={buttonClasses({
+        size: "md",
+        variant: "outline",
+        className: "btn-tone-cream btn-fixed-44",
+      })}
     >
+      <svg
+        className="copy-icon"
+        aria-hidden="true"
+        focusable="false"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        <rect
+          className="copy-icon-front"
+          width="14"
+          height="14"
+          x="8"
+          y="8"
+          rx="2"
+          ry="2"
+        />
+      </svg>
       <span className="grid">
         {(Object.keys(LABELS) as CopyState[]).map((key) => (
           <span

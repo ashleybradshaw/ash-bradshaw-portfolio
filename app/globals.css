@@ -219,3 +219,165 @@ body {
     transform: none !important;
   }
 }
+
+/* Field Notes article nav: 2px Spray reading runner on the bottom edge of the plate. */
+.nav-reading-runner {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+}
+
+.nav-reading-runner-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--hero-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  transition: background-color 400ms ease-in-out;
+}
+
+.site-nav.is-lifted .nav-reading-runner {
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+
+.site-nav.is-menu-open .nav-reading-runner,
+.nav-reading-runner[data-hidden="true"] {
+  display: none;
+}
+
+/* Field Notes article nav breadcrumb: fades in once the article H1 scrolls away.
+   Out of flow, anchored after the logo and capped before the right-hand cluster,
+   so the plate and nav links never move. The nav is position: relative. */
+.nav-crumb {
+  overflow: hidden;
+  left: calc(1.25rem + 155px + 1.25rem);
+  right: 8.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 400ms ease-in-out,
+    color 400ms ease-in-out;
+}
+
+/* md to lg: nav padding is 50px and the compact Spray + menu sit on the right. */
+@media (min-width: 768px) {
+  .nav-crumb {
+    left: calc(50px + 155px + 1.25rem);
+  }
+}
+
+/* lg: desktop links replace the compact controls. */
+@media (min-width: 1024px) {
+  .nav-crumb {
+    left: calc(24px + 155px + 1.25rem);
+    /* lg to xl: right cluster is ~776px from the nav's right edge. */
+    right: calc(776px + 1.25rem);
+  }
+}
+
+/* xl: the 72px spacer joins the right cluster (~868px from the right edge). */
+@media (min-width: 1280px) {
+  .nav-crumb {
+    right: calc(868px + 1.25rem);
+  }
+}
+
+.nav-crumb[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-crumb,
+  .nav-reading-runner-fill {
+    transition: none;
+  }
+}
+
+/* Brand mark scroll nod: ASHLEYBRADSHAW tucks "LEY" away to ASHBRADSHAW while
+   the page is scrolled (nav lifted), and expands back at the top.
+   0fr/1fr grid track animates the intrinsic width smoothly. */
+.brand-mark-ley {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-columns 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 400ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.brand-mark-ley-inner {
+  display: inline-flex;
+  min-width: 0;
+  overflow: hidden;
+  /* Room for the letter wave and hover lift without clipping. */
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.site-nav[data-scrolled="true"] .brand-mark-ley {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+/* The article breadcrumb is anchored after the full logo; follow the shortened
+   mark left by the width of "LEY" so the gap stays the same. */
+.nav-crumb {
+  transition:
+    left 400ms cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 400ms ease-in-out,
+    color 400ms ease-in-out;
+}
+
+.site-nav[data-scrolled="true"] .nav-crumb {
+  left: calc(1.25rem + 155px - var(--brand-ley-width, 0px) + 1.25rem);
+}
+
+@media (min-width: 768px) {
+  .site-nav[data-scrolled="true"] .nav-crumb {
+    left: calc(50px + 155px - var(--brand-ley-width, 0px) + 1.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-nav[data-scrolled="true"] .nav-crumb {
+    left: calc(24px + 155px - var(--brand-ley-width, 0px) + 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark-ley,
+  .nav-crumb {
+    transition: none;
+  }
+}
+
+/* Article pages only (nav trail active), lg to xl: tighten the right-hand link
+   clusters so the breadcrumb keeps a readable width. Links keep their type size;
+   only horizontal padding and cluster gaps shrink. Other pages are untouched. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .site-nav[data-nav-trail="true"] > nav > div.lg\:flex {
+    gap: 8px;
+  }
+
+  .site-nav[data-nav-trail="true"] > nav > div.lg\:flex ul {
+    gap: 0;
+  }
+
+  .site-nav[data-nav-trail="true"] > nav > div.lg\:flex ul a {
+    padding-inline: 5px;
+  }
+
+  /* Right cluster now ends ~615px from the nav's right edge; stop the crumb
+     12px before it (was 776px + 20px). */
+  .site-nav[data-nav-trail="true"] .nav-crumb {
+    right: calc(615px + 12px);
+  }
+}

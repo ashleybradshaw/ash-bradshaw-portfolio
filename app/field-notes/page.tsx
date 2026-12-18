@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
+import { BallPoolSandbox } from "@/components/field-notes/BallPoolSandbox";
 import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
 import { PixelDivider } from "@/components/PixelDivider";
 import { DottedRule } from "@/components/SectionHeader";
@@ -82,6 +83,8 @@ export default function FieldNotesPage() {
           <FieldNotesMoreWork projects={getProjects()} />
         </div>
       </section>
+
+      <BallPoolSandbox />
 
       <PixelDivider direction="cream-to-hero" />
     </>

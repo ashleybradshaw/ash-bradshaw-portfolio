@@ -1,5 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
+import { NavTrail } from "@/components/nav/NavTrail";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CheckAvailabilityButton } from "@/components/Buttons";
@@ -180,6 +181,12 @@ export default async function FieldNoteArticlePage({
   return (
     <article data-field-note-article className="min-w-0 overflow-x-clip bg-cream-1 text-text-dark">
       <JsonLd data={buildArticleJsonLd(note)} />
+      <NavTrail
+        parentHref="/field-notes"
+        parentLabel="Field Notes"
+        current={note.title}
+        progressId="field-note-body"
+      />
 
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>

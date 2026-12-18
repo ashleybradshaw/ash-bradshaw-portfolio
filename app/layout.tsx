@@ -9,6 +9,7 @@ import {
 } from "@/components/HeroTokensProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
+import { NavTrailProvider } from "@/components/nav/NavTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { getNav } from "@/lib/content";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SmoothScroll />
           <UiSoundProvider />
           <AvailabilityProvider>
+            <NavTrailProvider>
             <Nav
               primary={nav.primary}
               secondary={nav.secondary}
@@ -72,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <Footer />
+            </NavTrailProvider>
           </AvailabilityProvider>
         </HeroTokensProvider>
         <Analytics />

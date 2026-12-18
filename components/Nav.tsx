@@ -11,6 +11,9 @@ import {
 } from "framer-motion";
 import { BrandMark } from "@/components/BrandMark";
 import { HeroColorControls } from "@/components/HeroColorControls";
+import { NavCrumb } from "@/components/nav/NavCrumb";
+import { useNavTrail } from "@/components/nav/NavTrail";
+import { ReadingRunner } from "@/components/nav/ReadingRunner";
 import type { NavLink } from "@/lib/content/types";
 import { isAvailabilityHref } from "@/lib/site";
 
@@ -207,6 +210,7 @@ export function Nav({
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathnameRef = useRef(pathname);
+  const trail = useNavTrail();
 
   useEffect(() => {
     const onScroll = () => {
@@ -356,13 +360,27 @@ export function Nav({
 
   return (
     <>
-      <header ref={headerRef} className={headerClassName}>
+      <header
+        ref={headerRef}
+        className={headerClassName}
+        data-scrolled={scrolled ? "true" : "false"}
+        data-nav-trail={trail ? "true" : undefined}
+      >
         <nav
           aria-label="Primary"
-          className="mx-auto flex w-full max-w-[1440px] items-center gap-5 px-5 py-4 md:px-[50px] md:py-5"
+          className="relative mx-auto flex w-full max-w-[1440px] items-center gap-5 px-5 py-4 md:px-[50px] md:py-5"
           onMouseLeave={() => setHovered(null)}
         >
           <BrandMark className={logoClassName} onClick={closeMenu} />
+
+          {trail ? (
+            <NavCrumb
+              parentHref={trail.parentHref}
+              parentLabel={trail.parentLabel}
+              current={trail.current}
+              hidden={isOpen}
+            />
+          ) : null}
 
           <div
             aria-hidden="true"
@@ -424,6 +442,10 @@ export function Nav({
             </button>
           </div>
         </nav>
+
+        {trail ? (
+          <ReadingRunner progressId={trail.progressId} hidden={isOpen} />
+        ) : null}
       </header>
 
       <AnimatePresence>

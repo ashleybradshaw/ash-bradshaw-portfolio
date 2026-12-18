@@ -1,4 +1,5 @@
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExternalProjectCta } from "@/components/Buttons";
@@ -7,6 +8,7 @@ import { MorphSlider } from "@/components/MorphSlider";
 import { PixelDivider } from "@/components/PixelDivider";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DottedRule } from "@/components/SectionHeader";
+import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
 import { getProject, getProjects } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
@@ -14,6 +16,22 @@ import { typeBody, typeDeck } from "@/lib/typography";
 
 const sectionShell =
   "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
+
+/** Descriptive hero alt text per project, written from the hero image itself. */
+const heroAltBySlug: Record<string, string> = {
+  credability:
+    "Five phones showing CredAbility app screens, including a credit score of 409 marked Needs attention, on a purple background with colourful 3D shapes",
+  "emma-finance":
+    "Emma Acorns concept artwork: a blue squirrel mascot beside the Emma Acorns logo on a pink, blue and purple gradient",
+  "gamer-wager":
+    "Gamer Wager logo, a gold game controller wearing a crown, on a dark purple background with orange arcs",
+  readygo:
+    "A cyclist adjusting his bike shoe and a runner tying her laces in black kit, getting ready in a bright studio",
+  "reebok-zoku-runner":
+    "Reebok Classic and ZOKU Runner branding over a framed image of a dark Reebok trainer on pink marble",
+  repdaily:
+    "A phone showing the RepDaily dashboard with a Reptier Progression card and weekly stats, resting on a black dumbbell against a lime background",
+};
 
 type MetadataMarker = {
   label: "CLIENT" | "ROLE" | "SERVICE";
@@ -26,7 +44,6 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(
   { params }: PageProps<"/works/[slug]">,
-  parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
@@ -35,19 +52,22 @@ export async function generateMetadata(
     return { title: "Work" };
   }
 
-  const images = (await parent).openGraph?.images;
+  const title = project.seoTitle ?? project.title + " | Ashley Bradshaw";
+  const description = project.metaDescription ?? project.hookSummary;
 
   return {
-    title: project.seoTitle ?? `${project.title} | Ashley Bradshaw`,
-    description: project.metaDescription ?? project.hookSummary,
+    title,
+    description,
     alternates: { canonical: `/works/${slug}` },
     openGraph: {
       type: "article",
       url: `/works/${slug}`,
       siteName: SITE_NAME,
       locale: "en_GB",
-      ...(images ? { images } : {}),
+      title,
+      description,
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -85,6 +105,23 @@ export default async function ProjectPage({
       <JsonLd data={buildWork(project)} />
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-10 md:pb-16 lg:pt-12`}>
+          <nav aria-label="Breadcrumb" data-in-page-breadcrumb className="mb-6">
+            <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13px] font-bold uppercase leading-5 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+              <li>
+                <Link
+                  href="/"
+                  data-ui-sound=""
+                  className={`rounded-[4px] underline-offset-4 hover:underline ${focusRingHero}`}
+                >
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true" className="opacity-70">/</li>
+              <li aria-current="page" className="min-w-0 max-w-full truncate opacity-80 sm:whitespace-normal">
+                {project.title}
+              </li>
+            </ol>
+          </nav>
           <h1 className="max-w-[1320px] font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
             {project.title}
           </h1>
@@ -96,7 +133,7 @@ export default async function ProjectPage({
           <dl className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             {metadataMarkers.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <dt className="inline-flex items-center rounded-sm bg-[var(--hero-accent)] px-3.5 py-1 font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
+                <dt className="inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink">
                   {item.label}
                 </dt>
                 <dd className="font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
@@ -109,7 +146,7 @@ export default async function ProjectPage({
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[4px] shadow-lg">
             <Image
               src={project.heroImage}
-              alt={`${project.title} hero`}
+              alt={heroAltBySlug[project.slug] ?? `${project.title} project image`}
               fill
               priority
               className="object-cover"

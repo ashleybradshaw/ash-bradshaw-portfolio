@@ -72,10 +72,17 @@ export type ExperienceRole = {
   bulletPoints: string[];
 };
 
+export type EarlyCareer = {
+  label: string;
+  dates: string;
+  copy: string;
+};
+
 export type ExperienceContent = {
   subtitle: string;
   title: string;
   roles: ExperienceRole[];
+  earlyCareer?: EarlyCareer;
 };
 
 export type Referral = {

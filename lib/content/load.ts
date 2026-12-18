@@ -6,6 +6,7 @@ import type {
   AboutContent,
   CareerArcContent,
   ExperienceContent,
+  EarlyCareer,
   ExperienceRole,
   FooterContent,
   HeroCard,
@@ -310,8 +311,21 @@ export const getExperience = cache((): ExperienceContent => {
         bulletPoints: asStringArray(record.bullets),
       } satisfies ExperienceRole;
     }),
+    ...earlyCareerFrom(data.earlyCareer),
   };
 });
+
+function earlyCareerFrom(value: unknown): { earlyCareer?: EarlyCareer } {
+  if (!value || typeof value !== "object") return {};
+  const record = value as Record<string, unknown>;
+  return {
+    earlyCareer: {
+      label: asString(record.label),
+      dates: asString(record.dates),
+      copy: asString(record.copy),
+    },
+  };
+}
 
 export const getFooter = cache((): FooterContent => {
   const { data } = readMarkdown("footer.md");

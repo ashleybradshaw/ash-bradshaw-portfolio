@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ExperienceRole, RoleBadge } from "@/lib/content/types";
+import type { EarlyCareer, ExperienceRole, RoleBadge } from "@/lib/content/types";
 
 function Badge({ type }: { type: RoleBadge }) {
   if (type === "current") {
@@ -13,99 +13,36 @@ function Badge({ type }: { type: RoleBadge }) {
   }
 
   return (
-    <span className="inline-flex shrink-0 items-center justify-center rounded-[4px] bg-taupe-ink px-[10px] font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-cream-1">
+    <span className="inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink">
       Contract
     </span>
   );
 }
 
 function ToggleIcon({ open }: { open: boolean }) {
-  if (open) {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        width="24"
-        height="24"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <path
-          d="M3 2H21"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <rect
-          x="3"
-          y="6"
-          width="18"
-          height="12"
-          rx="2"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path
-          d="M5 6H19"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M3 22H21"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
   return (
     <svg
       viewBox="0 0 24 24"
-      width="24"
-      height="24"
       aria-hidden="true"
-      className="shrink-0"
+      className="h-[22px] w-[22px] shrink-0 md:h-[21px] md:w-[21px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path
-        d="M2 3H22"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <rect
-        x="7"
-        y="3"
-        width="10"
-        height="6"
-        rx="2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <rect
-        x="5"
-        y="15"
-        width="14"
-        height="6"
-        rx="2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="M2 21H22"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M16 5H3" />
+      <path d="M11 12H3" />
+      <path d="M16 19H3" />
+      <g
+        className={`transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          open ? "rotate-45" : "rotate-0"
+        }`}
+        style={{ transformBox: "view-box", transformOrigin: "18px 12px" }}
+      >
+        <path d="M18 9v6" />
+        <path d="M21 12h-6" />
+      </g>
     </svg>
   );
 }
@@ -135,7 +72,7 @@ function RoleItem({
         }`}
       >
         <div className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2.5">
             <span className="font-display text-base font-bold uppercase leading-6 tracking-[-0.01em]">
               {role.title}
             </span>
@@ -188,7 +125,31 @@ function RoleItem({
   );
 }
 
-export function RoleBreakdown({ roles }: { roles: readonly ExperienceRole[] }) {
+function EarlyCareerRow({ earlyCareer }: { earlyCareer: EarlyCareer }) {
+  return (
+    <div className="flex w-full flex-col gap-2 text-taupe-ink">
+      <div className="flex items-start justify-between gap-4">
+        <span className="font-display text-[13px] font-bold uppercase leading-5 tracking-[-0.01em]">
+          {earlyCareer.label}
+        </span>
+        <p className="shrink-0 whitespace-nowrap text-right font-sans text-[13px] font-bold leading-5 tracking-[-0.01em]">
+          {earlyCareer.dates}
+        </p>
+      </div>
+      <p className="font-sans text-[13px] font-normal leading-5 tracking-[-0.01em]">
+        {earlyCareer.copy}
+      </p>
+    </div>
+  );
+}
+
+export function RoleBreakdown({
+  roles,
+  earlyCareer,
+}: {
+  roles: readonly ExperienceRole[];
+  earlyCareer?: EarlyCareer;
+}) {
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(
     () => new Set(roles[0] ? [roles[0].id] : []),
   );
@@ -215,6 +176,7 @@ export function RoleBreakdown({ roles }: { roles: readonly ExperienceRole[] }) {
           onToggle={() => toggle(role.id)}
         />
       ))}
+      {earlyCareer ? <EarlyCareerRow earlyCareer={earlyCareer} /> : null}
     </div>
   );
 }

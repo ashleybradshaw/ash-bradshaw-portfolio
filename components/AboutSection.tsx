@@ -57,7 +57,7 @@ export function AboutSection({
               {experience.title}
             </Subheading>
           </header>
-          <RoleBreakdown roles={experience.roles} />
+          <RoleBreakdown roles={experience.roles} earlyCareer={experience.earlyCareer} />
         </div>
   );
 

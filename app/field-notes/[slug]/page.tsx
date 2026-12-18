@@ -1,4 +1,4 @@
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { NavTrail } from "@/components/nav/NavTrail";
 import { notFound } from "next/navigation";
@@ -9,6 +9,7 @@ import { RetractUnderlineLink } from "@/components/RetractUnderlineLink";
 import { ArticleBody } from "@/components/field-notes/ArticleBody";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCards";
+import { ShareButtons } from "@/components/field-notes/ShareButtons";
 import {
   AuthorByline,
   CategoryChip,
@@ -42,13 +43,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata(
   { params }: PageProps<"/field-notes/[slug]">,
-  parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { slug } = await params;
   const note = getFieldNote(slug);
   if (!note) return { title: "Field Notes" };
-
-  const images = (await parent).openGraph?.images;
 
   return {
     title: `${note.title} | Ashley Bradshaw`,
@@ -56,19 +54,17 @@ export async function generateMetadata(
     alternates: { canonical: `/field-notes/${slug}` },
     ...(note.demo ? { robots: { index: false, follow: true } } : {}),
     authors: [{ name: note.author.name }],
+    twitter: { card: "summary_large_image" },
     openGraph: {
       type: "article",
       url: `/field-notes/${slug}`,
       siteName: SITE_NAME,
       locale: "en_GB",
+      title: note.title,
+      description: note.summary,
       publishedTime: note.publishedAt,
       modifiedTime: note.updatedAt ?? note.publishedAt,
       authors: [note.author.name],
-      ...(note.coverImage
-        ? { images: [{ url: note.coverImage, alt: note.coverAlt ?? note.title }] }
-        : images
-          ? { images }
-          : {}),
     },
   };
 }
@@ -97,7 +93,7 @@ function buildArticleJsonLd(note: FieldNote) {
         "@id": `${url}#article`,
         headline: note.title,
         description: note.summary,
-        image: `${SITE_URL}${note.coverImage ?? "/opengraph-image.png"}`,
+        image: `${SITE_URL}${note.coverImage ?? "/opengraph-image"}`,
         datePublished: note.publishedAt,
         dateModified: note.updatedAt ?? note.publishedAt,
         author: note.author.isGuest
@@ -118,6 +114,10 @@ function buildArticleJsonLd(note: FieldNote) {
   };
 }
 
+/** Arrow nudge timing, matching RetractUnderlineLink. Instant under reduced motion. */
+const adjacentArrowMotion =
+  "duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
 /** Split "Project: Hook" at the first ": " so the hook can sit a size down. */
 function splitFieldNoteTitle(title: string) {
   const index = title.indexOf(": ");
@@ -134,6 +134,7 @@ function AdjacentCell({
 }) {
   const isNext = direction === "next";
   const label = isNext ? "Next" : "Previous";
+  const titleParts = note ? splitFieldNoteTitle(note.title) : null;
   if (!note) {
     return (
       <div
@@ -163,12 +164,34 @@ function AdjacentCell({
       }`}
     >
       <span className="inline-flex items-center gap-1.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink">
-        {!isNext ? <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> : null}
+        {!isNext ? <ArrowLeft
+          aria-hidden="true"
+          data-adjacent-arrow=""
+          className={"h-3.5 w-3.5 transition-transform group-hover:-translate-x-1 group-focus-visible:-translate-x-1 " + adjacentArrowMotion}
+        /> : null}
         {label}
-        {isNext ? <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /> : null}
+        {isNext ? <ArrowRight
+          aria-hidden="true"
+          data-adjacent-arrow=""
+          className={"h-3.5 w-3.5 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 " + adjacentArrowMotion}
+        /> : null}
       </span>
       <span className="font-display text-[22px] font-bold uppercase leading-[1.15] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
-        {note.title}
+        {titleParts ? (
+          <>
+            <span className="block" data-adjacent-title-main="">
+              {titleParts.main}
+            </span>{" "}
+            <span
+              className="mt-0.5 block text-[18px] leading-[1.2] text-taupe-ink"
+              data-adjacent-title-hook=""
+            >
+              {titleParts.hook}
+            </span>
+          </>
+        ) : (
+          note.title
+        )}
       </span>
     </Link>
   );
@@ -270,14 +293,22 @@ export default async function FieldNoteArticlePage({
       <PixelDivider />
 
       <div className="relative -mt-px w-full bg-cream-1">
-        <div className={`${sectionShell} pb-16 pt-12 lg:pb-24 lg:pt-16`}>
-          <p className="mx-auto w-full max-w-[688px] font-sans text-[19px] font-normal leading-[1.6] tracking-[-0.005em] text-text-dark md:text-[21px]">
+        <div className={`${sectionShell} pb-16 pt-1 lg:pb-24 lg:pt-3`}>
+          <ShareButtons slug={note.slug} title={note.title} placement="top" />
+          <p className="mx-auto w-full max-w-[688px] pt-8 font-sans text-[19px] font-normal leading-[1.6] tracking-[-0.005em] text-text-dark md:text-[21px] lg:pt-10">
             {note.summary}
           </p>
 
           <ArticleBody blocks={note.blocks} />
 
-          <div className="mx-auto mt-16 flex w-full max-w-[688px] flex-col gap-10">
+          <ShareButtons
+            slug={note.slug}
+            title={note.title}
+            placement="bottom"
+            className="mt-12"
+          />
+
+          <div className="mx-auto mt-12 flex w-full max-w-[688px] flex-col gap-10">
             <ScrollFocal entryEnd="start 85%">
               <section
                 aria-labelledby="author-band-title"

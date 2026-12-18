@@ -10,6 +10,8 @@ tags: ["archive-spotlight", "ngi", "enterprise", "ux-research", "cms"]
 featured: false
 draft: false
 demo: false
+coverImage: "/field-notes/archive-spotlight-national-graphene-institute-app/cover.webp"
+coverAlt: "The National Graphene Institute Hex Link mark, three interlocking blue outlined hexagons, on a warm, softly lit textured background."
 ---
 
 Back in 2016, while at DesApp studio, I led the creative on an eight-month digital product project for the National Graphene Institute (NGI) in Manchester, an advanced research centre dedicated to graphene and 2D materials.
@@ -40,6 +42,10 @@ A working research institute doesn't have one tidy user type. Students, staff, r
 - Admin workflows including password resets, email confirmations and account linking
 - Messaging, news and notification feeds
 
+![Board of NGI system diagrams and CMS wireframes, with a service application flow, profile screens and a wide CMS research and system planning strip along the bottom.](/field-notes/archive-spotlight-national-graphene-institute-app/01-system-flow-and-cms.webp "System flow and CMS: mapping the service before designing screens.")
+
+![CMS prototype screens shown on four desktop monitors and a laptop, with admin tables, forms and content panels.](/field-notes/archive-spotlight-national-graphene-institute-app/02-cms-prototyping.webp "CMS prototyping across desktop screens.")
+
 ## Research traceability: three focus groups
 
 Before locking down layouts or brand marks, we ran three targeted focus groups to test assumptions and set priorities:
@@ -47,6 +53,8 @@ Before locking down layouts or brand marks, we ran three targeted focus groups t
 1. **Discovery group:** Mapping the practical needs of students, researchers and external partner companies.
 2. **Usability testing:** Putting early wireframes and clickable prototypes in front of real users to catch workflow friction early.
 3. **Brand perception and visual direction:** Testing colour systems, typography and logo sketches so the visual tone balanced accessibility with the scientific prestige of NGI.
+
+![Identity research board with close-ups of graphene molecular structures, hexagon grid studies, diagrams of layered materials and early logo sketches.](/field-notes/archive-spotlight-national-graphene-institute-app/03-identity-research.webp "Identity research, from graphene structures to hexagon studies.")
 
 ## UI patterns that earned their keep
 
@@ -58,7 +66,21 @@ Those sessions fed directly into the information architecture and interface patt
 - **Flexible CMS panels:** Filtering, list management and status tracking tailored to different staff access levels.
 - **Low-fatigue hierarchy:** Long forms split into tabs, stacked mobile cards, and a palette of mid-tone blues, whites and greys chosen to ease screen fatigue in research and admin environments.
 
+![Four phone screens from the NGI app walkthrough and peer connection flow, showing welcome screens over photos of researchers and a contacts list.](/field-notes/archive-spotlight-national-graphene-institute-app/04-walkthrough-peer-connection.webp "Walkthrough and peer connection.")
+
+![Four phone screens for onboarding and compliance checks, showing account steps, verification and a confirmation tick.](/field-notes/archive-spotlight-national-graphene-institute-app/05-onboarding-compliance-check.webp "Onboarding and compliance check.")
+
+![Four phone screens for the menu, profile and access, including a side menu, an events feed, a profile page and a QR access code.](/field-notes/archive-spotlight-national-graphene-institute-app/06-menu-profile-access.webp "Menu, profile and access.")
+
+![Four phone screens for events and booking, including an events listing, event details, a booking form and a confirmation screen.](/field-notes/archive-spotlight-national-graphene-institute-app/07-event-and-booking.webp "Event and booking.")
+
+![Four phone screens for laboratory and room booking and NDA systems, showing facility pages, a room listing and a terms and conditions screen.](/field-notes/archive-spotlight-national-graphene-institute-app/08-lab-room-booking-nda.webp "Laboratory and room booking, with NDA steps.")
+
+![Large board of NGI app screens grouped into connected flows, with clusters of mobile screens linked across a grey canvas.](/field-notes/archive-spotlight-national-graphene-institute-app/09-screen-flow-board.webp "Flow: the full screen flow board for the facility app.")
+
 For the identity, we created the "Hex Link" logo inspired by the graphene molecule itself. Used across headers and loading states, it anchored the product in the institute's identity without distracting from the work on screen.
+
+![National Graphene Institute logo lockups on blue and grey panels, with the Hex Link mark and the institute name, above a large photo of the three blue hexagons on a warm background.](/field-notes/archive-spotlight-national-graphene-institute-app/10-hex-link-logo.webp "The Hex Link logo and institute lockups.")
 
 ## Why this one still matters
 

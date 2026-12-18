@@ -207,7 +207,7 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
 
       <div
         ref={viewportRef}
-        className="w-full min-w-0 max-w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [contain:inline-size] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="w-full min-w-0 max-w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [contain:inline-size] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--hero-accent)]"
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
@@ -281,7 +281,7 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
                   aria-current={isActive ? "true" : undefined}
                   aria-label={`Show gallery image ${index + 1}`}
                   onClick={() => goTo(index, { userInitiated: true })}
-                  className="flex h-8 items-center justify-center px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taupe focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+                  className="flex h-8 items-center justify-center px-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-taupe focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
                 >
                   {isActive ? (
                     <span className="relative block h-[6px] w-7 overflow-hidden rounded-full bg-taupe">
@@ -305,7 +305,7 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
             type="button"
             aria-label={playbackLabel}
             onClick={togglePlayback}
-            className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-taupe/20 text-taupe transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+            className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-taupe/20 text-taupe transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
           >
             {hasEnded || (!playing && activeIndex >= slideCount - 1) ? (
               <RotateCcw size={22} strokeWidth={2} aria-hidden="true" />

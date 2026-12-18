@@ -29,7 +29,7 @@ function personNode() {
     description:
       "Senior Product Designer and Design Engineer in Manchester with over 11 years owning design end to end across large enterprise systems and consumer products, from discovery to working code.",
     url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image.png`,
+    image: `${SITE_URL}/opengraph-image`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Manchester",
@@ -102,7 +102,6 @@ export function buildWork(project: Project): Record<string, unknown> {
   const description = project.metaDescription ?? project.hookSummary;
   const dateCreated = dateCreatedFromYear(project.year);
   const shared = {
-    "@context": "https://schema.org",
     "@id": `${SITE_URL}/works/${project.slug}#work`,
     name: project.title,
     headline: project.title,
@@ -113,19 +112,37 @@ export function buildWork(project: Project): Record<string, unknown> {
     ...(dateCreated ? { dateCreated } : {}),
   };
 
-  if (project.slug === "repdaily") {
-    return {
-      ...shared,
-      "@type": "SoftwareApplication",
-      url: "https://repdaily.app",
-      applicationCategory: "HealthApplication",
-      operatingSystem: "iOS, Android",
-    };
-  }
+  const work =
+    project.slug === "repdaily"
+      ? {
+          ...shared,
+          "@type": "SoftwareApplication",
+          url: "https://repdaily.app",
+          applicationCategory: "HealthApplication",
+          operatingSystem: "iOS, Android",
+        }
+      : {
+          ...shared,
+          "@type": "CreativeWork",
+          url: `${SITE_URL}/works/${project.slug}`,
+        };
 
   return {
-    ...shared,
-    "@type": "CreativeWork",
-    url: `${SITE_URL}/works/${project.slug}`,
+    "@context": "https://schema.org",
+    "@graph": [
+      work,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: project.title,
+            item: `${SITE_URL}/works/${project.slug}`,
+          },
+        ],
+      },
+    ],
   };
 }

@@ -214,7 +214,14 @@ export function ContributionGraph({
         </p>
       ) : null}
 
-      <table className="sr-only w-px max-w-px overflow-hidden" id={idPrefix + "-contribution-table"}>
+      {
+        // sr-only on a table does not shrink it (tables ignore height: 1px), so an
+        // absolute full-year table stayed thousands of px tall and made body a
+        // second scroll container. Hash jumps then scrolled body, not the window.
+        // The clipping wrapper keeps it 1px while screen readers still read it.
+      }
+      <div className="sr-only">
+      <table className="w-px max-w-px" id={idPrefix + "-contribution-table"}>
         <caption>{summary}</caption>
         <thead>
           <tr>
@@ -231,6 +238,7 @@ export function ContributionGraph({
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

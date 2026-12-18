@@ -1,33 +1,47 @@
 "use client";
 
-// Pure Web Audio synth UI sounds. No MP3 fetch or decode, so the first
-// tap or click inside a user gesture plays immediately.
+// Coded tick kit: short Web Audio UI sounds built in code. No MP3 fetch or
+// decode for taps, so the first press inside a user gesture plays immediately.
+//
+// - Tap: bandpassed noise tick at 3 kHz plus a sine body gliding 820 to 620 Hz,
+//   with an optional quiet second tick at 4.5 kHz. About 25ms, peak about -21 dBFS.
+// - Toggle (spray, menu, Career Arc rows): the same tick plus a short rising
+//   sine 660 to 880 Hz. About 40ms, peak about -22 dBFS.
+// - Hover: the tap tick about 10 dB quieter (about -30 dBFS), only on elements
+//   marked data-ui-sound-hover.
+// Every sound runs through a 300 Hz highpass on the bus so nothing rumbles.
 
-const HOVER_GAP_MS = 75;
 const CLICK_GAP_MS = 40;
-const HOVER_GAIN = 0.18;
-const CLICK_GAIN = 0.28;
+const HOVER_GAP_MS = 150;
 
-const SWITCH_TONES = [
-  { from: 128, to: 68 },
-  { from: 146, to: 76 },
-  { from: 166, to: 86 },
-] as const;
+/** Bus level that lands the tap peak near -21 dBFS (tuned by offline render). */
+const TAP_LEVEL = 0.115;
+const TOGGLE_LEVEL = 0.128;
+/** Hover is the tap about 10 dB down. */
+const HOVER_LEVEL = TAP_LEVEL * 0.32;
+
+const BUS_HIGHPASS_HZ = 300;
 
 type WebkitWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
 let ctx: AudioContext | null = null;
-let noiseBuffer: AudioBuffer | null = null;
-let lastHoverAt = 0;
 let lastClickAt = 0;
-let lastSwitchIndex = -1;
+let lastHoverAt = 0;
+
+export type UiSoundKind = "tap" | "toggle" | "hover";
 
 function reducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function jitter() {
-  return 1 + (Math.random() * 0.04 - 0.02);
+/** Random pitch within ±4%. */
+function pitchJitter() {
+  return 1 + (Math.random() * 0.08 - 0.04);
+}
+
+/** Random level within ±10%. */
+function levelJitter() {
+  return 1 + (Math.random() * 0.2 - 0.1);
 }
 
 function getContext(): AudioContext | null {
@@ -43,15 +57,8 @@ function getContext(): AudioContext | null {
   }
   try {
     ctx = new Ctor();
-    const length = Math.max(1, Math.floor(ctx.sampleRate * 0.05));
-    noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < length; i += 1) {
-      data[i] = Math.random() * 2 - 1;
-    }
   } catch {
     ctx = null;
-    noiseBuffer = null;
   }
   return ctx;
 }
@@ -78,28 +85,32 @@ function disconnectOnEnd(source: AudioScheduledSourceNode, nodes: AudioNode[]) {
   };
 }
 
+function makeNoiseBuffer(context: BaseAudioContext) {
+  const length = Math.max(1, Math.floor(context.sampleRate * 0.06));
+  const buffer = context.createBuffer(1, length, context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i += 1) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  return buffer;
+}
+
 type ToneOptions = {
-  type: OscillatorType;
   from: number;
   to: number;
   pitchTime: number;
   level: number;
   attack: number;
   decay: number;
-  /** Optional static low-pass, or a sweep from -> to over the decay. */
-  lowpass?: { from: number; to?: number };
 };
 
-function playTone(context: AudioContext, master: GainNode, start: number, o: ToneOptions) {
+function scheduleTone(context: BaseAudioContext, bus: AudioNode, start: number, o: ToneOptions) {
   const osc = context.createOscillator();
   const gain = context.createGain();
-  const chain: AudioNode[] = [gain];
-  osc.type = o.type;
+  osc.type = "sine";
   osc.frequency.setValueAtTime(o.from, start);
   osc.frequency.exponentialRampToValueAtTime(o.to, start + o.pitchTime);
 
-  // Soft attack from silence, smooth exponential decay, and the oscillator
-  // keeps running well past the decay so nothing is cut off.
   const peak = start + o.attack;
   const end = peak + o.decay;
   gain.gain.setValueAtTime(0.0001, start);
@@ -107,58 +118,135 @@ function playTone(context: AudioContext, master: GainNode, start: number, o: Ton
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
   osc.connect(gain);
-  let tail: AudioNode = gain;
-  if (o.lowpass) {
-    const filter = context.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.Q.setValueAtTime(0.7, start);
-    filter.frequency.setValueAtTime(o.lowpass.from, start);
-    if (o.lowpass.to) {
-      filter.frequency.exponentialRampToValueAtTime(o.lowpass.to, end);
-    }
-    gain.connect(filter);
-    tail = filter;
-    chain.push(filter);
-  }
-  tail.connect(master);
-  disconnectOnEnd(osc, chain);
+  gain.connect(bus);
+  disconnectOnEnd(osc, [gain]);
   osc.start(start);
-  osc.stop(end + 0.12);
+  osc.stop(end + 0.01);
 }
 
 type NoiseOptions = {
-  type: BiquadFilterType;
   frequency: number;
   q: number;
   level: number;
-  duration: number;
+  attack: number;
+  decay: number;
 };
 
-function playNoiseTick(context: AudioContext, master: GainNode, start: number, o: NoiseOptions) {
-  if (!noiseBuffer) {
-    return;
-  }
+function scheduleNoiseTick(
+  context: BaseAudioContext,
+  bus: AudioNode,
+  noise: AudioBuffer,
+  start: number,
+  o: NoiseOptions,
+) {
   const source = context.createBufferSource();
   const filter = context.createBiquadFilter();
   const gain = context.createGain();
-  source.buffer = noiseBuffer;
+  source.buffer = noise;
 
-  filter.type = o.type;
+  filter.type = "bandpass";
   filter.frequency.setValueAtTime(o.frequency, start);
   filter.Q.setValueAtTime(o.q, start);
 
-  const peak = start + 0.0012;
-  const end = peak + o.duration;
+  const peak = start + o.attack;
+  const end = peak + o.decay;
   gain.gain.setValueAtTime(0.0001, start);
   gain.gain.exponentialRampToValueAtTime(o.level, peak);
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
   source.connect(filter);
   filter.connect(gain);
-  gain.connect(master);
+  gain.connect(bus);
   disconnectOnEnd(source, [filter, gain]);
   source.start(start, Math.random() * 0.03);
-  source.stop(end + 0.02);
+  source.stop(end + 0.01);
+}
+
+/**
+ * Schedules one sound of the kit on any BaseAudioContext (live or offline) and
+ * returns the bus node. Exported so the kit can be rendered offline for checks.
+ */
+export function scheduleUiSound(
+  context: BaseAudioContext,
+  destination: AudioNode,
+  kind: UiSoundKind,
+  options: { start?: number; vary?: boolean } = {},
+) {
+  const start = options.start ?? context.currentTime;
+  const vary = options.vary ?? true;
+  const pitch = vary ? pitchJitter() : 1;
+  const level = vary ? levelJitter() : 1;
+
+  const bus = context.createGain();
+  const highpass = context.createBiquadFilter();
+  highpass.type = "highpass";
+  highpass.frequency.setValueAtTime(BUS_HIGHPASS_HZ, start);
+  highpass.Q.setValueAtTime(0.707, start);
+  bus.connect(highpass);
+  highpass.connect(destination);
+
+  const noise = makeNoiseBuffer(context);
+  const base = (kind === "toggle" ? TOGGLE_LEVEL : kind === "hover" ? HOVER_LEVEL : TAP_LEVEL) * level;
+  bus.gain.setValueAtTime(base, start);
+
+  // Contact tick: 3 kHz bandpassed noise, 1ms attack, 4ms decay.
+  scheduleNoiseTick(context, bus, noise, start, {
+    frequency: 3000 * pitch,
+    q: 1.5,
+    level: 2,
+    attack: 0.001,
+    decay: 0.004,
+  });
+  // Quiet second tick at 4.5 kHz, 2ms.
+  scheduleNoiseTick(context, bus, noise, start + 0.002, {
+    frequency: 4500 * pitch,
+    q: 1.5,
+    level: 0.7,
+    attack: 0.0005,
+    decay: 0.002,
+  });
+
+  if (kind === "toggle") {
+    // Rising sine 660 to 880 Hz, about 40ms.
+    scheduleTone(context, bus, start, {
+      from: 660 * pitch,
+      to: 880 * pitch,
+      pitchTime: 0.03,
+      level: 0.55,
+      attack: 0.002,
+      decay: 0.036,
+    });
+  } else {
+    // Sine body gliding 820 to 620 Hz over 15ms, 1ms attack, 22ms decay.
+    scheduleTone(context, bus, start, {
+      from: 820 * pitch,
+      to: 620 * pitch,
+      pitchTime: 0.015,
+      level: 0.5,
+      attack: 0.001,
+      decay: 0.022,
+    });
+  }
+
+  return { bus, highpass };
+}
+
+function play(kind: UiSoundKind) {
+  const context = getContext();
+  if (!context) {
+    return;
+  }
+  if (context.state !== "running") {
+    // Fire resume inside the gesture, but schedule synchronously.
+    tryResume(context);
+  }
+  const { bus, highpass } = scheduleUiSound(context, context.destination, kind, {
+    start: context.currentTime + 0.001,
+  });
+  window.setTimeout(() => {
+    bus.disconnect();
+    highpass.disconnect();
+  }, 500);
 }
 
 /** Kept for API compatibility. The synth has nothing to preload. */
@@ -183,7 +271,8 @@ export function unlockUiAudio(): Promise<void> {
   }
 }
 
-export function playUiSwitch() {
+/** Hover tick: the tap, about 10 dB quieter. Callers gate it to opted-in elements. */
+export function playUiHover() {
   try {
     if (!ctx || reducedMotion()) {
       return;
@@ -192,123 +281,29 @@ export function playUiSwitch() {
       tryResume(ctx);
       return;
     }
-
     const now = performance.now();
     if (now - lastHoverAt < HOVER_GAP_MS) {
       return;
     }
-
-    // Rotate through the three tones so the same one never repeats back to back.
-    const step = 1 + Math.floor(Math.random() * (SWITCH_TONES.length - 1));
-    const index = lastSwitchIndex < 0 ? Math.floor(Math.random() * SWITCH_TONES.length) : (lastSwitchIndex + step) % SWITCH_TONES.length;
-    const tone = SWITCH_TONES[index] ?? SWITCH_TONES[0];
-
     lastHoverAt = now;
-    lastSwitchIndex = index;
-
-    const context = ctx;
-    const start = context.currentTime + 0.001;
-    const master = context.createGain();
-    master.gain.setValueAtTime(HOVER_GAIN, start);
-    master.connect(context.destination);
-
-    const drift = jitter();
-    // Warm fundamental body.
-    playTone(context, master, start, {
-      type: "triangle",
-      from: tone.from * drift,
-      to: tone.to * drift,
-      pitchTime: 0.05,
-      level: 1,
-      attack: 0.003,
-      decay: 0.08,
-      lowpass: { from: 1400 },
-    });
-    // Quiet fifth above, filtered so it reads as resonance rather than a beep.
-    playTone(context, master, start, {
-      type: "sine",
-      from: tone.from * 1.5 * drift,
-      to: tone.to * 1.5 * drift,
-      pitchTime: 0.05,
-      level: 0.18,
-      attack: 0.003,
-      decay: 0.06,
-      lowpass: { from: 1200, to: 360 },
-    });
-    // Soft damped wood contact.
-    playNoiseTick(context, master, start, {
-      type: "lowpass",
-      frequency: 800,
-      q: 0.8,
-      level: 0.22,
-      duration: 0.007,
-    });
-
-    window.setTimeout(() => master.disconnect(), 500);
+    play("hover");
   } catch {
     // Audio failures must not surface to the page.
   }
 }
 
-export function playUiClick() {
+/** Press sound for taps, or the toggle variant for on/off controls. */
+export function playUiClick(kind: "tap" | "toggle" = "tap") {
   try {
     if (reducedMotion()) {
       return;
     }
-
     const now = performance.now();
     if (now - lastClickAt < CLICK_GAP_MS) {
       return;
     }
-
-    const context = getContext();
-    if (!context) {
-      return;
-    }
-    if (context.state !== "running") {
-      // Fire resume inside the gesture, but schedule synchronously.
-      tryResume(context);
-    }
-
     lastClickAt = now;
-
-    const start = context.currentTime + 0.001;
-    const master = context.createGain();
-    master.gain.setValueAtTime(CLICK_GAIN, start);
-    master.connect(context.destination);
-
-    const drift = jitter();
-    // Warm damped body with a long, smooth tail.
-    playTone(context, master, start, {
-      type: "sine",
-      from: 235 * drift,
-      to: 148 * drift,
-      pitchTime: 0.045,
-      level: 1,
-      attack: 0.002,
-      decay: 0.08,
-    });
-    // Soft harmonic shimmer for depth on phone and desktop speakers.
-    playTone(context, master, start, {
-      type: "triangle",
-      from: 352 * drift,
-      to: 260 * drift,
-      pitchTime: 0.045,
-      level: 0.27,
-      attack: 0.002,
-      decay: 0.055,
-      lowpass: { from: 1500 },
-    });
-    // Gentle contact transient.
-    playNoiseTick(context, master, start, {
-      type: "bandpass",
-      frequency: 1400,
-      q: 1.2,
-      level: 0.3,
-      duration: 0.005,
-    });
-
-    window.setTimeout(() => master.disconnect(), 500);
+    play(kind);
   } catch {
     // Audio failures must not surface to the page.
   }

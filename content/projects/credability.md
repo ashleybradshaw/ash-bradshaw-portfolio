@@ -38,7 +38,7 @@ I needed to architect a system where compliance felt invisible to the user but s
 
 ## UX STRATEGY & PRODUCT THINKING
 
-The platform scaled in real-time. Because there was no blank canvas, every iteration was driven by active funnel analytics from Mixpanel and HotJar.
+The platform scaled in real-time. Because there was no blank canvas, every iteration was driven by active funnel analytics from Mixpanel and Hotjar.
 
 Data identified severe friction in the core sign-up process. To solve this, I mapped the entire flow, tested edge cases, and reduced a 15-screen, 19-input journey down to 6 screens, without dropping a single legal compliance requirement.
 

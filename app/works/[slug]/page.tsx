@@ -14,6 +14,10 @@ import { SITE_NAME } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
 import { typeBody, typeDeck } from "@/lib/typography";
 
+/** Project body copy: the Field Notes lead style (17 to 18px, regular), 65ch measure. */
+const typeProjectBody =
+  "max-w-[65ch] font-sans text-lead font-normal leading-[1.7] tracking-[-0.005em]";
+
 const sectionShell =
   "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 
@@ -163,7 +167,7 @@ export default async function ProjectPage({
 
       <div className="relative -mt-px w-full bg-cream-1">
         <div
-          className={`${sectionShell} flex flex-col gap-20 py-20 lg:gap-28 lg:py-28`}
+          className={`${sectionShell} flex flex-col gap-16 py-16 lg:gap-[88px] lg:py-[88px]`}
         >
           {project.sections.map((section, sectionIndex) => (
             <section
@@ -176,15 +180,22 @@ export default async function ProjectPage({
                 {section.title}
               </h2>
               {section.kind === "list" ? (
-                <ul className={`flex flex-col gap-8 ${typeBody}`}>
+                <ul
+                  className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
+                >
                   {section.blocks.map((item, index) => (
-                    <li key={`${section.id}-${index}`}>{item}</li>
+                    <li key={`${section.id}-${index}`} className="pl-1">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               ) : (
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-5">
                   {section.blocks.map((paragraph, index) => (
-                    <p key={`${section.id}-${index}`} className={typeBody}>
+                    <p
+                      key={`${section.id}-${index}`}
+                      className={typeProjectBody}
+                    >
                       {paragraph}
                     </p>
                   ))}

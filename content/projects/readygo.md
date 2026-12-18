@@ -1,6 +1,6 @@
 ---
 slug: readygo
-client: ToDo Engineering
+client: //TODO Engineering
 year: 2026
 role: Product Design
 service: App Design, AI Workflow Integration
@@ -40,7 +40,7 @@ The core UX challenge was extreme restraint. The platform is data-heavy across w
 
 ## AI-DRIVEN ENGINEERING & UX STRATEGY
 
-As the second product out of ToDo Engineering, ReadyGo was a deliberate stress test of how far a lean, AI-assisted workflow could stretch.
+As the second product out of //TODO Engineering, ReadyGo was a deliberate stress test of how far a lean, AI-assisted workflow could stretch.
 
 Rather than moving sequentially from design to handoff, the pipeline ran in parallel.
 

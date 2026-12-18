@@ -56,6 +56,7 @@ function personNode() {
       "https://www.linkedin.com/in/ashleyjohnbradshaw",
       "https://github.com/ashleybradshaw",
       "https://x.com/ashjonbradshaw",
+      "https://www.instagram.com/ashleyjohnbradshaw/",
     ],
   };
 }

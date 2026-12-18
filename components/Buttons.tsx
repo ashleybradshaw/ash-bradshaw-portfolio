@@ -160,6 +160,8 @@ type OutlinedCtaProps = {
   className?: string;
   external?: boolean;
   variant?: "accent-card" | "outline-card";
+  /** Quiet hover tick, mouse only. Used by the home hero CTAs. */
+  hoverSound?: boolean;
 };
 
 export function OutlinedCta({
@@ -168,6 +170,7 @@ export function OutlinedCta({
   className = "",
   external = false,
   variant,
+  hoverSound = false,
 }: OutlinedCtaProps) {
   const tone = variant
     ? variant === "accent-card"
@@ -185,6 +188,7 @@ export function OutlinedCta({
         target="_blank"
         rel="noopener noreferrer"
         data-ui-sound=""
+        {...(hoverSound ? { "data-ui-sound-hover": "" } : {})}
         className={classNameFull}
       >
         {children}
@@ -194,14 +198,24 @@ export function OutlinedCta({
 
   if (href.startsWith("#")) {
     return (
-      <a href={href} data-ui-sound="" className={classNameFull}>
+      <a
+        href={href}
+        data-ui-sound=""
+        {...(hoverSound ? { "data-ui-sound-hover": "" } : {})}
+        className={classNameFull}
+      >
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={href} data-ui-sound="" className={classNameFull}>
+    <Link
+      href={href}
+      data-ui-sound=""
+      {...(hoverSound ? { "data-ui-sound-hover": "" } : {})}
+      className={classNameFull}
+    >
       {children}
     </Link>
   );

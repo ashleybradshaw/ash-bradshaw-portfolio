@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ActivitySection } from "@/components/Activity";
 import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
 import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
 import { PixelDivider } from "@/components/PixelDivider";
@@ -72,6 +73,8 @@ export default function FieldNotesPage() {
           <FieldNotesIndex notes={notes} categories={categories} />
         </div>
       </section>
+
+      <ActivitySection titleId="field-notes-activity-title" />
 
       <section
         aria-labelledby="field-notes-closing-title"

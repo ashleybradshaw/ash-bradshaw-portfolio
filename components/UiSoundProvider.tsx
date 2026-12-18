@@ -5,7 +5,7 @@ import {
   isUiAudioRunning,
   playCopyEmailSound,
   playUiClick,
-  playUiSwitch,
+  playUiHover,
   preloadCopyEmailSound,
   unlockUiAudio,
 } from "@/lib/uiSound";
@@ -18,11 +18,12 @@ function soundTarget(target: EventTarget | null) {
 }
 
 function playPressSound(el: Element) {
-  if (el.getAttribute("data-ui-sound") === "copy-email") {
+  const kind = el.getAttribute("data-ui-sound");
+  if (kind === "copy-email") {
     playCopyEmailSound();
     return;
   }
-  playUiClick();
+  playUiClick(kind === "toggle" ? "toggle" : "tap");
 }
 
 export function UiSoundProvider() {
@@ -61,18 +62,24 @@ export function UiSoundProvider() {
       });
     };
 
+    // Quiet hover tick, only on elements that opt in with data-ui-sound-hover
+    // (the home hero CTAs), and only for a real mouse on a hover-capable device.
+    const hoverCapable = window.matchMedia("(hover: hover)");
     const onPointerOver = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") {
+      if (event.pointerType !== "mouse" || !hoverCapable.matches) {
         return;
       }
-      const el = soundTarget(event.target);
+      if (!(event.target instanceof Element)) {
+        return;
+      }
+      const el = event.target.closest("[data-ui-sound-hover]");
       if (!el) {
         return;
       }
       if (event.relatedTarget instanceof Node && el.contains(event.relatedTarget)) {
         return;
       }
-      playUiSwitch();
+      playUiHover();
     };
 
     const onPointerDown = (event: PointerEvent) => {

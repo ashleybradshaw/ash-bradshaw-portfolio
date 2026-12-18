@@ -1,3 +1,4 @@
+import { ActivitySection } from "@/components/Activity";
 import Image from "next/image";
 import { AboutSection } from "@/components/AboutSection";
 import { OutlinedCta } from "@/components/Buttons";
@@ -38,6 +39,7 @@ function HeroCardArticle({ card }: { card: HeroCard }) {
       external={external}
       className="mt-auto"
       variant={card.id === "where-i-am" ? "outline-card" : "accent-card"}
+      hoverSound
     >
       {card.cta}
     </OutlinedCta>
@@ -180,6 +182,8 @@ export default function Home() {
       </section>
 
       <AboutSection focalMotion />
+
+      <ActivitySection titleId="activity-title" maskedTitle />
 
       <ReferralsSection />
 

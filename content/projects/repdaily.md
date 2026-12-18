@@ -1,6 +1,6 @@
 ---
 slug: repdaily
-client: ToDo Engineering
+client: //TODO Engineering
 year: 2026
 role: Product Design
 service: App Design, AI Workflow Integration

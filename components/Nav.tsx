@@ -166,6 +166,7 @@ function NavAnchor({
         rel="noopener noreferrer"
         className={className}
         onClick={onClick}
+        data-ui-sound=""
         {...currentProps}
       >
         {item.label}
@@ -181,7 +182,7 @@ function NavAnchor({
 
   if (!href.includes("#")) {
     return (
-      <Link href={href} onClick={onClick} className={className} {...currentProps}>
+      <Link href={href} onClick={onClick} className={className} data-ui-sound="" {...currentProps}>
         {item.label}
       </Link>
     );
@@ -192,6 +193,7 @@ function NavAnchor({
       href={href}
       className={className}
       onClick={onClick}
+      data-ui-sound=""
       {...availabilityProps}
       {...currentProps}
     >
@@ -487,20 +489,20 @@ export function Nav({
                 linkClassName={linkClassName}
               />
 
-              <span data-ui-sound="" className="contents">
+              <span data-ui-sound="toggle" className="contents">
                 <HeroColorControls label={sprayLabel} />
               </span>
             </div>
           </LayoutGroup>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
-            <span data-ui-sound="" className="contents">
+            <span data-ui-sound="toggle" className="contents">
               <HeroColorControls compact label={sprayLabel} />
             </span>
             <button
               ref={menuButtonRef}
               type="button"
-              data-ui-sound=""
+              data-ui-sound="toggle"
               className={menuButtonClassName}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -569,7 +571,7 @@ export function Nav({
                 variants={reduceMotion ? undefined : itemVariants}
                 className="pt-4"
               >
-                <span data-ui-sound="" className="contents">
+                <span data-ui-sound="toggle" className="contents">
                 <HeroColorControls label={sprayLabel} />
               </span>
               </motion.li>

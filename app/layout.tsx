@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Palanquin_Dark, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AvailabilityProvider } from "@/components/AvailabilityModal";
-import { FieldNotesProvider } from "@/components/FieldNotesModal";
 import { Footer } from "@/components/Footer";
-import { HeroTokensProvider } from "@/components/HeroTokensProvider";
+import {
+  HeroTokensProvider,
+  SPRAY_RESTORE_SCRIPT,
+} from "@/components/HeroTokensProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -55,23 +57,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
+        <script dangerouslySetInnerHTML={{ __html: SPRAY_RESTORE_SCRIPT }} />
         <JsonLd data={buildSiteGraph()} />
         <HeroTokensProvider>
           <SmoothScroll />
           <UiSoundProvider />
-          <FieldNotesProvider>
-            <AvailabilityProvider>
-              <Nav
-                primary={nav.primary}
-                secondary={nav.secondary}
-                sprayLabel={nav.sprayLabel}
-              />
-              <main className="flex min-w-0 flex-1 flex-col bg-inherit">
-                {children}
-              </main>
-              <Footer />
-            </AvailabilityProvider>
-          </FieldNotesProvider>
+          <AvailabilityProvider>
+            <Nav
+              primary={nav.primary}
+              secondary={nav.secondary}
+              sprayLabel={nav.sprayLabel}
+            />
+            <main className="flex min-w-0 flex-1 flex-col bg-inherit">
+              {children}
+            </main>
+            <Footer />
+          </AvailabilityProvider>
         </HeroTokensProvider>
         <Analytics />
       </body>

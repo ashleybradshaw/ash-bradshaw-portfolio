@@ -7,6 +7,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useSyncExternalStore,
   useRef,
   useState,
   type ReactNode,
@@ -35,8 +36,99 @@ type HeroTokensContextValue = {
 
 const HeroTokensContext = createContext<HeroTokensContextValue | null>(null);
 
+const SPRAY_STORAGE_KEY = "ab-spray-pair";
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** Spray choice lives in sessionStorage so it survives full page loads and reloads within the tab. */
+function readStoredPair(): AccessibleColorPair | null {
+  try {
+    const raw = window.sessionStorage.getItem(SPRAY_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AccessibleColorPair> | null;
+    if (
+      !parsed ||
+      typeof parsed.bg !== "string" ||
+      typeof parsed.text !== "string" ||
+      !HEX.test(parsed.bg) ||
+      !HEX.test(parsed.text)
+    ) {
+      return null;
+    }
+    const pair = { bg: parsed.bg, text: parsed.text };
+    return isHousePair(pair) ? null : pair;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredPair(pair: AccessibleColorPair | null) {
+  try {
+    if (pair) {
+      window.sessionStorage.setItem(
+        SPRAY_STORAGE_KEY,
+        JSON.stringify({ ...pair, tokens: deriveSprayTokens(pair) }),
+      );
+    } else {
+      window.sessionStorage.removeItem(SPRAY_STORAGE_KEY);
+    }
+  } catch {
+    // Storage unavailable (private mode or blocked); the in-memory state still works.
+  }
+}
+
+function applyPair(pair: AccessibleColorPair) {
+  const root = document.documentElement;
+  if (isHousePair(pair)) {
+    for (const name of SPRAY_TOKEN_NAMES) {
+      root.style.removeProperty(name);
+    }
+    return;
+  }
+  const derived = deriveSprayTokens(pair);
+  for (const name of SPRAY_TOKEN_NAMES) {
+    root.style.setProperty(name, derived[name]);
+  }
+}
+
+const storeListeners = new Set<() => void>();
+let cachedRaw: string | null = null;
+let cachedPair: AccessibleColorPair = HOUSE_PAIR;
+
+function subscribeStoredPair(listener: () => void) {
+  storeListeners.add(listener);
+  return () => {
+    storeListeners.delete(listener);
+  };
+}
+
+function getStoredPairSnapshot(): AccessibleColorPair {
+  let raw: string | null = null;
+  try {
+    raw = window.sessionStorage.getItem(SPRAY_STORAGE_KEY);
+  } catch {
+    raw = null;
+  }
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedPair = readStoredPair() ?? HOUSE_PAIR;
+  }
+  return cachedPair;
+}
+
+function getServerPairSnapshot(): AccessibleColorPair {
+  return HOUSE_PAIR;
+}
+
+function notifyStoredPair() {
+  for (const listener of storeListeners) listener();
+}
+
 export function HeroTokensProvider({ children }: { children: ReactNode }) {
-  const [pair, setPair] = useState<AccessibleColorPair>(HOUSE_PAIR);
+  const pair = useSyncExternalStore(
+    subscribeStoredPair,
+    getStoredPairSnapshot,
+    getServerPairSnapshot,
+  );
   const [announcement, setAnnouncement] = useState("");
   const announceTimer = useRef<number | null>(null);
 
@@ -47,18 +139,7 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
   const isHouse = isHousePair(pair);
 
   useLayoutEffect(() => {
-    const root = document.documentElement;
-    if (isHousePair(pair)) {
-      for (const name of SPRAY_TOKEN_NAMES) {
-        root.style.removeProperty(name);
-      }
-      return;
-    }
-
-    const derived = deriveSprayTokens(pair);
-    for (const name of SPRAY_TOKEN_NAMES) {
-      root.style.setProperty(name, derived[name]);
-    }
+    applyPair(pair);
   }, [pair]);
 
   useEffect(() => {
@@ -70,7 +151,9 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const randomize = useCallback(() => {
-    setPair(getRandomAccessiblePair());
+    const next = getRandomAccessiblePair();
+    writeStoredPair(isHousePair(next) ? null : next);
+    notifyStoredPair();
     setAnnouncement("");
     if (announceTimer.current !== null) {
       window.clearTimeout(announceTimer.current);
@@ -82,7 +165,8 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const reset = useCallback(() => {
-    setPair(HOUSE_PAIR);
+    writeStoredPair(null);
+    notifyStoredPair();
     if (announceTimer.current !== null) {
       window.clearTimeout(announceTimer.current);
       announceTimer.current = null;
@@ -114,3 +198,10 @@ export function useHeroTokens() {
   }
   return context;
 }
+
+/**
+ * Inline script for the root layout. Runs before first paint on full page loads
+ * and reloads, so a stored Spray colour never flashes the default house red.
+ * The provider then syncs its React state from the same stored pair.
+ */
+export const SPRAY_RESTORE_SCRIPT = `(function(){try{var d=JSON.parse(sessionStorage.getItem("ab-spray-pair")||"null");if(!d||!d.tokens)return;var t=d.tokens,s=document.documentElement.style;${JSON.stringify(SPRAY_TOKEN_NAMES)}.forEach(function(n){if(typeof t[n]==="string")s.setProperty(n,t[n]);});}catch(e){}})();`;

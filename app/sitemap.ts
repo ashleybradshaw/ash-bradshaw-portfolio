@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/content";
+import { getFieldNoteSummaries, getProjects } from "@/lib/content";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,6 +10,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
+
+  const fieldNotes = getFieldNoteSummaries().filter((note) => !note.demo);
+  const newestNote = fieldNotes
+    .map((note) => note.updatedAt ?? note.publishedAt)
+    .sort()
+    .at(-1);
+  const fieldNoteEntries = [
+    {
+      url: `${SITE_URL}/field-notes`,
+      lastModified: newestNote ? new Date(newestNote) : lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...fieldNotes.map((note) => ({
+      url: `${SITE_URL}/field-notes/${note.slug}`,
+      lastModified: new Date(note.updatedAt ?? note.publishedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
 
   return [
     {
@@ -25,5 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     ...caseStudies,
+    ...fieldNoteEntries,
   ];
 }

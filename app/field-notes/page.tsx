@@ -1,47 +1,85 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
+import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
 import { PixelDivider } from "@/components/PixelDivider";
-import { SectionHeader } from "@/components/SectionHeader";
+import { DottedRule } from "@/components/SectionHeader";
+import {
+  getFieldNoteCategories,
+  getFieldNoteSummaries,
+  getProjects,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Field Notes | Ashley Bradshaw",
   description:
-    "Process notes and build logs from Ashley Bradshaw, a product designer and design engineer in Manchester. Coming soon.",
-  robots: { index: false, follow: true },
+    "Stories from shipping products, testing AI workflows and revisiting archive projects, with the messy bits left in.",
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    url: "/field-notes",
+    title: "Field Notes | Ashley Bradshaw",
+    description:
+      "Stories from shipping products, testing AI workflows and revisiting archive projects, with the messy bits left in.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1024,
+        height: 537,
+        alt: "Ashley Bradshaw, Product Lead and Design Engineer",
+      },
+    ],
+  },
   alternates: { canonical: "/field-notes" },
 };
 
+const sectionShell = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
+
 export default function FieldNotesPage() {
+  const notes = getFieldNoteSummaries();
+  const categories = getFieldNoteCategories();
+
   return (
     <>
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
-        <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-8 sm:px-8 md:pb-16 lg:px-[50px]">
-          <SectionHeader
-            as="h1"
-            size="hero"
-            tone="red"
-            rule="after"
-            titleId="field-notes-title"
-            subtitle="Field Notes"
-            title="Dispatch incoming"
-          />
+        <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
+          <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+            <p className="inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-3 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
+              Field Notes
+            </p>
+            <h1
+              id="field-notes-title"
+              className="mt-5 w-full font-display text-[clamp(2.75rem,8vw,5.5rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]"
+            >
+              Behind
+              <br />
+              the build
+            </h1>
+            <p className="mt-5 max-w-[34rem] font-sans text-[17px] font-normal leading-[1.6] tracking-[-0.01em]">
+              Stories from shipping products, testing AI workflows and
+              revisiting archive projects, with the messy bits left in.
+            </p>
+          </header>
         </div>
       </section>
 
       <PixelDivider />
 
-      <section className="relative -mt-px flex flex-1 flex-col bg-cream-1 px-5 pb-24 pt-8 text-text-dark md:px-[50px]">
-        <div className="mx-auto w-full max-w-[1440px]">
-          <p className="max-w-2xl font-sans text-base font-bold leading-6 tracking-[-0.01em]">
-            Essays, process notes, and build logs will land here. In the
-            meantime, the selected works remain the primary record.
-          </p>
-          <Link
-            href="/#works"
-            className="mt-10 inline-flex font-sans text-base font-bold uppercase tracking-[-0.01em] text-brand-blue underline decoration-wavy underline-offset-4 transition-colors duration-[400ms] ease-in-out focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
-          >
-            Back to works
-          </Link>
+      <section
+        aria-label="Field Notes list"
+        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark md:pt-12"
+      >
+        <div className={sectionShell}>
+          <FieldNotesIndex notes={notes} categories={categories} />
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="field-notes-closing-title"
+        className="w-full bg-cream-1 pb-20 lg:pb-28"
+      >
+        <div className={sectionShell}>
+          <DottedRule />
+          <FieldNotesMoreWork projects={getProjects()} />
         </div>
       </section>
 

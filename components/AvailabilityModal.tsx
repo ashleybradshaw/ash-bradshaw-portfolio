@@ -164,7 +164,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
             {open ? <AvailabilityEmbed /> : <AvailabilityEmbedFallback />}
           </div>
 
-          <p className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-cream-1/45">
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-cream-1/70">
             <a
               href={CAL_BOOKING_URL}
               target="_blank"

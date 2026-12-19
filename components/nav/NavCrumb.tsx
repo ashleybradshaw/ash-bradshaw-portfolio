@@ -68,14 +68,15 @@ export function NavCrumb({
       inert={!visible}
       data-nav-crumb=""
       data-visible={visible ? "true" : "false"}
-      className="nav-crumb absolute inset-y-0 hidden items-center gap-3 whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] md:flex"
+      className="nav-crumb relative hidden min-w-0 flex-1 items-center gap-3 self-stretch whitespace-nowrap font-sans text-[12px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] md:flex"
     >
       <span
         aria-hidden="true"
         className="h-5 w-px shrink-0 bg-[var(--hero-border)] transition-colors duration-[400ms] ease-in-out"
       />
-      <ol className="flex min-w-0 items-center gap-2 overflow-hidden">
-        <li className="shrink-0">
+      {/* Centred horizontally in the block between the logo and the right-hand cluster. */}
+      <ol className="absolute inset-0 flex min-w-0 items-center justify-center gap-2 overflow-hidden px-3 text-center">
+        <li className="nav-crumb-parent shrink-0">
           <Link
             href={parentHref}
             data-ui-sound=""
@@ -84,13 +85,13 @@ export function NavCrumb({
             {parentLabel}
           </Link>
         </li>
-        <li aria-hidden="true" className="shrink-0 opacity-70">
+        <li aria-hidden="true" className="nav-crumb-sep shrink-0 opacity-70">
           /
         </li>
         <li
           aria-current="page"
           title={current}
-          className="min-w-0 truncate opacity-80"
+          className="min-w-0 truncate text-[var(--hero-muted)]"
         >
           {current}
         </li>

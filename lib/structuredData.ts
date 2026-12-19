@@ -69,6 +69,7 @@ export function buildSiteGraph(): Record<string, unknown> {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         name: SITE_NAME,
+        url: SITE_URL,
         inLanguage: "en-GB",
         publisher: { "@id": PERSON_ID },
       },

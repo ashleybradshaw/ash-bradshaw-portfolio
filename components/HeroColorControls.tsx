@@ -11,7 +11,7 @@ import { useHeroTokens } from "@/components/HeroTokensProvider";
 const SPRAY_DURATION = 1.15;
 
 const compactSprayClass =
-  "relative inline-flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-[4px] border border-current p-0 font-sans text-xs font-bold uppercase leading-4 tracking-wider text-current transition-colors duration-[400ms] ease-in-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-current";
+  "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-[4px] before:absolute before:-inset-2 before:content-[''] border border-current p-0 font-sans text-xs font-bold uppercase leading-4 tracking-wider text-current transition-colors duration-[400ms] ease-in-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-current";
 
 export function HeroColorControls({
   compact = false,
@@ -24,14 +24,33 @@ export function HeroColorControls({
   const iconRef = useRef<SprayCanIconHandle>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = 0;
 
-    const play = () => iconRef.current?.startAnimation();
-    play();
-    const timer = window.setInterval(play, SPRAY_DURATION * 1000);
-    return () => window.clearInterval(timer);
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = 0;
+    };
+
+    // Loop the icon animation only while motion is allowed and the tab is visible.
+    const sync = () => {
+      stop();
+      if (media.matches || document.visibilityState !== "visible") {
+        return;
+      }
+      const play = () => iconRef.current?.startAnimation();
+      play();
+      timer = window.setInterval(play, SPRAY_DURATION * 1000);
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      stop();
+      media.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
 
   return (

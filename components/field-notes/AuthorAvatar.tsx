@@ -74,7 +74,7 @@ export function AuthorAvatar({
           alt=""
           width={256}
           height={256}
-          sizes={`${size * 2}px`}
+          sizes={`${size}px`}
           className="h-full w-full object-cover"
         />
       </span>

@@ -217,7 +217,7 @@ export default async function FieldNoteArticlePage({
       <NavTrail
         parentHref="/field-notes"
         parentLabel="Field Notes"
-        current={note.title}
+        current={note.navTitle ?? note.title}
         progressId="field-note-body"
       />
 
@@ -236,7 +236,7 @@ export default async function FieldNoteArticlePage({
                   </Link>
                 </li>
                 <li aria-hidden="true" className="opacity-70">/</li>
-                <li aria-current="page" className="min-w-0 max-w-full truncate opacity-80 sm:whitespace-normal">
+                <li aria-current="page" className="min-w-0 max-w-full truncate text-[var(--hero-muted)] sm:whitespace-normal">
                   {note.title}
                 </li>
               </ol>

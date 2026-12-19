@@ -75,7 +75,8 @@ export function SmoothScroll() {
       }
 
       const link = node.closest("a");
-      if (!link || link.target === "_blank" || link.origin !== location.origin) {
+      // The skip link keeps native behaviour so focus moves to <main>.
+      if (!link || link.target === "_blank" || link.origin !== location.origin || link.classList.contains("skip-link")) {
         return;
       }
 

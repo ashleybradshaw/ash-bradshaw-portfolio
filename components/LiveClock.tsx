@@ -50,10 +50,26 @@ export function LiveClock({
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    const tick = () => setNow(new Date());
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
+    let timer = 0;
+    // The clock shows HH:MM, so update on each minute boundary instead of every second.
+    const schedule = () => {
+      window.clearTimeout(timer);
+      const current = new Date();
+      setNow(current);
+      const delay = (60 - current.getSeconds()) * 1000 - current.getMilliseconds() + 20;
+      timer = window.setTimeout(schedule, delay);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        schedule();
+      }
+    };
+    schedule();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   const stamp = now ? formatUkTime(now) : "";

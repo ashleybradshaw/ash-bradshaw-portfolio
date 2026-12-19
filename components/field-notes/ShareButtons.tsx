@@ -73,7 +73,7 @@ function ShareLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={label}
+      aria-label={label + " (opens in a new tab)"}
       title={label}
       data-ui-sound=""
       data-share={network}
@@ -154,7 +154,7 @@ export function ShareButtons({
         <button
           type="button"
           onClick={onCopy}
-          aria-label={copyLabel}
+          aria-label="Copy link"
           title={copyLabel}
           data-ui-sound=""
           data-share="copy"

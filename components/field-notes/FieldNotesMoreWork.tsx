@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import type { Project } from "@/lib/content/types";
@@ -16,19 +16,37 @@ function pickRandom(projects: Project[], count: number) {
   return pool.slice(0, count);
 }
 
-const subscribe = () => () => {};
-const getClientFlag = () => true;
-const getServerFlag = () => false;
+// One random pair per projects array, chosen lazily on the client the first time
+// the client snapshot is read. The server snapshot is null, so SSR stays deterministic.
+const clientPairs = new WeakMap<Project[], Project[]>();
+
+function subscribe() {
+  return () => {};
+}
+
+function clientSnapshot(projects: Project[]) {
+  let pair = clientPairs.get(projects);
+  if (!pair) {
+    pair = pickRandom(projects, COUNT);
+    clientPairs.set(projects, pair);
+  }
+  return pair;
+}
+
+const serverSnapshot = () => null;
 
 /**
  * Two random Selected Works cards. Server render and hydration use the first
- * two projects; once hydrated, the client snapshot switches to a random
- * distinct pair (picked once per mount), so there is no hydration mismatch.
+ * two projects; the client snapshot then switches to a random distinct pair
+ * picked once on the client, so there is no hydration mismatch.
  */
 export function FieldNotesMoreWork({ projects }: { projects: Project[] }) {
-  const hydrated = useSyncExternalStore(subscribe, getClientFlag, getServerFlag);
-  const randomPair = useMemo(() => pickRandom(projects, COUNT), [projects]);
-  const picked = hydrated ? randomPair : projects.slice(0, COUNT);
+  const randomPair = useSyncExternalStore(
+    subscribe,
+    () => clientSnapshot(projects),
+    serverSnapshot,
+  );
+  const picked = randomPair ?? projects.slice(0, COUNT);
 
   return (
     <section

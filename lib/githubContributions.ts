@@ -35,6 +35,7 @@ export function parseContributions(html: string): GithubContributions | null {
   }
 
   const days: ContributionDay[] = [];
+  let matchedTips = 0;
   for (const m of html.matchAll(/<td\b([^>]*)>/g)) {
     const attrs = m[1];
     if (!attrs.includes("ContributionCalendar-day")) {
@@ -47,12 +48,27 @@ export function parseContributions(html: string): GithubContributions | null {
       continue;
     }
     const tip = tips.get(id) ?? "";
-    const countMatch = /^(\d[\d,]*) contribution/.exec(tip);
+    // GitHub tooltips read "3 contributions on ..." or "No contributions on ...".
+    const countMatch = /^(\d[\d,]*) contributions?\b/.exec(tip);
+    const noContributions = /^No contributions?\b/i.test(tip);
+    if (countMatch || noContributions) {
+      matchedTips += 1;
+    }
     const count = countMatch ? Number(countMatch[1].replace(/,/g, "")) : 0;
     days.push({ date, count, level });
   }
 
   if (days.length < 7) {
+    return null;
+  }
+
+  // If the tooltip markup drifts, most days would silently read as 0. Treat
+  // that as a failure so the Activity section shows its unavailable fallback.
+  if (matchedTips < days.length * 0.9) {
+    console.error(
+      "GitHub contributions: only " + matchedTips + " of " + days.length +
+        " day tooltips parsed, markup may have changed",
+    );
     return null;
   }
 
@@ -78,10 +94,12 @@ export async function getGithubContributions(
       },
     );
     if (!response.ok) {
+      console.error("GitHub contributions request failed with status " + response.status);
       return null;
     }
     return parseContributions(await response.text());
-  } catch {
+  } catch (error) {
+    console.error("GitHub contributions request failed", error);
     return null;
   }
 }
@@ -133,6 +151,9 @@ export async function getGithubContributionsForYear(
       },
     );
     if (!response.ok) {
+      console.error(
+        "GitHub contributions for " + year + " request failed with status " + response.status,
+      );
       return null;
     }
     const parsed = parseContributions(await response.text());
@@ -145,7 +166,8 @@ export async function getGithubContributionsForYear(
     }
     const total = days.reduce((sum, d) => sum + d.count, 0);
     return { year, total, days };
-  } catch {
+  } catch (error) {
+    console.error("GitHub contributions for " + year + " request failed", error);
     return null;
   }
 }

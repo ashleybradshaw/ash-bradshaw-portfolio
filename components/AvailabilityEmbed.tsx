@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
-import { CAL_BOOKING_PATH } from "@/lib/site";
+import { CAL_BOOKING_PATH, CAL_BOOKING_URL } from "@/lib/site";
 
 const CAL_NAMESPACE = "discovery";
 
@@ -32,29 +32,59 @@ const darkThemeVars = {
 } as const;
 
 export function AvailabilityEmbed() {
+  const [failed, setFailed] = useState(false);
+
   useEffect(() => {
     let cancelled = false;
 
     void (async () => {
-      const cal = await getCalApi({ namespace: CAL_NAMESPACE });
-      if (cancelled) {
-        return;
-      }
+      try {
+        const cal = await getCalApi({ namespace: CAL_NAMESPACE });
+        if (cancelled) {
+          return;
+        }
 
-      cal("ui", {
+        cal("ui", {
         theme: "dark",
         hideEventTypeDetails: false,
         cssVarsPerTheme: {
           dark: darkThemeVars,
           light: darkThemeVars,
         },
-      });
+        });
+      } catch (error) {
+        console.error("Cal.com booking embed failed to load", error);
+        if (!cancelled) {
+          setFailed(true);
+        }
+      }
     })();
 
     return () => {
       cancelled = true;
     };
   }, []);
+
+  if (failed) {
+    return (
+      <div
+        role="status"
+        className="flex min-h-[640px] w-full flex-1 flex-col items-center justify-center gap-3 bg-[#0A0127] px-6 text-center"
+      >
+        <p className="font-sans text-base font-normal leading-6 text-cream-1">
+          The booking calendar could not load.
+        </p>
+        <a
+          href={CAL_BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center rounded-[4px] font-sans text-sm font-bold uppercase tracking-[0.08em] text-cream-1 underline decoration-cream-1/50 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
+        >
+          Book on Cal.com (opens in a new tab)
+        </a>
+      </div>
+    );
+  }
 
   return (
     <Cal

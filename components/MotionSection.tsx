@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type MotionSectionProps = {
   children: ReactNode;
@@ -18,6 +19,22 @@ export function MotionSection({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
 }: MotionSectionProps) {
+  const reduceMotion = usePrefersReducedMotion();
+
+  // Reduced motion: show the section straight away with no fade or slide.
+  if (reduceMotion) {
+    return (
+      <section
+        id={id}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        className={className}
+      >
+        {children}
+      </section>
+    );
+  }
+
   return (
     <motion.section
       id={id}
@@ -26,7 +43,9 @@ export function MotionSection({
       className={className}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
+      // No negative margin: any visible pixel reveals the section, so it can
+      // never stay hidden after a hash jump on a short screen.
+      viewport={{ once: true }}
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
       {children}

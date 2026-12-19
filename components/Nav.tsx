@@ -7,8 +7,8 @@ import {
   AnimatePresence,
   LayoutGroup,
   motion,
-  useReducedMotion,
 } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { BrandMark } from "@/components/BrandMark";
 import { HeroColorControls } from "@/components/HeroColorControls";
 import { NavCrumb } from "@/components/nav/NavCrumb";
@@ -84,8 +84,13 @@ function isVisibleFocusable(element: HTMLElement) {
     return false;
   }
 
-  const style = window.getComputedStyle(element);
-  return style.display !== "none" && style.visibility !== "hidden";
+  // checkVisibility also looks at ancestors, so desktop links inside a
+  // hidden lg:flex wrapper are left out of the mobile menu focus trap.
+  if (typeof element.checkVisibility === "function") {
+    return element.checkVisibility({ visibilityProperty: true });
+  }
+
+  return element.getClientRects().length > 0;
 }
 
 function focusableIn(root: ParentNode | null) {
@@ -262,7 +267,7 @@ export function Nav({
   sprayLabel: string;
 }) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -307,10 +312,10 @@ export function Nav({
     "absolute inset-0 rounded-[4px] bg-[color-mix(in_srgb,var(--hero-text)_18%,transparent)]";
 
   const menuButtonClassName =
-    "inline-flex size-8 shrink-0 items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] transition-[background-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:scale-[0.99] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 motion-reduce:active:scale-100 lg:hidden";
+    "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] transition-[background-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:scale-[0.99] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden";
 
   const overlayClassName =
-    "fixed inset-0 z-40 flex flex-col bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out lg:hidden";
+    "fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out lg:hidden";
 
   const mobileLinkClassName =
     "font-display text-3xl font-bold uppercase tracking-[-0.02em] text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
@@ -380,8 +385,8 @@ export function Nav({
     const media = window.matchMedia("(min-width: 1024px)");
     const onViewportChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
+        // At lg the menu button is display: none, so do not try to focus it.
         setIsOpen(false);
-        focusMenuButton();
       }
     };
 
@@ -452,6 +457,7 @@ export function Nav({
 
           {trail ? (
             <NavCrumb
+              key={trail.pathname}
               parentHref={trail.parentHref}
               parentLabel={trail.parentLabel}
               current={trail.current}
@@ -498,7 +504,13 @@ export function Nav({
           </LayoutGroup>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
-            <span data-ui-sound="toggle" className="contents">
+            {/* While the menu is open its own Spray is the only one in the tab order. */}
+            <span
+              data-ui-sound="toggle"
+              className="contents"
+              inert={isOpen}
+              aria-hidden={isOpen ? true : undefined}
+            >
               <HeroColorControls compact label={sprayLabel} />
             </span>
             <button
@@ -534,8 +546,6 @@ export function Nav({
           <motion.div
             key="mobile-navigation"
             id="mobile-navigation"
-            role="dialog"
-            aria-modal="true"
             aria-label="Mobile navigation"
             className={overlayClassName}
             variants={reduceMotion ? undefined : overlayVariants}
@@ -549,7 +559,7 @@ export function Nav({
             }
           >
             <motion.ul
-              className="flex h-full flex-col gap-6 px-5 pb-10 pt-28"
+              className="flex min-h-full flex-col gap-6 px-5 pb-10 pt-28"
               variants={
                 reduceMotion ? undefined : menuListVariants(allLinks.length + 1)
               }

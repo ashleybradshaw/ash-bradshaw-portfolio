@@ -123,7 +123,7 @@ export default function Home() {
             <PortraitRevealGate />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(24deg,var(--hero-accent)_30.5%,transparent_69.5%)] mix-blend-multiply"
+              className="absolute inset-0 career-arc-scrim bg-[linear-gradient(24deg,var(--hero-accent)_30.5%,transparent_69.5%)] mix-blend-multiply"
             />
             <div className="relative z-10 flex min-h-[609px] flex-col justify-end gap-5 px-8 pb-[50px] pt-8 lg:max-w-[660px] lg:px-10">
               <header className="flex flex-col">

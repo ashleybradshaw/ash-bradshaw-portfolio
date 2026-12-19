@@ -3,9 +3,11 @@ import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
 import { formatFieldNoteDate } from "@/lib/content/fieldNoteDates";
+import { pickFeaturedFieldNote } from "@/lib/content/fieldNotePick";
 import { applyContentTokens } from "@/lib/site";
 
 export { formatFieldNoteDate };
+export { pickFeaturedFieldNote };
 import {
   blocksToPlainText,
   countWords,
@@ -53,6 +55,8 @@ export type FieldNote = {
   cardTitle?: string;
   /** Shorter title for <title> and social cards. Falls back to title. */
   seoTitle?: string;
+  /** Short title for the article nav bar. Falls back to title (with ellipsis). */
+  navTitle?: string;
   coverImage?: string;
   coverAlt?: string;
   author: FieldNoteAuthor;
@@ -160,6 +164,7 @@ function parseFile(file: string): FieldNote {
   const subject = asString(data.subject) || undefined;
   const cardTitle = asString(data.cardTitle) || undefined;
   const seoTitle = asString(data.seoTitle) || undefined;
+  const navTitle = asString(data.navTitle) || undefined;
 
   const tags = Array.isArray(data.tags)
     ? data.tags.map(asString).filter(Boolean)
@@ -180,6 +185,7 @@ function parseFile(file: string): FieldNote {
     ...(subject ? { subject } : {}),
     ...(cardTitle ? { cardTitle } : {}),
     ...(seoTitle ? { seoTitle } : {}),
+    ...(navTitle ? { navTitle } : {}),
     ...(coverImage ? { coverImage, coverAlt: asString(data.coverAlt) || title } : {}),
     author: parseAuthor(data.author, file),
     draft: asBoolean(data.draft),
@@ -240,10 +246,6 @@ export function getFieldNoteCategories(): FieldNoteCategory[] {
   return FIELD_NOTE_CATEGORIES.filter((category) => used.has(category));
 }
 
-/** Newest featured note, else the newest note. */
-export function pickFeaturedFieldNote<T extends FieldNoteSummary>(notes: T[]): T | undefined {
-  return notes.find((note) => note.featured) ?? notes[0];
-}
 
 /**
  * Previous is the older note, next is the newer note, in published order.

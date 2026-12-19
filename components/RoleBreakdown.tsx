@@ -69,7 +69,7 @@ function RoleItem({
         aria-controls={panelId}
         data-ui-sound="toggle"
         onClick={onToggle}
-        className={`flex w-full flex-col text-left text-taupe-ink transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 ${
+        className={`flex w-full flex-col text-left text-taupe-ink transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 ${
           open ? "gap-[30px]" : "gap-2.5"
         }`}
       >
@@ -105,6 +105,7 @@ function RoleItem({
         role="region"
         aria-labelledby={buttonId}
         aria-hidden={!open}
+        inert={!open}
         className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}

@@ -43,7 +43,7 @@ function renderInline(nodes: InlineNode[], keyPrefix = "i"): ReactNode {
               target="_blank"
               rel="noopener noreferrer"
               data-ui-sound=""
-              className="rounded-[2px] font-normal text-text-dark underline decoration-1 underline-offset-[3px] transition-colors duration-[400ms] ease-in-out hover:text-[var(--hero-on-cream)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]"
+              className="rounded-[4px] font-normal text-text-dark underline decoration-1 underline-offset-[3px] transition-colors duration-[400ms] ease-in-out hover:text-[var(--hero-on-cream)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]"
             >
               {renderInline(node.children, key)}
               <span className="sr-only"> (opens in a new tab)</span>
@@ -55,7 +55,7 @@ function renderInline(nodes: InlineNode[], keyPrefix = "i"): ReactNode {
             key={key}
             href={node.href}
             data-ui-sound=""
-            className="rounded-[2px] font-normal text-text-dark underline decoration-1 underline-offset-[3px] transition-colors duration-[400ms] ease-in-out hover:text-[var(--hero-on-cream)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]"
+            className="rounded-[4px] font-normal text-text-dark underline decoration-1 underline-offset-[3px] transition-colors duration-[400ms] ease-in-out hover:text-[var(--hero-on-cream)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]"
           >
             {renderInline(node.children, key)}
           </Link>
@@ -143,7 +143,10 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
         <pre
           key={key}
           data-lang={block.lang}
-          className="mt-6 overflow-x-auto rounded-[4px] border border-cream-3 bg-cream-3/60 p-4 font-mono text-md font-normal leading-[1.6] text-text-dark"
+          tabIndex={0}
+          role="region"
+          aria-label="Code block"
+          className="mt-6 overflow-x-auto rounded-[4px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 border border-cream-3 bg-cream-3/60 p-4 font-mono text-md font-normal leading-[1.6] text-text-dark"
         >
           <code>{block.value}</code>
         </pre>

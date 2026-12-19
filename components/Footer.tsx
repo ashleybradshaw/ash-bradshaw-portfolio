@@ -5,7 +5,7 @@ import { TextSeparator } from "@/components/TextSeparator";
 import { getFooter } from "@/lib/content";
 
 const metaClass =
-  "shrink-0 font-sans text-[12px] font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out";
+  "shrink-0 font-sans text-[12px] font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color,transform,opacity] duration-[400ms] ease-in-out";
 
 const logoClass =
   "shrink-0 font-display text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out";

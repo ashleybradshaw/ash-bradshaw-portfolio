@@ -1,6 +1,7 @@
 ---
 title: "RepDaily: How we built a mobile app in 103 days"
 seoTitle: "RepDaily: how we built an app in 103 days"
+navTitle: "RepDaily in 103 Days"
 slug: "repdaily-how-we-built-an-app-in-103-days"
 summary: "How two of us took RepDaily from a camera press-up counter idea to a 40+ screen mobile product, brand and habit loop in 103 days."
 publishedAt: "2026-04-27"

@@ -1,20 +1,16 @@
 "use client";
 
-import { Fragment, useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { TextSeparator } from "@/components/TextSeparator";
 import { FieldNoteCard, FieldNoteFeatured } from "@/components/field-notes/FieldNoteCards";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
 import { BallPoolSandbox } from "@/components/field-notes/BallPoolSandbox";
 import { ScrollFocal } from "@/components/ScrollFocal";
-import type {
-  FieldNoteCategory,
-  FieldNoteSummary,
+import {
+  type FieldNoteCategory,
+  type FieldNoteSummary,
 } from "@/lib/content/fieldNotes";
-
-/** Newest featured note, else the newest note (notes arrive newest first). */
-function pickFeaturedFieldNote(notes: FieldNoteSummary[]) {
-  return notes.find((note) => note.featured) ?? notes[0];
-}
+import { pickFeaturedFieldNote } from "@/lib/content/fieldNotePick";
 
 type Filter = "All" | FieldNoteCategory;
 
@@ -26,7 +22,7 @@ export function FieldNotesIndex({
   categories: FieldNoteCategory[];
 }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const listRef = useRef<HTMLDivElement>(null);
+  const filterRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const order = useMemo(() => new Map(notes.map((note, i) => [note.slug, i])), [notes]);
 
   const visible = useMemo(
@@ -37,12 +33,36 @@ export function FieldNotesIndex({
   const rest = visible.filter((note) => note.slug !== featured?.slug);
   const filters: Filter[] = ["All", ...categories];
 
+  // Focus stays on the chosen filter; the aria-live count announces the result.
   const choose = (next: Filter) => {
     setFilter(next);
-    window.requestAnimationFrame(() => {
-      const title = listRef.current?.querySelector<HTMLElement>("[data-field-note-title]");
-      title?.focus({ preventScroll: true });
-    });
+  };
+
+  // Radiogroup pattern: arrow keys move between filters and select, Home/End jump to the ends.
+  const onFilterKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = filters.length - 1;
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        next = index === last ? 0 : index + 1;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        next = index === 0 ? last : index - 1;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = last;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    choose(filters[next]);
+    filterRefs.current[next]?.focus();
   };
 
   const countLabel = `${visible.length} ${visible.length === 1 ? "note" : "notes"}`;
@@ -64,6 +84,11 @@ export function FieldNotesIndex({
                 type="button"
                 role="radio"
                 aria-checked={active}
+                tabIndex={active ? 0 : -1}
+                ref={(node) => {
+                  filterRefs.current[index] = node;
+                }}
+                onKeyDown={(event) => onFilterKeyDown(event, index)}
                 data-ui-sound=""
                 data-field-note-filter={item}
                 onClick={() => choose(item)}
@@ -90,7 +115,7 @@ export function FieldNotesIndex({
         </p>
       </div>
 
-      <div ref={listRef} className="flex flex-col gap-8 md:gap-10">
+      <div className="flex flex-col gap-8 md:gap-10">
         {/* Featured note (1/3) left, ball pool (2/3) right from lg; stacked below lg. */}
         <div
           data-field-notes-featured-row

@@ -120,11 +120,8 @@ export function ContributionYears({
       </div>
 
       <div className="rounded-[4px] border border-cream-3 bg-cream-1 px-3 pb-1 pt-2.5">
-        {items.map((entry, index) => (
-          <div key={entry.year} hidden={index !== active}>
-            {entry.graph}
-          </div>
-        ))}
+        {/* Only the selected year's heatmap is mounted, to keep the DOM small. */}
+        <div key={item.year}>{item.graph}</div>
       </div>
 
       <div className="-my-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

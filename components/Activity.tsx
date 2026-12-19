@@ -9,7 +9,6 @@ import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
 import {
   activitySection,
-  githubBio,
   activityPosts,
   socialProfiles,
   type ActivityPlatform,
@@ -235,10 +234,7 @@ function HandleChip() {
 const nameClass =
   "font-sans text-[15px] font-bold leading-5 tracking-[-0.01em] text-text-dark";
 
-const bioClass =
-  "font-sans text-[13px] font-normal leading-[18px] text-taupe-ink";
-
-/** Desktop identity: avatar, then name with the @handle chip inline, bio under. */
+/** Desktop identity: avatar, then name with the @handle chip inline. */
 function GithubIdentity() {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
@@ -248,7 +244,6 @@ function GithubIdentity() {
           <span className={nameClass}>Ashley Bradshaw</span>
           <HandleChip />
         </span>
-        <span className={bioClass}>{githubBio}</span>
       </span>
     </div>
   );
@@ -296,7 +291,7 @@ function currentStreak(days: readonly ContributionDay[]) {
 }
 
 /** Mobile and tablet: compact last-30-days card in the same pill language as desktop. */
-async function GithubSmallCard() {
+async function GithubSmallCard({ idPrefix }: { idPrefix: string }) {
   const data = await getGithubContributions(socialProfiles.github.handle);
 
   if (!data) {
@@ -331,12 +326,11 @@ async function GithubSmallCard() {
             </p>
           </div>
           <HandleChip />
-          <span className={bioClass}>{githubBio}</span>
         </div>
       </div>
 
       <div className="rounded-[4px] border border-cream-3 bg-cream-1 px-2.5 py-1.5">
-        <ContributionGraph days={window} size="mini" idPrefix="activity-small" />
+        <ContributionGraph days={window} size="mini" idPrefix={idPrefix + "-small"} />
       </div>
 
       <ul className="flex flex-wrap items-center gap-1.5" aria-label="Last 30 days summary">
@@ -369,7 +363,7 @@ function Legend() {
 }
 
 /** Desktop (lg and up): the long contribution-graph2 card with a year switcher. */
-async function GithubLongCard() {
+async function GithubLongCard({ idPrefix }: { idPrefix: string }) {
   const profile = socialProfiles.github;
   const thisYear = new Date().getUTCFullYear();
   const candidates = [thisYear, thisYear - 1, thisYear - 2];
@@ -391,7 +385,7 @@ async function GithubLongCard() {
         year: year.year,
         total: year.total,
         graph: (
-          <ContributionGraph days={year.days} size="full" idPrefix={"activity-year-" + year.year} />
+          <ContributionGraph days={year.days} size="full" idPrefix={idPrefix + "-year-" + year.year} />
         ),
         longestStreak: longestStreak(elapsed),
         currentStreak: currentStreak(elapsed),
@@ -439,8 +433,8 @@ export async function Activity({ idPrefix = "activity", className = "" }: Activi
         {igPosts.length > 0
           ? igPosts.slice(0, 1).map((post) => <PostTile key={post.url} post={post} />)
           : <InstagramTile />}
-        <GithubSmallCard />
-        <GithubLongCard />
+        <GithubSmallCard idPrefix={idPrefix} />
+        <GithubLongCard idPrefix={idPrefix} />
       </ul>
     </div>
   );

@@ -14,7 +14,18 @@ const RULE = "#E1DBC8";
 
 const FONT_DIR = path.join(process.cwd(), "assets", "og");
 
-export async function loadOgFonts() {
+let ogFontsPromise: ReturnType<typeof readOgFonts> | null = null;
+
+/** Reads the OG fonts once per server process and reuses them for every image route. */
+export function loadOgFonts() {
+  ogFontsPromise ??= readOgFonts().catch((error: unknown) => {
+    ogFontsPromise = null;
+    throw error;
+  });
+  return ogFontsPromise;
+}
+
+async function readOgFonts() {
   const [display, sans, sansBold] = await Promise.all([
     readFile(path.join(FONT_DIR, "PalanquinDark-Bold.ttf")),
     readFile(path.join(FONT_DIR, "PlusJakartaSans-Regular.ttf")),

@@ -9,14 +9,11 @@
  * Instagram has no public API, so its posts are only ever added by hand here.
  */
 
-/** Section header copy. The headline is a placeholder for Ashley to change. */
+/** Section header copy. */
 export const activitySection = {
   eyebrow: "ACTIVITY",
   headline: "FROM THE WORKBENCH.",
 };
-
-/** One-line bio on the desktop contributions card. Placeholder for Ashley to change. */
-export const githubBio = "Senior Product Designer and Design Engineer. Product, design systems and front end.";
 
 export type ActivityPlatform = "x" | "instagram";
 

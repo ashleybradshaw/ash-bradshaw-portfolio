@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { scrollToWithLenis } from "@/lib/lenisBridge";
 
 const MARK = "ASHLEYBRADSHAW";
@@ -17,7 +18,7 @@ type BrandMarkProps = {
 };
 
 export function BrandMark({ className, onClick }: BrandMarkProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const pathname = usePathname();
   const letters = MARK.split("");
   const leyRef = useRef<HTMLSpanElement>(null);

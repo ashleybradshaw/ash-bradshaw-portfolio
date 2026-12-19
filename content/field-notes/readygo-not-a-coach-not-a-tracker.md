@@ -1,6 +1,7 @@
 ---
 title: "ReadyGo: It's not a coach. It's not a tracker."
 seoTitle: "ReadyGo: not a coach, not a tracker"
+navTitle: "ReadyGo, Not a Coach"
 slug: "readygo-not-a-coach-not-a-tracker"
 summary: "How I designed and prototyped ReadyGo using a parallel AI workflow, LLM-ready design tokens and strict MVP scope control."
 publishedAt: "2026-07-14"

@@ -42,7 +42,7 @@ The core UX challenge was extreme restraint. The platform is data-heavy across w
 
 As the second product out of //TODO Engineering, ReadyGo was a deliberate stress test of how far a lean, AI-assisted workflow could stretch.
 
-Rather than moving sequentially from design to handoff, the pipeline ran in parallel.
+Rather than moving sequentially from design to handover, the pipeline ran in parallel.
 
 Figma was used strictly for system design and token management, while Cursor and Claude Code handled prototyping and front-end scaffolding.
 

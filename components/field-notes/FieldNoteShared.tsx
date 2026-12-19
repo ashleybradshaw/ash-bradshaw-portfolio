@@ -95,7 +95,7 @@ export function AuthorByline({
   layout?: "stacked" | "pills";
 }) {
   const ink = tone === "hero" ? "text-[var(--hero-text)]" : "text-text-dark";
-  const muted = tone === "hero" ? "text-[var(--hero-text)] opacity-80" : "text-taupe-ink";
+  const muted = tone === "hero" ? "text-[var(--hero-muted)]" : "text-taupe-ink";
   const showUpdated = Boolean(updatedAt && updatedAt !== publishedAt);
 
   if (layout === "pills") {

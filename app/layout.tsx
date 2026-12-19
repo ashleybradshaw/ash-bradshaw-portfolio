@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_GB",
   },
+  twitter: { card: "summary_large_image" },
   verification: {
     google: "8txJZflvvG6xWCBHpgXBkijL1y6mxRtya5mCB16swTg",
   },
@@ -63,6 +64,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
         <script dangerouslySetInnerHTML={{ __html: SPRAY_RESTORE_SCRIPT }} />
         <JsonLd data={buildSiteGraph()} />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <HeroTokensProvider>
           <SmoothScroll />
           <UiSoundProvider />
@@ -73,7 +77,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               secondary={nav.secondary}
               sprayLabel={nav.sprayLabel}
             />
-            <main className="flex min-w-0 flex-1 flex-col bg-inherit">
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex min-w-0 flex-1 flex-col bg-inherit focus:outline-none"
+            >
               {children}
             </main>
             <Footer />

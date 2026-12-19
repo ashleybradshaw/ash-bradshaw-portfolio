@@ -86,6 +86,16 @@ export function BallPoolSandbox() {
   };
 
   // Reduced motion: tear down any running pool and show the calm paused frame.
+  // Reset to standby so turning reduced motion back off shows "Click to play"
+  // instead of a stale "live" state with no canvas.
+  const [prevReduceMotion, setPrevReduceMotion] = useState(reduceMotion);
+  if (reduceMotion !== prevReduceMotion) {
+    setPrevReduceMotion(reduceMotion);
+    if (reduceMotion) {
+      setStatus("standby");
+    }
+  }
+
   useEffect(() => {
     if (reduceMotion) {
       stop();
@@ -120,7 +130,7 @@ export function BallPoolSandbox() {
                 className="inline-block size-1.5 rounded-full bg-[var(--hero-text)]"
                 style={{ opacity: live ? 1 : 0.4 }}
               />
-              <span data-ball-pool-status-label className="opacity-70">
+              <span data-ball-pool-status-label className="text-[var(--hero-muted)]">
                 {STATUS_LABEL[shown]}
               </span>
             </p>
@@ -173,7 +183,7 @@ export function BallPoolSandbox() {
                     >
                       {shown === "loading" ? "Loading" : "Click to play"}
                     </button>
-                    <p className="rounded-[4px] bg-[var(--hero-bg)] px-3 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.06em] opacity-80">
+                    <p className="rounded-[4px] bg-[var(--hero-bg)] px-3 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-[var(--hero-muted)]">
                       Drag the balls around
                     </p>
                   </>

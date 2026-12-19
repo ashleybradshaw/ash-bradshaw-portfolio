@@ -131,8 +131,10 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
     return ball;
   };
 
-  const balls = () =>
-    Composite.allBodies(engine.world).filter((body) => body.label === "ball");
+  // Cached list of ball bodies, kept in step with dropBalls and the respawn paths,
+  // so the per-tick bounds check does not filter every body in the world.
+  let ballBodies: Matter.Body[] = [];
+  const balls = () => ballBodies;
 
   const dropBalls = (count: number) => {
     const room = Math.max(0, MAX_BALLS - ballTotal);
@@ -144,7 +146,14 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
       created.push(makeBall(x, y, ballTotal + i));
     }
     ballTotal += n;
+    ballBodies.push(...created);
     Composite.add(engine.world, created);
+  };
+
+  const clearBalls = () => {
+    Composite.remove(engine.world, ballBodies);
+    ballBodies = [];
+    ballTotal = 0;
   };
 
   let walls: Matter.Body[] = [];
@@ -220,9 +229,14 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
     }
   });
 
+  // Both loops are started once below, so the guard begins as running.
+  let running = true;
   const syncRunning = () => {
     if (destroyed) return;
-    if (visible && !document.hidden) {
+    const shouldRun = visible && !document.hidden;
+    if (shouldRun === running) return;
+    running = shouldRun;
+    if (shouldRun) {
       Runner.run(runner, engine);
       Render.run(render);
     } else {
@@ -279,8 +293,7 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
     // If the balls were capped earlier and the panel grew again, respawn at the right size.
     const largest = Math.max(0, ...balls().map((ball) => ball.circleRadius ?? 0));
     if (largest > 0 && largest < max * MOBILE_MIN_RADIUS_RATIO * 0.98) {
-      Composite.remove(engine.world, balls());
-      ballTotal = 0;
+      clearBalls();
       dropBalls(targetCountFor(width, height));
     }
   };
@@ -290,8 +303,7 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
     const nextMobile = isMobileViewport();
     if (nextMobile === mobileMode) return;
     mobileMode = nextMobile;
-    Composite.remove(engine.world, balls());
-    ballTotal = 0;
+    clearBalls();
     dropBalls(targetCountFor(width, height));
   };
   // When the panel changes size, keep every settled ball inside the new bounds.
@@ -351,6 +363,7 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
       mobileMedia.removeEventListener("change", onBreakpointChange);
       document.removeEventListener("visibilitychange", onVisibility);
       Events.off(engine, "beforeUpdate");
+      running = false;
       Runner.stop(runner);
       Render.stop(render);
       Mouse.clearSourceEvents(mouse);

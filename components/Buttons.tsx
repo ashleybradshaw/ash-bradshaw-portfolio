@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import Link from "next/link";
 
 /**
@@ -58,9 +58,14 @@ type ButtonProps = {
   external?: boolean;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
   "aria-label"?: string;
 };
+
+/** Screen reader hint for links that open a new tab. Keeps the visible label intact. */
+function NewTabHint() {
+  return <span className="sr-only"> (opens in a new tab)</span>;
+}
 
 /**
  * Generic Button. Renders a <button>, an internal <Link>, or an external <a>.
@@ -86,6 +91,13 @@ export function Button({
       {loading ? <ButtonSpinner /> : null}
     </>
   );
+  const onLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (loading) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+  };
   const state = {
     "data-loading": loading ? "true" : undefined,
     "aria-busy": loading ? true : undefined,
@@ -104,21 +116,23 @@ export function Button({
           rel="noopener noreferrer"
           data-ui-sound=""
           className={cls}
+          onClick={onLinkClick}
           {...linkState}
         >
           {content}
+          <NewTabHint />
         </a>
       );
     }
     if (href.startsWith("#")) {
       return (
-        <a href={href} data-ui-sound="" className={cls} {...linkState}>
+        <a href={href} data-ui-sound="" className={cls} onClick={onLinkClick} {...linkState}>
           {content}
         </a>
       );
     }
     return (
-      <Link href={href} data-ui-sound="" className={cls} {...linkState}>
+      <Link href={href} data-ui-sound="" className={cls} onClick={onLinkClick} {...linkState}>
         {content}
       </Link>
     );
@@ -192,6 +206,7 @@ export function OutlinedCta({
         className={classNameFull}
       >
         {children}
+        <NewTabHint />
       </a>
     );
   }
@@ -283,7 +298,6 @@ export function ExternalProjectCta({
       target="_blank"
       rel="noopener noreferrer"
       data-ui-sound=""
-      aria-label={(typeof children === "string" ? children : "Open website") + " (opens in a new tab)"}
       className={buttonClasses({
         size: "sm",
         variant: "filled",
@@ -291,6 +305,7 @@ export function ExternalProjectCta({
       })}
     >
       {children}
+      <NewTabHint />
     </a>
   );
 }

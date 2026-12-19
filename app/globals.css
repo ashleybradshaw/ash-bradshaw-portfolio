@@ -42,7 +42,7 @@ html {
   color: #0a0127;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -128,7 +128,7 @@ body {
   background-color: #fff9e6;
   color: #0a0127;
   font-family: var(--font-plus-jakarta), sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .spray-shine-wash,
@@ -264,12 +264,10 @@ body {
 }
 
 /* Field Notes article nav breadcrumb: fades in once the article H1 scrolls away.
-   Out of flow, anchored after the logo and capped before the right-hand cluster,
-   so the plate and nav links never move. The nav is position: relative. */
+   In flow as the flexible gap between the brand and the right-hand cluster, so it
+   takes exactly the space available and the brand and nav links never move. */
 .nav-crumb {
   overflow: hidden;
-  left: calc(1.25rem + 155px + 1.25rem);
-  right: 8.5rem;
   opacity: 0;
   pointer-events: none;
   transition:
@@ -277,38 +275,21 @@ body {
     color 400ms ease-in-out;
 }
 
-/* md to lg: nav padding is 50px and the compact Spray + menu sit on the right. */
-@media (min-width: 768px) {
-  .nav-crumb {
-    left: calc(50px + 155px + 1.25rem);
-  }
-}
-
-/* lg: desktop links replace the compact controls. */
-@media (min-width: 1024px) {
-  .nav-crumb {
-    left: calc(24px + 155px + 1.25rem);
-    /* lg to xl: right cluster is ~776px from the nav's right edge. */
-    right: calc(776px + 1.25rem);
-  }
-}
-
-/* xl: the 72px spacer joins the right cluster (~868px from the right edge). */
-@media (min-width: 1280px) {
-  .nav-crumb {
-    right: calc(868px + 1.25rem);
-  }
-}
-
 .nav-crumb[data-visible="true"] {
   opacity: 1;
   pointer-events: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-crumb,
-  .nav-reading-runner-fill {
-    transition: none;
+/* Where the bar is too narrow for "Field Notes / <short title>" (1024 to ~1130 and
+   1280 to ~1370), drop the prefix so the short title shows in full, still centred. */
+.nav-crumb {
+  container-type: inline-size;
+}
+
+@container (max-width: 300px) {
+  .nav-crumb .nav-crumb-parent,
+  .nav-crumb .nav-crumb-sep {
+    display: none;
   }
 }
 
@@ -338,34 +319,21 @@ body {
   opacity: 0;
 }
 
-/* The article breadcrumb is anchored after the full logo; follow the shortened
-   mark left by the width of "LEY" so the gap stays the same. */
-.nav-crumb {
-  transition:
-    left 400ms cubic-bezier(0.33, 1, 0.68, 1),
-    opacity 400ms ease-in-out,
-    color 400ms ease-in-out;
+/* On article pages the crumb replaces the xl flexible spacer in the same slot. */
+.site-nav[data-nav-trail="true"] > nav > div[aria-hidden="true"].flex-1 {
+  display: none;
 }
 
-.site-nav[data-scrolled="true"] .nav-crumb {
-  left: calc(1.25rem + 155px - var(--brand-ley-width, 0px) + 1.25rem);
-}
-
-@media (min-width: 768px) {
-  .site-nav[data-scrolled="true"] .nav-crumb {
-    left: calc(50px + 155px - var(--brand-ley-width, 0px) + 1.25rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  .site-nav[data-scrolled="true"] .nav-crumb {
-    left: calc(24px + 155px - var(--brand-ley-width, 0px) + 1.25rem);
+/* Below xl the right-hand cluster is pushed over by ml-auto; let the crumb take that space instead. */
+@media (max-width: 1279.98px) {
+  .site-nav[data-nav-trail="true"] > nav > div.ml-auto {
+    margin-left: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-mark-ley,
-  .nav-crumb {
+  .nav-crumb,
+  .nav-reading-runner-fill {
     transition: none;
   }
 }
@@ -384,12 +352,6 @@ body {
 
   .site-nav[data-nav-trail="true"] > nav > div.lg\:flex ul a {
     padding-inline: 5px;
-  }
-
-  /* Right cluster now ends ~615px from the nav's right edge; stop the crumb
-     12px before it (was 776px + 20px). */
-  .site-nav[data-nav-trail="true"] .nav-crumb {
-    right: calc(615px + 12px);
   }
 }
 
@@ -473,7 +435,7 @@ body {
   border-color: currentColor;
 }
 
-.btn-outline:hover {
+.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 0.8;
 }
 
@@ -483,7 +445,7 @@ body {
   color: #0a0127;
 }
 
-.btn-basic:hover {
+.btn-basic:hover:not(:disabled):not([aria-disabled="true"]) {
   border-color: #0a0127;
   background-color: #fff9e6;
 }
@@ -496,7 +458,7 @@ body {
   color: #0a0127;
 }
 
-.btn-icon:hover {
+.btn-icon:hover:not(:disabled):not([aria-disabled="true"]) {
   border-color: #0a0127;
   background-color: #fff9e6;
 }
@@ -505,26 +467,26 @@ body {
   border-color: currentColor;
 }
 
-.btn-labelled:hover {
+.btn-labelled:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 0.8;
 }
 
 /* Tones: the full colour swap used by the liked outline CTAs. */
-.btn-tone-accent-card:hover {
+.btn-tone-accent-card:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
   background-color: var(--hero-on-accent);
   color: var(--hero-accent);
   border-color: var(--hero-on-accent);
 }
 
-.btn-tone-outline-card:hover {
+.btn-tone-outline-card:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
   background-color: var(--hero-accent);
   color: var(--hero-on-accent);
   border-color: var(--hero-accent);
 }
 
-.btn-tone-cream-card:hover {
+.btn-tone-cream-card:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
   background-color: var(--hero-on-cream);
   color: var(--hero-on-cream-ink);
@@ -537,7 +499,7 @@ body {
   color: var(--hero-on-cream-ink);
 }
 
-.btn-tone-cream.btn-filled:hover {
+.btn-tone-cream.btn-filled:hover:not(:disabled):not([aria-disabled="true"]) {
   background-color: #fff9e6;
   color: var(--hero-on-cream);
   box-shadow: inset 0 0 0 1px var(--hero-on-cream);
@@ -553,7 +515,7 @@ body {
   color: var(--hero-on-cream);
 }
 
-.btn-tone-cream.btn-outline:hover {
+.btn-tone-cream.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
   background-color: var(--hero-on-cream);
   color: var(--hero-on-cream-ink);
@@ -569,7 +531,7 @@ body {
   color: var(--hero-on-accent);
 }
 
-.btn-tone-hero.btn-filled:hover {
+.btn-tone-hero.btn-filled:hover:not(:disabled):not([aria-disabled="true"]) {
   background-color: var(--hero-on-accent);
   color: var(--hero-accent);
   box-shadow: inset 0 0 0 1px var(--hero-accent);
@@ -740,4 +702,44 @@ body {
   .activity-tile:hover .activity-media {
     transform: none;
   }
+}
+
+/* Skip link: hidden until it receives keyboard focus, then shown as a filled pill. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background-color: var(--hero-accent);
+  color: var(--hero-on-accent);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: translateY(calc(-100% - 24px));
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--hero-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Career Arc portrait scrim: light Spray accents blend normally so dark overlay text keeps AA. */
+html[data-accent-light] .career-arc-scrim {
+  mix-blend-mode: normal;
 }

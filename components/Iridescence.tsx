@@ -134,6 +134,11 @@ export function Iridescence({
       program.uniforms.uColor.value.set(parsed[0], parsed[1], parsed[2]);
     };
 
+    const draw = (time: number) => {
+      program.uniforms.uTime.value = prefersReducedMotion ? 0 : time * 0.001;
+      renderer.render({ scene: mesh });
+    };
+
     const resize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
@@ -143,6 +148,10 @@ export function Iridescence({
         gl.canvas.height,
         gl.canvas.width / gl.canvas.height,
       );
+      // Resizing clears the canvas, so repaint the still frame straight away.
+      if (prefersReducedMotion) {
+        draw(0);
+      }
     };
 
     const update = (time: number) => {
@@ -150,10 +159,21 @@ export function Iridescence({
       if (!visible) {
         return;
       }
-      syncColor();
-      program.uniforms.uTime.value = prefersReducedMotion ? 0 : time * 0.001;
-      renderer.render({ scene: mesh });
+      draw(time);
     };
+
+    // Follow Spray changes to --hero-accent instead of polling getComputedStyle every frame.
+    const accentObserver = new MutationObserver(() => {
+      const before = lastAccent;
+      syncColor();
+      if (prefersReducedMotion && lastAccent !== before) {
+        draw(0);
+      }
+    });
+    accentObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["style", "class", "data-theme"],
+    });
 
     const handleMouseMove = (event: MouseEvent) => {
       const rect = container.getBoundingClientRect();
@@ -180,10 +200,16 @@ export function Iridescence({
       container.addEventListener("mousemove", handleMouseMove);
     }
 
-    frame = requestAnimationFrame(update);
+    if (prefersReducedMotion) {
+      // Reduced motion: draw one still frame, then only redraw on resize or accent change.
+      draw(0);
+    } else {
+      frame = requestAnimationFrame(update);
+    }
 
     return () => {
       cancelAnimationFrame(frame);
+      accentObserver.disconnect();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       if (mouseReact) {

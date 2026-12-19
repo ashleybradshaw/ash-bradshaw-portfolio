@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useHeroTokens } from "@/components/HeroTokensProvider";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type ModalSize = "compact" | "wide";
 
@@ -41,6 +42,28 @@ function useIsClient() {
   return useSyncExternalStore(subscribeNever, () => true, () => false);
 }
 
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "iframe",
+  '[tabindex]:not([tabindex="-1"])',
+].join(",");
+
+/** Visible, enabled tab stops inside the dialog, in DOM order. */
+function getFocusable(panel: HTMLElement) {
+  return Array.from(
+    panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter(
+    (element) =>
+      element.tabIndex >= 0 &&
+      !element.closest("[inert]") &&
+      element.getClientRects().length > 0,
+  );
+}
+
 function CloseGlyph() {
   return (
     <span className="relative block size-6" aria-hidden="true">
@@ -62,9 +85,17 @@ export function Modal({
   const generatedId = useId();
   const headingId = titleId ?? generatedId;
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
   const mounted = useIsClient();
   const { tokens } = useHeroTokens();
+  const reduceMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) {
@@ -81,6 +112,7 @@ export function Modal({
     });
 
     const scrollY = window.scrollY;
+    const openedHref = window.location.href;
     const html = document.documentElement;
     const { body } = document;
     const scrollbarGap = window.innerWidth - html.clientWidth;
@@ -92,26 +124,101 @@ export function Modal({
     }
     window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "lock" }));
 
+    // Keep the page behind the dialog out of the tab order and the accessibility tree.
+    const inertSiblings: HTMLElement[] = [];
+    const applyInert = () => {
+      const root = rootRef.current;
+      for (const child of Array.from(body.children)) {
+        if (!(child instanceof HTMLElement) || child === root) {
+          continue;
+        }
+        if (!child.inert && !inertSiblings.includes(child)) {
+          child.inert = true;
+          inertSiblings.push(child);
+        }
+      }
+    };
+    applyInert();
+    // Catch nodes added to the body while the dialog is open.
+    const bodyObserver = new MutationObserver(applyInert);
+    bodyObserver.observe(body, { childList: true });
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const panel = panelRef.current;
+      if (!panel) {
+        return;
+      }
+
+      const focusable = getFocusable(panel);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const inside = active instanceof Node && panel.contains(active);
+
+      if (event.shiftKey) {
+        if (!inside || active === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!inside || active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    // If focus escapes the dialog some other way, bring it back.
+    const onFocusIn = (event: FocusEvent) => {
+      const panel = panelRef.current;
+      if (!panel || !(event.target instanceof Node)) {
+        return;
+      }
+      if (!panel.contains(event.target)) {
+        (closeRef.current ?? panel).focus();
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
+      bodyObserver.disconnect();
+      for (const sibling of inertSiblings) {
+        sibling.inert = false;
+      }
       html.style.overflow = "";
       body.style.overflow = "";
       body.style.paddingRight = "";
-      window.scrollTo(0, scrollY);
+      // Only restore the old scroll position if the page and hash are unchanged,
+      // so a deliberate jump made while the dialog was open is not undone.
+      if (window.location.href === openedHref) {
+        window.scrollTo(0, scrollY);
+      }
       window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "unlock" }));
-      previousFocus.current?.focus();
+      const trigger = previousFocus.current;
+      if (trigger && trigger.isConnected) {
+        trigger.focus({ preventScroll: true });
+      }
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!mounted) {
     return null;
@@ -122,29 +229,34 @@ export function Modal({
       {open ? (
         <motion.div
           key="modal-root"
+          ref={rootRef}
           className="fixed inset-0 z-[80] flex items-stretch justify-center md:items-center md:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: "easeOut" }}
+          transition={{ duration: reduceMotion ? 0 : 0.28, ease: "easeOut" }}
         >
-          <button
-            type="button"
-            aria-label="Dismiss overlay"
+          <div
+            aria-hidden="true"
             className="absolute inset-0 bg-black/70 backdrop-blur-md"
-            onClick={onClose}
+            onClick={() => onCloseRef.current()}
           />
 
           <motion.div
+            ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={headingId}
             aria-describedby={describedBy}
+            tabIndex={-1}
             className={size === "wide" ? widePanelClassName : compactPanelClassName}
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduceMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.3,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             onClick={(event) => event.stopPropagation()}
           >
             <div

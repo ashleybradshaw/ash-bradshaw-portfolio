@@ -3,6 +3,7 @@ import { ActivitySection } from "@/components/Activity";
 import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
 import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
 import { PixelDivider } from "@/components/PixelDivider";
+import { SITE_NAME } from "@/lib/site";
 import { DottedRule } from "@/components/SectionHeader";
 import {
   getFieldNoteCategories,
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/field-notes",
+    siteName: SITE_NAME,
+    locale: "en_GB",
     title: "Field Notes | Ashley Bradshaw",
     description:
       "Stories from shipping products, testing AI workflows and revisiting archive projects, with the messy bits left in.",
@@ -30,6 +33,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: "/field-notes" },
 };
 

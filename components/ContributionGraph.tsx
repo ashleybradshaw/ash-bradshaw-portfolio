@@ -101,7 +101,7 @@ export function ContributionGraph({
 
   const vars = {
     "--cg-cols": columns.length,
-    "--cg-gap": full ? "3px" : "3px",
+    "--cg-gap": "3px",
   } as CSSProperties;
 
   const labelCol = "grid-cols-[auto_minmax(0,1fr)]";
@@ -111,10 +111,14 @@ export function ContributionGraph({
   return (
     <div className="flex min-w-0 flex-col gap-1" style={vars}>
       <div
+        tabIndex={0}
+        role="region"
+        aria-label={full ? "GitHub contributions heatmap, scroll sideways to see the full year" : "GitHub contributions for the last 30 days"}
         className={
-          full
+          (full
             ? "-mx-1 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:thin]"
-            : "max-w-full overflow-x-auto"
+            : "max-w-full overflow-x-auto") +
+          " rounded-[4px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
         }
         data-contribution-scroll={full ? "" : undefined}
         style={mini ? { maxWidth: "100%" } : undefined}

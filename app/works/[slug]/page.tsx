@@ -98,10 +98,10 @@ export default async function ProjectPage({
   const projects = getProjects();
   const index = projects.findIndex((item) => item.slug === project.slug);
   const count = projects.length;
-  const moreWork = [
-    projects[(index + 1) % count],
-    projects[(index - 1 + count) % count],
-  ];
+  // Walk forward from the current project so a card never repeats, even with 1 or 2 projects.
+  const moreWork = [1, 2]
+    .filter((step) => step < count)
+    .map((step) => projects[(index + step) % count]);
 
   return (
     <article className="min-w-0 overflow-x-hidden bg-cream-1 text-text-dark">
@@ -120,7 +120,7 @@ export default async function ProjectPage({
                 </Link>
               </li>
               <li aria-hidden="true" className="opacity-70">/</li>
-              <li aria-current="page" className="min-w-0 max-w-full truncate opacity-80 sm:whitespace-normal">
+              <li aria-current="page" className="min-w-0 max-w-full truncate text-[var(--hero-muted)] sm:whitespace-normal">
                 {project.title}
               </li>
             </ol>

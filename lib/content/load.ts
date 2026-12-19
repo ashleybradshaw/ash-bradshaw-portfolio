@@ -132,12 +132,25 @@ function parseProjectSections(markdown: string): ProjectSection[] {
         newlineIndex === -1 ? part.trim() : part.slice(0, newlineIndex).trim();
       const body = newlineIndex === -1 ? "" : part.slice(newlineIndex + 1);
       const kind = isBulletBody(body) ? "list" : "prose";
+      // Mixed section: intro paragraphs followed by a bullet list.
+      const lines = stripComments(body).split("\n");
+      const firstBullet = lines.findIndex((line) => /^[-*]\s/.test(line.trim()));
+      const mixed =
+        kind === "list" &&
+        firstBullet > 0 &&
+        lines.slice(0, firstBullet).some((line) => line.trim()) &&
+        lines.slice(firstBullet).filter((line) => line.trim()).every((line) => /^[-*]\s/.test(line.trim()));
 
       return {
         id: slugifyHeading(title),
         title,
-        kind,
-        blocks: kind === "list" ? splitBullets(body) : splitParagraphs(body),
+        kind: mixed ? "prose" : kind,
+        blocks: mixed
+          ? splitParagraphs(lines.slice(0, firstBullet).join("\n"))
+          : kind === "list"
+            ? splitBullets(body)
+            : splitParagraphs(body),
+        ...(mixed ? { items: splitBullets(lines.slice(firstBullet).join("\n")) } : {}),
       } satisfies ProjectSection;
     })
     .filter((section) => section.title.length > 0);

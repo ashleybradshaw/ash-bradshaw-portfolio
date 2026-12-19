@@ -3,14 +3,14 @@ slug: credability
 client: ThinkMoney Group
 year: 2019 to 2022
 role: Founding Product Designer
-service: Ecosystem Design, App & Web
+service: App, Web & Design System
 title: CREDABILITY
-seoTitle: "CREDABILITY case study | Ashley Bradshaw"
-metaDescription: Founding product designer on a regulated fintech platform that grew to 2.5 million registered users and more than 500,000 weekly active users.
+seoTitle: "CredAbility Fintech Case Study | Ashley Bradshaw"
+metaDescription: Founding product designer at CredAbility from launch to 2.5 million users. Onboarding, DarkWeb Shield, design system and 3 to 4x conversion growth.
 hookSummary: |
   Founding product designer for a regulated fintech, leading end-to-end design from zero to 2.5 million users.
 headerSubtitle: |
-  From zero to 2.5 million registered users. Joining at day one as the founding product designer, I spent four years embedded across strategy, growth, compliance, and delivery to scale the platform.
+  From launch to 2.5 million registered users. Leading design across strategy, growth, compliance and delivery.
 heroImage: /projects/credability/hero-1.webp
 images:
   - /projects/credability/slide-1.webp
@@ -26,38 +26,41 @@ links:
     href: https://credability.co.uk
 ---
 
-## THE BUSINESS & PRODUCT CHALLENGE
+## THE STARTING POINT
 
-Designing in the regulated fintech space means every UI decision carries heavy compliance weight.
+When I joined in May 2019, a small team had already signed off their first MVP. It was an over-designed mash-up of features, heavy copy and deep nested pages that felt more like a clunky website than a native app.
 
-The core challenge was balancing strict data capture requirements (KYC, affordability checks) with absolute user clarity, often for an audience that was financially vulnerable.
+We had a 12-month deadline and a tough brief. Regulated fintech carries strict KYC and affordability rules, and many of our users were financially vulnerable. Getting the balance right between legal obligation and clear, calm design was the whole job.
 
-Getting the balance right between regulatory obligation and a clear user experience wasn't optional; it was the entire job.
+Rather than patching the MVP, I ran a fast rediscovery pass. I studied market leaders, looked at where marketing spend was going and mapped what a modern consumer finance app needed to feel like. I then pitched a new 20-screen "happy path" covering onboarding, the user home, week-one views, how financial history builds over time, loading states and edge cases.
 
-I needed to architect a system where compliance felt invisible to the user but solid for the business.
+It was a full 180 on the brand across app and web: rich purple hues, 3D human renders, new icons, new typography and a clearer tone of voice.
+
+**The pitch won.** From there I led design across the end-to-end product, working with CRM, copy, data and front-end engineering to align the app, web service, marketing and emails, backed by clear roadmaps and an online asset repo for fast dev turnaround.
 
 ## UX STRATEGY & PRODUCT THINKING
 
-The platform scaled in real-time. Because there was no blank canvas, every iteration was driven by active funnel analytics from Mixpanel and Hotjar.
+Once live, the platform scaled fast and every iteration was grounded in funnel analytics from Mixpanel, Hotjar and CRM data.
 
-Data identified severe friction in the core sign-up process. To solve this, I mapped the entire flow, tested edge cases, and reduced a 15-screen, 19-input journey down to 6 screens, without dropping a single legal compliance requirement.
+- **Cutting onboarding from 15 screens to 6:** Live data showed heavy drop-off in sign-up. I tested the compliance questions with real users to see what they understood, what was legally required upfront for a credit check, what could be paired together and what could wait. Splitting initial sign-up from full onboarding cut a 15-screen, 19-input flow down to 6 screens without dropping a single legal requirement.
+- **The "Credit Card First" pivot:** Following live traffic showed a large group of users who only wanted to find a credit card and left when forced through full onboarding. I designed a lighter, dedicated flow that removed bloat, covered key edge cases and deferred full onboarding until after a successful application. Targeted application completion rates improved 3 to 4x.
+- **DarkWeb Shield:** Alongside automated credit broker journeys, I designed DarkWeb Shield, a paid monthly dark web monitoring subscription. The challenge was showing exposed personal data clearly without causing panic, then giving users practical next steps through third-party partners such as VPNs and password managers. The work supported 4% to 8% year-on-year growth in paid adoption.
 
-Furthermore, CRM data revealed a heavy drop-off of users whose sole intent was acquiring a credit card. Rather than forcing them through the heavy, generalised onboarding, I designed a dedicated 'Credit Card First' lightweight journey.
+## DESIGN SYSTEM & DELIVERY
 
-Full onboarding was deferred until after their application was successful. This strategic shift aligned user intent with business goals. Targeted application completion rates improved 3 to 4x.
+Early on, every screen was built in isolation. There was no grid, no reusable component library, no motion rules and no shared colour palette, which led to heavy duplication across app and web.
 
-## SYSTEM ARCHITECTURE & EXECUTION
+Working closely with the Product Owner and Head of Engineering, I **built a custom design system from scratch**. We standardised tokens, mobile views, interaction states (active, inactive, loading) and strict SVG, image and media rules. That cut duplicated effort and gave engineering a clear base to ship from at pace.
 
-I operated as the connective tissue between Product, Engineering, Data, and Compliance teams.
+## THE HARD PART
 
-To ensure we could ship fast without breaking compliance, I established a comprehensive master design system.
+Engineering priorities were the toughest ongoing trade-off. Big-ticket features naturally jumped the queue, while **smaller UX fixes that compound into major gains** were harder to get scheduled.
 
-By standardising design tokens, defining precise interaction states (active, inactive, loading), and creating a single source of truth, we translated complex financial strategy into clear UX decisions.
-
-This eliminated handover friction, communicating requirements efficiently to engineering to maintain high delivery velocity.
+To fix that, I built formal review stages into the workflow, worked closer with engineering day to day, sharpened how we defined user groups and data points, and increased the pace of prototype testing with real users so smaller high-impact tickets carried clear evidence.
 
 ## COMMERCIAL IMPACT
 
-- Scale: 2.5 million registered users and more than 500,000 weekly active users.
-- Conversion: 3 to 4x improvement in targeted application completion rates through the 'Credit Card First' UX pivot.
-- Revenue: Consistent 4% to 8% year-on-year growth in paid adoption for the platform's DarkWeb Shield subscription service.
+- **Scale:** ==2.5 million== registered users and more than 500,000 weekly active users.
+- **Onboarding:** Sign-up cut from ==15 screens== and 19 inputs to ==6 screens== with full regulatory compliance.
+- **Conversion:** ==3 to 4x== improvement in targeted application completion rates via the "Credit Card First" flow.
+- **Revenue:** Consistent ==4% to 8%== year-on-year growth in paid adoption for DarkWeb Shield.

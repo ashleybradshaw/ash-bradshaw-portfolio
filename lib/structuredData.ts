@@ -96,7 +96,7 @@ function absoluteUrl(path: string) {
 }
 
 function dateCreatedFromYear(year: string) {
-  const match = /^(\d{4})/.exec(year.trim());
+  const match = /(\d{4})/.exec(year.trim());
   return match?.[1];
 }
 

@@ -121,6 +121,8 @@ export type ProjectSection = {
   title: string;
   kind: "prose" | "list";
   blocks: string[];
+  /** Bullet items that follow the intro paragraphs in a mixed section. */
+  items?: string[];
 };
 
 export type ProjectLink = {

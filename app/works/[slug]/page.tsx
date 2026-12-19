@@ -21,12 +21,37 @@ import { typeBody, typeDeck } from "@/lib/typography";
 const typeProjectBody =
   "max-w-[65ch] font-sans text-lead font-normal leading-[1.7] tracking-[-0.005em]";
 
+/**
+ * Inline project copy: **bold** renders as <strong>, ==figure== as a semibold ink highlight.
+ * Plain text without markers renders unchanged, so other project pages are unaffected.
+ */
+function renderProjectInline(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|==[^=]+==)/g).filter(Boolean);
+  return parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={index} className="font-bold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("==") && part.endsWith("==") && part.length > 4) {
+      return (
+        <span key={index} className="font-semibold text-text-dark">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return <Fragment key={index}>{part}</Fragment>;
+  });
+}
+
 const sectionShell =
   "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 
 /** Title case project names for <title> and social cards (page titles are uppercase). */
 const projectSeoNameBySlug: Record<string, string> = {
-  credability: "CredAbility",
+  credability: "CredAbility Fintech Case Study",
   "emma-finance": "Emma Finance",
   "gamer-wager": "Gamer Wager",
   readygo: "ReadyGo",
@@ -184,7 +209,7 @@ export default async function ProjectPage({
                 >
                   {section.blocks.map((item, index) => (
                     <li key={`${section.id}-${index}`} className="pl-1">
-                      {item}
+                      {renderProjectInline(item)}
                     </li>
                   ))}
                 </ul>
@@ -195,11 +220,22 @@ export default async function ProjectPage({
                       key={`${section.id}-${index}`}
                       className={typeProjectBody}
                     >
-                      {paragraph}
+                      {renderProjectInline(paragraph)}
                     </p>
                   ))}
                 </div>
               )}
+              {section.items && section.items.length > 0 ? (
+                <ul
+                  className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
+                >
+                  {section.items.map((item, index) => (
+                    <li key={`${section.id}-item-${index}`} className="pl-1">
+                      {renderProjectInline(item)}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {sectionIndex === 0 && project.links.length > 0 ? (
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   {project.links.map((link, linkIndex) => (

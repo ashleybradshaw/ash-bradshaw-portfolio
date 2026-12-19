@@ -1,9 +1,5 @@
 import Image from "next/image";
-import { ContributionGraph, levelColor } from "@/components/ContributionGraph";
-import {
-  ContributionYears,
-  type ContributionYearItem,
-} from "@/components/ContributionYears";
+import { ContributionSkyline, type SkylineStats } from "@/components/ContributionSkyline";
 import { SectionHeader } from "@/components/SectionHeader";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
@@ -16,7 +12,6 @@ import {
 } from "@/content/activity";
 import {
   getGithubContributions,
-  getGithubContributionsForYear,
   type ContributionDay,
 } from "@/lib/githubContributions";
 
@@ -249,15 +244,6 @@ function GithubIdentity() {
   );
 }
 
-function StatPill({ label, value }: { label: string; value: string }) {
-  return (
-    <li className={chipClass + " gap-1.5 px-2 py-1"}>
-      <span className={chipLabelClass}>{label}</span>
-      <span className="font-sans text-[13px] font-bold leading-4 text-text-dark">{value}</span>
-    </li>
-  );
-}
-
 function longestStreak(days: readonly { count: number }[]) {
   let best = 0;
   let run = 0;
@@ -266,10 +252,6 @@ function longestStreak(days: readonly { count: number }[]) {
     if (run > best) best = run;
   }
   return best;
-}
-
-function dayWord(n: number) {
-  return n === 1 ? "day" : "days";
 }
 
 function shortDate(iso: string) {
@@ -290,53 +272,92 @@ function currentStreak(days: readonly ContributionDay[]) {
   return run;
 }
 
-/** Mobile and tablet: compact last-30-days card in the same pill language as desktop. */
-async function GithubSmallCard({ idPrefix }: { idPrefix: string }) {
+type SkylineData = {
+  days: ContributionDay[];
+  total: number;
+  stats: SkylineStats;
+};
+
+/** Rolling last 12 months from the public contributions page, with stats. */
+async function getSkylineData(): Promise<SkylineData | null> {
   const data = await getGithubContributions(socialProfiles.github.handle);
+  if (!data || data.days.length === 0) {
+    return null;
+  }
+  const days = data.days;
+  let busiest: ContributionDay | null = null;
+  for (const d of days) {
+    if (d.count > 0 && (!busiest || d.count > busiest.count)) busiest = d;
+  }
+  return {
+    days,
+    total: data.total,
+    stats: {
+      longestStreak: longestStreak(days),
+      currentStreak: currentStreak(days),
+      busiest: busiest ? { count: busiest.count, label: shortDate(busiest.date) } : null,
+      activeDays: days.filter((d) => d.count > 0).length,
+      totalDays: days.length,
+    },
+  };
+}
+
+function UnavailableNote() {
+  return (
+    <p className="font-sans text-[13px] font-normal leading-[1.5]">
+      Contribution data is unavailable right now.
+    </p>
+  );
+}
+
+function TotalLine({ total, className = "" }: { total: number; className?: string }) {
+  return (
+    <p className={"flex shrink-0 items-baseline gap-1.5 " + className}>
+      <span className="font-display text-[22px] font-bold leading-none tracking-[-0.02em] text-text-dark">
+        {total.toLocaleString("en-GB")}
+      </span>
+      <span className={chipLabelClass}>
+        {total === 1 ? "contribution" : "contributions"} in the last 12 months
+      </span>
+    </p>
+  );
+}
+
+/** Mobile and tablet: compact skyline card, 2D by default below 768px. */
+async function GithubSmallCard({ idPrefix }: { idPrefix: string }) {
+  const data = await getSkylineData();
+  const tile = tileClass + " gap-3 p-3 sm:col-span-2 sm:p-4 lg:hidden";
 
   if (!data) {
     return (
-      <li className={tileClass + " gap-2.5 p-3 sm:col-span-2 sm:p-4 lg:hidden"} data-activity-tile="github-small">
+      <li className={tile} data-activity-tile="github-small">
         <GithubIdentity />
-        <p className="font-sans text-[13px] font-normal leading-[1.5]">
-          Contribution data is unavailable right now.
-        </p>
+        <UnavailableNote />
         <div className="-my-1.5 flex justify-end">{githubLink}</div>
       </li>
     );
   }
 
-  const window = data.days.slice(-30);
-  const total = window.reduce((sum, d) => sum + d.count, 0);
-  const active = window.filter((d) => d.count > 0).length;
-  const streak = longestStreak(window);
-
   return (
-    <li className={tileClass + " gap-2.5 p-3 sm:col-span-2 sm:p-4 lg:hidden"} data-activity-tile="github-small">
-      <div className="flex items-start gap-2.5">
+    <li className={tile} data-activity-tile="github-small">
+      <div className="flex items-center gap-2.5">
         <AuthorAvatar size={40} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <div className="flex items-start justify-between gap-3">
-            <span className={nameClass + " pt-0.5"}>Ashley Bradshaw</span>
-            <p className="flex shrink-0 items-baseline gap-1.5 text-right">
-          <span className="font-display text-[22px] font-bold leading-none tracking-[-0.02em] text-text-dark">
-            {total}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className={nameClass}>Ashley Bradshaw</span>
+            <HandleChip />
           </span>
-            <span className={chipLabelClass}>contributions</span>
-            </p>
-          </div>
-          <HandleChip />
+          <TotalLine total={data.total} />
         </div>
       </div>
 
-      <div className="rounded-[4px] border border-cream-3 bg-cream-1 px-2.5 py-1.5">
-        <ContributionGraph days={window} size="mini" idPrefix={idPrefix + "-small"} />
-      </div>
-
-      <ul className="flex flex-wrap items-center gap-1.5" aria-label="Last 30 days summary">
-        <StatPill label="Active" value={active + " of " + window.length + " days"} />
-        <StatPill label="Longest streak" value={streak + " " + dayWord(streak)} />
-      </ul>
+      <ContributionSkyline
+        days={data.days}
+        total={data.total}
+        stats={data.stats}
+        variant="compact"
+        idPrefix={idPrefix + "-small"}
+      />
 
       <div className="-my-1.5 flex flex-wrap items-center justify-between gap-x-4">
         <Legend />
@@ -353,8 +374,8 @@ function Legend() {
       {[0, 1, 2, 3, 4].map((level) => (
         <span
           key={level}
-          className="block size-[11px] rounded-[3px]"
-          style={{ backgroundColor: levelColor(level) }}
+          className="skyline-swatch block size-[11px] rounded-[3px]"
+          data-level={level}
         />
       ))}
       <span className={metaClass}>More</span>
@@ -362,57 +383,35 @@ function Legend() {
   );
 }
 
-/** Desktop (lg and up): the long contribution-graph2 card with a year switcher. */
+/** Desktop (lg and up): the full skyline card, 3D by default. */
 async function GithubLongCard({ idPrefix }: { idPrefix: string }) {
-  const profile = socialProfiles.github;
-  const thisYear = new Date().getUTCFullYear();
-  const candidates = [thisYear, thisYear - 1, thisYear - 2];
-  const results = await Promise.all(
-    candidates.map((year) => getGithubContributionsForYear(profile.handle, year)),
-  );
-  const today = new Date().toISOString().slice(0, 10);
-
-  const items: ContributionYearItem[] = results
-    .filter((r) => r !== null && r.total > 0)
-    .map((r) => {
-      const year = r!;
-      const elapsed = year.days.filter((d) => d.date <= today);
-      let busiest: ContributionDay | null = null;
-      for (const d of elapsed) {
-        if (d.count > 0 && (!busiest || d.count > busiest.count)) busiest = d;
-      }
-      return {
-        year: year.year,
-        total: year.total,
-        graph: (
-          <ContributionGraph days={year.days} size="full" idPrefix={idPrefix + "-year-" + year.year} />
-        ),
-        longestStreak: longestStreak(elapsed),
-        currentStreak: currentStreak(elapsed),
-        busiest: busiest ? { count: busiest.count, label: shortDate(busiest.date) } : null,
-        activeDays: elapsed.filter((d) => d.count > 0).length,
-        totalDays: elapsed.length,
-      };
-    });
+  const data = await getSkylineData();
+  const tile = tileClass + " hidden p-4 lg:col-span-4 lg:flex";
 
   return (
-    <li
-      className={tileClass + " hidden p-4 lg:col-span-4 lg:flex"}
-      data-activity-tile="github-long"
-    >
-      {items.length > 0 ? (
-        <ContributionYears
-          items={items}
-          identity={<GithubIdentity />}
-          legend={<Legend />}
-          link={githubLink}
-        />
+    <li className={tile} data-activity-tile="github-long">
+      {data ? (
+        <div className="flex w-full min-w-0 flex-col gap-3">
+          <div className="flex items-center justify-between gap-4">
+            <GithubIdentity />
+            <TotalLine total={data.total} />
+          </div>
+          <ContributionSkyline
+            days={data.days}
+            total={data.total}
+            stats={data.stats}
+            variant="desktop"
+            idPrefix={idPrefix + "-year"}
+          />
+          <div className="-my-1.5 flex flex-wrap items-center justify-end gap-4">
+            <Legend />
+            {githubLink}
+          </div>
+        </div>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="flex w-full flex-col gap-3">
           <GithubIdentity />
-          <p className="font-sans text-[13px] font-normal leading-[1.5]">
-            Contribution data is unavailable right now.
-          </p>
+          <UnavailableNote />
           <div className="-my-1.5 flex justify-end">{githubLink}</div>
         </div>
       )}

@@ -1,0 +1,113 @@
+"use client";
+
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+
+type ScrollWordRevealProps = {
+  text: string;
+  className?: string;
+};
+
+const BASE = 0.22;
+/** Words in the moving wavefront, so 3 to 4 words show distinct shades at once. */
+const WAVE = 4;
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+/**
+ * Scroll-scrubbed word shade reveal. Each word moves from opacity 0.22 to 1
+ * as the paragraph travels up the viewport, with a wavefront about 4 words
+ * wide, so neighbouring words sit at different shades. Opacity only: no lift,
+ * blur or scale. Progress follows scroll position directly and reverses on
+ * scroll up. A paragraph already on screen when the page loads (or restored
+ * mid-page) starts fully revealed, so nothing above the fold looks dimmed.
+ * Reduced motion renders full opacity.
+ */
+export function ScrollWordReveal({ text, className }: ScrollWordRevealProps) {
+  const reduceMotion = usePrefersReducedMotion();
+  const ref = useRef<HTMLParagraphElement>(null);
+  const words = text.split(/\s+/).filter(Boolean);
+  const count = words.length;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const spans = Array.from(el.querySelectorAll<HTMLElement>("[data-word]"));
+    const setAll = (v: number) =>
+      spans.forEach((span) => span.style.setProperty("--w-opacity", v.toFixed(3)));
+
+    if (reduceMotion) {
+      setAll(1);
+      return;
+    }
+
+    let frame = 0;
+    // Viewport y of the paragraph top where the reveal starts and finishes.
+    let startTop = 0;
+    let endTop = 0;
+    // When the paragraph was already on screen at load, its reveal range is
+    // shifted up. Keep that shift across resizes and late layout passes.
+    let initialShift = 0;
+
+    const paint = () => {
+      frame = 0;
+      const top = el.getBoundingClientRect().top;
+      const p =
+        startTop === endTop ? 1 : clamp01((startTop - top) / (startTop - endTop));
+      const span = count + WAVE - 1;
+      spans.forEach((node, i) => {
+        const local = clamp01((p * span - i) / WAVE);
+        node.style.setProperty(
+          "--w-opacity",
+          (BASE + (1 - BASE) * local).toFixed(3),
+        );
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+
+    const setup = (initial: boolean) => {
+      const vh = window.innerHeight;
+      startTop = vh * 0.9 - initialShift;
+      endTop = vh * 0.4 - initialShift;
+      if (initial) {
+        const top = el.getBoundingClientRect().top;
+        // Already on screen at load: move the range up so it begins fully revealed.
+        if (top < startTop) {
+          // Shift so the paragraph's load position is the point where it is fully revealed.
+          initialShift = endTop - top;
+        }
+      }
+      paint();
+    };
+
+    setup(true);
+    el.dataset.wordsReady = "true";
+    const onResize = () => setup(false);
+    const timers = [150, 500, 1200].map((ms) => window.setTimeout(onResize, ms));
+    window.addEventListener("scroll", schedule, { passive: true, capture: true });
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener("scroll", schedule, { capture: true });
+      window.removeEventListener("resize", onResize);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [reduceMotion, count]);
+
+  return (
+    <p ref={ref} className={className ? `scroll-words ${className}` : "scroll-words"}>
+      {words.map((word, index) => (
+        <Fragment key={`${word}-${index}`}>
+          <span data-word="" style={{ "--w-opacity": 1 } as CSSProperties}>
+            {word}
+          </span>
+          {index < count - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </p>
+  );
+}

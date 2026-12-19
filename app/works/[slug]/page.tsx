@@ -6,7 +6,11 @@ import { notFound } from "next/navigation";
 import { ExternalProjectCta } from "@/components/Buttons";
 import { TextSeparator } from "@/components/TextSeparator";
 import { JsonLd } from "@/components/JsonLd";
+import { MaskedTitle } from "@/components/MaskedTitle";
 import { MorphSlider } from "@/components/MorphSlider";
+import { ScrollFocal } from "@/components/ScrollFocal";
+import { ScrollWordReveal } from "@/components/ScrollWordReveal";
+import { WaveInkTitle } from "@/components/WaveInkTitle";
 import { PixelDivider } from "@/components/PixelDivider";
 import { ProjectCard } from "@/components/ProjectCard";
 import { DottedRule } from "@/components/SectionHeader";
@@ -56,7 +60,7 @@ const projectSeoNameBySlug: Record<string, string> = {
   "gamer-wager": "Gamer Wager",
   readygo: "ReadyGo",
   "reebok-zoku-runner": "Reebok ZOKU Runner",
-  repdaily: "RepDaily",
+  repdaily: "RepDaily App & AI Workflow Case Study",
 };
 
 type MetadataMarker = {
@@ -150,9 +154,10 @@ export default async function ProjectPage({
               </li>
             </ol>
           </nav>
-          <h1 className="max-w-[1320px] font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
-            {project.title}
-          </h1>
+          <WaveInkTitle
+            text={project.title}
+            className="max-w-[1320px] font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out"
+          />
           <p
             className={`mt-4 ${typeBody} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}
           >
@@ -161,7 +166,7 @@ export default async function ProjectPage({
           <dl className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             {metadataMarkers.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <dt className="inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink">
+                <dt className="inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
                   {item.label}
                 </dt>
                 <dd className="font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
@@ -200,9 +205,70 @@ export default async function ProjectPage({
               className="flex flex-col gap-6"
               aria-labelledby={`${section.id}-title`}
             >
-              <h2 id={`${section.id}-title`} className={typeDeck}>
-                {section.title}
-              </h2>
+              {sectionIndex === 0 && section.kind !== "list" && section.blocks.length > 0 ? (
+              <>
+              <ScrollFocal className="flex flex-col gap-6">
+              <MaskedTitle
+                as="h2"
+                id={`${section.id}-title`}
+                className={typeDeck}
+                text={section.title}
+              />
+              </ScrollFocal>
+              <div className="flex flex-col gap-5">
+              {/* Opening paragraph: word-shade reveal, outside ScrollFocal so it is not double-dimmed. */}
+              <ScrollWordReveal
+                text={section.blocks[0]}
+                className={typeProjectBody}
+              />
+              <ScrollFocal className="flex flex-col gap-6">
+              {section.blocks.length > 1 ? (
+                <div className="flex flex-col gap-5">
+                  {section.blocks.slice(1).map((paragraph, index) => (
+                    <p
+                      key={`${section.id}-${index + 1}`}
+                      className={typeProjectBody}
+                    >
+                      {renderProjectInline(paragraph)}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
+              {section.items && section.items.length > 0 ? (
+                <ul
+                  className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
+                >
+                  {section.items.map((item, index) => (
+                    <li key={`${section.id}-item-${index}`} className="pl-1">
+                      {renderProjectInline(item)}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {project.links.length > 0 ? (
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  {project.links.map((link, linkIndex) => (
+                    <Fragment key={link.href}>
+                      {linkIndex > 0 ? <TextSeparator /> : null}
+                      <ExternalProjectCta href={link.href}>
+                        {link.label}
+                      </ExternalProjectCta>
+                    </Fragment>
+                  ))}
+                </div>
+              ) : null}
+              </ScrollFocal>
+              </div>
+              </>
+              ) : (
+              <>
+              <ScrollFocal className="flex flex-col gap-6">
+              <MaskedTitle
+                as="h2"
+                id={`${section.id}-title`}
+                className={typeDeck}
+                text={section.title}
+              />
               {section.kind === "list" ? (
                 <ul
                   className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
@@ -248,6 +314,9 @@ export default async function ProjectPage({
                   ))}
                 </div>
               ) : null}
+              </ScrollFocal>
+              </>
+              )}
             </section>
           ))}
         </div>
@@ -265,12 +334,14 @@ export default async function ProjectPage({
           <h2 id="more-work-title" className="sr-only">
             More work
           </h2>
-          <DottedRule />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {moreWork.map((item) => (
-              <ProjectCard key={item.slug} project={item} />
-            ))}
-          </div>
+          <ScrollFocal>
+            <DottedRule />
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              {moreWork.map((item) => (
+                <ProjectCard key={item.slug} project={item} />
+              ))}
+            </div>
+          </ScrollFocal>
         </div>
       </section>
 

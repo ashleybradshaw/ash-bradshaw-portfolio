@@ -90,6 +90,7 @@ export default function Home() {
             tone="red"
             rule="after"
             titleId="hero-title"
+            shatterTitle
             subtitle={hero.subtitle}
             title={hero.title}
           />

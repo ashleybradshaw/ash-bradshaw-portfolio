@@ -807,3 +807,33 @@ html[data-accent-light] .career-arc-scrim {
 .skyline-depth:disabled::-webkit-slider-thumb {
   background: var(--color-taupe);
 }
+
+/* Project H1: Wave Ink entrance, per letter, opacity only, no layout shift. */
+.wave-ink-char {
+  animation: wave-ink 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wave-ink {
+  from {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll-scrubbed word shade reveal: opacity only. */
+.scroll-words [data-word] {
+  opacity: var(--w-opacity, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-ink-char {
+    animation: none;
+    opacity: 1;
+  }
+
+  .scroll-words [data-word] {
+    opacity: 1 !important;
+  }
+}

@@ -1,4 +1,5 @@
 import { CheckAvailabilityButton } from "@/components/Buttons";
+import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MotionSection } from "@/components/MotionSection";
 import { RoleBreakdown } from "@/components/RoleBreakdown";
@@ -22,16 +23,46 @@ export function AboutSection({
   const Subheading = hideHeader ? "h2" : "h3";
   const Section = focalMotion ? "section" : MotionSection;
 
-  const leftColumn = (
-        <div className="flex max-w-[65ch] flex-col items-start gap-8 p-5">
+  const [leadParagraph, ...restSell] = about.sell;
+  // Closing availability line gets the word-shade reveal, kept outside ScrollFocal.
+  const closingParagraph = restSell.length > 0 ? restSell[restSell.length - 1] : undefined;
+  const middleSell = restSell.slice(0, -1);
+
+  const leftLead = (
+        <div className="flex w-full max-w-[65ch] flex-col items-start gap-8 p-5 pb-0">
           <Subheading className={`${typeKicker} text-text-dark`}>
             {about.headline}
           </Subheading>
-          {about.sell.map((paragraph, index) => (
-            <p key={`sell-${index}`} className={`${typeBody} text-text-dark`}>
+          {leadParagraph ? (
+            <ScrollWordReveal
+              text={leadParagraph}
+              className={`${typeBody} text-text-dark`}
+            />
+          ) : null}
+        </div>
+  );
+
+  const leftColumn = (
+        <div className="flex max-w-[65ch] flex-col items-start gap-8 p-5 pt-8 pb-0">
+          {middleSell.map((paragraph, index) => (
+            <p key={`sell-${index + 1}`} className={`${typeBody} text-text-dark`}>
               {paragraph}
             </p>
           ))}
+        </div>
+  );
+
+  const leftClosing = closingParagraph ? (
+        <div className="w-full max-w-[65ch] px-5 pt-8">
+          <ScrollWordReveal
+            text={closingParagraph}
+            className={`${typeBody} text-text-dark`}
+          />
+        </div>
+  ) : null;
+
+  const leftRest = (
+        <div className="flex max-w-[65ch] flex-col items-start gap-8 p-5 pt-8">
           <div id="availability" className="flex flex-wrap items-center gap-3">
             <CheckAvailabilityButton>{about.availabilityCta}</CheckAvailabilityButton>
             <CopyEmailButton />
@@ -84,16 +115,28 @@ export function AboutSection({
         >
           {focalMotion ? (
             <>
-              <ScrollFocal className="w-full max-w-[65ch]">
-                {leftColumn}
-              </ScrollFocal>
+              <div className="flex w-full max-w-[65ch] flex-col items-start">
+                {leftLead}
+                <ScrollFocal className="w-full max-w-[65ch]">
+                  {leftColumn}
+                </ScrollFocal>
+                {leftClosing}
+                <ScrollFocal className="w-full max-w-[65ch]">
+                  {leftRest}
+                </ScrollFocal>
+              </div>
               <ScrollFocal className="flex w-full max-w-[620px] shrink-0 flex-col">
                 {rightColumn}
               </ScrollFocal>
             </>
           ) : (
             <>
-              {leftColumn}
+              <div className="flex w-full max-w-[65ch] flex-col items-start">
+                {leftLead}
+                {leftColumn}
+                {leftClosing}
+                {leftRest}
+              </div>
               {rightColumn}
             </>
           )}

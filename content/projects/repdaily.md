@@ -2,15 +2,15 @@
 slug: repdaily
 client: //TODO Engineering
 year: 2026
-role: Product Design
-service: App Design, AI Workflow Integration
+role: Product Design & Front End
+service: App, Web & AI Workflow
 title: REPDAILY
-seoTitle: "RepDaily case study | Ashley Bradshaw"
-metaDescription: Designing RepDaily, a press-up tracker that counts reps with the phone camera, from first idea to a live app on the App Store and Google Play.
+seoTitle: "RepDaily App & AI Workflow Case Study | Ashley Bradshaw"
+metaDescription: Two people, 103 days from concept to a shipped iOS and Android app. Product design, coded prototype handover and AI workflow for RepDaily.
 hookSummary: |
   Camera-based press-up tracker built with my Build Partner. Live on iOS and Android, {{REPDAILY_USERS}}.
 headerSubtitle: |
-  A two-person team, 103 days from concept to a fully designed product. RepDaily counts press-ups with the phone's front camera, on the device, so you can focus on effort and form.
+  Two people, 103 days from concept to a shipped app. RepDaily counts press-ups on-device using your front camera.
 heroImage: /projects/repdaily/hero-1.webp
 images:
   - /projects/repdaily/slide-1.webp
@@ -30,37 +30,35 @@ links:
 
 ## THE PRODUCT CHALLENGE
 
-The tracking mechanic was technically achievable, but the real brief was user retention.
+Tracking press-ups with a front camera is a novelty on its own. People try it twice, grin at the screen and forget the app exists.
 
-Most fitness apps lose people within two weeks because they give them no reason to come back.
+The real brief was retention: getting users to come back tomorrow. Alongside that, the camera had to work reliably on the floor across different rooms, lighting conditions and phone types, without draining battery or making setup feel awkward.
 
-The camera setup also had to feel right first time. If calibration felt awkward, the product would fail at the exact moment it needed to work.
+RepDaily was also a live proof of concept for me and my Build Partner. We wanted to test whether two people could take an idea from scratch using modern AI tools, design it properly, build it and ship it to both app stores.
 
 ## UX STRATEGY & PRODUCT THINKING
 
-Before any UI was designed, I mapped the complete product ecosystem across six functional flow maps: onboarding, calibration, core training loop, progression, dashboard states, and CRM lifecycle.
+Before opening polished UI files, I mapped six functional flows: onboarding, the core workout loop, free and paid dashboards, the full feature ecosystem, app lifespan and a 7 to 10 month expansion map. That answered drop-off and return-loop questions before we wrote production code.
 
-To de-risk the build, early testers ran structured feedback loops.
+- **Testing out calibration:** Early user testing surfaced real-world edge cases across body shapes, arm lengths, dim lighting, battery drain and low-power settings. Blurring the video feed to run on a lower-pixel stream cut battery load, and once the model handled those variables reliably, we **removed calibration from onboarding altogether**. It moved to a quiet default with a troubleshooting fallback in settings.
+- **Designing the habit loop:** Every screen serves one loop (open app, do workout, get feedback, see progress, come back), with separate dashboard states for day-one and returning users, streak tracking and two-minute recovery sessions after missed days.
+- **Balancing Free and Pro:** We treated RepDaily as a live sandbox for split-tier design without a hard paywall. Freestyle counting stayed free and rewarding, while Pro unlocked structured tier progression, RepPoints and tempo-weighted scoring.
 
-This live testing directly reshaped the calibration flow and dashboard hierarchy.
+## DESIGN ENGINEERING & HANDOVER
 
-The product strategy also required a deliberate Free vs. Paid split; rather than crippling the free tier, the Pro version was designed to offer meaningful, structured progression mechanics.
+Our split stayed clean. I owned full end-to-end app design across iOS and Android (including edge and error states), a **working coded demo of the app with a full PRD and GitHub repository** for handover, plus the entire web and launch footprint: site front end, SEO, Lighthouse, metadata, welcome and service email flows, social assets and Product Hunt.
 
-## AI-DRIVEN ENGINEERING & EXECUTION
+My Build Partner handled native App Store and Google Play submissions, security and pen testing, and server and database architecture. I ran beta releases and user testing, feeding findings straight back into MVP and V1.5 roadmaps.
 
-RepDaily was a live stress-test of a modern, lean engineering workflow.
+## THE HARD PART
 
-Alongside Figma for system design and token management, I used a cross-LLM prompt development process to iterate UX rationale and generate comprehensive PRD scaffolding.
+Working as a two-person team was smooth, so the real constraint was bandwidth. Juggling life alongside a two-person build meant tackling one thing at a time and cutting scope hard to ship V1 fast.
 
-Crucially, Cursor was deployed to rapidly prototype test sandbox modules.
+Most product work is 90% preparation and 10% shipping. With two of us moving at pace, we did not have that luxury: we had to **plan, design, build, test and edit on the run**, adding deeper features across later releases once the app was live.
 
-By exploring design concepts, edge cases and interaction states directly in code, we skipped most of the traditional wireframe stage.
+## IMPACT & STATUS
 
-The AI stack wasn't a shortcut. It let a two-person team move from design to a working front end without a long handover.
-
-## IMPACT & PROGRESSION
-
-- Velocity: 103 days from first concept to a fully designed MVP.
-- Design Architecture: 40+ screens designed across iOS and Android, backed by a fully coded design system.
-- Status: Live on the App Store and Google Play, with {{REPDAILY_USERS}}.
-- Scalability: The V1 architecture was built to grow without a rebuild.
+- **Velocity:** ==103 days== from first concept to a fully designed V1.
+- **Architecture:** ==40+ screens== across iOS and Android, backed by a coded design system and shared tokens.
+- **Live learning:** Live on the App Store and Google Play, giving us a real user base for ongoing testing, feedback loops and brand iteration.
+- **Foundation:** Built to expand across V1.5 and beyond without a rebuild.

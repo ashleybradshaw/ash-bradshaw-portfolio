@@ -287,7 +287,7 @@ type ExternalProjectCtaProps = {
   children: ReactNode;
 };
 
-/** Project external link: filled sm, with a 44px hit area. */
+/** Project external link: filled md, 44px tall, matching the About Check Availability CTA. */
 export function ExternalProjectCta({
   href,
   children,
@@ -299,9 +299,9 @@ export function ExternalProjectCta({
       rel="noopener noreferrer"
       data-ui-sound=""
       className={buttonClasses({
-        size: "sm",
+        size: "md",
         variant: "filled",
-        className: "btn-tone-cream btn-hit",
+        className: "btn-tone-cream btn-fixed-44",
       })}
     >
       {children}

@@ -1,4 +1,5 @@
 import { MaskedTitle } from "@/components/MaskedTitle";
+import { ShatterHeadline } from "@/components/ShatterHeadline";
 
 type HeaderTone = "cream" | "red";
 
@@ -12,6 +13,8 @@ type SectionHeaderProps = {
   rule?: "before" | "after" | "none";
   /** Use the Masked Whip-Fade word reveal (homepage prototype). */
   maskedTitle?: boolean;
+  /** Homepage hero only: wrap the h1 in the interactive shatter layer. */
+  shatterTitle?: boolean;
 };
 
 export function DottedRule({
@@ -52,6 +55,7 @@ export function SectionHeader({
   tone = "cream",
   rule = "before",
   maskedTitle = false,
+  shatterTitle = false,
 }: SectionHeaderProps) {
   const Heading = as;
   const inkClass = tone === "red" ? "text-[var(--hero-text)]" : "text-text-dark";
@@ -85,6 +89,12 @@ export function SectionHeader({
         </p>
         {maskedTitle && Heading === "h2" ? (
           <MaskedTitle as="h2" id={titleId} className={titleClass} text={title} />
+        ) : shatterTitle ? (
+          <ShatterHeadline>
+            <Heading id={titleId} className={titleClass}>
+              {title}
+            </Heading>
+          </ShatterHeadline>
         ) : (
           <Heading id={titleId} className={titleClass}>
             {title}

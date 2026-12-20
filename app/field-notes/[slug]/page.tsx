@@ -96,7 +96,7 @@ function buildArticleJsonLd(note: FieldNote) {
         "@id": `${url}#article`,
         headline: note.title,
         description: note.summary,
-        image: `${SITE_URL}${note.coverImage ?? "/opengraph-image"}`,
+        image: `${SITE_URL}${note.coverImage ?? "/opengraph-image.png"}`,
         datePublished: note.publishedAt,
         dateModified: note.updatedAt ?? note.publishedAt,
         author: note.author.isGuest

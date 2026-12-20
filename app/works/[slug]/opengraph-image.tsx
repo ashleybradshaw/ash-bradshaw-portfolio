@@ -33,14 +33,10 @@ export default async function OpengraphImage({
   }
 
   const cover = project.heroImage ? await coverDataUrl(project.heroImage) : null;
-  const detail = [project.client, project.year].filter(Boolean).join(", ");
-
   return new ImageResponse(
     <ArticleOgCard
       title={project.title}
-      category=""
       cover={cover}
-      eyebrow={detail ? `Work / ${detail}` : "Work"}
     />,
     { ...size, fonts },
   );

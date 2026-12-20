@@ -72,27 +72,6 @@ function Mark({ color }: { color: string }) {
   );
 }
 
-function Eyebrow({ label, color, dot }: { label: string; color: string; dot: string }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-      <div style={{ display: "flex", width: 14, height: 14, borderRadius: 4, backgroundColor: dot }} />
-      <div
-        style={{
-          display: "flex",
-          fontFamily: "Plus Jakarta Sans",
-          fontWeight: 700,
-          fontSize: 22,
-          letterSpacing: 3,
-          textTransform: "uppercase",
-          color,
-        }}
-      >
-        {label}
-      </div>
-    </div>
-  );
-}
-
 function titleSize(main: string, hook: string) {
   const longest = Math.max(main.length, hook.length);
   if (longest > 44) return { main: 60, hook: 46 };
@@ -103,15 +82,10 @@ function titleSize(main: string, hook: string) {
 /** Per-article card: cover image behind a legibility gradient, or a typographic plate. */
 export function ArticleOgCard({
   title,
-  category,
   cover,
-  eyebrow,
 }: {
   title: string;
-  category: string;
   cover: string | null;
-  /** Eyebrow text. Defaults to "Field Notes / {category}". */
-  eyebrow?: string;
 }) {
   const { main, hook } = splitTitle(title);
   const size = titleSize(main, hook);
@@ -170,16 +144,12 @@ export function ArticleOgCard({
           position: "relative",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          justifyContent: "flex-end",
           width: "100%",
           height: "100%",
           padding: "56px 64px",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <Eyebrow label={eyebrow ?? `Field Notes / ${category}`} color={text} dot={ACCENT} />
-        </div>
-
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{

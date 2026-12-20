@@ -29,7 +29,7 @@ function personNode() {
     description:
       "Senior Product Designer and Design Engineer in Manchester with over 11 years owning design end to end across large enterprise systems and consumer products, from discovery to working code.",
     url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}/opengraph-image.png`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Manchester",

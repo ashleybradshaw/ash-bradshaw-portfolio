@@ -26,10 +26,10 @@ export const metadata: Metadata = {
       "Stories from shipping products, testing AI workflows and revisiting archive projects, with the messy bits left in.",
     images: [
       {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Ashley Bradshaw, Senior Product Designer and Design Engineer",
+        url: "/opengraph-image.png",
+        width: 1024,
+        height: 537,
+        alt: "Ashley Bradshaw, Product Lead and Design Engineer",
       },
     ],
   },

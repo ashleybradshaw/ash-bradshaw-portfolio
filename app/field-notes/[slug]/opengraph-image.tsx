@@ -35,7 +35,7 @@ export default async function OpengraphImage({
   const cover = note.coverImage ? await coverDataUrl(note.coverImage) : null;
 
   return new ImageResponse(
-    <ArticleOgCard title={note.title} category={note.category} cover={cover} />,
+    <ArticleOgCard title={note.title} cover={cover} />,
     { ...size, fonts },
   );
 }

@@ -4,7 +4,7 @@ export const SITE_NAME = "Ashley Bradshaw";
 
 /** Document title for the home page (the metadata title default). */
 export const HOME_TITLE =
-  "Ashley Bradshaw | Senior Product Designer and Design Engineer, Manchester";
+  "Ashley Bradshaw | Product Designer & Design Engineer";
 
 /** Full document title for a sub page, matching the "%s | Ashley Bradshaw" template. */
 export function pageTitle(page: string) {

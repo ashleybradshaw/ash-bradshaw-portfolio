@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: null },
   robots: { index: false, follow: true },
+  // Do not inherit the homepage og:url from the root layout.
+  openGraph: {
+    title: "Page not found | Ashley Bradshaw",
+    description: DESCRIPTION,
+    siteName: "Ashley Bradshaw",
+    locale: "en_GB",
+  },
 };
 
 export default function NotFound() {

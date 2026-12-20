@@ -8,7 +8,7 @@ title: EMMA FINANCE
 seoTitle: "Emma Finance Savings Concept | Ashley Bradshaw"
 metaDescription: A 4-day late-stage product design task for Emma Finance exploring shared savings pots, edge cases, multi-member controls and brand-native UI.
 hookSummary: |
-  Pitch concept showing how a major money app can add savings tools without adding cognitive load.
+  Four-day late-stage product design task exploring flexible shared savings pots without adding cognitive load.
 headerSubtitle: |
   A 4-day late-stage product design task for Emma Finance. Exploring flexible shared savings pots without adding cognitive load.
 heroImage: /projects/emma-finance/hero-1.webp

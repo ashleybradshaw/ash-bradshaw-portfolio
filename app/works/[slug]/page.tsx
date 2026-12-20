@@ -53,15 +53,15 @@ function renderProjectInline(text: string) {
 const sectionShell =
   "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 
-/** Title case project names for <title> and social cards (page titles are uppercase). */
-const projectSeoNameBySlug: Record<string, string> = {
-  credability: "CredAbility Fintech Case Study",
-  "emma-finance": "Emma Finance Savings Concept",
-  "gamer-wager": "Gamer Wager Product Design Case Study",
-  readygo: "ReadyGo App & Prototyping Case Study",
-  "reebok-zoku-runner": "Reebok Zoku Runner Campaign",
-  repdaily: "RepDaily App & AI Workflow Case Study",
-};
+/**
+ * Full <title> for a project, taken from seoTitle in its markdown frontmatter
+ * (the single source of truth). Falls back to the page title if seoTitle is missing.
+ */
+function projectSeoTitle(project: { seoTitle?: string; title: string }) {
+  const seoTitle = project.seoTitle?.trim();
+  if (!seoTitle) return pageTitle(project.title);
+  return seoTitle.endsWith(` | ${SITE_NAME}`) ? seoTitle : pageTitle(seoTitle);
+}
 
 type MetadataMarker = {
   label: "CLIENT" | "ROLE" | "SERVICE";
@@ -82,13 +82,11 @@ export async function generateMetadata(
     return { title: "Work" };
   }
 
-  const title = pageTitle(
-    projectSeoNameBySlug[project.slug] ?? project.title,
-  );
+  const title = projectSeoTitle(project);
   const description = project.metaDescription ?? project.hookSummary;
 
   return {
-    title: projectSeoNameBySlug[project.slug] ?? project.title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/works/${slug}` },
     openGraph: {

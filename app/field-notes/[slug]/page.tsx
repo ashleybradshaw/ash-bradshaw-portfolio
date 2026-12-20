@@ -31,7 +31,7 @@ import {
   type FieldNote,
   type FieldNoteSummary,
 } from "@/lib/content";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, pageTitle } from "@/lib/site";
 
 const sectionShell = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -49,6 +49,8 @@ export async function generateMetadata(
   const note = getFieldNote(slug);
   if (!note) return { title: "Field Notes" };
 
+  const socialTitle = pageTitle(note.seoTitle ?? note.title);
+
   return {
     title: note.seoTitle ?? note.title,
     description: note.summary,
@@ -61,7 +63,7 @@ export async function generateMetadata(
       url: `/field-notes/${slug}`,
       siteName: SITE_NAME,
       locale: "en_GB",
-      title: note.seoTitle ?? note.title,
+      title: socialTitle,
       description: note.summary,
       publishedTime: note.publishedAt,
       modifiedTime: note.updatedAt ?? note.publishedAt,

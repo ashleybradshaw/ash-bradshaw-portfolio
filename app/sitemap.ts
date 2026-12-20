@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getFieldNoteSummaries, getProjects } from "@/lib/content";
-import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
+
+/** Last content update for Home, About and the case studies (portfolio rewrite, 20 Dec 2026). */
+const PAGES_UPDATED = "2026-12-20";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(CONTENT_UPDATED);
+  const lastModified = new Date(PAGES_UPDATED);
   const caseStudies = getProjects().map((project) => ({
     url: `${SITE_URL}/works/${project.slug}`,
     lastModified,

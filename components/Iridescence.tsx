@@ -200,6 +200,33 @@ export function Iridescence({
       container.addEventListener("mousemove", handleMouseMove);
     }
 
+    // Touch parity: the layer is pointer-events-none, so listen on the parent card.
+    // Touch/pen only, so desktop mouse behaviour is unchanged. Passive + pan-y keeps vertical scroll native.
+    const touchHost = container.parentElement;
+    const handleTouchPointer = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") {
+        return;
+      }
+      const rect = container.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) {
+        return;
+      }
+      program.uniforms.uMouse.value.set(
+        (event.clientX - rect.left) / rect.width,
+        1 - (event.clientY - rect.top) / rect.height,
+      );
+    };
+    const previousTouchAction = touchHost?.style.touchAction ?? "";
+    if (touchHost) {
+      touchHost.style.touchAction = "pan-y";
+      touchHost.addEventListener("pointerdown", handleTouchPointer, {
+        passive: true,
+      });
+      touchHost.addEventListener("pointermove", handleTouchPointer, {
+        passive: true,
+      });
+    }
+
     if (prefersReducedMotion) {
       // Reduced motion: draw one still frame, then only redraw on resize or accent change.
       draw(0);
@@ -214,6 +241,11 @@ export function Iridescence({
       intersectionObserver.disconnect();
       if (mouseReact) {
         container.removeEventListener("mousemove", handleMouseMove);
+      }
+      if (touchHost) {
+        touchHost.style.touchAction = previousTouchAction;
+        touchHost.removeEventListener("pointerdown", handleTouchPointer);
+        touchHost.removeEventListener("pointermove", handleTouchPointer);
       }
       if (container.contains(canvas)) {
         container.removeChild(canvas);

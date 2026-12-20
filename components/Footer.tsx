@@ -10,7 +10,11 @@ const metaClass =
 const logoClass =
   "shrink-0 font-display text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out";
 
-const linkClass = `${metaClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]`;
+// Mobile: extend each footer link's touch area to >=44px tall and wide without moving the text.
+const linkHitClass =
+  "max-lg:relative max-lg:-mx-2 max-lg:-my-2.5 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center max-lg:px-2 max-lg:py-2.5";
+
+const linkClass = `${metaClass} ${linkHitClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]`;
 
 const spacerClass =
   "hidden h-6 min-w-8 flex-1 bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out xl:block";

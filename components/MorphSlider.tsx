@@ -267,7 +267,7 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
       {fitsAll ? null : (
         <div className="flex items-center justify-center gap-3 px-5">
           <div
-            className="flex h-14 items-center rounded-full bg-taupe/20 px-4"
+            className="flex h-14 items-center rounded-full bg-taupe/20 px-4 max-lg:h-auto max-lg:min-h-14 max-lg:max-w-full max-lg:flex-wrap max-lg:justify-center max-lg:gap-y-0 max-lg:rounded-[28px] max-lg:px-2 max-lg:py-1"
             role="group"
             aria-label="Gallery slides"
           >
@@ -281,7 +281,7 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
                   aria-current={isActive ? "true" : undefined}
                   aria-label={`Show gallery image ${index + 1}`}
                   onClick={() => goTo(index, { userInitiated: true })}
-                  className="flex h-8 items-center justify-center px-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-taupe focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+                  className="flex h-8 items-center justify-center px-1.5 max-lg:h-11 max-lg:min-w-11 max-lg:px-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-taupe focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
                 >
                   {isActive ? (
                     <span className="relative block h-[6px] w-7 overflow-hidden rounded-full bg-taupe">
@@ -305,7 +305,7 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
             type="button"
             aria-label={playbackLabel}
             onClick={togglePlayback}
-            className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-taupe/20 text-taupe transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+            className="flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-taupe/20 text-taupe transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
           >
             {hasEnded || (!playing && activeIndex >= slideCount - 1) ? (
               <RotateCcw size={22} strokeWidth={2} aria-hidden="true" />

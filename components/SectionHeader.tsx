@@ -62,7 +62,7 @@ export function SectionHeader({
   const heroBreak = size === "hero" ? subtitle.indexOf(" & ") : -1;
   const titleClass =
     size === "hero"
-      ? "w-full font-display text-[clamp(4rem,11vw,10rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em]"
+      ? "w-full font-display text-[clamp(3.25rem,11vw,10rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em]"
       : "w-full font-display text-[clamp(2.75rem,7vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.04em]";
 
   return (

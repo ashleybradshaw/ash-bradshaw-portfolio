@@ -7,7 +7,7 @@ in vec2 a;
 void main(){gl_Position=vec4(a,0.0,1.0);}
 `;
 
-function fragSource(precision: "highp" | "mediump") {
+function fragSource(precision: "highp" | "mediump", lite = false) {
   return `#version 300 es
 precision ${precision} float;
 uniform sampler2D uTexture;
@@ -142,9 +142,10 @@ void main(){
   vec2 p=(uv-0.5)*aspect;
   float eps=0.004;
   float f0=revealField(p);
-  float fx=revealField(p+vec2(eps,0.0));
-  float fy=revealField(p+vec2(0.0,eps));
-  vec2 grad=vec2(fx-f0,fy-f0)/eps;
+${lite ? "  // Lite (mobile): skip the two neighbour field evaluations; the rim gradient only drives subtle refraction." : ""}
+  float fx=${lite ? "f0" : "revealField(p+vec2(eps,0.0))"};
+  float fy=${lite ? "f0" : "revealField(p+vec2(0.0,eps))"};
+  vec2 grad=${lite ? "vec2(0.0)" : "vec2(fx-f0,fy-f0)/eps"};
   float cutoff=1.0-uReveal;
   float mask=uReveal<=0.0?0.0:(uReveal>=1.0?1.0:smoothstep(cutoff-uSoftness,cutoff+uSoftness,f0));
   float rim=mask*(1.0-mask)*4.0;
@@ -301,6 +302,14 @@ export default function RevealField({
       cover = parseCssColor(accent) ?? DEFAULT_COVER;
     };
     const finePointer = window.matchMedia("(pointer: fine)");
+    // Mobile / coarse pointers: leaner rendering. DPR 1 (about 2.25x fewer fragments than 1.5),
+    // lite shader (one field evaluation per pixel instead of three), ~30fps ambient drift.
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
+    const isLite = () => coarsePointer.matches || window.innerWidth < 768;
+    const lite = isLite();
+    // Touch scrub: a finger held on the portrait drives the cursor reveal; vertical scroll stays native (pan-y).
+    let touchScrub = false;
+    const pointerRevealOn = () => finePointer.matches || touchScrub;
     const startTime = performance.now();
 
     const stop = () => {
@@ -361,7 +370,7 @@ export default function RevealField({
       }
       syncCover();
       const scale =
-        Math.min(window.devicePixelRatio || 1, 1.5) * HERO_REVEAL.renderScale;
+        (lite ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)) * HERO_REVEAL.renderScale;
       const viewWidth = Math.max(1, Math.floor(root.clientWidth * scale));
       const viewHeight = Math.max(1, Math.floor(root.clientHeight * scale));
       if (canvas.width !== viewWidth || canvas.height !== viewHeight) {
@@ -396,10 +405,10 @@ export default function RevealField({
       scroll.field += (nextScroll.field - scroll.field) * 0.09;
 
       const targetRadius =
-        finePointer.matches && pointer.inside ? HERO_REVEAL.cursorRadius : 0;
-      cursorRadius = finePointer.matches
+        pointerRevealOn() && pointer.inside ? HERO_REVEAL.cursorRadius : 0;
+      cursorRadius = pointerRevealOn()
         ? cursorRadius + (targetRadius - cursorRadius) * 0.08
-        : 0;
+        : cursorRadius + (0 - cursorRadius) * 0.08;
 
       gl.uniform2f(loc.mouse, pointer.x, pointer.y);
       gl.uniform1f(loc.mouseVel, pointer.vel);
@@ -424,12 +433,18 @@ export default function RevealField({
       }
     };
 
+    const LITE_FRAME_MS = 1000 / 30;
+    let lastPaint = 0;
     const draw = (now: number) => {
       frame = 0;
       if (!visible || document.visibilityState !== "visible") {
         return;
       }
-      paint(now);
+      // Lite: paint at ~30fps. The mist drifts slowly, so this halves GPU work without visible stepping.
+      if (!lite || now - lastPaint >= LITE_FRAME_MS - 1) {
+        lastPaint = now;
+        paint(now);
+      }
       frame = window.requestAnimationFrame(draw);
     };
 
@@ -476,7 +491,7 @@ export default function RevealField({
       const format = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
       const precision = format && format.precision > 0 ? "highp" : "mediump";
       vs = compile(gl.VERTEX_SHADER, VERT);
-      fs = compile(gl.FRAGMENT_SHADER, fragSource(precision));
+      fs = compile(gl.FRAGMENT_SHADER, fragSource(precision, lite));
       if (!vs || !fs) {
         setBlocked(true);
         release();
@@ -586,8 +601,16 @@ export default function RevealField({
       arm();
     };
 
+    // Cache the canvas rect so pointer moves never force layout mid-scroll.
+    let cachedRect: DOMRect | null = null;
+    const invalidateRect = () => {
+      cachedRect = null;
+    };
     const onPointer = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
+      if (!cachedRect) {
+        cachedRect = canvas.getBoundingClientRect();
+      }
+      const rect = cachedRect;
       const boxWidth = Math.max(rect.width, 1);
       const boxHeight = Math.max(rect.height, 1);
       pointer.tx = (event.clientX - rect.left) / boxWidth;
@@ -608,6 +631,8 @@ export default function RevealField({
       }
     });
     io.observe(root);
+    window.addEventListener("scroll", invalidateRect, { passive: true });
+    window.addEventListener("resize", invalidateRect, { passive: true });
 
     const onVisibility = () => {
       if (document.visibilityState !== "visible") {
@@ -636,6 +661,21 @@ export default function RevealField({
     };
 
     window.addEventListener("pointermove", onPointer, { passive: true });
+    const onTouchDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      onPointer(event);
+      if (pointer.inside) touchScrub = true;
+    };
+    const onTouchEnd = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") return;
+      touchScrub = false;
+      pointer.inside = false;
+    };
+    window.addEventListener("pointerdown", onTouchDown, { passive: true });
+    window.addEventListener("pointerup", onTouchEnd, { passive: true });
+    window.addEventListener("pointercancel", onTouchEnd, { passive: true });
+    const previousTouchAction = root.style.touchAction;
+    root.style.touchAction = "pan-y";
     document.addEventListener("visibilitychange", onVisibility);
     canvas.addEventListener("webglcontextlost", onLost);
     canvas.addEventListener("webglcontextrestored", onRestored);
@@ -646,6 +686,12 @@ export default function RevealField({
       release(!canvas.isConnected);
       io.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("scroll", invalidateRect);
+      window.removeEventListener("resize", invalidateRect);
+      window.removeEventListener("pointerdown", onTouchDown);
+      window.removeEventListener("pointerup", onTouchEnd);
+      window.removeEventListener("pointercancel", onTouchEnd);
+      root.style.touchAction = previousTouchAction;
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);

@@ -15,7 +15,7 @@ import { getCareerArc, getHero, getProjects, getSelectedWorks } from "@/lib/cont
 import type { HeroCard } from "@/lib/content";
 
 const heroCardBase =
-  "flex h-full min-h-[280px] w-full flex-col items-start gap-2.5 p-5";
+  "flex h-full min-h-[220px] w-full flex-col items-start gap-2.5 p-5 sm:min-h-[260px] md:min-h-[280px]";
 
 const heroCardNavy = `${heroCardBase} bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`;
 
@@ -47,9 +47,9 @@ function HeroCardArticle({ card }: { card: HeroCard }) {
 
   if (card.id === "core-philosophy") {
     return (
-      <article className="relative flex h-full min-h-[280px] w-full flex-col overflow-hidden bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
+      <article className="relative flex h-full min-h-[220px] w-full flex-col overflow-hidden sm:min-h-[260px] md:min-h-[280px] bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
         <Iridescence className="pointer-events-none absolute inset-0 z-0 opacity-80" />
-        <div className="relative z-10 flex h-full min-h-[280px] flex-col items-start gap-2.5 p-5">
+        <div className="relative z-10 flex h-full min-h-[220px] flex-col items-start sm:min-h-[260px] md:min-h-[280px] gap-2.5 p-5">
           <h2 className={cardTitleClass}>{card.title}</h2>
           <p className={cardBodyClass}>{card.body}</p>
           {cta}

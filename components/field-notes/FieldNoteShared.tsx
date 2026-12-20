@@ -67,7 +67,7 @@ export function ReadTimeTile({ minutes }: { minutes: number }) {
   return (
     <span
       data-read-time
-      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-cream-3 px-2.5 py-1 font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink"
+      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-cream-3 px-2.5 py-1 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink"
     >
       {minutes} min read
     </span>
@@ -100,7 +100,7 @@ export function AuthorByline({
 
   if (layout === "pills") {
     const pill =
-      "inline-flex w-fit items-center whitespace-nowrap rounded-[4px] border border-[color-mix(in_srgb,var(--hero-text)_55%,transparent)] px-2 py-0.5 font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out";
+      "inline-flex w-fit items-center whitespace-nowrap rounded-[4px] border border-[color-mix(in_srgb,var(--hero-text)_55%,transparent)] px-2 py-0.5 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out";
     return (
       <div className="flex items-center gap-3" data-author-byline data-byline-layout="pills">
         <AuthorAvatar

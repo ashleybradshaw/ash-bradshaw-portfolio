@@ -143,7 +143,7 @@ export default async function ProjectPage({
                 <Link
                   href="/"
                   data-ui-sound=""
-                  className={`rounded-[4px] underline-offset-4 hover:underline ${focusRingHero}`}
+                  className={`rounded-[4px] underline-offset-4 hover:underline max-lg:-mx-2 max-lg:-my-3 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center max-lg:px-2 max-lg:py-3 ${focusRingHero}`}
                 >
                   Home
                 </Link>
@@ -166,7 +166,7 @@ export default async function ProjectPage({
           <dl className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             {metadataMarkers.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <dt className="inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+                <dt className="inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
                   {item.label}
                 </dt>
                 <dd className="font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">

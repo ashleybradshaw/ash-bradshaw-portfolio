@@ -73,7 +73,7 @@ export function FieldNotesIndex({
         <div
           role="radiogroup"
           aria-label="Filter Field Notes by category"
-          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 min-[834px]:mx-0 min-[834px]:flex-wrap min-[834px]:overflow-visible min-[834px]:px-0 lg:-mx-0"
+          className="flex flex-wrap gap-2 pb-1 min-[834px]:flex-nowrap"
         >
           {filters.map((item, index) => {
             const active = item === filter;
@@ -92,7 +92,7 @@ export function FieldNotesIndex({
                 data-ui-sound=""
                 data-field-note-filter={item}
                 onClick={() => choose(item)}
-                className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] border px-3.5 py-2 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-[background-color,color,border-color,opacity] duration-[400ms] ease-in-out ${focusRingCream} ${
+                className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] border px-3.5 py-2 max-lg:min-h-11 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-[background-color,color,border-color,opacity] duration-[400ms] ease-in-out ${focusRingCream} ${
                   active
                     ? "border-[var(--hero-accent)] bg-[var(--hero-accent)] text-[var(--hero-on-accent)]"
                     : "border-cream-3 bg-cream-1 text-taupe-ink hover:border-[var(--hero-accent)] hover:text-text-dark"

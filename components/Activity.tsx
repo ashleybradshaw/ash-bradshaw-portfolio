@@ -31,7 +31,7 @@ const tileClass =
   "activity-tile flex min-w-0 flex-col rounded-[4px] border border-cream-3 bg-cream-2 text-taupe-ink";
 
 const labelClass =
-  "font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.06em] text-taupe-ink";
+  "font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-taupe-ink";
 
 const metaClass =
   "font-sans text-[12px] font-normal leading-4 tracking-[0.02em] text-taupe-ink";
@@ -94,7 +94,7 @@ function PlayBadge() {
   return (
     <span
       aria-hidden="true"
-      className="absolute bottom-2 left-2 inline-flex h-6 items-center gap-1 rounded-[4px] bg-text-dark/85 px-1.5 font-sans text-[10px] font-bold uppercase leading-4 tracking-[0.06em] text-cream-1"
+      className="absolute bottom-2 left-2 inline-flex h-6 items-center gap-1 rounded-[4px] bg-text-dark/85 px-1.5 font-sans text-[10px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-cream-1"
     >
       <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true">
         <path d="M7 4.5v15l12-7.5z" />
@@ -211,14 +211,14 @@ const chipClass =
   "inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2";
 
 const chipLabelClass =
-  "font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
+  "font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
 
 function HandleChip() {
   return (
     <span
       className={
         chipClass +
-        " px-1.5 py-0.5 font-sans text-[11px] font-normal leading-4 tracking-[0.02em] text-taupe-ink"
+        " px-1.5 py-0.5 font-sans text-[11px] max-lg:text-[12px] font-normal leading-4 tracking-[0.02em] text-taupe-ink"
       }
     >
       @{socialProfiles.github.handle}

@@ -255,12 +255,12 @@ type Props = {
 
 const chipClass = "inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2";
 const chipLabelClass =
-  "font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
+  "font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
 
 const toolGroup =
   "relative inline-flex items-center rounded-[4px] border border-cream-3 bg-cream-2 p-0.5";
 const toolButton =
-  "relative inline-flex h-7 min-w-8 cursor-pointer items-center justify-center rounded-[3px] px-2 font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.04em] transition-colors duration-[400ms] " +
+  "relative inline-flex h-7 min-w-8 cursor-pointer items-center justify-center rounded-[3px] px-2 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-colors duration-[400ms] " +
   "before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-[''] " +
   "disabled:cursor-default disabled:opacity-40 " +
   focusRingCream;

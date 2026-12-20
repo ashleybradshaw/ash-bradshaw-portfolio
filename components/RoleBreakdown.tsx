@@ -14,7 +14,7 @@ function Badge({ type }: { type: RoleBadge }) {
   }
 
   return (
-    <span className="inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 font-sans text-[11px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink">
+    <span className="inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink">
       Contract
     </span>
   );

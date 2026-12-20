@@ -129,7 +129,7 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
             aria-label="Note"
             className="mt-8 rounded-[4px] border border-cream-3 bg-cream-2 p-5"
           >
-            <p className="mb-2 inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-2 py-0.5 font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.08em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
+            <p className="mb-2 inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-2 py-0.5 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
               Note
             </p>
             <p className="font-sans text-base font-normal leading-[1.7] text-text-dark">

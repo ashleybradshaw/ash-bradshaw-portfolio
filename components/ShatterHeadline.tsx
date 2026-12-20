@@ -196,6 +196,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     let cells: Cell[] = [];
     let built = false;
     let builtWidth = 0;
+    let builtHeight = 0;
     let active = false;
     let animating = false;
     let visible = true;
@@ -456,8 +457,12 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       const display = cs.textTransform === "uppercase" ? rawText.toUpperCase() : rawText;
 
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = window.innerWidth;
-      ch = window.innerHeight;
+      // Size the drawing space from the overlay's own CSS box, not window.innerWidth/innerHeight.
+      // On Android Chrome the URL bar makes 100vh and innerHeight disagree, which stretched the
+      // bitmap and dropped the headline. inset-0 sizes the box to the real fixed viewport.
+      const cssBox = canvas.getBoundingClientRect();
+      cw = Math.round(cssBox.width) || window.innerWidth;
+      ch = Math.round(cssBox.height) || window.innerHeight;
       const bw = Math.round(cw * dpr);
       const bh = Math.round(ch * dpr);
       if (canvas.width !== bw || canvas.height !== bh) {
@@ -559,6 +564,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       buildCells();
       built = true;
       builtWidth = Math.round(wrapRect.width);
+      builtHeight = Math.round(canvas.getBoundingClientRect().height);
     };
 
     // ---------- Interaction ----------
@@ -654,7 +660,11 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
 
     const toCanvas = (clientX: number, clientY: number) => {
       const rect = canvas.getBoundingClientRect();
-      return { x: clientX - rect.left, y: clientY - rect.top };
+      // Map client px into the drawing space (cw x ch) so input stays 1:1 even if the CSS box
+      // and the buffer differ for a frame mid-resize.
+      const sx = rect.width > 0 && cw > 0 ? cw / rect.width : 1;
+      const sy = rect.height > 0 && ch > 0 ? ch / rect.height : 1;
+      return { x: (clientX - rect.left) * sx, y: (clientY - rect.top) * sy };
     };
 
     const pointer = { x: 0, y: 0, t: 0, inside: false };
@@ -1089,14 +1099,19 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
-    const ro = new ResizeObserver(() => {
+    const rebuildIfResized = () => {
       const w = Math.round(wrap.getBoundingClientRect().width);
-      // Height-only changes (mobile browser bar) never rebuild, so shards keep flying.
-      if (!built || Math.abs(w - builtWidth) < 1) return;
+      const h = Math.round(canvas.getBoundingClientRect().height);
+      // Rebuild on width OR height changes (mobile URL bar show/hide) so the buffer matches the box.
+      if (!built || (Math.abs(w - builtWidth) < 1 && Math.abs(h - builtHeight) < 1)) return;
       if (animating) stopAll();
       built = false;
-    });
+    };
+    const ro = new ResizeObserver(rebuildIfResized);
     ro.observe(wrap);
+    ro.observe(canvas);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", rebuildIfResized);
 
     const mo = new MutationObserver(() => {
       const changed = readColors();
@@ -1156,6 +1171,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       h1.style.opacity = "";
       io.disconnect();
       ro.disconnect();
+      vv?.removeEventListener("resize", rebuildIfResized);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       mo.disconnect();
@@ -1184,7 +1200,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[2] h-screen w-screen"
+        className="pointer-events-none fixed inset-0 z-[2] h-full w-full"
         style={{ opacity: 0 }}
       />
     </span>

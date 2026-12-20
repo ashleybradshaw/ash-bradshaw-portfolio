@@ -2,15 +2,15 @@
 slug: readygo
 client: //TODO Engineering
 year: 2026
-role: Product Design
-service: App Design, AI Workflow Integration
+role: Product Design & Front End
+service: App, Web & Prototyping
 title: READYGO
-seoTitle: "ReadyGo case study | Ashley Bradshaw"
-metaDescription: ReadyGo puts route, traffic and 7-day weather in one place for runners and cyclists, so planning takes one app, not three. Launching summer 2027.
+seoTitle: "ReadyGo App & Prototyping Case Study | Ashley Bradshaw"
+metaDescription: Pre-activity planner for runners and cyclists, built with my Build Partner. User testing, guest mode, coded Cursor demo and summer 2027 launch.
 hookSummary: |
   Launching summer 2027. Pre-activity planner for runners and cyclists, built with my Build Partner and AI.
 headerSubtitle: |
-  From a single friction insight to a working product. ReadyGo closes the gap between deciding to go out and actually going. Launching summer 2027.
+  Built for the ten minutes before a run or ride. ReadyGo replaces three planning apps with one fast check. Launching summer 2027.
 heroImage: /projects/readygo/hero-1.webp
 images:
   - /projects/readygo/slide-1.webp
@@ -30,36 +30,33 @@ links:
 
 ## THE PRODUCT CHALLENGE
 
-ReadyGo is a pre-activity planning app built around a specific window: the ten minutes before a session begins.
+Most fitness apps focus on the workout itself or the charts afterwards. ReadyGo is built for the ten minutes before you leave the house, when you check the weather, check the clock and decide where to head.
 
-When the window opens, the questions start: what is the weather, do I have time, and what gear do I need?
+Looking at existing apps and user habits showed the same pattern everywhere: bloated platforms packed with settings on top of settings, while people only ever touch four or five core tools. The brief was strict restraint. ReadyGo had to replace the two or three apps runners and cyclists already juggle, without becoming another heavy task on their list.
 
-ReadyGo is a thinking engine, not a tracker. It generates a ready-to-go session in seconds based on a personalised activity profile.
+## UX STRATEGY & WHAT TESTING CHANGED
 
-The core UX challenge was extreme restraint. The platform is data-heavy across weather, routing, nutrition, and gear, but the interface had to anchor to one job: generate a plan fast enough that it becomes a habit, not a task.
+Running a closed beta with real runners and cyclists sharpened the product quickly and stripped away everything it did not need.
 
-## AI-DRIVEN ENGINEERING & UX STRATEGY
+- **Cutting our own AI layer:** Early versions included an AI recommendation engine. After reviewing it honestly, we asked a blunt question: if we take it away, will anyone miss it? The answer was no, so we dropped it to keep the experience fast and direct.
+- **Designing for real riders:** Testing showed that city riders and suburban riders plan differently, and available time shifts constantly. That led to quick in-flow controls to extend or shorten a route on the go.
+- **Guest mode first:** Testers valued being able to download the app, check conditions and head straight out without hitting an account wall, so guest mode became a core entry path.
+- **Timing the launch:** Some users go out in any weather, yet testing made one thing clear: ReadyGo is an outdoor summer product. Extending closed beta to summer 2027 lines the launch up with the right season and gives us space to polish.
 
-As the second product out of //TODO Engineering, ReadyGo was a deliberate stress test of how far a lean, AI-assisted workflow could stretch.
+## DESIGN ENGINEERING & WORKFLOW
 
-Rather than moving sequentially from design to handover, the pipeline ran in parallel.
+As the second product built with my Build Partner, ReadyGo was a step up from RepDaily in front-end ownership. Alongside the website, welcome and service emails, social assets and planning, I **built the full end-to-end interactive demo in Cursor**.
 
-Figma was used strictly for system design and token management, while Cursor and Claude Code handled prototyping and front-end scaffolding.
+Figma handled system structure and LLM-ready design tokens from day one, while prompt loops and code reviews let me move at the speed of thought. Instead of stopping at static screens, I spent that speed on real craft details: **modals, sheets, navigation patterns and live app behaviours** tested directly in code, supported by a tight Adobe Firefly visual library focused on the getting-ready moment.
 
-Skipping the traditional wireframe phase cut out most of the usual handover.
+## THE HARD PART
 
-## EXECUTION & SYSTEM ARCHITECTURE
+The weather API and the 7-day "window of opportunity" view (matching forecast conditions against a user's own preferences) came together cleanly.
 
-Gemini and Claude were integrated for rapid ideation and copy refinement.
+The real challenge was **habit friction in a crowded market**. When someone has a tight gap to run or ride, switching to a new app carries risk. If a screen glitches or gets a call wrong, they go straight back to their old three-app routine. Earning that trust is why we are using the extended beta to get the small details right before public launch.
 
-Low-fidelity UI components drawn from the master design system fed directly into coded sandbox environments for immediate testing.
+## IMPACT & STATUS
 
-This allowed us to test active states, loading behaviours, and edge cases in a live environment, compressing what would typically take a week of back-and-forth into a single day.
-
-Additionally, Adobe Firefly was deployed to generate a consistent visual library focused entirely on the preparation moment.
-
-## IMPACT & PROGRESSION
-
-- Velocity: Full screen design mapped and completed in 2 days.
-- Live Testing: Feature prototypes coded and ready for user testing in 1.5 days.
-- Status: In testing with my Build Partner, launching summer 2027.
+- **Velocity:** Full screen design mapped and completed in ==2 days==.
+- **Prototyping:** Interactive feature prototypes coded and ready for user testing in ==1.5 days==.
+- **Status:** Stable build in extended closed beta with my Build Partner, launching ==summer 2027==.

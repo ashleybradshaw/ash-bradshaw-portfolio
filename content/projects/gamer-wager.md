@@ -1,16 +1,16 @@
 ---
 slug: gamer-wager
 client: Confidential
-year: ""
-role: Product Design
-service: Ecosystem Design, App & Web
+year: 2019
+role: Product Designer
+service: App, Web & Admin Ecosystem
 title: GAMER WAGER
-seoTitle: "Gamer Wager case study | Ashley Bradshaw"
-metaDescription: Product design for a peer-to-peer esports wagering platform, covering onboarding, wallets, live matches and disputes.
+seoTitle: "Gamer Wager Product Design Case Study | Ashley Bradshaw"
+metaDescription: Peer-to-peer esports wagering platform designed from pitch to 100+ shipped screens across player, admin and KYC flows, built around real API limits.
 hookSummary: |
   Shipped a peer-to-peer esports wagering platform pairing gaming culture with real-money fintech compliance.
 headerSubtitle: |
-  A peer-to-peer esports wagering platform. Bridging authentic competitive gaming culture with the strict compliance of a real-money fintech product.
+  Peer-to-peer esports wagering, from pitch to 100+ shipped screens. Gaming culture paired with real-money fintech compliance.
 heroImage: /projects/gamer-wager/hero-1.webp
 objectPosition: 65% 50%
 images:
@@ -24,22 +24,26 @@ images:
 links: []
 ---
 
-## THE PRODUCT CHALLENGE
+## THE STARTING POINT
 
-Real-money wagering on competitive games sits at the intersection of fandom and regulation.
+Gamer Wager came into Desap in 2019 as a new venture from two non-technical founders. Before mapping the full product, I had to sell the vision and lock down a brand that felt native to competitive gaming rather than a betting shop.
 
-The product had to feel native to esports culture without ever looking like a loophole around financial controls.
+Picking the right colour was half the battle: a lead colour that announced itself straight away, backed by a supporting family of tones and treated photography. I built a tight set of pitch screens covering the high-energy moments (onboarding, connecting accounts, matching up, winning, losing and trophies). Once the pitch landed, I partnered with the Product Owner to map the full front-end app, web experience, CMS and admin surfaces.
 
-## SYSTEM & EXECUTION
+## UX STRATEGY & EDGE CASES
 
-The ecosystem was mapped as a 100+ screen architecture encompassing onboarding, wallets, match selection, live states, and dispute resolution.
+Real-money wagering on competitive games sits right between fandom and strict financial control. Rather than designing in a vacuum and expecting engineering to catch up, I **shaped the design around the platform and API constraints** from the start.
 
-Built on a strict shared component library, interface language stayed closer to competitive tooling than casino chrome.
+- **Stopping people gaming the system:** The biggest UX risk was cheating and validating real match outcomes across external gaming-network APIs. Engineering Q&A, hardware checks and user testing exposed messy real-world failure states: mid-match drop-offs, dead batteries, lost signals and reconnection issues. Those findings drove dedicated recovery flows, dispute handling and a stronger in-app help system.
+- **Compliance without casino chrome:** International servers and real-money rules brought non-negotiable legal steps including age verification, proof of address, KYC and responsible gambling checks. A shared component library kept the interface closer to competitive gaming tools than casino chrome, holding high-stakes states (active wagers, payouts and disputes) consistent across player, opponent and admin views.
+- **Staying close through build:** I produced detailed handover documentation for engineering and stayed on hand throughout development to clear blockers and rework flows as technical realities surfaced.
 
-This ensured that high-stakes states (active wagers, payouts, dispute screens) remained consistent across player, opponent, and admin surfaces.
+## THE HARD PART
+
+The core wagering loop itself was straightforward. The real weight sat around it: heavy onboarding and verification asks, constant connection and cheat hazards, and **balancing what the product legally had to have against what stakeholders wanted to ship**. Keeping non-technical founders aligned on those trade-offs was as much part of the job as the UI.
 
 ## IMPACT
 
-- Fully shipped 100+ screen ecosystem designed as a single, coherent product.
-- Strict compliance (KYC, responsible gambling) carried through every wagering state.
-- Culture-first UI that holds up as a regulated fintech platform.
+- **Ecosystem:** Shipped a ==100+ screen== product spanning player, opponent, CMS and admin surfaces.
+- **Compliance:** Carried strict KYC, age verification and responsible gambling checks through every wagering state.
+- **Craft:** Delivered a culture-first gaming UI that holds up as a regulated real-money platform.

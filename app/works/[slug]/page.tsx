@@ -57,8 +57,8 @@ const sectionShell =
 const projectSeoNameBySlug: Record<string, string> = {
   credability: "CredAbility Fintech Case Study",
   "emma-finance": "Emma Finance",
-  "gamer-wager": "Gamer Wager",
-  readygo: "ReadyGo",
+  "gamer-wager": "Gamer Wager Product Design Case Study",
+  readygo: "ReadyGo App & Prototyping Case Study",
   "reebok-zoku-runner": "Reebok ZOKU Runner",
   repdaily: "RepDaily App & AI Workflow Case Study",
 };

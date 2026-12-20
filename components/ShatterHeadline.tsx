@@ -179,7 +179,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     let tex: WebGLTexture | null = null;
     const uni: Record<string, WebGLUniformLocation | null> = {};
     const FLOATS = 10;
-    const MAX_TRIS = 2400;
+    const MAX_TRIS = 6000;
     const pool = new Float32Array(MAX_TRIS * 3 * FLOATS);
     const shardCanvas = document.createElement("canvas");
     const textCanvas = document.createElement("canvas");
@@ -407,12 +407,12 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
           const u1 = (col + 1) / cols;
           const px0 = clamp(Math.floor(u0 * tw), 0, tw - 1);
           const px1 = clamp(Math.ceil(u1 * tw), px0 + 1, tw);
+          // Scan every texel: strided sampling skipped thin tips (e.g. the foot of the H in BRADSHAW),
+          // leaving cells uncreated so their ink stayed frozen on the resting layer.
           let ink = false;
-          const sx = Math.max(1, Math.floor((px1 - px0) / 6));
-          const sy = Math.max(1, Math.floor((py1 - py0) / 6));
-          for (let y = py0; y < py1 && !ink; y += sy) {
-            for (let x = px0; x < px1; x += sx) {
-              if (data[(y * tw + x) * 4 + 3] > 18) {
+          for (let y = py0; y < py1 && !ink; y++) {
+            for (let x = px0; x < px1; x++) {
+              if (data[(y * tw + x) * 4 + 3] > 8) {
                 ink = true;
                 break;
               }
@@ -439,11 +439,8 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
           });
         }
       }
-      const maxCells = Math.floor(MAX_TRIS / 2.6);
-      cells =
-        list.length > maxCells
-          ? list.filter((_, i) => i % Math.ceil(list.length / maxCells) === 0)
-          : list;
+      // Never drop inked cells: a dropped cell leaves its ink frozen on the resting layer.
+      cells = list;
       active = false;
       wrap.dataset.shatterCells = String(cells.length);
     };
@@ -523,9 +520,11 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       const baselineVp = marker.getBoundingClientRect().bottom;
       h1.removeChild(marker);
 
-      // Full-bleed overlay: canvas origin is the viewport origin.
-      const canvasLeftVp = 0;
-      const canvasTopVp = 0;
+      // Full-bleed overlay: measure the canvas box itself instead of assuming the viewport origin,
+      // so any offset of the fixed layer (containing block, browser chrome) cannot shift the glyphs.
+      const canvasBox = canvas.getBoundingClientRect();
+      const canvasLeftVp = canvasBox.left;
+      const canvasTopVp = canvasBox.top;
       const baseline = baselineVp - canvasTopVp;
       const pad = Math.ceil(fontSize * 0.25);
       const texW = Math.ceil(maxAdvance + pad * 2);
@@ -565,13 +564,20 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     // ---------- Interaction ----------
     const WILD = 0.9;
     const EDGE_FADE = 28; // CSS px fade band at the viewport edge
-    const impulse = (x: number, y: number, pvx: number, pvy: number, burst: boolean) => {
+    const impulse = (
+      x: number,
+      y: number,
+      pvx: number,
+      pvy: number,
+      burst: boolean,
+      radiusScale = 1,
+    ) => {
       if (reduce || !visible) return;
       if (!built) sample();
       const wx = x - cw / 2;
       const wy = y - ch / 2;
       const radius =
-        (burst ? 210 : 120) * (0.75 + 0.35 * WILD) * (Math.min(window.innerWidth, 1400) / 1000 + 0.25);
+        (burst ? 210 : 120) * (0.75 + 0.35 * WILD) * (Math.min(window.innerWidth, 1400) / 1000 + 0.25) * radiusScale;
       const speed = Math.hypot(pvx, pvy);
       let hit = false;
       for (const cell of cells) {
@@ -612,11 +618,38 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       }
     };
 
+    /**
+     * The slash fires two opposing shockwaves (from 28% and 72% across the word). Between them the
+     * pushes partly cancel, so shards near the middle (the A and the left stem of the D in BRADSHAW
+     * on desktop) barely leave their spot and read as frozen pieces of the letter.
+     * Give any burst shard that is still slow a minimum kick along its seeded direction.
+     */
+    const MIN_BURST_SPEED = 16;
+    const unstickBurst = () => {
+      for (const cell of cells) {
+        if (!cell.active) continue;
+        for (const t of cell.tris) {
+          const sp = Math.hypot(t.vx, t.vy);
+          if (sp >= MIN_BURST_SPEED) continue;
+          const ang = t.seed * Math.PI * 2;
+          const dx = Math.cos(ang);
+          const dy = Math.sin(ang) * 0.8;
+          const add = MIN_BURST_SPEED - sp;
+          t.vx += dx * add;
+          t.vy += dy * add;
+          t.dirX = dx;
+          t.dirY = dy;
+          t.energy = Math.max(t.energy, 0.6);
+        }
+      }
+    };
+
     /** Radial shockwave slash across the word. */
     const burstSlash = () => {
       const midY = textRect.y + textRect.h * 0.5;
       impulse(textRect.x + textRect.w * 0.28, midY, 52, -26, true);
       impulse(textRect.x + textRect.w * 0.72, midY, -44, 28, true);
+      unstickBurst();
     };
 
     const toCanvas = (clientX: number, clientY: number) => {
@@ -646,31 +679,89 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       pointer.inside = false;
     };
 
-    let press: { id: number; x: number; y: number; t: number; touch: boolean } | null = null;
+    let press: {
+      id: number;
+      x: number;
+      y: number;
+      t: number;
+      touch: boolean;
+      lx: number;
+      ly: number;
+      lt: number;
+      dragged: number;
+    } | null = null;
+
+    const TOUCH_RADIUS = 1.25; // wider than desktop so shards scatter outside the fingertip
+
+    /** Touch poke: a soft ripple centred under the fingertip (not the full-word slash). */
+    const touchPoke = (clientX: number, clientY: number, strength: number, vx = 0, vy = 0) => {
+      if (reduce) return;
+      if (!built) sample();
+      const { x, y } = toCanvas(clientX, clientY);
+      impulse(x, y, vx, vy, strength >= 1, TOUCH_RADIUS);
+    };
+
     const onDown = (e: PointerEvent) => {
       if (reduce) return;
+      const touch = e.pointerType === "touch";
       press = {
         id: e.pointerId,
         x: e.clientX,
         y: e.clientY,
         t: performance.now(),
-        touch: e.pointerType === "touch",
+        touch,
+        lx: e.clientX,
+        ly: e.clientY,
+        lt: performance.now(),
+        dragged: 0,
       };
+      // Finger down = poke into water: instant soft ripple under the fingertip.
+      if (touch) touchPoke(e.clientX, e.clientY, 0.8);
     };
+
+    const onTouchDrag = (e: PointerEvent) => {
+      if (!press || !press.touch || press.id !== e.pointerId || reduce) return;
+      const now = performance.now();
+      const dx = e.clientX - press.lx;
+      const dy = e.clientY - press.ly;
+      const step = Math.hypot(dx, dy);
+      if (step < 2) return;
+      const dt = Math.max(8, now - press.lt);
+      press.dragged += step;
+      const vx = clamp((dx / dt) * 16.67, -85, 85);
+      const vy = clamp((dy / dt) * 16.67, -85, 85);
+      press.lx = e.clientX;
+      press.ly = e.clientY;
+      press.lt = now;
+      // Sideways drag = trailing a finger through water: continuous velocity-scaled impulses.
+      const hr = h1.getBoundingClientRect();
+      if (e.clientY < hr.top - 20 || e.clientY > hr.bottom + 20) return;
+      const { x, y } = toCanvas(e.clientX, e.clientY);
+      if (!built) sample();
+      impulse(x, y, vx, vy, false, TOUCH_RADIUS);
+    };
+
     const onUp = (e: PointerEvent) => {
       if (!press || press.id !== e.pointerId) return;
-      const dist = Math.hypot(e.clientX - press.x, e.clientY - press.y);
-      const dt = performance.now() - press.t;
-      // Touch: clean taps only, so scrolls and swipes never burst.
-      const ok = press.touch ? dist < 10 && dt < 500 : dist < 6;
+      const p = press;
       press = null;
-      if (!ok || reduce) return;
+      const dist = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+      const dt = performance.now() - p.t;
+      if (reduce) return;
       const hr = h1.getBoundingClientRect();
-      if (e.clientX < hr.left || e.clientX > hr.right || e.clientY < hr.top || e.clientY > hr.bottom) return;
+      const inside =
+        e.clientX >= hr.left && e.clientX <= hr.right && e.clientY >= hr.top && e.clientY <= hr.bottom;
+      if (p.touch) {
+        // Quick tap: slightly fuller ripple at the fingertip. Drags already trailed impulses.
+        if (dist < 10 && p.dragged < 12 && dt < 500 && inside) touchPoke(e.clientX, e.clientY, 1);
+        return;
+      }
+      if (dist >= 6 || !inside) return;
       if (!built) sample();
       burstSlash();
     };
     const onCancel = () => {
+      // iOS/Android took over for a vertical scroll: stop tracking, let the ripple settle on its own.
       press = null;
     };
 
@@ -1050,6 +1141,10 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     glCanvas.addEventListener("webglcontextrestored", onRestored);
 
     h1.addEventListener("pointermove", onMove, { passive: true });
+    h1.addEventListener("pointermove", onTouchDrag, { passive: true });
+    // Vertical swipes stay native page scroll; taps and sideways drags reach the pointer handlers.
+    h1.style.touchAction = "pan-y";
+    wrap.style.touchAction = "pan-y";
     h1.addEventListener("pointerleave", onLeave, { passive: true });
     h1.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
@@ -1068,6 +1163,9 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       glCanvas.removeEventListener("webglcontextlost", onLost);
       glCanvas.removeEventListener("webglcontextrestored", onRestored);
       h1.removeEventListener("pointermove", onMove);
+      h1.removeEventListener("pointermove", onTouchDrag);
+      h1.style.touchAction = "";
+      wrap.style.touchAction = "";
       h1.removeEventListener("pointerleave", onLeave);
       h1.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);

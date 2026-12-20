@@ -1,16 +1,16 @@
 ---
 slug: reebok-zoku-runner
 client: Reebok
-year: Campaign
-role: Digital Design
-service: Microsites, Digital Lookbooks
+year: 2016
+role: Digital Designer
+service: Microsites & Lookbooks
 title: REEBOK ZOKU RUNNER
-seoTitle: "Reebok ZOKU Runner | Ashley Bradshaw"
-metaDescription: Three regional microsites and two digital lookbooks for a Reebok campaign across the UK, USA and Australia, delivered in six weeks.
+seoTitle: "Reebok Zoku Runner Campaign | Ashley Bradshaw"
+metaDescription: Three launch microsites and two lookbooks for Reebok Zoku Runner across the UK, USA and Australia, delivered in six weeks with an internal team.
 hookSummary: |
   Global campaign delivering three microsites and two lookbooks across the UK, USA and Australia in six weeks.
 headerSubtitle: |
-  Three regional microsites and two digital lookbooks delivered across the UK, USA, and Australia under an intense six-week deadline.
+  Three launch microsites and two lookbooks for Reebok's knit-tech Zoku Runner across the UK, USA and Australia in six weeks.
 heroImage: /projects/reebok-zoku-runner/hero-1.webp
 objectPosition: center center
 images:
@@ -28,18 +28,26 @@ links:
     href: https://www.behance.net/gallery/49562953/Reebok-ZOKU-Runner
 ---
 
-## THE PRODUCT CHALLENGE
+## THE STARTING POINT
 
-A tight six-week window to ship three regional microsites and two lookbooks, each needing to feel intensely local without fracturing the overarching campaign system.
+Back in 2016, I joined an internal contractor team at Reebok working alongside Tangent, the agency appointed as the global brand team for the Zoku Runner.
 
-## SYSTEM & EXECUTION
+The shoe was Reebok's push into modern knit-tech woven footwear, launching first across three limited territories: the UK, USA and Australia. With a six-week deadline, the brief covered the full digital launch footprint: third-party retailer microsites, the campaign landing page, a full shoe breakdown site, plus digital and physical promotional lookbooks.
 
-Instead of brute-forcing three separate rebuilds, the lookbooks and microsites were architected as a single, modular kit.
+## CRAFT & SYSTEM EXECUTION
 
-A shared grid, typography, and motion language carried the ZOKU story, with regional swaps isolated purely to content, imagery, and localisation rather than underlying page structure.
+Instead of treating each asset as a one-off build, I **architected the microsites and lookbooks as a single modular kit** built on a shared grid, typography and motion language.
+
+- **Editorial art direction:** Research into contemporary photographer websites led to abstract editorial layouts, layered image effects and ways to show movement in still frames. The goal was a clear, intentional art style rather than another set of product shots on white backgrounds.
+- **Full digital rollout:** Carried that visual system across third-party launch microsites, the campaign landing page, a detailed shoe breakdown experience and both digital and print lookbooks without breaking structure.
+- **Cross-discipline alignment:** Kept drafts, references and style guides tight so photo retouchers, 3D artists rendering showcase shoe visuals and copywriters matching wording to the art style could all work in sync.
+
+## THE HARD PART
+
+The ask was huge for a six-week window, with production running in tight stages across retouching, 3D rendering, copy and digital design. Everyone in the room was operating at a high creative level, so **every draft, reference and style guide had to land right first time** to keep the whole campaign moving at pace.
 
 ## IMPACT
 
-- Three regional microsites and two digital lookbooks produced from the exact same component system.
-- Delivered inside a compressed six-week window.
-- Campaign language held together securely across the UK, USA, and Australia markets.
+- **Delivery:** ==Three launch microsites== and ==two lookbooks== shipped from one modular component system.
+- **Velocity:** Delivered across the UK, USA and Australia inside a compressed ==six-week window==.
+- **Craft:** Established a distinctive, editorial launch identity across digital and physical touchpoints.

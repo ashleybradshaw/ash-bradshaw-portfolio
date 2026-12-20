@@ -56,10 +56,10 @@ const sectionShell =
 /** Title case project names for <title> and social cards (page titles are uppercase). */
 const projectSeoNameBySlug: Record<string, string> = {
   credability: "CredAbility Fintech Case Study",
-  "emma-finance": "Emma Finance",
+  "emma-finance": "Emma Finance Savings Concept",
   "gamer-wager": "Gamer Wager Product Design Case Study",
   readygo: "ReadyGo App & Prototyping Case Study",
-  "reebok-zoku-runner": "Reebok ZOKU Runner",
+  "reebok-zoku-runner": "Reebok Zoku Runner Campaign",
   repdaily: "RepDaily App & AI Workflow Case Study",
 };
 

@@ -94,8 +94,8 @@ export function FieldNotesIndex({
                 onClick={() => choose(item)}
                 className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] border px-3.5 py-2 max-lg:min-h-11 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-[background-color,color,border-color,opacity] duration-[400ms] ease-in-out ${focusRingCream} ${
                   active
-                    ? "border-[var(--hero-accent)] bg-[var(--hero-accent)] text-[var(--hero-on-accent)]"
-                    : "border-cream-3 bg-cream-1 text-taupe-ink hover:border-[var(--hero-accent)] hover:text-text-dark"
+                    ? "border-[var(--hero-on-cream)] bg-[var(--hero-on-cream)] text-[var(--hero-on-cream-ink)]"
+                    : "border-cream-3 bg-cream-1 text-taupe-ink hover:border-[var(--hero-on-cream)] hover:text-text-dark"
                 }`}
               >
                 {item}

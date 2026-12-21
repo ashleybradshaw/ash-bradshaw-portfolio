@@ -1,5 +1,8 @@
 ---
 slug: credability
+order: 1
+featured: true
+heroAlt: "Five phones showing CredAbility app screens, including a credit score of 409 marked Needs attention, on a purple background with colourful 3D shapes"
 client: ThinkMoney Group
 year: 2019 to 2022
 role: Founding Product Designer

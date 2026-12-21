@@ -4,7 +4,7 @@ primary:
   - label: Services
     href: "#services"
   - label: Works
-    href: "#works"
+    href: "/works"
   - label: About
     href: "#about"
   - label: Field Notes

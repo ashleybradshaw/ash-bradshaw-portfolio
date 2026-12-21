@@ -1,7 +1,7 @@
 import { ActivitySection } from "@/components/Activity";
 import Image from "next/image";
 import { AboutSection } from "@/components/AboutSection";
-import { OutlinedCta } from "@/components/Buttons";
+import { OpenProjectLink, OutlinedCta } from "@/components/Buttons";
 import { Iridescence } from "@/components/Iridescence";
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
@@ -11,7 +11,7 @@ import { ReferralsSection } from "@/components/ReferralsSection";
 import { DottedRule, SectionHeader } from "@/components/SectionHeader";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { ServicesSection } from "@/components/ServicesSection";
-import { getCareerArc, getHero, getProjects, getSelectedWorks } from "@/lib/content";
+import { getCareerArc, getFeaturedProjects, getHero, getSelectedWorks } from "@/lib/content";
 import type { HeroCard } from "@/lib/content";
 
 const heroCardBase =
@@ -74,7 +74,7 @@ export default function Home() {
   const hero = getHero();
   const careerArc = getCareerArc();
   const selectedWorks = getSelectedWorks();
-  const projects = getProjects();
+  const projects = getFeaturedProjects();
 
   return (
     <>
@@ -179,6 +179,10 @@ export default function Home() {
           />
 
           <SelectedWorksGrid projects={projects} />
+
+          <div className="mt-8 flex justify-center lg:mt-10">
+            <OpenProjectLink href="/works">View all works</OpenProjectLink>
+          </div>
         </div>
       </section>
 

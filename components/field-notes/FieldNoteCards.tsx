@@ -12,7 +12,7 @@ import {
 import type { FieldNoteSummary } from "@/lib/content/fieldNotes";
 
 const plateClass =
-  "group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-cream-3 transition-[transform,border-color,box-shadow] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:border-[var(--hero-accent)] hover:shadow-[0_8px_30px_color-mix(in_srgb,var(--hero-accent)_14%,transparent)] focus-within:ring-[3px] focus-within:ring-[var(--hero-accent)] focus-within:ring-offset-2 focus-within:ring-offset-cream-1";
+  "group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-cream-3 transition-[transform,border-color,box-shadow] duration-[400ms] ease-in-out hover:-translate-y-0.5 hover:border-[var(--hero-on-cream)] hover:shadow-[0_8px_30px_color-mix(in_srgb,var(--hero-on-cream)_14%,transparent)] focus-within:ring-[3px] focus-within:ring-[var(--hero-on-cream)] focus-within:ring-offset-2 focus-within:ring-offset-cream-1";
 
 const titleLinkClass =
   "rounded-[4px] outline-none after:absolute after:inset-0 after:content-['']";

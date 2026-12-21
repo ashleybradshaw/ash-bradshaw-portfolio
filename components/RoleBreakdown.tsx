@@ -69,7 +69,7 @@ function RoleItem({
         aria-controls={panelId}
         data-ui-sound="toggle"
         onClick={onToggle}
-        className={`flex w-full flex-col text-left text-taupe-ink transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 ${
+        className={`flex w-full flex-col text-left text-taupe-ink transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 ${
           open ? "gap-[30px]" : "gap-2.5"
         }`}
       >

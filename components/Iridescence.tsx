@@ -89,13 +89,23 @@ export function Iridescence({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const renderer = new Renderer({
-      alpha: true,
-      antialias: false,
-      dpr: Math.min(window.devicePixelRatio || 1, 1.5),
-      powerPreference: "low-power",
-    });
+    // WebGL can be unavailable (blocked, disabled, or out of contexts on low-end
+    // devices). Fail quietly and leave the plain hero background instead of throwing.
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        antialias: false,
+        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+        powerPreference: "low-power",
+      });
+    } catch {
+      return;
+    }
     const gl = renderer.gl;
+    if (!gl) {
+      return;
+    }
     gl.clearColor(0, 0, 0, 0);
 
     const canvas = gl.canvas;
@@ -154,12 +164,29 @@ export function Iridescence({
       }
     };
 
+    let running = false;
+
     const update = (time: number) => {
       frame = requestAnimationFrame(update);
-      if (!visible) {
+      draw(time);
+    };
+
+    // Only schedule frames while the hero is on screen (and motion is allowed).
+    const start = () => {
+      if (running || prefersReducedMotion || !visible) {
         return;
       }
-      draw(time);
+      running = true;
+      frame = requestAnimationFrame(update);
+    };
+
+    const stop = () => {
+      if (!running) {
+        return;
+      }
+      running = false;
+      cancelAnimationFrame(frame);
+      frame = 0;
     };
 
     // Follow Spray changes to --hero-accent instead of polling getComputedStyle every frame.
@@ -191,6 +218,11 @@ export function Iridescence({
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
         visible = Boolean(entry?.isIntersecting);
+        if (visible) {
+          start();
+        } else {
+          stop();
+        }
       },
       { rootMargin: "80px" },
     );
@@ -231,10 +263,11 @@ export function Iridescence({
       // Reduced motion: draw one still frame, then only redraw on resize or accent change.
       draw(0);
     } else {
-      frame = requestAnimationFrame(update);
+      start();
     }
 
     return () => {
+      stop();
       cancelAnimationFrame(frame);
       accentObserver.disconnect();
       resizeObserver.disconnect();

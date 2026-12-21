@@ -1,5 +1,8 @@
 ---
 slug: repdaily
+order: 2
+featured: true
+heroAlt: "A phone showing the RepDaily dashboard with a Reptier Progression card and weekly stats, resting on a black dumbbell against a lime background"
 client: //TODO Engineering
 year: 2026
 role: Product Design & Front End

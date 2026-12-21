@@ -147,7 +147,17 @@ export default async function ProjectPage({
                 </Link>
               </li>
               <li aria-hidden="true" className="opacity-70">/</li>
-              <li aria-current="page" className="min-w-0 max-w-full truncate text-[var(--hero-muted)] sm:whitespace-normal">
+              <li>
+                <Link
+                  href="/works"
+                  data-ui-sound=""
+                  className={`rounded-[4px] underline-offset-4 hover:underline max-lg:-mx-2 max-lg:-my-3 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center max-lg:px-2 max-lg:py-3 ${focusRingHero}`}
+                >
+                  Works
+                </Link>
+              </li>
+              <li aria-hidden="true" className="opacity-70">/</li>
+              <li aria-current="page" className="min-w-0 max-w-full whitespace-normal break-words text-[var(--hero-muted)]">
                 {project.title}
               </li>
             </ol>
@@ -177,7 +187,7 @@ export default async function ProjectPage({
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[4px] shadow-lg">
             <Image
               src={project.heroImage}
-              alt={projectHeroAlt(project.slug, project.title)}
+              alt={projectHeroAlt(project)}
               fill
               priority
               className="object-cover"

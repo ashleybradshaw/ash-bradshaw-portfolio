@@ -26,7 +26,7 @@ const palanquinDark = Palanquin_Dark({
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });

@@ -14,6 +14,34 @@ const WAVE = 4;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
+type RevealWord = { text: string; className?: string };
+
+/**
+ * Splits copy into words while honouring inline markers used in project copy:
+ * **bold** renders bold, ==figure== renders the semibold ink highlight (same
+ * classes as renderProjectInline on the project page). Markers are stripped.
+ * Text without markers yields plain words, so existing paragraphs are unchanged.
+ */
+function splitRevealWords(text: string): RevealWord[] {
+  const words: RevealWord[] = [];
+  for (const part of text.split(/(\*\*[^*]+\*\*|==[^=]+==)/g)) {
+    if (!part) continue;
+    let body = part;
+    let className: string | undefined;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      body = part.slice(2, -2);
+      className = "font-bold";
+    } else if (part.startsWith("==") && part.endsWith("==") && part.length > 4) {
+      body = part.slice(2, -2);
+      className = "font-semibold text-text-dark";
+    }
+    for (const word of body.split(/\s+/).filter(Boolean)) {
+      words.push(className ? { text: word, className } : { text: word });
+    }
+  }
+  return words;
+}
+
 /**
  * Scroll-scrubbed word shade reveal. Each word moves from opacity 0.22 to 1
  * as the paragraph travels up the viewport, with a wavefront about 4 words
@@ -26,7 +54,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 export function ScrollWordReveal({ text, className }: ScrollWordRevealProps) {
   const reduceMotion = usePrefersReducedMotion();
   const ref = useRef<HTMLParagraphElement>(null);
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = splitRevealWords(text);
   const count = words.length;
 
   useEffect(() => {
@@ -101,9 +129,13 @@ export function ScrollWordReveal({ text, className }: ScrollWordRevealProps) {
   return (
     <p ref={ref} className={className ? `scroll-words ${className}` : "scroll-words"}>
       {words.map((word, index) => (
-        <Fragment key={`${word}-${index}`}>
-          <span data-word="" style={{ "--w-opacity": 1 } as CSSProperties}>
-            {word}
+        <Fragment key={`${word.text}-${index}`}>
+          <span
+            data-word=""
+            className={word.className}
+            style={{ "--w-opacity": 1 } as CSSProperties}
+          >
+            {word.text}
           </span>
           {index < count - 1 ? " " : null}
         </Fragment>

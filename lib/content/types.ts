@@ -108,13 +108,8 @@ export type FooterContent = {
   social: NavLink[];
 };
 
-export type ProjectSlug =
-  | "credability"
-  | "repdaily"
-  | "readygo"
-  | "gamer-wager"
-  | "emma-finance"
-  | "reebok-zoku-runner";
+/** Any project slug. Projects are discovered from content/projects/*.md, so new slugs need no code change. */
+export type ProjectSlug = string;
 
 export type ProjectSection = {
   id: string;
@@ -132,6 +127,12 @@ export type ProjectLink = {
 
 export type Project = {
   slug: ProjectSlug;
+  /** Display order across the homepage, /works and prev/next pairs (ascending). */
+  order: number;
+  /** Shown in the homepage Selected Works grid. */
+  featured: boolean;
+  /** Descriptive alt text for the hero image. */
+  heroAlt?: string;
   client: string;
   year: string;
   role: string;

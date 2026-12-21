@@ -68,7 +68,7 @@ function isCurrentRoute(item: NavLink, pathname: string) {
       return within("/about");
     }
     if (section === "#works") {
-      return pathname.startsWith("/works/");
+      return within("/works");
     }
     return false;
   }

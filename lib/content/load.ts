@@ -16,7 +16,6 @@ import type {
   NavLink,
   Project,
   ProjectLink,
-  ProjectSlug,
   ProjectSection,
   Referral,
   ReferralsContent,
@@ -28,23 +27,7 @@ import type {
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
-const PROJECT_FILES = [
-  "credability.md",
-  "repdaily.md",
-  "readygo.md",
-  "gamer-wager.md",
-  "emma-finance.md",
-  "reebok.md",
-] as const;
-
-const PROJECT_SLUGS: readonly ProjectSlug[] = [
-  "credability",
-  "repdaily",
-  "readygo",
-  "gamer-wager",
-  "emma-finance",
-  "reebok-zoku-runner",
-];
+const PROJECTS_DIR = "projects";
 
 function readMarkdown(relativePath: string) {
   const filePath = path.join(CONTENT_DIR, relativePath);
@@ -191,10 +174,6 @@ function asBadges(value: unknown): RoleBadge[] {
   return asStringArray(value).filter(
     (badge): badge is RoleBadge => badge === "contract" || badge === "current",
   );
-}
-
-function isProjectSlug(value: string): value is ProjectSlug {
-  return PROJECT_SLUGS.includes(value as ProjectSlug);
 }
 
 export const getNav = cache((): NavContent => {
@@ -365,12 +344,30 @@ export const getFooter = cache((): FooterContent => {
   };
 });
 
-function loadProject(filename: string): Project {
-  const { data, body } = readMarkdown(`projects/${filename}`);
-  const slugValue = asString(data.slug);
+/** Every markdown file in content/projects. */
+function listProjectFiles(): string[] {
+  return fs
+    .readdirSync(path.join(CONTENT_DIR, PROJECTS_DIR))
+    .filter((filename) => filename.endsWith(".md"));
+}
 
-  if (!isProjectSlug(slugValue)) {
-    throw new Error(`Unknown project slug in ${filename}: ${slugValue}`);
+function asOrder(value: unknown) {
+  const order = typeof value === "number" ? value : Number(asString(value));
+  return Number.isFinite(order) && asString(value) !== "" ? order : Number.MAX_SAFE_INTEGER;
+}
+
+/** Featured only when the frontmatter says `featured: true`. */
+function asFeatured(value: unknown) {
+  if (typeof value === "boolean") return value;
+  return asString(value).toLowerCase() === "true";
+}
+
+function loadProject(filename: string): Project {
+  const { data, body } = readMarkdown(`${PROJECTS_DIR}/${filename}`);
+  const slugValue = asString(data.slug) || filename.replace(/\.md$/, "");
+
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slugValue)) {
+    throw new Error(`Invalid project slug in ${filename}: ${slugValue}`);
   }
 
   const headerSubtitle =
@@ -379,6 +376,9 @@ function loadProject(filename: string): Project {
 
   return {
     slug: slugValue,
+    order: asOrder(data.order),
+    featured: asFeatured(data.featured),
+    heroAlt: asOptionalString(data.heroAlt),
     client: asString(data.client),
     year: asString(data.year),
     role: asString(data.role),
@@ -396,10 +396,32 @@ function loadProject(filename: string): Project {
   };
 }
 
+/** All projects, sorted by `order`, then by slug. */
 export const getProjects = cache((): Project[] => {
-  return PROJECT_FILES.map((filename) => loadProject(filename));
+  const projects = listProjectFiles().map((filename) => loadProject(filename));
+  const seen = new Set<string>();
+  for (const project of projects) {
+    if (seen.has(project.slug)) {
+      throw new Error(`Duplicate project slug: ${project.slug}`);
+    }
+    seen.add(project.slug);
+  }
+  return projects.sort(
+    (a, b) => a.order - b.order || a.slug.localeCompare(b.slug),
+  );
 });
 
-export const getProject = cache((slug: string): Project | undefined => {
+/** Projects marked `featured: true`, for the homepage Selected Works grid. */
+export const getFeaturedProjects = cache((): Project[] => {
+  return getProjects().filter((project) => project.featured);
+});
+
+export const getProjectSlugs = cache((): string[] => {
+  return getProjects().map((project) => project.slug);
+});
+
+export const getProjectBySlug = cache((slug: string): Project | undefined => {
   return getProjects().find((project) => project.slug === slug);
 });
+
+export const getProject = getProjectBySlug;

@@ -1,5 +1,8 @@
 ---
 slug: reebok-zoku-runner
+order: 6
+featured: true
+heroAlt: "Reebok Classic and ZOKU Runner branding over a framed image of a dark Reebok trainer on pink marble"
 client: Reebok
 year: 2016
 role: Digital Designer

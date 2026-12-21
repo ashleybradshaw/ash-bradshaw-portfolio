@@ -1,5 +1,8 @@
 ---
 slug: emma-finance
+order: 5
+featured: true
+heroAlt: "Emma Acorns concept artwork: a blue squirrel mascot beside the Emma Acorns logo on a pink, blue and purple gradient"
 client: Emma Finance
 year: Concept
 role: Product Designer

@@ -140,9 +140,54 @@ export function buildWork(project: Project): Record<string, unknown> {
           {
             "@type": "ListItem",
             position: 2,
+            name: "Works",
+            item: `${SITE_URL}/works`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: project.title,
             item: `${SITE_URL}/works/${project.slug}`,
           },
+        ],
+      },
+    ],
+  };
+}
+
+/** CollectionPage plus Home / Works breadcrumb for the /works archive. */
+export function buildWorksIndex(projects: Project[]): Record<string, unknown> {
+  const url = `${SITE_URL}/works`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#collection`,
+        url,
+        name: `Works | ${SITE_NAME}`,
+        description:
+          "All case studies by Ashley Bradshaw: product design, design engineering and brand work across fintech, health, consumer apps and global campaigns.",
+        inLanguage: "en-GB",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: projects.length,
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: project.title,
+            url: `${SITE_URL}/works/${project.slug}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Works", item: url },
         ],
       },
     ],

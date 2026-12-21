@@ -48,7 +48,7 @@ roles:
 
   - id: desap
     title: DESIGN MANAGER
-    company: DesApp
+    company: Desap
     dates: 2018 / 19
     badges: []
     bullets:

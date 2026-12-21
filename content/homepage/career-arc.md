@@ -2,8 +2,8 @@
 title: HOW I WORK WITH AI
 ---
 
-I use AI to go deeper into the problem, not to skip the thinking. The aim is a clearer brief, a tighter prototype and a handover engineering can use.
+I use AI to go deeper into the problem, not to skip the thinking. More exploration upfront means sharper briefs, fewer blind spots and better product decisions.
 
-Ideation, requirements, user flows and edge cases come first. Then planned prompt-and-review cycles move approved design into a React front end, so teams test a real interface, not a click-through.
+Requirements, user flows and edge cases come first. Structured prompt-and-review loops then turn approved design into working front-end code at pace, so teams test a real interface rather than a click-through.
 
-Engineering gets front-end code and service notes, not only design files. On RepDaily, my Build Partner used that repository to build the production app on iOS and Android.
+That speed goes straight into the craft: real states, tokens and live behaviour. Engineering gets a working repository alongside the design, so teams spend less time interpreting and more time shipping.

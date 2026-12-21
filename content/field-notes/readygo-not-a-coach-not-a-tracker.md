@@ -34,10 +34,10 @@ We anchored the MVP to one problem statement: generate a usable session plan fas
 Here's how the core flow works:
 
 - You build a personal activity profile covering run or cycle, weather tolerance, route type and favourite locations.
-- GOAI, the thinking engine behind the app, turns that profile into a ready-to-go session in seconds: route, conditions and effort level.
+- That profile shapes a ready-to-go session in seconds: route, conditions and effort level.
 - You open the app, make a couple of quick calls and go.
 
-![Five ReadyGo phone screens in a row: the first profile prompt on Basecamp, the Hello, name setup with run or cycle, location for routes and current location, the GOAI loading screen, the Ready? profile summary, and the Settings screen with general, how it works and account options.](/field-notes/readygo-not-a-coach-not-a-tracker/07-profile-setup-and-settings.webp "Profile setup and Settings: building a personal activity profile, from the first profile prompt through to Settings.")
+![Five ReadyGo phone screens in a row: the first profile prompt on Basecamp, the Hello, name setup with run or cycle, location for routes and current location, the loading screen, the Ready? profile summary, and the Settings screen with general, how it works and account options.](/field-notes/readygo-not-a-coach-not-a-tracker/07-profile-setup-and-settings.webp "Profile setup and Settings: building a personal activity profile, from the first profile prompt through to Settings.")
 
 It's not a coach. It's not a tracker. It removes the last excuse stopping you from getting out of the door.
 
@@ -62,7 +62,7 @@ Low-fidelity UI components came straight out of the design system and went into 
 
 ![Low-fidelity blueprint titled ReadyGo app flow part 3, showing five phone screens joined by arrows, from the Basecamp home screen through a loading screen, session options and a route map with turn-by-turn steps, to the Session finished summary.](/field-notes/readygo-not-a-coach-not-a-tracker/03-app-flow-part-3.webp "App flow, part 3: the in-app journey from Basecamp to Session finished.")
 
-![Five ReadyGo phone screens in a row: the Basecamp home with a weekly miles chart and a red Ready button, the GOAI loading screen, GOAI Built This Session with route details and rebuild shorter or longer, the map with turn-by-turn directions, and Session Finished with an enjoyment rating.](/field-notes/readygo-not-a-coach-not-a-tracker/08-core-app-screens.webp "Core app screens: Basecamp, GOAI building the session, the route summary, the map with turn-by-turn directions and Session Finished.")
+![Five ReadyGo phone screens in a row: the Basecamp home with a weekly miles chart and a red Ready button, the loading screen, the built session screen with route details and rebuild shorter or longer, the map with turn-by-turn directions, and Session Finished with an enjoyment rating.](/field-notes/readygo-not-a-coach-not-a-tracker/08-core-app-screens.webp "Core app screens: Basecamp, the session builder, the route summary, the map with turn-by-turn directions and Session Finished.")
 
 One early decision kept that pace clean: we built the design system for LLM token pipelines from day one. Size, spacing, colour, movement and layout were structured for codebase handover from the start, so fast prototyping didn't turn into messy throwaway UI.
 
@@ -76,7 +76,7 @@ That distinction mattered. If the product exists for the ten minutes before you 
 
 ## Testing with real users
 
-At the time of writing in July 2026, ReadyGo is in public beta on Google Play at V0.1, with iOS in review. Eight early users are three weeks into a structured four-week usability programme across Android and iOS, covering onboarding, session generation, route usability and repeat behaviour.
+At the time of writing in July 2026, ReadyGo is in beta on Google Play at V0.1, with iOS in review. Eight early users are three weeks into a structured four-week usability programme across Android and iOS, covering onboarding, session generation, route usability and repeat behaviour.
 
 Feedback is collected directly inside the app, tied to the exact screen and session stage where friction happens, alongside video interviews and prototype testing sessions. Alongside the beta, a six-week rollout across Instagram, X, Reddit, blog and email was under way, targeting 1,500 users before full public release and a build-in-public phase.
 

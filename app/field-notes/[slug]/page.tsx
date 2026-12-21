@@ -238,7 +238,7 @@ export default async function FieldNoteArticlePage({
                   </Link>
                 </li>
                 <li aria-hidden="true" className="opacity-70">/</li>
-                <li aria-current="page" className="min-w-0 max-w-full truncate text-[var(--hero-muted)] sm:whitespace-normal">
+                <li aria-current="page" className="min-w-0 max-w-full whitespace-normal break-words text-[var(--hero-muted)]">
                   {note.title}
                 </li>
               </ol>

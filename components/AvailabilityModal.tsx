@@ -135,7 +135,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
       <Modal
         open={open}
         onClose={closeAvailability}
-        title="Book a Discovery Chat"
+        title="Book a 30 min chat"
         titleId={TITLE_ID}
         describedBy={DESC_ID}
         size="wide"
@@ -149,7 +149,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
               id={TITLE_ID}
               className="font-display text-[28px] font-bold leading-9 tracking-[-0.02em] text-cream-1 md:text-[36px]"
             >
-              Book a Discovery Chat
+              Book a 30 min chat
             </h2>
             <p
               id={DESC_ID}

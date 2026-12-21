@@ -16,7 +16,7 @@ coverImage: "/field-notes/archive-spotlight-national-graphene-institute-app/cove
 coverAlt: "The National Graphene Institute Hex Link mark, three interlocking blue outlined hexagons, on a warm, softly lit textured background."
 ---
 
-Back in 2016, while at DesApp studio, I led the creative on an eight-month digital product project for the National Graphene Institute (NGI) in Manchester, an advanced research centre dedicated to graphene and 2D materials.
+Back in 2016, while at Desap studio, I led the creative on an eight-month digital product project for the National Graphene Institute (NGI) in Manchester, an advanced research centre dedicated to graphene and 2D materials.
 
 The brief was clear on paper and dense underneath: design and prototype an internal-facing application system and content management interface to help staff, students, researchers and external partners use the facility effectively.
 

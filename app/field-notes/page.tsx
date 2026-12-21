@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image.png",
         width: 1024,
         height: 537,
-        alt: "Ashley Bradshaw, Product Lead and Design Engineer",
+        alt: "Ashley Bradshaw, Senior Product Designer and Design Engineer",
       },
     ],
   },

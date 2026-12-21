@@ -16,8 +16,15 @@
 - [RepDaily](https://www.ashleybradshaw.co.uk/works/repdaily): own product, a camera-based press-up tracker, live on iOS and Android with around 500 users.
 - [ReadyGo](https://www.ashleybradshaw.co.uk/works/readygo): own product, a planning app for runners and cyclists, launching summer 2027.
 - [Gamer Wager](https://www.ashleybradshaw.co.uk/works/gamer-wager): product design for a peer-to-peer esports wagering platform.
-- [Emma savings concept](https://www.ashleybradshaw.co.uk/works/emma-finance): an unsolicited savings feature concept.
-- [Reebok ZOKU Runner](https://www.ashleybradshaw.co.uk/works/reebok-zoku-runner): three regional microsites and two digital lookbooks.
+- [Emma savings concept](https://www.ashleybradshaw.co.uk/works/emma-finance): a 4-day late-stage product design task exploring flexible shared savings pots.
+- [Reebok ZOKU Runner](https://www.ashleybradshaw.co.uk/works/reebok-zoku-runner): three launch microsites and two lookbooks across the UK, USA and Australia in six weeks.
+
+## Field Notes
+- [RepDaily: How we built a mobile app in 103 days](https://www.ashleybradshaw.co.uk/field-notes/repdaily-how-we-built-an-app-in-103-days): how two of us took RepDaily from a camera press-up counter idea to a 40+ screen mobile product, brand and habit loop in 103 days.
+- [ReadyGo: It's not a coach. It's not a tracker.](https://www.ashleybradshaw.co.uk/field-notes/readygo-not-a-coach-not-a-tracker): how I designed and prototyped ReadyGo using a parallel AI workflow, LLM-ready design tokens and strict MVP scope control.
+- [National Graphene Institute: Facility App & CMS Case Study](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-national-graphene-institute-app): how I led an eight-month research-driven UX and CMS project for the National Graphene Institute in Manchester across mobile, tablet and desktop.
+- [Archive Spotlight: Rebranding Car Craft in a 10-day sprint](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-car-craft-rebrand-in-10-days): how a 10-day brand sprint for UK car auction site Car Craft used behavioural insights to turn everyday car-owner habits into a full identity concept.
+- [LANX Brand Design: What Missing Deadlines Taught Me](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-lanx-shoe-brand-with-soul): looking back at building the brand world for British shoe company LANX, where strong creative work collided with weak delivery discipline.
 
 ## Skills
 Product strategy, discovery, service design, journey mapping, information architecture, interaction design, prototyping, usability testing, accessibility (WCAG), design systems, stakeholder management, mentoring, analytics-informed iteration. Tools: Figma, React, Cursor, Claude, Gemini, Grok.

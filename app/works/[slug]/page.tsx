@@ -13,9 +13,10 @@ import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { WaveInkTitle } from "@/components/WaveInkTitle";
 import { PixelDivider } from "@/components/PixelDivider";
 import { ProjectCard } from "@/components/ProjectCard";
+import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
-import { getProject, getProjects } from "@/lib/content";
+import { getFieldNote, getProject, getProjects } from "@/lib/content";
 import { projectHeroAlt } from "@/lib/projectHeroAlt";
 import { SITE_NAME, pageTitle } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
@@ -129,6 +130,11 @@ export default async function ProjectPage({
   const moreWork = [1, 2]
     .filter((step) => step < count)
     .map((step) => projects[(index + step) % count]);
+
+  // Optional cross-link to a matching Field Note. Missing or draft notes render nothing.
+  const relatedNote = project.relatedFieldNote
+    ? getFieldNote(project.relatedFieldNote)
+    : undefined;
 
   return (
     <article className="min-w-0 overflow-x-hidden bg-cream-1 text-text-dark">
@@ -336,6 +342,28 @@ export default async function ProjectPage({
       >
         <MorphSlider images={project.images} title={project.title} />
       </section>
+
+      {relatedNote ? (
+        <section
+          aria-label="Related Field Note"
+          className="w-full bg-cream-1"
+        >
+          <div className={`${sectionShell} pb-12`}>
+            <ScrollFocal>
+              <RelatedCrossLinkCard
+                href={`/field-notes/${relatedNote.slug}`}
+                kicker="Related Field Note"
+                title={relatedNote.title}
+                summary={relatedNote.summary}
+                cta="Read Field Note"
+                image={relatedNote.coverImage}
+                chips={[relatedNote.category]}
+              />
+            </ScrollFocal>
+          </div>
+        </section>
+      ) : null}
+
 
       <section aria-labelledby="more-work-title" className="w-full bg-cream-1">
         <div className={`${sectionShell} pb-16 lg:pb-24`}>

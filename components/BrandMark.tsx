@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -48,29 +48,45 @@ export function BrandMark({ className, onClick }: BrandMarkProps) {
     return () => observer.disconnect();
   }, []);
 
+  // Load reveal: each letter rises out of its own mask, in a fixed scattered
+  // order (index is the position in ASHLEYBRADSHAW). Pure CSS, so server and
+  // client markup match and the root-layout nav plays it once per full load.
+  const revealDelayMs = [
+    110, 20, 175, 70, 190, 40, 55, 145, 0, 195, 85, 35, 160, 125,
+  ];
+
   const renderLetter = (letter: string, index: number) => (
-    <motion.span
+    <span
       key={`${letter}-${index}`}
-      className="inline-block will-change-transform"
-      animate={
-        prefersReducedMotion
-          ? undefined
-          : { y: [0, -1.5, 0], opacity: [1, 0.72, 1] }
+      className="brand-letter-mask"
+      style={
+        { "--brand-letter-delay": `${revealDelayMs[index]}ms` } as CSSProperties
       }
-      whileHover={
-        prefersReducedMotion
-          ? undefined
-          : { y: -3, transition: { duration: 0.18 } }
-      }
-      transition={{
-        duration: 2.8,
-        repeat: Infinity,
-        delay: index * 0.07,
-        ease: [0.22, 1, 0.36, 1],
-      }}
     >
-      {letter}
-    </motion.span>
+      <span className="brand-letter-rise">
+        <motion.span
+          className="inline-block will-change-transform"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { y: [0, -1.5, 0], opacity: [1, 0.72, 1] }
+          }
+          whileHover={
+            prefersReducedMotion
+              ? undefined
+              : { y: -3, transition: { duration: 0.18 } }
+          }
+          transition={{
+            duration: 2.8,
+            repeat: Infinity,
+            delay: index * 0.07,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          {letter}
+        </motion.span>
+      </span>
+    </span>
   );
 
   return (

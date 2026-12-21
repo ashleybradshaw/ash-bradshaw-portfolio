@@ -62,6 +62,8 @@ export type FieldNote = {
   author: FieldNoteAuthor;
   draft: boolean;
   demo: boolean;
+  /** Optional Works project slug linked above the author band. */
+  relatedWork?: string;
   blocks: MarkdownBlock[];
   wordCount: number;
   readingTime: number;
@@ -165,6 +167,7 @@ function parseFile(file: string): FieldNote {
   const cardTitle = asString(data.cardTitle) || undefined;
   const seoTitle = asString(data.seoTitle) || undefined;
   const navTitle = asString(data.navTitle) || undefined;
+  const relatedWork = asString(data.relatedWork) || undefined;
 
   const tags = Array.isArray(data.tags)
     ? data.tags.map(asString).filter(Boolean)
@@ -190,6 +193,7 @@ function parseFile(file: string): FieldNote {
     author: parseAuthor(data.author, file),
     draft: asBoolean(data.draft),
     demo: asBoolean(data.demo),
+    ...(relatedWork ? { relatedWork } : {}),
     blocks,
     wordCount,
     readingTime: readingTimeMinutes(wordCount),

@@ -393,6 +393,9 @@ function loadProject(filename: string): Project {
     images: asStringArray(data.images),
     links,
     sections: parseProjectSections(body),
+    ...(asOptionalString(data.relatedFieldNote)
+      ? { relatedFieldNote: asOptionalString(data.relatedFieldNote) }
+      : {}),
   };
 }
 

@@ -29,6 +29,7 @@ links:
     href: https://readygo-website.vercel.app/
   - label: Try the demo app
     href: https://readygo-frontend.vercel.app/
+relatedFieldNote: readygo-not-a-coach-not-a-tracker
 ---
 
 ## THE PRODUCT CHALLENGE

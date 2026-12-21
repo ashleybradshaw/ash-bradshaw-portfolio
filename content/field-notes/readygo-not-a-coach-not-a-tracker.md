@@ -15,6 +15,7 @@ draft: false
 demo: false
 coverImage: "/field-notes/readygo-not-a-coach-not-a-tracker/cover.webp"
 coverAlt: "Cyclist leaning over a road bike on an indoor trainer in a pale grey studio, beside the ReadyGo arrow mark, with the words It's not a coach. It's not a tracker."
+relatedWork: readygo
 ---
 
 Most running and cycling apps obsess over the workout itself or the charts afterwards. ReadyGo is built for the ten or fifteen minutes before you even put your trainers on.

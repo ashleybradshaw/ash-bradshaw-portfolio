@@ -197,6 +197,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     let built = false;
     let builtWidth = 0;
     let builtHeight = 0;
+    let builtH1Top = 0;
     let active = false;
     let animating = false;
     let visible = true;
@@ -446,6 +447,23 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       wrap.dataset.shatterCells = String(cells.length);
     };
 
+    // Overlay geometry. The canvas is absolutely positioned inside the relative wrapper and
+    // anchored to the document, so it scrolls with the <h1> instead of staying fixed to the
+    // viewport. In Safari the fixed overlay could still show the headline at its old on-screen
+    // spot after scrolling. An absolute layer always travels with the headline it was sampled from.
+    // It spans the full viewport width and reaches OVERLAY_PAD_Y above and below the wrapper.
+    // Measured shard travel stays within about 250px of the <h1>, so shards never reach the
+    // canvas edge fade while the headline is on screen.
+    const OVERLAY_PAD_Y = 480;
+    const layoutOverlay = () => {
+      const wr = wrap.getBoundingClientRect();
+      const docLeft = wr.left + window.scrollX;
+      canvas.style.left = `${-docLeft}px`;
+      canvas.style.top = `${-OVERLAY_PAD_Y}px`;
+      canvas.style.width = `${document.documentElement.clientWidth}px`;
+      canvas.style.height = `${Math.ceil(wr.height + OVERLAY_PAD_Y * 2)}px`;
+    };
+
     /** Sample the real <h1>: same font, size, tracking, colour and baseline. */
     const sample = () => {
       if (!textCtx) return;
@@ -457,6 +475,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       const display = cs.textTransform === "uppercase" ? rawText.toUpperCase() : rawText;
 
       dpr = Math.min(window.devicePixelRatio || 1, 2);
+      layoutOverlay();
       // Size the drawing space from the overlay's own CSS box, not window.innerWidth/innerHeight.
       // On Android Chrome the URL bar makes 100vh and innerHeight disagree, which stretched the
       // bitmap and dropped the headline. inset-0 sizes the box to the real fixed viewport.
@@ -565,6 +584,24 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       built = true;
       builtWidth = Math.round(wrapRect.width);
       builtHeight = Math.round(canvas.getBoundingClientRect().height);
+      builtH1Top = h1.getBoundingClientRect().top - canvas.getBoundingClientRect().top;
+    };
+
+    // Glyph positions are cached in viewport coordinates from the last sample().
+    // Scrolling moves the <h1> but not the fixed canvas, so shift the cache by
+    // however far the <h1> has moved before the next burst. Triangle data is
+    // local to each cell, so only textRect.y, cell.y and cell.cy need shifting.
+    const syncScrollOffset = () => {
+      if (!built) return;
+      const currentTop = h1.getBoundingClientRect().top - canvas.getBoundingClientRect().top;
+      const dy = currentTop - builtH1Top;
+      if (Math.abs(dy) < 0.25) return;
+      textRect.y += dy;
+      for (const cell of cells) {
+        cell.y += dy;
+        cell.cy += dy;
+      }
+      builtH1Top = currentTop;
     };
 
     // ---------- Interaction ----------
@@ -580,6 +617,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     ) => {
       if (reduce || !visible) return;
       if (!built) sample();
+      if (!animating) syncScrollOffset();
       const wx = x - cw / 2;
       const wy = y - ch / 2;
       const radius =
@@ -652,6 +690,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
 
     /** Radial shockwave slash across the word. */
     const burstSlash = () => {
+      if (!animating) syncScrollOffset();
       const midY = textRect.y + textRect.h * 0.5;
       impulse(textRect.x + textRect.w * 0.28, midY, 52, -26, true);
       impulse(textRect.x + textRect.w * 0.72, midY, -44, 28, true);
@@ -1052,6 +1091,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       if (!canvas || !h1 || !wrap) return;
       if (raf || reduce || !visible || disposed) return;
       if (!animating) {
+        syncScrollOffset();
         scrollY0.v = window.scrollY;
         readColors();
         animating = true;
@@ -1094,6 +1134,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
     };
     const onResize = () => {
       if (animating) stopAll();
+      layoutOverlay();
       built = false;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -1200,7 +1241,7 @@ export function ShatterHeadline({ children, shaderStyle = "spray" }: ShatterHead
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[2] h-full w-full"
+        className="pointer-events-none absolute z-[2]"
         style={{ opacity: 0 }}
       />
     </span>

@@ -29,6 +29,7 @@ images:
 links:
   - label: View Live Website
     href: https://repdaily.app
+relatedFieldNote: repdaily-how-we-built-an-app-in-103-days
 ---
 
 ## THE PRODUCT CHALLENGE

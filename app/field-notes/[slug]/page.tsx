@@ -7,6 +7,7 @@ import { CheckAvailabilityButton } from "@/components/Buttons";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { RetractUnderlineLink } from "@/components/RetractUnderlineLink";
 import { ArticleBody } from "@/components/field-notes/ArticleBody";
+import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCards";
 import { ShareButtons } from "@/components/field-notes/ShareButtons";
@@ -28,6 +29,7 @@ import {
   getFieldNote,
   getFieldNoteSlugs,
   getFieldNoteSummaries,
+  getProject,
   type FieldNote,
   type FieldNoteSummary,
 } from "@/lib/content";
@@ -212,6 +214,8 @@ export default async function FieldNoteArticlePage({
   const order = new Map(all.map((item, i) => [item.slug, i]));
   const { previous, next } = getAdjacentFieldNotes(slug);
   const more = all.filter((item) => item.slug !== slug).slice(0, 2);
+  // Optional cross-link to the matching Works case study.
+  const relatedProject = note.relatedWork ? getProject(note.relatedWork) : undefined;
 
   return (
     <article data-field-note-article className="min-w-0 overflow-x-clip bg-cream-1 text-text-dark">
@@ -322,6 +326,22 @@ export default async function FieldNoteArticlePage({
           />
 
           <div className="mx-auto mt-12 flex w-full max-w-[688px] flex-col gap-10">
+            {relatedProject ? (
+              <ScrollFocal entryEnd="start 85%">
+                <div data-related-case-study="">
+                  <RelatedCrossLinkCard
+                    href={`/works/${relatedProject.slug}`}
+                    kicker="Related Case Study"
+                    title={relatedProject.title}
+                    summary={relatedProject.hookSummary}
+                    cta="View Case Study"
+                    image={relatedProject.heroImage}
+                    chips={[relatedProject.client, relatedProject.year].filter(Boolean)}
+                  />
+                </div>
+              </ScrollFocal>
+            ) : null}
+
             <ScrollFocal entryEnd="start 85%">
               <section
                 aria-labelledby="author-band-title"

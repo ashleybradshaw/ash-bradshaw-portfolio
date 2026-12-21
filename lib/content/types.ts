@@ -147,4 +147,6 @@ export type Project = {
   objectPosition?: string;
   images: string[];
   links: ProjectLink[];
+  /** Optional Field Note slug linked from the end of this case study. */
+  relatedFieldNote?: string;
 };

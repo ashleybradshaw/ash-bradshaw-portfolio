@@ -15,6 +15,7 @@ draft: false
 demo: false
 coverImage: "/field-notes/repdaily-how-we-built-an-app-in-103-days/cover.webp"
 coverAlt: "Six RepDaily phone screens angled on a lime green swirl background, showing the day streak, 10K PowerPath, workout summary, results you can expect, set 12 rep counter and workouts screens."
+relatedWork: repdaily
 ---
 
 RepDaily started with a small, slightly daft question: could we use a phone camera to count press-ups properly?

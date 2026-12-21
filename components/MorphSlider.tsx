@@ -1,23 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 
 type MorphSliderProps = {
   images: string[];
   title: string;
+  /**
+   * Optional frame ratio for every slide, e.g. "1 / 1", "16 / 9", "4 / 5" or "auto".
+   * Default "1 / 1" keeps the existing square gallery. "auto" uses each image's natural ratio.
+   */
+  aspectRatio?: string;
+  /** Optional per-slide ratios, e.g. ["16 / 9", "auto"]. Overrides aspectRatio for that slide. */
+  slideAspectRatios?: string[];
 };
 
 const MAX_SLIDES = 10;
 const AUTO_MS = 6000;
+/** Pointer travel before a press can become a horizontal drag. */
+const DRAG_INTENT_PX = 8;
+/** Release past this share of a slide width moves to the next or previous slide. */
+const DRAG_DISTANCE_RATIO = 0.18;
+/** A quick flick past this distance also moves a slide. */
+const FLICK_PX = 50;
+const FLICK_MS = 300;
 const PLACEHOLDER_TONES = [
   "#d6d6d6",
   "#c9c9c9",
@@ -31,172 +48,230 @@ const PLACEHOLDER_TONES = [
   "#686868",
 ] as const;
 
-export function MorphSlider({ images, title }: MorphSliderProps) {
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
+
+type DragState = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  startTime: number;
+  startOffset: number;
+  active: boolean;
+};
+
+/**
+ * MorphSlider: transform driven gallery. The viewport is overflow-hidden, so there is no
+ * nested horizontal scroll container for Safari to latch vertical page scrolls onto.
+ * Slides move with translate3d, by arrows, dots, keyboard, pointer drag or autoplay.
+ */
+export function MorphSlider({
+  images,
+  title,
+  aspectRatio = "1 / 1",
+  slideAspectRatios,
+}: MorphSliderProps) {
   const labelId = useId();
   const reduceMotion = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
-  const programmaticScroll = useRef(false);
+  const trackRef = useRef<HTMLUListElement>(null);
   const slideSrcs = images.filter((src) => src.length > 0).slice(0, MAX_SLIDES);
   const slideCount = Math.min(MAX_SLIDES, slideSrcs.length || MAX_SLIDES);
   const slides = Array.from({ length: slideCount }, (_, index) => index);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [hasEnded, setHasEnded] = useState(false);
   const [fitsAll, setFitsAll] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [naturalRatios, setNaturalRatios] = useState<Record<number, string>>({});
+  const [baseOffset, setBaseOffset] = useState(0);
+  const [dragDelta, setDragDelta] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const dragRef = useRef<DragState | null>(null);
+  const suppressClickRef = useRef(false);
+
   const autoplayAllowed = !reduceMotion && !fitsAll;
-  const playing = isPlaying && autoplayAllowed;
+  const playing = isPlaying && autoplayAllowed && !hovering && !dragging;
 
-  const measureOverflow = useCallback(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) {
-      return;
+  const ratioFor = (index: number) => slideAspectRatios?.[index] ?? aspectRatio;
+
+  const frameStyle = (index: number): CSSProperties => {
+    const ratio = ratioFor(index);
+    if (ratio !== "auto") {
+      return { aspectRatio: ratio };
     }
+    return { aspectRatio: naturalRatios[index] ?? "1 / 1" };
+  };
 
-    setFitsAll(viewport.scrollWidth <= viewport.clientWidth + 1);
+  const maxOffset = useCallback(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) {
+      return 0;
+    }
+    return Math.max(0, track.scrollWidth - viewport.clientWidth);
   }, []);
 
-  const syncIndexFromScroll = useCallback(() => {
+  /** Offset that lines slide "index" up with the left padding, clamped so the end never shows blank space. */
+  const offsetForIndex = useCallback(
+    (index: number) => {
+      const track = trackRef.current;
+      const items = track?.querySelectorAll("li");
+      const first = items?.[0];
+      const target = items?.[index];
+      if (!track || !(first instanceof HTMLElement) || !(target instanceof HTMLElement)) {
+        return 0;
+      }
+      const wanted = target.offsetLeft - first.offsetLeft;
+      return Math.min(maxOffset(), Math.max(0, wanted));
+    },
+    [maxOffset],
+  );
+
+  const measure = useCallback(() => {
     const viewport = viewportRef.current;
-    const first = viewport?.querySelector("li");
-    if (!viewport || !(first instanceof HTMLElement)) {
+    const track = trackRef.current;
+    if (!viewport || !track) {
       return;
     }
+    setFitsAll(track.scrollWidth <= viewport.clientWidth + 1);
+    setBaseOffset(offsetForIndex(activeIndex));
+  }, [activeIndex, offsetForIndex]);
 
-    const styles = window.getComputedStyle(viewport.querySelector("ul") ?? viewport);
-    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
-    const stride = first.offsetWidth + gap;
-    if (stride <= 0) {
+  useLayoutEffect(() => {
+    measure();
+  }, [measure, slideCount, naturalRatios]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) {
       return;
     }
-
-    const nextIndex = Math.min(
-      slideCount - 1,
-      Math.max(0, Math.round(viewport.scrollLeft / stride)),
-    );
-    setActiveIndex(nextIndex);
-  }, [slideCount]);
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(track);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [measure]);
 
   const goTo = useCallback(
     (index: number, { userInitiated = false } = {}) => {
-      const viewport = viewportRef.current;
-      const target = viewport?.querySelectorAll("li")[index];
-      if (!viewport || !(target instanceof HTMLElement)) {
-        return;
-      }
-
-      const nextIndex = Math.min(slideCount - 1, Math.max(0, index));
-      programmaticScroll.current = true;
-      setActiveIndex(nextIndex);
-      setHasEnded(false);
+      const wrapped = ((index % slideCount) + slideCount) % slideCount;
+      setActiveIndex(wrapped);
       if (userInitiated) {
         setIsPlaying(false);
       }
-
-      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      const viewportLeft = viewport.getBoundingClientRect().left;
-      const targetLeft =
-        target.getBoundingClientRect().left - viewportLeft + viewport.scrollLeft;
-      const nextLeft = Math.min(maxScroll, Math.max(0, targetLeft));
-
-      viewport.scrollTo({
-        left: nextLeft,
-        behavior: reduceMotion || fitsAll ? "auto" : "smooth",
-      });
-
-      window.setTimeout(() => {
-        programmaticScroll.current = false;
-      }, reduceMotion ? 50 : 450);
     },
-    [fitsAll, reduceMotion, slideCount],
+    [slideCount],
   );
 
+  // Autoplay loops gently back to the first slide. Pauses on hover, drag and manual navigation.
   useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) {
+    if (!playing) {
       return;
     }
-
-    measureOverflow();
-    const observer = new ResizeObserver(measureOverflow);
-    observer.observe(viewport);
-    window.addEventListener("resize", measureOverflow);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measureOverflow);
-    };
-  }, [measureOverflow, slideCount]);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) {
-      return;
-    }
-
-    const onScroll = () => {
-      if (programmaticScroll.current) {
-        syncIndexFromScroll();
-        return;
-      }
-
-      setIsPlaying(false);
-      setHasEnded(false);
-      syncIndexFromScroll();
-    };
-
-    viewport.addEventListener("scroll", onScroll, { passive: true });
-    return () => viewport.removeEventListener("scroll", onScroll);
-  }, [syncIndexFromScroll]);
-
-  useEffect(() => {
-    if (!playing || hasEnded) {
-      return;
-    }
-
     const timer = window.setTimeout(() => {
-      if (activeIndex >= slideCount - 1) {
-        setIsPlaying(false);
-        setHasEnded(true);
-        return;
-      }
-
-      goTo(activeIndex + 1);
+      setActiveIndex((current) => (current + 1) % slideCount);
     }, AUTO_MS);
-
     return () => window.clearTimeout(timer);
-  }, [
-    activeIndex,
-    goTo,
-    hasEnded,
-    playing,
-    slideCount,
-  ]);
+  }, [activeIndex, playing, slideCount]);
 
-  const togglePlayback = () => {
-    if (hasEnded || activeIndex >= slideCount - 1) {
-      goTo(0);
-      setHasEnded(false);
-      if (!reduceMotion && !fitsAll) {
-        setIsPlaying(true);
-      }
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (fitsAll || (event.pointerType === "mouse" && event.button !== 0)) {
       return;
     }
-
-    setIsPlaying((current) => !current);
+    suppressClickRef.current = false;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startTime: performance.now(),
+      startOffset: baseOffset,
+      active: false,
+    };
   };
 
-  const playbackLabel =
-    hasEnded || (!playing && activeIndex >= slideCount - 1)
-      ? "Replay gallery"
-      : playing
-        ? "Pause gallery"
-        : "Play gallery";
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) {
+      return;
+    }
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+
+    if (!drag.active) {
+      if (Math.abs(dy) > DRAG_INTENT_PX && Math.abs(dy) >= Math.abs(dx)) {
+        // Vertical intent: let the page scroll.
+        dragRef.current = null;
+        return;
+      }
+      if (Math.abs(dx) < DRAG_INTENT_PX || Math.abs(dx) <= Math.abs(dy)) {
+        return;
+      }
+      drag.active = true;
+      setDragging(true);
+      setIsPlaying(false);
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Pointer capture is best effort.
+      }
+    }
+
+    // Live 1:1 follow, with rubber band resistance past either end.
+    let next = drag.startOffset - dx;
+    const max = maxOffset();
+    if (next < 0) {
+      next = next * 0.35;
+    } else if (next > max) {
+      next = max + (next - max) * 0.35;
+    }
+    setDragDelta(next - baseOffset);
+  };
+
+  const endDrag = (event: ReactPointerEvent<HTMLDivElement>, cancelled = false) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) {
+      return;
+    }
+    dragRef.current = null;
+    if (!drag.active) {
+      return;
+    }
+
+    const dx = event.clientX - drag.startX;
+    const elapsed = performance.now() - drag.startTime;
+    const first = trackRef.current?.querySelector("li");
+    const slideWidth = first instanceof HTMLElement ? first.offsetWidth : 1;
+    const passedDistance = Math.abs(dx) > slideWidth * DRAG_DISTANCE_RATIO;
+    const flicked = Math.abs(dx) > FLICK_PX && elapsed < FLICK_MS;
+
+    suppressClickRef.current = true;
+    setDragging(false);
+    setDragDelta(0);
+
+    if (!cancelled && (passedDistance || flicked)) {
+      goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1, { userInitiated: true });
+    }
+  };
+
+  const offset = baseOffset + dragDelta;
+  const trackTransition =
+    dragging || reduceMotion
+      ? "transition-none"
+      : "transition-transform duration-[400ms] ease-out";
 
   return (
     <section
-      className="flex w-full min-w-0 max-w-full flex-col gap-8 overflow-x-hidden"
+      className="flex w-full min-w-0 max-w-full select-none flex-col gap-8 overflow-x-clip"
       aria-labelledby={labelId}
       aria-roledescription="carousel"
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
     >
       <h2 id={labelId} className="sr-only">
         {title} gallery
@@ -207,25 +282,43 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
 
       <div
         ref={viewportRef}
-        className="w-full min-w-0 max-w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [contain:inline-size] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--hero-on-cream)]"
+        className={
+          "w-full min-w-0 max-w-full overflow-hidden [touch-action:pan-y] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[var(--hero-on-cream)] " +
+          (fitsAll ? "" : "cursor-grab active:cursor-grabbing")
+        }
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
             event.preventDefault();
-            goTo(Math.min(slideCount - 1, activeIndex + 1), {
-              userInitiated: true,
-            });
+            goTo(activeIndex + 1, { userInitiated: true });
           }
           if (event.key === "ArrowLeft") {
             event.preventDefault();
-            goTo(Math.max(0, activeIndex - 1), { userInitiated: true });
+            goTo(activeIndex - 1, { userInitiated: true });
+          }
+        }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={(event) => endDrag(event)}
+        onPointerCancel={(event) => endDrag(event, true)}
+        onDragStart={(event) => event.preventDefault()}
+        onClickCapture={(event) => {
+          if (suppressClickRef.current) {
+            suppressClickRef.current = false;
+            event.preventDefault();
+            event.stopPropagation();
           }
         }}
       >
         <ul
-          className={`flex w-max min-w-full gap-5 px-5 sm:px-8 lg:px-[50px] ${
-            fitsAll ? "justify-center" : "justify-start"
-          }`}
+          ref={trackRef}
+          className={
+            "flex w-max min-w-full items-start gap-5 px-5 will-change-transform sm:px-8 lg:px-[50px] " +
+            trackTransition +
+            " " +
+            (fitsAll ? "justify-center" : "justify-start")
+          }
+          style={{ transform: "translate3d(" + -offset + "px, 0, 0)" }}
         >
           {slides.map((index) => {
             const src = slideSrcs[index];
@@ -234,23 +327,42 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
               <li
                 key={src ?? index}
                 data-index={index}
-                className="size-[min(600px,calc(100vw-2.5rem))] shrink-0 snap-start sm:size-[min(600px,calc(100vw-4rem))] lg:size-[600px]"
+                className="w-[min(600px,calc(100vw-2.5rem))] shrink-0 select-none sm:w-[min(600px,calc(100vw-4rem))] lg:w-[600px]"
               >
                 <article
-                  className="relative size-full overflow-hidden rounded-[28px]"
-                  style={
-                    src
-                      ? undefined
-                      : { backgroundColor: PLACEHOLDER_TONES[index] }
-                  }
+                  className="relative w-full overflow-hidden rounded-[4px]"
+                  style={{
+                    ...frameStyle(index),
+                    ...(src ? {} : { backgroundColor: PLACEHOLDER_TONES[index] }),
+                  }}
                 >
                   {src ? (
                     <Image
                       src={src}
-                      alt={`${title}, slide ${index + 1} of ${slideCount}`}
+                      alt={title + ", slide " + (index + 1) + " of " + slideCount}
                       fill
-                      className="object-cover object-center"
+                      draggable={false}
+                      className={
+                        "pointer-events-none select-none " +
+                        (ratioFor(index) === "auto" ? "object-contain" : "object-cover") +
+                        " object-center"
+                      }
                       sizes="(max-width: 1024px) 85vw, 600px"
+                      onLoad={
+                        ratioFor(index) === "auto"
+                          ? (event) => {
+                              const img = event.currentTarget;
+                              if (img.naturalWidth && img.naturalHeight) {
+                                const value = img.naturalWidth + " / " + img.naturalHeight;
+                                setNaturalRatios((current) =>
+                                  current[index] === value
+                                    ? current
+                                    : { ...current, [index]: value },
+                                );
+                              }
+                            }
+                          : undefined
+                      }
                     />
                   ) : (
                     <span className="sr-only">
@@ -265,9 +377,24 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
       </div>
 
       {fitsAll ? null : (
-        <div className="flex items-center justify-center gap-3 px-5">
+        <div
+          data-slider-controls=""
+          className="flex items-center justify-center gap-3 px-5"
+        >
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => goTo(activeIndex - 1, { userInitiated: true })}
+            className={
+              "flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-[4px] bg-taupe/20 text-taupe-ink transition-opacity duration-[400ms] ease-in-out hover:opacity-90 " +
+              focusRing
+            }
+          >
+            <ChevronLeft size={22} strokeWidth={2} aria-hidden="true" />
+          </button>
+
           <div
-            className="flex h-14 items-center rounded-full bg-taupe/20 px-4 max-lg:h-auto max-lg:min-h-14 max-lg:max-w-full max-lg:flex-wrap max-lg:justify-center max-lg:gap-y-0 max-lg:rounded-[28px] max-lg:px-2 max-lg:py-1"
+            className="flex h-12 items-center rounded-[4px] bg-taupe/20 px-4 max-lg:h-auto max-lg:min-h-12 max-lg:max-w-full max-lg:flex-wrap max-lg:justify-center max-lg:gap-y-0 max-lg:px-2 max-lg:py-1"
             role="group"
             aria-label="Gallery slides"
           >
@@ -279,18 +406,21 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
                   key={index}
                   type="button"
                   aria-current={isActive ? "true" : undefined}
-                  aria-label={`Show gallery image ${index + 1}`}
+                  aria-label={"Show gallery image " + (index + 1)}
                   onClick={() => goTo(index, { userInitiated: true })}
-                  className="flex h-8 items-center justify-center px-1.5 max-lg:h-11 max-lg:min-w-11 max-lg:px-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+                  className={
+                    "flex h-8 items-center justify-center rounded-[4px] px-1.5 max-lg:h-11 max-lg:min-w-11 max-lg:px-1 " +
+                    focusRing
+                  }
                 >
                   {isActive ? (
                     <span className="relative block h-[6px] w-7 overflow-hidden rounded-full bg-taupe">
                       <span
-                        className={`gallery-progress-fill absolute inset-y-0 left-0 w-full rounded-full bg-[color-mix(in_srgb,var(--color-taupe),var(--color-text-dark)_40%)] ${
-                          playing && !hasEnded
-                            ? ""
-                            : "is-paused"
-                        } ${hasEnded ? "is-complete" : ""}`}
+                        key={activeIndex}
+                        className={
+                          "gallery-progress-fill absolute inset-y-0 left-0 w-full rounded-full bg-[color-mix(in_srgb,var(--color-taupe),var(--color-text-dark)_40%)] " +
+                          (playing ? "" : "is-paused")
+                        }
                       />
                     </span>
                   ) : (
@@ -303,22 +433,14 @@ export function MorphSlider({ images, title }: MorphSliderProps) {
 
           <button
             type="button"
-            aria-label={playbackLabel}
-            onClick={togglePlayback}
-            className="flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-taupe/20 text-taupe-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
+            aria-label="Next slide"
+            onClick={() => goTo(activeIndex + 1, { userInitiated: true })}
+            className={
+              "flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-[4px] bg-taupe/20 text-taupe-ink transition-opacity duration-[400ms] ease-in-out hover:opacity-90 " +
+              focusRing
+            }
           >
-            {hasEnded || (!playing && activeIndex >= slideCount - 1) ? (
-              <RotateCcw size={22} strokeWidth={2} aria-hidden="true" />
-            ) : playing ? (
-              <Pause size={22} strokeWidth={2} aria-hidden="true" />
-            ) : (
-              <Play
-                size={22}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="translate-x-px"
-              />
-            )}
+            <ChevronRight size={22} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
       )}

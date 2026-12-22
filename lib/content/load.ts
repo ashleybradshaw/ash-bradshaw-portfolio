@@ -101,7 +101,7 @@ function isBulletBody(value: string) {
     return false;
   }
 
-  const bullets = lines.filter((line) => /^[-*]/.test(line));
+  const bullets = lines.filter((line) => /^[-*]\s/.test(line));
   return bullets.length >= Math.ceil(lines.length / 2);
 }
 
@@ -389,6 +389,10 @@ function loadProject(filename: string): Project {
     seoTitle: asOptionalString(data.seoTitle),
     metaDescription: asOptionalString(data.metaDescription),
     heroImage: asString(data.heroImage),
+    heroEffect:
+      asOptionalString(data.heroEffect) === "carter-stone-aurora"
+        ? "carter-stone-aurora"
+        : undefined,
     objectPosition: asOptionalString(data.objectPosition),
     images: asStringArray(data.images),
     links,

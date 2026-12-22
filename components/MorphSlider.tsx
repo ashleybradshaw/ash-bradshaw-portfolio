@@ -8,6 +8,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -26,7 +27,8 @@ type MorphSliderProps = {
   slideAspectRatios?: string[];
 };
 
-const MAX_SLIDES = 10;
+const PLACEHOLDER_SLIDES = 10;
+const MOBILE_DOT_WINDOW = 5;
 const AUTO_MS = 6000;
 /** Pointer travel before a press can become a horizontal drag. */
 const DRAG_INTENT_PX = 8;
@@ -60,6 +62,15 @@ type DragState = {
   active: boolean;
 };
 
+function mobileDotWindow(activeIndex: number, slideCount: number) {
+  const size = Math.min(MOBILE_DOT_WINDOW, slideCount);
+  const start = Math.min(
+    Math.max(0, activeIndex - Math.floor(size / 2)),
+    Math.max(0, slideCount - size),
+  );
+  return { start, size };
+}
+
 /**
  * MorphSlider: transform driven gallery. The viewport is overflow-hidden, so there is no
  * nested horizontal scroll container for Safari to latch vertical page scrolls onto.
@@ -75,8 +86,12 @@ export function MorphSlider({
   const reduceMotion = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const slideSrcs = images.filter((src) => src.length > 0).slice(0, MAX_SLIDES);
-  const slideCount = Math.min(MAX_SLIDES, slideSrcs.length || MAX_SLIDES);
+  const slideSrcs = useMemo(
+    () => images.filter((src) => src.length > 0),
+    [images],
+  );
+  const slideCount =
+    slideSrcs.length > 0 ? slideSrcs.length : PLACEHOLDER_SLIDES;
   const slides = Array.from({ length: slideCount }, (_, index) => index);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -264,6 +279,11 @@ export function MorphSlider({
     dragging || reduceMotion
       ? "transition-none"
       : "transition-transform duration-[400ms] ease-out";
+  const mobileWindow = mobileDotWindow(activeIndex, slideCount);
+  const mobileDotIndexes = Array.from(
+    { length: mobileWindow.size },
+    (_, offsetIndex) => mobileWindow.start + offsetIndex,
+  );
 
   return (
     <section
@@ -333,7 +353,12 @@ export function MorphSlider({
                   className="relative w-full overflow-hidden rounded-[4px]"
                   style={{
                     ...frameStyle(index),
-                    ...(src ? {} : { backgroundColor: PLACEHOLDER_TONES[index] }),
+                    ...(src
+                      ? {}
+                      : {
+                          backgroundColor:
+                            PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length],
+                        }),
                   }}
                 >
                   {src ? (
@@ -379,7 +404,7 @@ export function MorphSlider({
       {fitsAll ? null : (
         <div
           data-slider-controls=""
-          className="flex items-center justify-center gap-3 px-5"
+          className="flex flex-nowrap items-center justify-center gap-3 px-5"
         >
           <button
             type="button"
@@ -394,7 +419,55 @@ export function MorphSlider({
           </button>
 
           <div
-            className="flex h-12 items-center rounded-[4px] bg-taupe/20 px-4 max-lg:h-auto max-lg:min-h-12 max-lg:max-w-full max-lg:flex-wrap max-lg:justify-center max-lg:gap-y-0 max-lg:px-2 max-lg:py-1"
+            className="flex h-12 flex-nowrap items-center justify-center rounded-[4px] bg-taupe/20 px-2 sm:hidden"
+            role="group"
+            aria-label="Gallery slides"
+          >
+            {mobileDotIndexes.map((index) => {
+              const isActive = index === activeIndex;
+              const isEdge =
+                !isActive &&
+                ((index === mobileWindow.start && mobileWindow.start > 0) ||
+                  (index === mobileWindow.start + mobileWindow.size - 1 &&
+                    mobileWindow.start + mobileWindow.size < slideCount));
+
+              return (
+                <button
+                  key={"mobile-" + index}
+                  type="button"
+                  aria-current={isActive ? "true" : undefined}
+                  aria-label={"Show gallery image " + (index + 1)}
+                  onClick={() => goTo(index, { userInitiated: true })}
+                  className={
+                    "flex h-11 min-w-8 items-center justify-center rounded-[4px] px-1 " +
+                    focusRing
+                  }
+                >
+                  {isActive ? (
+                    <span className="relative block h-[6px] w-7 overflow-hidden rounded-full bg-taupe">
+                      <span
+                        key={activeIndex}
+                        className={
+                          "gallery-progress-fill absolute inset-y-0 left-0 w-full rounded-full bg-[color-mix(in_srgb,var(--color-taupe),var(--color-text-dark)_40%)] " +
+                          (playing ? "" : "is-paused")
+                        }
+                      />
+                    </span>
+                  ) : (
+                    <span
+                      className={
+                        "block rounded-full bg-taupe/45 " +
+                        (isEdge ? "h-1 w-1" : "h-[6px] w-[6px]")
+                      }
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className="hidden h-12 flex-nowrap items-center justify-center rounded-[4px] bg-taupe/20 px-3 sm:flex"
             role="group"
             aria-label="Gallery slides"
           >
@@ -403,13 +476,13 @@ export function MorphSlider({
 
               return (
                 <button
-                  key={index}
+                  key={"desktop-" + index}
                   type="button"
                   aria-current={isActive ? "true" : undefined}
                   aria-label={"Show gallery image " + (index + 1)}
                   onClick={() => goTo(index, { userInitiated: true })}
                   className={
-                    "flex h-8 items-center justify-center rounded-[4px] px-1.5 max-lg:h-11 max-lg:min-w-11 max-lg:px-1 " +
+                    "flex h-8 items-center justify-center rounded-[4px] px-1.5 " +
                     focusRing
                   }
                 >

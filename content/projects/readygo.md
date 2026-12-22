@@ -3,7 +3,7 @@ slug: readygo
 order: 3
 featured: true
 heroAlt: "A cyclist adjusting his bike shoe and a runner tying her laces in black kit, getting ready in a bright studio"
-client: //TODO Engineering
+client: TODO Engineering
 year: 2026
 role: Product Design & Front End
 service: App, Web & Prototyping

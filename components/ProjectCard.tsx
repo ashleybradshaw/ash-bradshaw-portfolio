@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/content/types";
 import { outlinedControlClass } from "@/components/Buttons";
-import { projectHeroAlt } from "@/lib/projectHeroAlt";
+import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
 import { typeBodyFlush, typeDeck } from "@/lib/typography";
 
 type ProjectCardProps = {
@@ -31,14 +30,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
         className="group relative flex h-full cursor-pointer flex-col items-start gap-2.5 rounded-[4px] bg-cream-2 p-7 text-text-dark outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 lg:px-14 lg:py-7"
       >
         <div className="relative aspect-[547/271] w-full overflow-hidden rounded-[4px]">
-          <Image
-            src={project.heroImage}
-            alt={projectHeroAlt(project)}
-            fill
+          <ProjectHeroMedia
+            project={project}
             className="object-cover object-center"
-            style={{
-              objectPosition: project.objectPosition ?? "center center",
-            }}
             sizes="(min-width: 1024px) 547px, 100vw"
           />
         </div>

@@ -144,6 +144,8 @@ export type Project = {
   metaDescription?: string;
   sections: ProjectSection[];
   heroImage: string;
+  /** Optional live hero treatment (WebGL overlay with static fallbacks). */
+  heroEffect?: "carter-stone-aurora";
   objectPosition?: string;
   images: string[];
   links: ProjectLink[];

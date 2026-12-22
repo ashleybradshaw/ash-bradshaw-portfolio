@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExternalProjectCta } from "@/components/Buttons";
 import { TextSeparator } from "@/components/TextSeparator";
@@ -13,11 +12,11 @@ import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { WaveInkTitle } from "@/components/WaveInkTitle";
 import { PixelDivider } from "@/components/PixelDivider";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
 import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
 import { getFieldNote, getProject, getProjects } from "@/lib/content";
-import { projectHeroAlt } from "@/lib/projectHeroAlt";
 import { SITE_NAME, pageTitle } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
 import { typeBody, typeDeck } from "@/lib/typography";
@@ -191,15 +190,10 @@ export default async function ProjectPage({
           </dl>
 
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[4px] shadow-lg">
-            <Image
-              src={project.heroImage}
-              alt={projectHeroAlt(project)}
-              fill
+            <ProjectHeroMedia
+              project={project}
               priority
               className="object-cover"
-              style={{
-                objectPosition: project.objectPosition ?? "center center",
-              }}
               sizes="(max-width: 1440px) 100vw, 1340px"
             />
           </div>

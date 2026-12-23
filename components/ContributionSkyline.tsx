@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -24,7 +25,6 @@ import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
  */
 
 type View = "2d" | "3d";
-type Preset = "top" | "iso" | "street";
 type RGB = [number, number, number];
 
 const DAY_MS = 86_400_000;
@@ -242,7 +242,6 @@ export type SkylineStats = {
   currentStreak: number;
   busiest: { count: number; label: string } | null;
   activeDays: number;
-  totalDays: number;
 };
 
 type Props = {
@@ -250,12 +249,16 @@ type Props = {
   total: number;
   idPrefix: string;
   stats: SkylineStats;
-  variant: "desktop" | "compact";
+  githubHref: string;
 };
 
-const chipClass = "inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2";
 const chipLabelClass =
   "font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
+const metaClass =
+  "font-sans text-[12px] font-normal leading-4 tracking-[0.02em] text-taupe-ink";
+const githubLinkClass =
+  "inline-flex min-h-11 w-fit shrink-0 items-center whitespace-nowrap rounded-[4px] font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink underline decoration-1 underline-offset-4 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
+  focusRingCream;
 
 const toolGroup =
   "relative inline-flex items-center rounded-[4px] border border-cream-3 bg-cream-2 p-0.5";
@@ -269,19 +272,17 @@ function dayWord(n: number) {
   return n === 1 ? "day" : "days";
 }
 
-export function ContributionSkyline({ days, total, idPrefix, stats, variant }: Props) {
+export function ContributionSkyline({ days, total, idPrefix, stats, githubHref }: Props) {
   const reduceMotion = usePrefersReducedMotion();
   const reactId = useId();
-  const compact = variant === "compact";
 
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
 
-  // Server and first client render assume desktop; compact cards start in 2D
-  // and switch to 3D from 768px once mounted, unless the visitor chose a view.
-  const [view, setView] = useState<View>(compact ? "2d" : "3d");
-  const [preset, setPresetState] = useState<Preset | null>(compact ? null : "iso");
+  // Server and first client render stay on 2D so hydration matches. After
+  // mount, 768px and up switch to 3D unless the visitor chose a view.
+  const [view, setView] = useState<View>("2d");
   const [depth, setDepth] = useState(1);
   const [announce, setAnnounce] = useState("");
   const [ready, setReady] = useState(false);
@@ -292,26 +293,24 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
   // Engine state lives in refs so animation never triggers React renders.
   const engine = useRef<null | {
     setView: (v: View) => void;
-    setPreset: (p: Preset) => void;
+    reset: () => void;
     setDepth: (d: number) => void;
     select: (i: number, pin: boolean) => void;
     setReduce: (r: boolean) => void;
   }>(null);
 
-  useEffect(() => {
-    if (!compact) return;
+  useLayoutEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
     const sync = () => {
       if (userChoseView.current) return;
       const next: View = mq.matches ? "3d" : "2d";
       setView(next);
-      setPresetState(next === "3d" ? "iso" : null);
       engine.current?.setView(next);
     };
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
-  }, [compact]);
+  }, []);
 
   const describe = useCallback((i: number) => {
     const c = model.current.cells[i];
@@ -341,7 +340,7 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
     let lastCssHeight = -1;
 
     // Animated values.
-    let target = compact && !window.matchMedia("(min-width: 768px)").matches ? 0 : 1;
+    let target = window.matchMedia("(min-width: 768px)").matches ? 1 : 0;
     let morph = 0;
     let entered = false;
     let riseStart = -1;
@@ -571,12 +570,27 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
         ctx.textAlign = "left";
         ctx.textBaseline = "bottom";
         let end = -Infinity;
-        for (const mo of months) {
+        const drawnMonths: string[] = [];
+        const drawnXs: number[] = [];
+        for (let i = 0; i < months.length; i++) {
+          // Narrow 2D: every other month by index, so labels stay evenly spaced.
+          if (narrow && i % 2 === 1) continue;
+          const mo = months[i];
           const x = px(mo.week + inset, -0.3);
           const wpx = ctx.measureText(mo.label).width;
-          if (x < end || x + wpx > width) continue;
+          if (narrow) {
+            if (x + wpx > width) continue;
+          } else if (x < end || x + wpx > width) {
+            continue;
+          }
           ctx.fillText(mo.label, x, lerp(py(0, inset, 0) - LABEL_GAP_2D, py(mo.week + inset, -0.3, 0) - 6, m));
+          drawnMonths.push(mo.label);
+          drawnXs.push(x);
           end = x + wpx + 8;
+        }
+        if (m < 0.05) {
+          stage.dataset.skylineMonthLabels = drawnMonths.join(",");
+          stage.dataset.skylineMonthXs = drawnXs.map((n) => n.toFixed(1)).join(",");
         }
         if (!narrow) {
           ctx.textAlign = "right";
@@ -779,7 +793,6 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
           }
           hover = -1;
           canvas.style.cursor = "grabbing";
-          setPresetState(null);
           refresh();
           return;
         }
@@ -825,10 +838,27 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
         refresh();
       }
     };
-    const onDbl = () => {
+    const clearSelection = () => {
+      pinned = -1;
+      hover = -1;
+      keyFocus = -1;
+      setAnnounce("");
+    };
+
+    const resetIso = () => {
+      target = 1;
       yawTarget = 0;
       elevTarget = 0;
+      depthTarget = 1;
+      clearSelection();
+      canvas.style.touchAction = "pan-y";
+      setDepth(1);
       refresh();
+    };
+
+    const onDbl = () => {
+      if (target !== 1) return;
+      resetIso();
     };
 
     const realIndices = () => cells.map((c, i) => (c.real ? i : -1)).filter((i) => i >= 0);
@@ -904,36 +934,22 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
     engine.current = {
       setView: (v) => {
         target = v === "3d" ? 1 : 0;
-        if (v === "2d") {
-          yawTarget = 0;
-          elevTarget = 0;
-        }
+        yawTarget = 0;
+        elevTarget = 0;
         canvas.style.touchAction = v === "3d" ? "pan-y" : "auto";
         refresh();
       },
-      setPreset: (p) => {
-        if (p === "top") {
-          target = 0;
-          yawTarget = 0;
-          elevTarget = 0;
-        } else if (p === "iso") {
-          target = 1;
-          yawTarget = 0;
-          elevTarget = 0;
-        } else {
-          target = 1;
-          yawTarget = (16 * Math.PI) / 180;
-          elevTarget = (-14 * Math.PI) / 180;
-        }
-        canvas.style.touchAction = target === 1 ? "pan-y" : "auto";
-        refresh();
-      },
+      reset: resetIso,
       setDepth: (d) => {
         depthTarget = d;
         refresh();
       },
       select: (i, pin) => {
         pinned = pin ? i : -1;
+        if (!pin) {
+          hover = -1;
+          keyFocus = -1;
+        }
         refresh();
       },
       setReduce: (r) => {
@@ -991,11 +1007,13 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
     canvas.addEventListener("dblclick", onDbl);
     canvas.addEventListener("keydown", onKey);
     canvas.addEventListener("blur", onBlur);
+    let cancelled = false;
     document.fonts?.ready.then(() => {
-      layout();
+      if (!cancelled) layout();
     });
 
     return () => {
+      cancelled = true;
       if (raf) cancelAnimationFrame(raf);
       io?.disconnect();
       vis?.disconnect();
@@ -1024,26 +1042,14 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
 
   const chooseView = (v: View) => {
     userChoseView.current = true;
-    setView(v);
-    setPresetState(v === "3d" ? "iso" : "top");
-    if (v === "2d") engine.current?.setPreset("top");
-    else engine.current?.setPreset("iso");
-  };
-
-  const choosePreset = (p: Preset | "reset") => {
-    userChoseView.current = true;
-    if (p === "reset") {
-      setView("3d");
-      setPresetState("iso");
+    if (v === "3d" && view === "3d") {
       setDepth(1);
-      engine.current?.setPreset("iso");
-      engine.current?.setDepth(1);
-      engine.current?.select(-1, false);
+      setAnnounce("");
+      engine.current?.reset();
       return;
     }
-    setPresetState(p);
-    setView(p === "top" ? "2d" : "3d");
-    engine.current?.setPreset(p);
+    setView(v);
+    engine.current?.setView(v);
   };
 
   const onDepth = (value: number) => {
@@ -1051,16 +1057,15 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
     engine.current?.setDepth(value);
   };
 
-  const shown = days.filter((d) => d);
   const summary =
     total + " GitHub " + contributionWord(total) + " in the last 12 months, from " +
-    (shown.length ? longDate(shown[0].date) + " to " + longDate(shown[shown.length - 1].date) : "");
+    (days.length ? longDate(days[0].date) + " to " + longDate(days[days.length - 1].date) : "");
 
   const statItems = [
     { label: "Longest streak", value: stats.longestStreak + " " + dayWord(stats.longestStreak) },
     { label: "Current streak", value: stats.currentStreak + " " + dayWord(stats.currentStreak) },
     { label: "Busiest day", value: stats.busiest ? stats.busiest.count + " on " + stats.busiest.label : "None yet" },
-    { label: "Active days", value: stats.activeDays + " of " + stats.totalDays },
+    { label: "Active days", value: stats.activeDays + " " + dayWord(stats.activeDays) },
   ];
 
   const segClass = (on: boolean) =>
@@ -1069,11 +1074,11 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
   const depthId = reactId + "-depth";
 
   return (
-    <div className="flex min-w-0 flex-col gap-3" data-skyline={variant} data-skyline-view={view}>
+    <div className="flex min-w-0 flex-col gap-3" data-skyline="" data-skyline-view={view}>
       <div
         ref={stageRef}
         className="relative w-full overflow-hidden rounded-[4px] border border-cream-3 bg-cream-1"
-        style={{ height: compact ? 220 : 300 } as CSSProperties}
+        style={{ height: 220 } as CSSProperties}
         data-skyline-stage=""
       >
         <canvas
@@ -1115,58 +1120,75 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
           ))}
         </div>
 
-        <div className={toolGroup + " h-8 gap-2 px-2.5"}>
-          <label htmlFor={depthId} className={chipLabelClass}>
-            Depth
-          </label>
-          <input
-            id={depthId}
-            type="range"
-            min={DEPTH_MIN}
-            max={DEPTH_MAX}
-            step={0.05}
-            value={depth}
-            disabled={view === "2d"}
-            onChange={(e) => onDepth(Number(e.target.value))}
-            className={
-              "skyline-depth w-16 cursor-pointer disabled:cursor-default disabled:opacity-40 sm:w-20 " + focusRingCream
-            }
-            data-skyline-depth=""
-          />
-        </div>
-
-        <div className={toolGroup} role="group" aria-label="Camera">
-          {(["top", "iso", "street", "reset"] as const).map((p) => {
-            const on = p !== "reset" && preset === p;
-            return (
-              <button
-                key={p}
-                type="button"
-                aria-pressed={p === "reset" ? undefined : on}
-                data-ui-sound="toggle"
-                onClick={() => choosePreset(p)}
-                className={segClass(on)}
-              >
-                {p.charAt(0).toUpperCase() + p.slice(1)}
-              </button>
-            );
-          })}
-        </div>
+        {view === "3d" ? (
+          <div className={toolGroup + " h-8 gap-2 px-2.5"}>
+            <label htmlFor={depthId} className={chipLabelClass}>
+              Depth
+            </label>
+            <input
+              id={depthId}
+              type="range"
+              min={DEPTH_MIN}
+              max={DEPTH_MAX}
+              step={0.05}
+              value={depth}
+              onChange={(e) => onDepth(Number(e.target.value))}
+              className={"skyline-depth w-16 cursor-pointer sm:w-20 " + focusRingCream}
+              data-skyline-depth=""
+            />
+          </div>
+        ) : null}
       </div>
 
-      <dl
-        className={
-          "flex flex-wrap items-center gap-1.5 " + (compact ? "" : "gap-2")
-        }
-        aria-label="Last 12 months summary"
+      <div
+        className="flex min-w-0 flex-col gap-3 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-between lg:gap-2"
+        data-skyline-footer=""
       >
-        {(compact ? statItems.filter((s) => s.label !== "Current streak") : statItems).map((s) => (
-          <div key={s.label} className={chipClass + " gap-1.5 px-2 py-1"}>
-            <dt className={chipLabelClass}>{s.label}</dt>
-            <dd className="font-sans text-[13px] font-bold leading-4 text-text-dark">{s.value}</dd>
+        <dl
+          className="grid grid-cols-2 gap-x-4 gap-y-2 lg:flex lg:flex-nowrap lg:items-center lg:gap-1"
+          aria-label="Last 12 months summary"
+          data-skyline-stats=""
+        >
+          {statItems.map((s) => (
+            <div
+              key={s.label}
+              className="flex min-w-0 flex-col gap-0.5 lg:inline-flex lg:w-fit lg:shrink-0 lg:flex-row lg:items-center lg:gap-1 lg:whitespace-nowrap lg:rounded-[4px] lg:border lg:border-cream-3 lg:bg-cream-2 lg:px-1.5 lg:py-1"
+              data-skyline-stat=""
+            >
+              <dt className={chipLabelClass}>{s.label}</dt>
+              <dd className="font-sans text-[13px] font-bold leading-4 text-text-dark">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div
+          className="flex items-center justify-between gap-3 lg:shrink-0 lg:justify-end lg:gap-3"
+          data-skyline-legend-row=""
+        >
+          <div className="flex shrink-0 items-center gap-1" aria-hidden="true" data-skyline-legend="">
+            <span className={metaClass}>Less</span>
+            {[0, 1, 2, 3, 4].map((level) => (
+              <span
+                key={level}
+                className="skyline-swatch block size-[11px] rounded-[3px]"
+                data-level={level}
+              />
+            ))}
+            <span className={metaClass}>More</span>
           </div>
-        ))}
-      </dl>
+          <a
+            href={githubHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ui-sound=""
+            className={githubLinkClass}
+            data-skyline-github=""
+          >
+            View GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
 
       <p className="sr-only" aria-live="polite">
         {announce}
@@ -1187,7 +1209,7 @@ export function ContributionSkyline({ days, total, idPrefix, stats, variant }: P
             </tr>
           </thead>
           <tbody>
-            {shown.map((day) => (
+            {days.map((day) => (
               <tr key={day.date}>
                 <th scope="row">{tooltipDate(day.date)}</th>
                 <td>{day.count}</td>

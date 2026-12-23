@@ -202,7 +202,7 @@ const githubLink = (
     data-ui-sound=""
     className={linkClass}
   >
-    View GitHub profile
+    View GitHub
     <span className="sr-only"> (opens in a new tab)</span>
   </a>
 );
@@ -297,7 +297,6 @@ async function getSkylineData(): Promise<SkylineData | null> {
       currentStreak: currentStreak(days),
       busiest: busiest ? { count: busiest.count, label: shortDate(busiest.date) } : null,
       activeDays: days.filter((d) => d.count > 0).length,
-      totalDays: days.length,
     },
   };
 }
@@ -323,14 +322,14 @@ function TotalLine({ total, className = "" }: { total: number; className?: strin
   );
 }
 
-/** Mobile and tablet: compact skyline card, 2D by default below 768px. */
-async function GithubSmallCard({ idPrefix }: { idPrefix: string }) {
+/** One GitHub card for every breakpoint: 2D below 768px, 3D from 768px. */
+async function GithubCard({ idPrefix }: { idPrefix: string }) {
   const data = await getSkylineData();
-  const tile = tileClass + " gap-3 p-3 sm:col-span-2 sm:p-4 lg:hidden";
+  const tile = tileClass + " gap-3 p-3 sm:col-span-2 sm:p-4 lg:col-span-4";
 
   if (!data) {
     return (
-      <li className={tile} data-activity-tile="github-small">
+      <li className={tile} data-activity-tile="github">
         <GithubIdentity />
         <UnavailableNote />
         <div className="-my-1.5 flex justify-end">{githubLink}</div>
@@ -339,82 +338,28 @@ async function GithubSmallCard({ idPrefix }: { idPrefix: string }) {
   }
 
   return (
-    <li className={tile} data-activity-tile="github-small">
-      <div className="flex items-center gap-2.5">
-        <AuthorAvatar size={40} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className={nameClass}>Ashley Bradshaw</span>
-            <HandleChip />
-          </span>
-          <TotalLine total={data.total} />
+    <li className={tile} data-activity-tile="github">
+      <div className="flex items-center gap-2.5 lg:justify-between lg:gap-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <AuthorAvatar size={40} />
+          <div className="flex min-w-0 flex-1 flex-col gap-1 lg:flex-none lg:gap-0.5">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className={nameClass}>Ashley Bradshaw</span>
+              <HandleChip />
+            </span>
+            <TotalLine total={data.total} className="lg:hidden" />
+          </div>
         </div>
+        <TotalLine total={data.total} className="hidden lg:flex" />
       </div>
 
       <ContributionSkyline
         days={data.days}
         total={data.total}
         stats={data.stats}
-        variant="compact"
-        idPrefix={idPrefix + "-small"}
+        githubHref={socialProfiles.github.href}
+        idPrefix={idPrefix}
       />
-
-      <div className="-my-1.5 flex flex-wrap items-center justify-between gap-x-4">
-        <Legend />
-        <span className="ml-auto">{githubLink}</span>
-      </div>
-    </li>
-  );
-}
-
-function Legend() {
-  return (
-    <div className="flex items-center gap-1.5" aria-hidden="true">
-      <span className={metaClass}>Less</span>
-      {[0, 1, 2, 3, 4].map((level) => (
-        <span
-          key={level}
-          className="skyline-swatch block size-[11px] rounded-[3px]"
-          data-level={level}
-        />
-      ))}
-      <span className={metaClass}>More</span>
-    </div>
-  );
-}
-
-/** Desktop (lg and up): the full skyline card, 3D by default. */
-async function GithubLongCard({ idPrefix }: { idPrefix: string }) {
-  const data = await getSkylineData();
-  const tile = tileClass + " hidden p-4 lg:col-span-4 lg:flex";
-
-  return (
-    <li className={tile} data-activity-tile="github-long">
-      {data ? (
-        <div className="flex w-full min-w-0 flex-col gap-3">
-          <div className="flex items-center justify-between gap-4">
-            <GithubIdentity />
-            <TotalLine total={data.total} />
-          </div>
-          <ContributionSkyline
-            days={data.days}
-            total={data.total}
-            stats={data.stats}
-            variant="desktop"
-            idPrefix={idPrefix + "-year"}
-          />
-          <div className="-my-1.5 flex flex-wrap items-center justify-end gap-4">
-            <Legend />
-            {githubLink}
-          </div>
-        </div>
-      ) : (
-        <div className="flex w-full flex-col gap-3">
-          <GithubIdentity />
-          <UnavailableNote />
-          <div className="-my-1.5 flex justify-end">{githubLink}</div>
-        </div>
-      )}
     </li>
   );
 }
@@ -432,8 +377,7 @@ export async function Activity({ idPrefix = "activity", className = "" }: Activi
         {igPosts.length > 0
           ? igPosts.slice(0, 1).map((post) => <PostTile key={post.url} post={post} />)
           : <InstagramTile />}
-        <GithubSmallCard idPrefix={idPrefix} />
-        <GithubLongCard idPrefix={idPrefix} />
+        <GithubCard idPrefix={idPrefix} />
       </ul>
     </div>
   );

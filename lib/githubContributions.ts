@@ -16,8 +16,6 @@ export type GithubContributions = {
   days: ContributionDay[];
 };
 
-const DAY_MS = 86_400_000;
-
 function decode(text: string) {
   return text
     .replace(/&amp;/g, "&")
@@ -100,74 +98,6 @@ export async function getGithubContributions(
     return parseContributions(await response.text());
   } catch (error) {
     console.error("GitHub contributions request failed", error);
-    return null;
-  }
-}
-
-export type ContributionWeek = {
-  /** Sunday that starts the week, YYYY-MM-DD. */
-  start: string;
-  count: number;
-};
-
-/** Groups days into Sunday-start weeks, oldest first. */
-export function toWeeks(days: readonly ContributionDay[]): ContributionWeek[] {
-  const weeks: ContributionWeek[] = [];
-  for (const day of days) {
-    const d = new Date(day.date + "T00:00:00Z");
-    const start = new Date(d.getTime() - d.getUTCDay() * DAY_MS)
-      .toISOString()
-      .slice(0, 10);
-    const last = weeks[weeks.length - 1];
-    if (last && last.start === start) {
-      last.count += day.count;
-    } else {
-      weeks.push({ start, count: day.count });
-    }
-  }
-  return weeks;
-}
-
-export type GithubYear = GithubContributions & { year: number };
-
-/**
- * Contributions for one calendar year, from the public contributions page with
- * from/to dates. Days outside the year (the calendar pads to full weeks) are
- * dropped. Returns null on failure.
- */
-export async function getGithubContributionsForYear(
-  user: string,
-  year: number,
-): Promise<GithubYear | null> {
-  try {
-    const response = await fetch(
-      "https://github.com/users/" +
-        encodeURIComponent(user) +
-        "/contributions?from=" + year + "-01-01&to=" + year + "-12-31",
-      {
-        headers: { Accept: "text/html", "X-Requested-With": "XMLHttpRequest" },
-        next: { revalidate: 86400 },
-        signal: AbortSignal.timeout(8000),
-      },
-    );
-    if (!response.ok) {
-      console.error(
-        "GitHub contributions for " + year + " request failed with status " + response.status,
-      );
-      return null;
-    }
-    const parsed = parseContributions(await response.text());
-    if (!parsed) {
-      return null;
-    }
-    const days = parsed.days.filter((d) => d.date.startsWith(year + "-"));
-    if (days.length === 0) {
-      return null;
-    }
-    const total = days.reduce((sum, d) => sum + d.count, 0);
-    return { year, total, days };
-  } catch (error) {
-    console.error("GitHub contributions for " + year + " request failed", error);
     return null;
   }
 }

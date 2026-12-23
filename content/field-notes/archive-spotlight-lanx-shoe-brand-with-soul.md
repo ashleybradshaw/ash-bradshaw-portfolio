@@ -1,5 +1,5 @@
 ---
-title: "LANX Brand Design: What Missing Deadlines Taught Me"
+title: "LANX: What missing deadlines taught me"
 seoTitle: "LANX brand design: missing deadlines"
 navTitle: "LANX Brand Design"
 slug: "archive-spotlight-lanx-shoe-brand-with-soul"

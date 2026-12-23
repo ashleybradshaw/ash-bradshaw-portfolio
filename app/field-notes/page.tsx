@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ActivitySection } from "@/components/Activity";
 import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
 import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
-import { PixelDivider } from "@/components/PixelDivider";
+import { InkDivider } from "@/components/InkDivider";
 import { SITE_NAME } from "@/lib/site";
 import { DottedRule } from "@/components/SectionHeader";
 import {
@@ -67,7 +67,7 @@ export default function FieldNotesPage() {
         </div>
       </section>
 
-      <PixelDivider />
+      <InkDivider />
 
       <section
         aria-label="Field Notes list"
@@ -90,7 +90,7 @@ export default function FieldNotesPage() {
         </div>
       </section>
 
-      <PixelDivider direction="cream-to-hero" />
+      <InkDivider direction="cream-to-hero" />
     </>
   );
 }

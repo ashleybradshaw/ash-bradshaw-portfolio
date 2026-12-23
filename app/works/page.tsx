@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ActivitySection } from "@/components/Activity";
 import { JsonLd } from "@/components/JsonLd";
-import { PixelDivider } from "@/components/PixelDivider";
+import { InkDivider } from "@/components/InkDivider";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { getProjects } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
@@ -66,7 +66,7 @@ export default function WorksPage() {
         </div>
       </section>
 
-      <PixelDivider />
+      <InkDivider />
 
       <section
         aria-label="Works list"
@@ -79,7 +79,7 @@ export default function WorksPage() {
 
       <ActivitySection titleId="works-activity-title" />
 
-      <PixelDivider direction="cream-to-hero" />
+      <InkDivider direction="cream-to-hero" />
     </>
   );
 }

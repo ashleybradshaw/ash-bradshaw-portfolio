@@ -5,7 +5,7 @@ import { OpenProjectLink, OutlinedCta } from "@/components/Buttons";
 import { Iridescence } from "@/components/Iridescence";
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
-import { PixelDivider } from "@/components/PixelDivider";
+import { InkDivider } from "@/components/InkDivider";
 import { PortraitRevealGate } from "@/components/PortraitRevealGate";
 import { ReferralsSection } from "@/components/ReferralsSection";
 import { DottedRule, SectionHeader } from "@/components/SectionHeader";
@@ -161,7 +161,7 @@ export default function Home() {
         </div>
       </section>
 
-      <PixelDivider />
+      <InkDivider />
 
       <ServicesSection />
 
@@ -192,7 +192,7 @@ export default function Home() {
 
       <ReferralsSection />
 
-      <PixelDivider direction="cream-to-hero" />
+      <InkDivider direction="cream-to-hero" />
     </>
   );
 }

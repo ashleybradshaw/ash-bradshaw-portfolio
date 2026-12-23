@@ -19,10 +19,27 @@ export function generateStaticParams() {
   return getFieldNoteSlugs().map((slug) => ({ slug }));
 }
 
+export function generateImageMetadata({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  const note = getFieldNote(params.slug);
+  return [
+    {
+      id: "article",
+      alt: note?.title ?? alt,
+      size: OG_SIZE,
+      contentType: OG_CONTENT_TYPE,
+    },
+  ];
+}
+
 export default async function OpengraphImage({
   params,
 }: {
   params: Promise<{ slug: string }>;
+  id?: Promise<string | number>;
 }) {
   const { slug } = await params;
   const note = getFieldNote(slug);

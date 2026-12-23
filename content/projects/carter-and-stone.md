@@ -32,6 +32,7 @@ images:
 links:
   - label: View Live Demo
     href: https://cs-demo-795d73dc-58bd.vercel.app
+relatedFieldNote: carter-and-stone-pushing-fine-jewellery-closer-to-checkout
 ---
 
 ## THE PRODUCT CHALLENGE

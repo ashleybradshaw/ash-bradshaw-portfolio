@@ -26,7 +26,7 @@ export function ArticleFigure({
         alt={alt}
         width={width}
         height={height}
-        sizes="(max-width: 768px) 100vw, 688px"
+        sizes="(max-width: 768px) 90vw, 688px"
         className="block h-auto w-full rounded-[4px] border border-cream-3 bg-cream-2"
       />
       {caption ? (

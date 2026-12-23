@@ -1,5 +1,5 @@
 ---
-title: "National Graphene Institute: Facility App & CMS Case Study"
+title: "NGI: Facility app and CMS case study"
 seoTitle: "NGI facility app and CMS case study"
 navTitle: "Graphene Institute App"
 slug: "archive-spotlight-national-graphene-institute-app"

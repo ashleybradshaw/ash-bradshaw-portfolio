@@ -77,7 +77,7 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
             as="h2"
             id={block.id}
             text={block.text}
-            className="mt-12 scroll-mt-28 font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark"
+            className="mt-12 scroll-mt-28 text-balance font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark"
           />
         );
       }
@@ -85,7 +85,7 @@ function renderBlock(block: MarkdownBlock, index: number): ReactNode {
         <h3
           key={key}
           id={block.id}
-          className="mt-8 scroll-mt-28 font-display text-deck-sm font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
+          className="mt-8 scroll-mt-28 text-balance font-display text-deck-sm font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
         >
           {renderInline(block.children)}
         </h3>

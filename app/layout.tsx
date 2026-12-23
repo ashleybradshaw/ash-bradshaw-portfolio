@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html
-      lang="en"
+      lang="en-GB"
       className={`${palanquinDark.variable} ${plusJakartaSans.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >

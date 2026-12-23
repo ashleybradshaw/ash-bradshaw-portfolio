@@ -42,7 +42,7 @@ export function FieldNoteCard({
         sizes={
           matchedToMoreWork
             ? "(min-width: 1024px) 547px, 100vw"
-            : "(max-width: 834px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            : "(max-width: 833px) 100vw, (max-width: 1280px) 50vw, 33vw"
         }
         className={matchedToMoreWork ? "aspect-[547/271]!" : "rounded-b-none"}
       />

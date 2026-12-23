@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -13,6 +14,8 @@ type RelatedCrossLinkCardProps = {
   cta: string;
   /** Left visual, full bleed edge to edge. Decorative, so alt stays empty. */
   image?: string;
+  /** Optional live visual. When set, this replaces the static image. */
+  media?: ReactNode;
   /** Small chips shown before the kicker, e.g. the Field Note category and subject. */
   chips?: string[];
   className?: string;
@@ -30,6 +33,7 @@ export function RelatedCrossLinkCard({
   summary,
   cta,
   image,
+  media,
   chips = [],
   className = "",
 }: RelatedCrossLinkCardProps) {
@@ -40,18 +44,21 @@ export function RelatedCrossLinkCard({
       data-related-cross-link=""
       className={"group grid grid-cols-1 overflow-hidden rounded-[4px] border border-cream-3 bg-cream-2 transition-[border-color,box-shadow] duration-[400ms] ease-in-out hover:border-[var(--hero-on-cream)] hover:shadow-[0_8px_30px_color-mix(in_srgb,var(--hero-on-cream)_14%,transparent)] sm:grid-cols-[38%_1fr] " + focusRingCream + " " + className}
     >
-      {image ? (
+      {media || image ? (
         <span
           aria-hidden="true"
           className="relative block aspect-[16/10] w-full overflow-hidden border-b border-cream-3 bg-cream-3 sm:aspect-auto sm:h-full sm:min-h-[200px] sm:border-b-0 sm:border-r"
         >
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, 320px"
-            className="object-cover object-center transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.02] motion-reduce:transition-none"
-          />
+          {media ??
+            (image ? (
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 100vw, 320px"
+                className="object-cover object-center transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.02] motion-reduce:transition-none"
+              />
+            ) : null)}
         </span>
       ) : null}
       <span className="flex min-w-0 flex-col justify-center gap-2 p-5 sm:p-6">

@@ -1,5 +1,5 @@
 ---
-title: "Archive Spotlight: Rebranding Car Craft in a 10-day sprint"
+title: "Car Craft: Rebranding in a 10-day sprint"
 seoTitle: "Car Craft rebrand in a 10-day sprint"
 navTitle: "Car Craft in 10 Days"
 slug: "archive-spotlight-car-craft-rebrand-in-10-days"

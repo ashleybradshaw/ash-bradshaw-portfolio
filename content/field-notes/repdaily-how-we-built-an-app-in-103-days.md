@@ -1,5 +1,5 @@
 ---
-title: "RepDaily: How we built a mobile app in 103 days"
+title: "RepDaily: How we built an app in 103 days"
 seoTitle: "RepDaily: how we built an app in 103 days"
 navTitle: "RepDaily in 103 Days"
 slug: "repdaily-how-we-built-an-app-in-103-days"
@@ -8,7 +8,7 @@ publishedAt: "2026-04-27"
 updatedAt: "2026-12-18"
 category: "AI and craft"
 subject: "RepDaily"
-cardTitle: "How we built a mobile app in 103 days"
+cardTitle: "How we built an app in 103 days"
 tags: ["repdaily", "mobile-app", "product-design", "habit-loop", "ai"]
 featured: false
 draft: false

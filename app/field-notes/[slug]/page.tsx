@@ -7,6 +7,7 @@ import { CheckAvailabilityButton } from "@/components/Buttons";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { RetractUnderlineLink } from "@/components/RetractUnderlineLink";
 import { ArticleBody } from "@/components/field-notes/ArticleBody";
+import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
 import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { FieldNoteCard } from "@/components/field-notes/FieldNoteCards";
@@ -22,7 +23,7 @@ import {
   focusRingHero,
 } from "@/components/field-notes/FieldNoteShared";
 import { JsonLd } from "@/components/JsonLd";
-import { PixelDivider } from "@/components/PixelDivider";
+import { InkDivider } from "@/components/InkDivider";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import {
   getAdjacentFieldNotes,
@@ -267,11 +268,11 @@ export default async function FieldNoteArticlePage({
             <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
               {titleParts ? (
                 <>
-                  <span className="block" data-title-main>
+                  <span className="block text-balance" data-title-main>
                     {titleParts.main}
                   </span>{" "}
                   <span
-                    className="mt-1 block text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.08] md:mt-1.5"
+                    className="mt-1 block text-balance text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.08] md:mt-1.5"
                     data-title-hook
                   >
                     {titleParts.hook}
@@ -307,7 +308,7 @@ export default async function FieldNoteArticlePage({
         </div>
       </header>
 
-      <PixelDivider />
+      <InkDivider />
 
       <div className="relative -mt-px w-full bg-cream-1">
         <div className={`${sectionShell} pb-16 pt-1 lg:pb-24 lg:pt-3`}>
@@ -335,7 +336,13 @@ export default async function FieldNoteArticlePage({
                     title={relatedProject.title}
                     summary={relatedProject.hookSummary}
                     cta="View Case Study"
-                    image={relatedProject.heroImage}
+                    media={
+                      <ProjectHeroMedia
+                        project={relatedProject}
+                        sizes="(max-width: 640px) 100vw, 320px"
+                        className="object-cover transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.02] motion-reduce:transition-none"
+                      />
+                    }
                     chips={[relatedProject.client, relatedProject.year].filter(Boolean)}
                   />
                 </div>
@@ -434,7 +441,7 @@ export default async function FieldNoteArticlePage({
         </section>
       ) : null}
 
-      <PixelDivider direction="cream-to-hero" />
+      <InkDivider direction="cream-to-hero" />
     </article>
   );
 }

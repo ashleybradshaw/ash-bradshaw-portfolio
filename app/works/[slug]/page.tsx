@@ -10,7 +10,7 @@ import { MorphSlider } from "@/components/MorphSlider";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { WaveInkTitle } from "@/components/WaveInkTitle";
-import { PixelDivider } from "@/components/PixelDivider";
+import { InkDivider } from "@/components/InkDivider";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
 import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
@@ -200,7 +200,7 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      <PixelDivider />
+      <InkDivider />
 
       <div className="relative -mt-px w-full bg-cream-1">
         <div
@@ -375,7 +375,7 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      <PixelDivider direction="cream-to-hero" />
+      <InkDivider direction="cream-to-hero" />
     </article>
   );
 }

@@ -68,6 +68,8 @@ function lerpPalette(
     rail: mix(from.rail, to.rail),
     accentSatin: mix(from.accentSatin, to.accentSatin),
     pip: mix(from.pip, to.pip),
+    brightSpray: mix(from.brightSpray, to.brightSpray),
+    wallCream: mix(from.wallCream, to.wallCream),
   };
 }
 
@@ -106,6 +108,7 @@ export function CapabilityStage({
         antialias: true,
         powerPreference: "low-power",
         premultipliedAlpha: true,
+        preserveDrawingBuffer: true,
       });
     } catch {
       onUnavailable?.();
@@ -333,6 +336,7 @@ export function CapabilityStage({
     syncHostDataset(palette);
     host.dataset.capabilityReady = "true";
     host.dataset.capabilityMotion = "rest";
+    host.dataset.capabilityMeshes = String(illustrationHandle.meshCount);
     onReady?.();
 
     const resizeObserver = new ResizeObserver(resize);

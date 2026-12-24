@@ -11,14 +11,20 @@ export type CapabilityPalette = {
   glassAttenuation: string;
   glassCore: string;
   shadow: string;
+  plinth: string;
+  rail: string;
+  accentSatin: string;
+  pip: string;
 };
 
-const CREAM_PAGE = "#FFF9E6";
 const CREAM_CLAY = "#EAE2D3";
 const PALE_CLAY = "#F6F1E3";
 const HOUSE_ON_CREAM = "#13014C";
 const HOUSE_ACCENT = "#13014C";
 const HOUSE_BG = "#FF0E00";
+const SAND_SHADOW = "#E4DCC4";
+const SAND_PLINTH = "#ECE5D0";
+const SAND_RAIL = "#DDD5BE";
 
 const HEX = /^#?[0-9a-f]{6}$/i;
 
@@ -44,10 +50,15 @@ function readToken(name: string, fallback: string) {
   );
 }
 
-/** Dark clay keeps Spray hue, then clamps saturation and lightness into an ink-like range. */
+/**
+ * Dark clay keeps Spray hue, then lifts lightness and saturation so the
+ * blocks stay editorial on cream while the active Spray colour remains visible.
+ */
 export function deriveDarkClay(onCream: string) {
-  const { h, s } = hexToHsl(onCream);
-  return hslToHex(h, clamp(s, 20, 45), clamp(hexToHsl(onCream).l, 12, 18));
+  const { h, s, l } = hexToHsl(onCream);
+  const saturation = 45 + (clamp(s, 0, 100) / 100) * 27;
+  const lightness = clamp(l < 20 ? 22 : l, 20, 28);
+  return hslToHex(h, clamp(saturation, 45, 72), lightness);
 }
 
 export function deriveMidClay(onCream: string) {
@@ -59,6 +70,7 @@ export function readCapabilityPalette(): CapabilityPalette {
   const accent = readToken("--hero-accent", HOUSE_ACCENT);
   const bg = readToken("--hero-bg", HOUSE_BG);
   const darkClay = deriveDarkClay(onCream);
+  const sprayAccent = mixHex(accent, bg, 0.78);
 
   return {
     onCream,
@@ -68,9 +80,13 @@ export function readCapabilityPalette(): CapabilityPalette {
     midClay: deriveMidClay(onCream),
     paleClay: PALE_CLAY,
     baseClay: PALE_CLAY,
-    glassAttenuation: mixHex(mixHex(accent, bg, 0.7), "#FFF7EA", 0.36),
+    glassAttenuation: mixHex(mixHex(accent, bg, 0.7), "#FFF7EA", 0.42),
     glassCore: mixHex(mixHex(accent, bg, 0.74), "#FFEFD2", 0.58),
-    shadow: mixHex(darkClay, CREAM_PAGE, 0.28),
+    shadow: SAND_SHADOW,
+    plinth: SAND_PLINTH,
+    rail: SAND_RAIL,
+    accentSatin: mixHex(sprayAccent, "#FFF6E8", 0.9),
+    pip: mixHex(sprayAccent, darkClay, 0.55),
   };
 }
 
@@ -81,5 +97,6 @@ export function paletteKey(palette: CapabilityPalette) {
     palette.bg,
     palette.darkClay,
     palette.midClay,
+    palette.accentSatin,
   ].join("|");
 }

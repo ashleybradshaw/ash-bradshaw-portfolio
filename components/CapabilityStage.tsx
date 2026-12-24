@@ -64,6 +64,10 @@ function lerpPalette(
     glassAttenuation: mix(from.glassAttenuation, to.glassAttenuation),
     glassCore: mix(from.glassCore, to.glassCore),
     shadow: mix(from.shadow, to.shadow),
+    plinth: mix(from.plinth, to.plinth),
+    rail: mix(from.rail, to.rail),
+    accentSatin: mix(from.accentSatin, to.accentSatin),
+    pip: mix(from.pip, to.pip),
   };
 }
 
@@ -124,7 +128,7 @@ export function CapabilityStage({
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 0.98;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;
     renderer.transmissionResolutionScale = window.matchMedia("(pointer: coarse)")
@@ -136,20 +140,21 @@ export function CapabilityStage({
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 40);
     const studio = createStudioEnvironment(renderer);
     scene.environment = studio.texture;
-    scene.environmentIntensity = 0.92;
+    scene.environmentIntensity = 0.78;
 
-    const hemi = new HemisphereLight("#FFF8EA", "#D9CBB0", 1.05);
-    const key = new DirectionalLight("#FFF6E8", 1.55);
+    const hemi = new HemisphereLight("#FFF8EA", "#D9CBB0", 0.96);
+    const key = new DirectionalLight("#FFF6E8", 1.38);
     key.position.set(4.2, 7.4, 3.6);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 1;
     key.shadow.camera.far = 24;
-    key.shadow.camera.left = -6;
-    key.shadow.camera.right = 6;
-    key.shadow.camera.top = 6;
-    key.shadow.camera.bottom = -6;
-    key.shadow.bias = -0.0008;
+    key.shadow.camera.left = -7;
+    key.shadow.camera.right = 7;
+    key.shadow.camera.top = 7;
+    key.shadow.camera.bottom = -7;
+    key.shadow.bias = -0.0006;
+    key.shadow.normalBias = 0.02;
     const fill = new DirectionalLight("#F0E2C8", 0.42);
     fill.position.set(-4.5, 3.2, -2.4);
     const ambient = new AmbientLight("#FFF9E6", 0.28);

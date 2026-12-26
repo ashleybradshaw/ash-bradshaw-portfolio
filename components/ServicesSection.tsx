@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CrosshairRail } from "@/components/CrosshairRail";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { SectionHeader } from "@/components/SectionHeader";
+import { StructureServiceVisual } from "@/components/StructureServiceVisual";
 import { getServices } from "@/lib/content";
 import { typeDeck, typeBodyFlush } from "@/lib/typography";
 
@@ -37,15 +38,19 @@ export function ServicesSection() {
                 </p>
               </div>
               <p className={typeBodyFlush}>{item.body}</p>
-              <div className="relative h-[209px] w-full overflow-hidden rounded-sm">
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(min-width: 1024px) 428px, 100vw"
-                />
-              </div>
+              {item.number === "2." ? (
+                <StructureServiceVisual src={item.image} alt={item.imageAlt} />
+              ) : (
+                <div className="relative h-[209px] w-full overflow-hidden rounded-sm">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(min-width: 1024px) 428px, 100vw"
+                  />
+                </div>
+              )}
             </article>
             </ScrollFocal>
           </div>

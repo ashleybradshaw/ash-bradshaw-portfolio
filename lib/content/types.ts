@@ -144,6 +144,8 @@ export type Project = {
   metaDescription?: string;
   sections: ProjectSection[];
   heroImage: string;
+  /** Optional looping hero video. The WebP `heroImage` is the poster and reduced-motion fallback. */
+  heroVideo?: string;
   /** Optional live hero treatment (WebGL overlay with static fallbacks). */
   heroEffect?: "carter-stone-aurora";
   objectPosition?: string;

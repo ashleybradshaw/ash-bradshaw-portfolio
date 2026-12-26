@@ -389,6 +389,7 @@ function loadProject(filename: string): Project {
     seoTitle: asOptionalString(data.seoTitle),
     metaDescription: asOptionalString(data.metaDescription),
     heroImage: asString(data.heroImage),
+    heroVideo: asOptionalString(data.heroVideo),
     heroEffect:
       asOptionalString(data.heroEffect) === "carter-stone-aurora"
         ? "carter-stone-aurora"

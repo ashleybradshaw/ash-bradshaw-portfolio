@@ -1,5 +1,5 @@
 ---
-subtitle: Senior Product Designer & Design Engineer
+subtitle: Product Design & Design Engineering
 title: Ash Bradshaw
 
 cards:

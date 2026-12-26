@@ -7,6 +7,7 @@ type ProjectHeroMediaProps = {
   project: Pick<
     Project,
     | "heroImage"
+    | "heroVideo"
     | "heroEffect"
     | "heroAlt"
     | "title"
@@ -34,6 +35,36 @@ export function ProjectHeroMedia({
     );
   }
 
+  const objectPosition = project.objectPosition ?? "center center";
+
+  if (project.heroVideo) {
+    return (
+      <>
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={project.heroImage}
+          aria-label={projectHeroAlt(project)}
+          className={`${className} motion-reduce:hidden absolute inset-0 h-full w-full`}
+          style={{ objectPosition }}
+          src={project.heroVideo}
+        />
+        <Image
+          src={project.heroImage}
+          alt={projectHeroAlt(project)}
+          fill
+          priority={priority}
+          className={`${className} hidden motion-reduce:block`}
+          style={{ objectPosition }}
+          sizes={sizes}
+        />
+      </>
+    );
+  }
+
   return (
     <Image
       src={project.heroImage}
@@ -41,9 +72,7 @@ export function ProjectHeroMedia({
       fill
       priority={priority}
       className={className}
-      style={{
-        objectPosition: project.objectPosition ?? "center center",
-      }}
+      style={{ objectPosition }}
       sizes={sizes}
     />
   );

@@ -1,0 +1,410 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 24px 22px 22px;
+  isolation: isolate;
+  transition:
+    background-color 400ms ease-in-out,
+    color 400ms ease-in-out,
+    border-color 400ms ease-in-out;
+}
+
+.cardBordered {
+  padding-top: 23px;
+  padding-bottom: 21px;
+}
+
+.icon {
+  display: block;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  color: inherit;
+}
+
+.iconSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  margin-top: 18px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 0 0 10px;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.24;
+}
+
+.body {
+  margin: 0;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.54;
+}
+
+.cta {
+  margin-top: 0;
+}
+
+.who {
+  background: var(--hero-text);
+  color: #fff9e6;
+}
+
+.who .eyebrow {
+  color: var(--hero-bg);
+}
+
+.who .body {
+  color: rgb(255 249 230 / 0.84);
+}
+
+.whoCta {
+  color: #fff9e6 !important;
+  border-color: rgb(255 249 230 / 0.55) !important;
+}
+
+.whoCta:hover:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 1;
+  background-color: #fff9e6;
+  color: var(--hero-text) !important;
+  border-color: #fff9e6 !important;
+}
+
+.now {
+  background: color-mix(in srgb, var(--hero-bg) 4%, #fff9e6);
+  color: #0a0127;
+}
+
+.now .eyebrow,
+.now .lead,
+.now .body,
+.nowCta {
+  color: #0a0127;
+}
+
+.nowCta {
+  border-color: #0a0127 !important;
+}
+
+.nowCta:hover:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 1;
+  background-color: #0a0127;
+  color: #fff9e6 !important;
+  border-color: #0a0127 !important;
+}
+
+.philosophy {
+  background: color-mix(in srgb, var(--hero-text) 76%, var(--hero-bg));
+  border: 1px solid rgb(255 249 230 / 0.38);
+  color: #fff9e6;
+}
+
+.philosophy .body {
+  color: #fff9e6;
+}
+
+.shader {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+.scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, #13014c 42%, transparent),
+    transparent 78%
+  );
+}
+
+.philosophyInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.philosophyCta {
+  color: #fff9e6 !important;
+  border-color: rgb(255 249 230 / 0.55) !important;
+}
+
+.philosophyCta:hover:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 1;
+  background-color: #fff9e6;
+  color: #13014c !important;
+  border-color: #fff9e6 !important;
+}
+
+.study {
+  background: var(--hero-bg);
+  border: 1px solid var(--hero-text);
+  color: var(--hero-text);
+}
+
+.study .eyebrow,
+.study .lead {
+  color: var(--hero-text);
+}
+
+.study .body {
+  color: color-mix(in srgb, var(--hero-text) 94%, transparent);
+}
+
+.studyCta {
+  color: var(--hero-text) !important;
+  border-color: var(--hero-text) !important;
+}
+
+.studyCta:hover:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 1;
+  background-color: var(--hero-text);
+  color: var(--hero-bg) !important;
+  border-color: var(--hero-text) !important;
+}
+
+.dots {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(
+    circle,
+    currentColor 0.85px,
+    transparent 0.95px
+  );
+  background-size: 8px 8px;
+  background-position: top right;
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 68%);
+}
+
+.who .dots {
+  opacity: 0.06;
+  color: #fff9e6;
+}
+
+.now .dots {
+  opacity: 0.07;
+  color: #0a0127;
+}
+
+.who .icon,
+.who .copy,
+.who .cta,
+.now .icon,
+.now .copy,
+.now .cta,
+.study .icon,
+.study .copy,
+.study .cta {
+  position: relative;
+  z-index: 1;
+}
+
+:global(html[data-accent-light]) .who {
+  background: #13014c;
+  color: #fff9e6;
+}
+
+:global(html[data-accent-light]) .who .eyebrow {
+  color: var(--hero-text);
+}
+
+:global(html[data-accent-light]) .whoCta:hover:not(:disabled):not([aria-disabled="true"]) {
+  color: #13014c !important;
+}
+
+:global(html[data-accent-light]) .philosophy {
+  background: color-mix(in srgb, var(--hero-bg) 76%, #13014c);
+}
+
+.spin18,
+.spin20,
+.spin22,
+.spin24,
+.spin24Reverse {
+  transform-box: view-box;
+  transform-origin: 31px 31px;
+}
+
+.spin18 {
+  animation: hero-orbit 18s linear infinite;
+}
+
+.spin20 {
+  animation: hero-orbit 20s linear infinite;
+}
+
+.spin22 {
+  animation: hero-orbit 22s linear infinite;
+}
+
+.spin24 {
+  animation: hero-orbit 24s linear infinite;
+}
+
+.spin24Reverse {
+  animation: hero-orbit-reverse 24s linear infinite;
+}
+
+.card:hover .spin18 {
+  animation-duration: 10s;
+}
+
+.card:hover .spin20 {
+  animation-duration: 12s;
+}
+
+.card:hover .spin22 {
+  animation-duration: 13s;
+}
+
+.card:hover .spin24,
+.card:hover .spin24Reverse {
+  animation-duration: 14s;
+}
+
+@keyframes hero-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-orbit-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    min-height: 344px;
+    padding: 26px 24px 24px;
+  }
+
+  .cardBordered {
+    padding-top: 25px;
+    padding-bottom: 23px;
+  }
+
+  .icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .copy {
+    margin-top: 24px;
+    margin-bottom: 20px;
+  }
+
+  .cta {
+    margin-top: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    min-height: 400px;
+    padding: 30px 28px 26px 28px;
+  }
+
+  .cardBordered {
+    padding-top: 29px;
+    padding-bottom: 25px;
+  }
+
+  .icon {
+    width: 62px;
+    height: 62px;
+  }
+
+  .copy {
+    margin-top: 30px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .whoCta,
+  .nowCta,
+  .philosophyCta,
+  .studyCta {
+    transition: none;
+  }
+
+  .spin18,
+  .spin20,
+  .spin22,
+  .spin24,
+  .spin24Reverse {
+    animation: none;
+  }
+}

@@ -13,6 +13,7 @@ export type NavContent = {
 export type HeroCard = {
   id: string;
   title: string;
+  lead: string;
   cta: string;
   href: string;
   body: string;

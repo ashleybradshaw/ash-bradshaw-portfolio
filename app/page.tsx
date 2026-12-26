@@ -1,8 +1,8 @@
 import { ActivitySection } from "@/components/Activity";
 import Image from "next/image";
 import { AboutSection } from "@/components/AboutSection";
-import { OpenProjectLink, OutlinedCta } from "@/components/Buttons";
-import { Iridescence } from "@/components/Iridescence";
+import { OpenProjectLink } from "@/components/Buttons";
+import { HeroCards } from "@/components/HeroCards";
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { InkDivider } from "@/components/InkDivider";
@@ -12,63 +12,12 @@ import { DottedRule, SectionHeader } from "@/components/SectionHeader";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { ServicesSection } from "@/components/ServicesSection";
 import { getCareerArc, getFeaturedProjects, getHero, getSelectedWorks } from "@/lib/content";
-import type { HeroCard } from "@/lib/content";
-
-const heroCardBase =
-  "flex h-full min-h-[220px] w-full flex-col items-start gap-2.5 p-5 sm:min-h-[260px] md:min-h-[280px]";
-
-const heroCardNavy = `${heroCardBase} bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`;
-
-const heroCardOutline = `${heroCardBase} border border-solid border-[var(--hero-accent)] bg-transparent text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out`;
 
 const cardTitleClass =
   "font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em]";
 
 const cardBodyClass =
   "font-sans text-base font-bold leading-6 tracking-[-0.01em]";
-
-function isExternalHref(href: string) {
-  return href.startsWith("http://") || href.startsWith("https://");
-}
-
-function HeroCardArticle({ card }: { card: HeroCard }) {
-  const external = isExternalHref(card.href);
-  const cta = (
-    <OutlinedCta
-      href={card.href}
-      external={external}
-      className="mt-auto"
-      variant={card.id === "where-i-am" ? "outline-card" : "accent-card"}
-      hoverSound
-    >
-      {card.cta}
-    </OutlinedCta>
-  );
-
-  if (card.id === "core-philosophy") {
-    return (
-      <article className="relative flex h-full min-h-[220px] w-full flex-col overflow-hidden sm:min-h-[260px] md:min-h-[280px] bg-[var(--hero-accent)] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
-        <Iridescence className="pointer-events-none absolute inset-0 z-0 opacity-80" />
-        <div className="relative z-10 flex h-full min-h-[220px] flex-col items-start sm:min-h-[260px] md:min-h-[280px] gap-2.5 p-5">
-          <h2 className={cardTitleClass}>{card.title}</h2>
-          <p className={cardBodyClass}>{card.body}</p>
-          {cta}
-        </div>
-      </article>
-    );
-  }
-
-  const surface =
-    card.id === "where-i-am" ? heroCardOutline : heroCardNavy;
-
-  return (
-    <article className={surface}>
-      <h2 className={cardTitleClass}>{card.title}</h2>
-      <p className={cardBodyClass}>{card.body}</p>
-      {cta}
-    </article>
-  );
-}
 
 export default function Home() {
   const hero = getHero();
@@ -95,11 +44,7 @@ export default function Home() {
             title={hero.title}
           />
 
-          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {hero.cards.map((card) => (
-              <HeroCardArticle key={card.id} card={card} />
-            ))}
-          </div>
+          <HeroCards cards={hero.cards} />
 
           <DottedRule tone="red" />
         </div>

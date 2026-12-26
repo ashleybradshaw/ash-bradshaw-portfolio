@@ -198,6 +198,7 @@ export const getHero = cache((): HeroContent => {
       return {
         id: asString(record.id),
         title: asString(record.title),
+        lead: asString(record.lead),
         cta: asString(record.cta),
         href: asString(record.href),
         body: asString(record.body),

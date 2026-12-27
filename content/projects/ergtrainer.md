@@ -1,7 +1,7 @@
 ---
 slug: ergtrainer
-order: 8
-featured: false
+order: 4
+featured: true
 heroAlt: "Indoor cyclist training in a dark studio lit by Giro d'Italia pink rim light behind a tablet stand."
 client: TODO Engineering
 year: 2026

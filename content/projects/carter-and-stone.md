@@ -1,7 +1,7 @@
 ---
 slug: carter-and-stone
-order: 7
-featured: false
+order: 5
+featured: true
 heroAlt: "Black panther portrait with soft studio light behind a white CARTER and STONE wordmark on a drifting monochrome aurora"
 client: TODO Engineering
 year: 2026

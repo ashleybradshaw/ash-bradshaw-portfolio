@@ -1,7 +1,7 @@
 ---
 slug: gamer-wager
-order: 4
-featured: true
+order: 8
+featured: false
 heroAlt: "Gamer Wager logo, a gold game controller wearing a crown, on a dark purple background with orange arcs"
 client: Confidential
 year: 2019

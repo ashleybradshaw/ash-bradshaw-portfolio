@@ -70,7 +70,7 @@ export default function WorksPage() {
 
       <section
         aria-label="Works list"
-        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pb-20 pt-10 text-text-dark max-md:-mt-[155px] md:pt-12 lg:pb-28"
+        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pb-20 pt-10 text-text-dark md:pt-12 lg:pb-28"
       >
         <div className={sectionShell}>
           <SelectedWorksGrid projects={projects} />

@@ -159,7 +159,7 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const randomize = useCallback(() => {
-    const next = getRandomAccessiblePair();
+    const next = getRandomAccessiblePair(pair);
     writeStoredPair(isHousePair(next) ? null : next);
     notifyStoredPair();
     setAnnouncement("");
@@ -170,7 +170,7 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
       announceTimer.current = null;
       setAnnouncement("New colour palette applied");
     }, 30);
-  }, []);
+  }, [pair]);
 
   const reset = useCallback(() => {
     writeStoredPair(null);

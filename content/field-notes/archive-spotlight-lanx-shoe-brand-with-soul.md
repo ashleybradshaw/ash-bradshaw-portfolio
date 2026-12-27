@@ -72,9 +72,13 @@ I missed key deadlines, and Marco and I made the professional call to part ways.
 
 It stung because the design work itself was good. That was the whole lesson.
 
+---
+
 ## What stayed with me
 
-Watching Marco operate taught me a lot about resilience, ownership and why every print detail matters when your name is on the box. Strong creative work can't carry loose delivery.
+Watching Marco operate taught me a lot about resilience, ownership and why every print detail matters when your name is on the box.
+
+> Strong creative work can't carry loose delivery.
 
 Since then, I've treated structure as part of the craft. Clean file architecture, version control, honest communication and realistic milestones are what let good design actually ship. Whether I'm building a brand guide or a coded design system today, keeping a tight grip on every moving part starts on day one.
 

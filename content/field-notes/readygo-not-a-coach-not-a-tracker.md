@@ -85,7 +85,9 @@ Feedback is collected directly inside the app, tied to the exact screen and sess
 
 ## The "so what"
 
-AI tools give you speed, which only helps if you're shipping the right thing. Three habits made ReadyGo hold together:
+> AI tools give you speed, which only helps if you're shipping the right thing.
+
+Three habits made ReadyGo hold together:
 
 - **Keep the MVP tied to one job.** Any feature that didn't shorten the ten-minute pre-run hesitation stayed out.
 - **Structure tokens before chasing velocity.** Tokenising spacing, colour and motion upfront stopped rapid code builds from drifting away from the design system.

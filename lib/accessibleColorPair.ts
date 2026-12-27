@@ -4,16 +4,31 @@ export type AccessibleColorPair = {
 };
 
 export const HOUSE_PAIR: AccessibleColorPair = {
-  bg: "#FF0E00",
-  text: "#13014C",
+  bg: "#FFF9E6",
+  text: "#171512",
 };
 
 export const CREAM = "#FFF9E6";
-export const INK = "#0A0127";
+export const INK = "#171512";
+export const PARCHMENT = "#EFE9D8";
+export const CREAM_RULE = "#E1DBC8";
+export const TAUPE_INK = "#6E6855";
+export const SHADER_SAND = "#D8C39A";
+
+/** Ashley's favourite Spray pair, kept in the curated pool so it can actually land. */
+export const COBALT_CHARTREUSE: AccessibleColorPair = {
+  bg: "#060888",
+  text: "#D7E24C",
+};
+
+export const CURATED_SPRAY_PAIRS: readonly AccessibleColorPair[] = [
+  COBALT_CHARTREUSE,
+];
 
 const WCAG_AA_CONTRAST = 4.5;
 const WCAG_AAA_PREFER = 7;
 const MAX_ATTEMPTS = 120;
+const CURATED_CHANCE = 0.28;
 
 export const SPRAY_TOKEN_NAMES = [
   "--hero-bg",
@@ -26,6 +41,15 @@ export const SPRAY_TOKEN_NAMES = [
   "--hero-selection-fg",
   "--hero-on-cream",
   "--hero-on-cream-ink",
+  "--hero-shader",
+  "--hero-card-who-bg",
+  "--hero-card-who-ink",
+  "--hero-card-now-bg",
+  "--hero-card-now-border",
+  "--hero-card-now-ink",
+  "--hero-card-now-eyebrow",
+  "--hero-card-philosophy-bg",
+  "--hero-card-study-eyebrow",
 ] as const;
 
 export type SprayToken = (typeof SPRAY_TOKEN_NAMES)[number];
@@ -238,17 +262,83 @@ function onCreamInk(pair: AccessibleColorPair, fill: string) {
   return INK;
 }
 
+/** Deep tonal shade of a Spray canvas, used when light text would otherwise invert Card 1. */
+export function deepTonalShade(background: string) {
+  let shade = background;
+  for (let amount = 0.16; amount <= 0.78; amount += 0.04) {
+    shade = mixHex("#000000", background, amount);
+    if (contrastRatio(CREAM, shade) >= WCAG_AAA_PREFER) {
+      return shade;
+    }
+  }
+  return INK;
+}
+
+function shaderTint(pair: AccessibleColorPair) {
+  if (isHousePair(pair)) {
+    return SHADER_SAND;
+  }
+
+  const bgLight = relativeLuminance(pair.bg) >= relativeLuminance(pair.text);
+  if (!bgLight) {
+    const lifted = mixHex("#FFFFFF", pair.text, 0.16);
+    return relativeLuminance(lifted) < 0.28
+      ? mixHex("#FFFFFF", pair.text, 0.42)
+      : lifted;
+  }
+
+  const liftedBg = mixHex(CREAM, pair.bg, 0.38);
+  if (relativeLuminance(liftedBg) < 0.42) {
+    return mixHex("#FFFFFF", liftedBg, 0.4);
+  }
+  return liftedBg;
+}
+
+function nowCardSurface(pair: AccessibleColorPair) {
+  if (isHousePair(pair)) {
+    return {
+      bg: PARCHMENT,
+      border: CREAM_RULE,
+      ink: INK,
+      eyebrow: TAUPE_INK,
+    };
+  }
+
+  const canvasIsLight = relativeLuminance(pair.bg) > 0.55;
+  const bg = canvasIsLight
+    ? mixHex(pair.bg, CREAM, 0.18)
+    : mixHex(pair.bg, CREAM, 0.08);
+  const ink = contrastRatio(INK, bg) >= WCAG_AA_CONTRAST ? INK : pair.text;
+  return {
+    bg,
+    border: mixHex(ink, bg, 0.18),
+    ink,
+    eyebrow: ink,
+  };
+}
+
+const HOUSE_NOW = nowCardSurface(HOUSE_PAIR);
+
 const HOUSE_TOKENS: Record<SprayToken, string> = {
-  "--hero-bg": "#FF0E00",
-  "--hero-text": "#13014C",
-  "--hero-accent": "#13014C",
-  "--hero-on-accent": "#FF0E00",
-  "--hero-border": "color-mix(in srgb, #13014C 22%, transparent)",
-  "--hero-muted": "#13014C",
-  "--hero-selection-bg": "#13014C",
-  "--hero-selection-fg": "#FF0E00",
-  "--hero-on-cream": "#13014C",
-  "--hero-on-cream-ink": "#FF0E00",
+  "--hero-bg": HOUSE_PAIR.bg,
+  "--hero-text": HOUSE_PAIR.text,
+  "--hero-accent": HOUSE_PAIR.text,
+  "--hero-on-accent": HOUSE_PAIR.bg,
+  "--hero-border": `color-mix(in srgb, ${HOUSE_PAIR.text} 22%, transparent)`,
+  "--hero-muted": mutedAgainstBand(HOUSE_PAIR),
+  "--hero-selection-bg": HOUSE_PAIR.text,
+  "--hero-selection-fg": HOUSE_PAIR.bg,
+  "--hero-on-cream": HOUSE_PAIR.text,
+  "--hero-on-cream-ink": HOUSE_PAIR.bg,
+  "--hero-shader": SHADER_SAND,
+  "--hero-card-who-bg": HOUSE_PAIR.text,
+  "--hero-card-who-ink": CREAM,
+  "--hero-card-now-bg": HOUSE_NOW.bg,
+  "--hero-card-now-border": HOUSE_NOW.border,
+  "--hero-card-now-ink": HOUSE_NOW.ink,
+  "--hero-card-now-eyebrow": HOUSE_NOW.eyebrow,
+  "--hero-card-philosophy-bg": SHADER_SAND,
+  "--hero-card-study-eyebrow": TAUPE_INK,
 };
 
 export function deriveSprayTokens(
@@ -259,6 +349,10 @@ export function deriveSprayTokens(
   }
 
   const onCream = onCreamFill(pair.text);
+  const textIsLight = relativeLuminance(pair.text) > relativeLuminance(pair.bg);
+  const whoBg = textIsLight ? deepTonalShade(pair.bg) : pair.text;
+  const now = nowCardSurface(pair);
+  const shader = shaderTint(pair);
 
   return {
     "--hero-bg": pair.bg,
@@ -271,10 +365,36 @@ export function deriveSprayTokens(
     "--hero-selection-fg": pair.bg,
     "--hero-on-cream": onCream,
     "--hero-on-cream-ink": onCreamInk(pair, onCream),
+    "--hero-shader": shader,
+    "--hero-card-who-bg": whoBg,
+    "--hero-card-who-ink": CREAM,
+    "--hero-card-now-bg": now.bg,
+    "--hero-card-now-border": now.border,
+    "--hero-card-now-ink": now.ink,
+    "--hero-card-now-eyebrow": now.eyebrow,
+    "--hero-card-philosophy-bg": mixHex(whoBg, shader, 0.28),
+    "--hero-card-study-eyebrow": pair.text,
   };
 }
 
+function curatedPair(): AccessibleColorPair | null {
+  const accessible = CURATED_SPRAY_PAIRS.filter(
+    (pair) => contrastRatio(pair.bg, pair.text) >= WCAG_AA_CONTRAST,
+  );
+  if (accessible.length === 0) {
+    return null;
+  }
+  return accessible[Math.floor(Math.random() * accessible.length)] ?? null;
+}
+
 export function getRandomAccessiblePair(): AccessibleColorPair {
+  if (Math.random() < CURATED_CHANCE) {
+    const curated = curatedPair();
+    if (curated) {
+      return curated;
+    }
+  }
+
   let aaFallback: AccessibleColorPair | null = null;
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {

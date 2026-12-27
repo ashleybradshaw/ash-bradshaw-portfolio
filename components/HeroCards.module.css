@@ -98,8 +98,8 @@
 }
 
 .who {
-  background: var(--hero-text);
-  color: #fff9e6;
+  background: var(--hero-card-who-bg, var(--hero-text));
+  color: var(--hero-card-who-ink, #fff9e6);
   --icon-focal: #fff9e6;
   --icon-mid: color-mix(in srgb, #fff9e6 56%, var(--hero-bg));
   --icon-reticle: color-mix(in srgb, #fff9e6 25%, transparent);
@@ -121,38 +121,42 @@
 .whoCta:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
   background-color: #fff9e6;
-  color: var(--hero-text) !important;
+  color: var(--hero-card-who-bg, var(--hero-text)) !important;
   border-color: #fff9e6 !important;
 }
 
 .now {
-  background: color-mix(in srgb, var(--hero-bg) 4%, #fff9e6);
-  color: #0a0127;
-  --icon-focal: #0a0127;
-  --icon-mid: color-mix(in srgb, #0a0127 58%, var(--hero-bg));
-  --icon-reticle: color-mix(in srgb, #0a0127 25%, transparent);
+  background: var(--hero-card-now-bg, #efe9d8);
+  border: 1px solid var(--hero-card-now-border, #e1dbc8);
+  color: var(--hero-card-now-ink, #171512);
+  --icon-focal: var(--hero-card-now-ink, #171512);
+  --icon-mid: color-mix(in srgb, var(--hero-card-now-ink, #171512) 58%, var(--hero-bg));
+  --icon-reticle: color-mix(in srgb, var(--hero-card-now-ink, #171512) 25%, transparent);
 }
 
-.now .eyebrow,
+.now .eyebrow {
+  color: var(--hero-card-now-eyebrow, #6e6855);
+}
+
 .now .lead,
 .now .body,
 .nowCta {
-  color: #0a0127;
+  color: var(--hero-card-now-ink, #171512);
 }
 
 .nowCta {
-  border-color: #0a0127 !important;
+  border-color: var(--hero-card-now-ink, #171512) !important;
 }
 
 .nowCta:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
-  background-color: #0a0127;
+  background-color: var(--hero-card-now-ink, #171512);
   color: #fff9e6 !important;
-  border-color: #0a0127 !important;
+  border-color: var(--hero-card-now-ink, #171512) !important;
 }
 
 .philosophy {
-  background: color-mix(in srgb, var(--hero-text) 76%, var(--hero-bg));
+  background: var(--hero-card-philosophy-bg, #cbb892);
   border: 1px solid rgb(255 249 230 / 0.38);
   color: #fff9e6;
   --icon-focal: #fff9e6;
@@ -179,8 +183,9 @@
   z-index: 1;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, #13014c 42%, transparent),
-    transparent 78%
+    color-mix(in srgb, #171512 70%, transparent),
+    color-mix(in srgb, #171512 56%, transparent) 52%,
+    color-mix(in srgb, #171512 50%, transparent)
   );
 }
 
@@ -203,7 +208,7 @@
 .philosophyCta:hover:not(:disabled):not([aria-disabled="true"]) {
   opacity: 1;
   background-color: #fff9e6;
-  color: #13014c !important;
+  color: #171512 !important;
   border-color: #fff9e6 !important;
 }
 
@@ -216,7 +221,10 @@
   --icon-reticle: color-mix(in srgb, var(--hero-text) 25%, transparent);
 }
 
-.study .eyebrow,
+.study .eyebrow {
+  color: var(--hero-card-study-eyebrow, var(--hero-text));
+}
+
 .study .lead {
   color: var(--hero-text);
 }
@@ -259,7 +267,7 @@
 
 .now .dots {
   opacity: 0.07;
-  color: #0a0127;
+  color: #171512;
 }
 
 .who .icon,
@@ -276,7 +284,7 @@
 }
 
 :global(html[data-accent-light]) .who {
-  background: #13014c;
+  background: var(--hero-card-who-bg, color-mix(in srgb, var(--hero-bg) 78%, #000));
   color: #fff9e6;
 }
 
@@ -285,11 +293,14 @@
 }
 
 :global(html[data-accent-light]) .whoCta:hover:not(:disabled):not([aria-disabled="true"]) {
-  color: #13014c !important;
+  color: var(--hero-card-who-bg, #171512) !important;
 }
 
 :global(html[data-accent-light]) .philosophy {
-  background: color-mix(in srgb, var(--hero-bg) 76%, #13014c);
+  background: var(
+    --hero-card-philosophy-bg,
+    color-mix(in srgb, var(--hero-bg) 76%, #171512)
+  );
 }
 
 .spin18,

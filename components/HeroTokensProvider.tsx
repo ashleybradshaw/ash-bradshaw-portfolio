@@ -209,7 +209,7 @@ export function useHeroTokens() {
 
 /**
  * Inline script for the root layout. Runs before first paint on full page loads
- * and reloads, so a stored Spray colour never flashes the default house red.
+ * and reloads, so a stored Spray colour never flashes the default house cream.
  * The provider then syncs its React state from the same stored pair.
  */
 export const SPRAY_RESTORE_SCRIPT = `(function(){try{var d=JSON.parse(sessionStorage.getItem("ab-spray-pair")||"null");if(!d||!d.tokens)return;var t=d.tokens,s=document.documentElement.style;${JSON.stringify(SPRAY_TOKEN_NAMES)}.forEach(function(n){if(typeof t[n]==="string")s.setProperty(n,t[n]);});if(typeof d.bg==="string"&&typeof d.text==="string"){var L=function(h){var c=[1,3,5].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};if(L(d.text)>L(d.bg))document.documentElement.setAttribute("data-accent-light","");}}catch(e){}})();`;

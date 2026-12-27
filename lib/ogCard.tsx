@@ -6,7 +6,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
 const CREAM = "#FFF9E6";
-const INK = "#0A0127";
+const INK = "#171512";
 const TAUPE_INK = "#6E6855";
 const ACCENT = "#FF0E00";
 const ACCENT_INK = "#13014C";
@@ -134,7 +134,7 @@ export function ArticleOgCard({
             inset: 0,
             display: "flex",
             backgroundImage:
-              "linear-gradient(180deg, rgba(10,1,39,0.35) 0%, rgba(10,1,39,0.05) 30%, rgba(10,1,39,0.72) 68%, rgba(10,1,39,0.94) 100%)",
+              "linear-gradient(180deg, rgba(23,21,18,0.35) 0%, rgba(23,21,18,0.05) 30%, rgba(23,21,18,0.72) 68%, rgba(23,21,18,0.94) 100%)",
           }}
         />
       ) : null}

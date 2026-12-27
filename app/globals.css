@@ -7,7 +7,7 @@
   --color-cream-1: #fff9e6;
   --color-cream-2: #fffff0;
   --color-cream-3: #e1dbc8;
-  --color-text-dark: #0a0127;
+  --color-text-dark: #171512;
   --color-taupe: #a59f8a;
   --color-taupe-ink: #6e6855;
   --color-badge-current: #78fc00;
@@ -28,18 +28,27 @@
 }
 
 html {
-  --hero-bg: #FF0E00;
-  --hero-text: #13014C;
-  --hero-accent: #13014C;
-  --hero-on-accent: #FF0E00;
-  --hero-border: color-mix(in srgb, #13014C 22%, transparent);
-  --hero-muted: #13014C;
-  --hero-selection-bg: #13014C;
-  --hero-selection-fg: #FF0E00;
-  --hero-on-cream: #13014C;
-  --hero-on-cream-ink: #FF0E00;
+  --hero-bg: #FFF9E6;
+  --hero-text: #171512;
+  --hero-accent: #171512;
+  --hero-on-accent: #FFF9E6;
+  --hero-border: color-mix(in srgb, #171512 22%, transparent);
+  --hero-muted: #6E6855;
+  --hero-selection-bg: #171512;
+  --hero-selection-fg: #FFF9E6;
+  --hero-on-cream: #171512;
+  --hero-on-cream-ink: #FFF9E6;
+  --hero-shader: #D8C39A;
+  --hero-card-who-bg: #171512;
+  --hero-card-who-ink: #FFF9E6;
+  --hero-card-now-bg: #EFE9D8;
+  --hero-card-now-border: #E1DBC8;
+  --hero-card-now-ink: #171512;
+  --hero-card-now-eyebrow: #6E6855;
+  --hero-card-philosophy-bg: #D8C39A;
+  --hero-card-study-eyebrow: #6E6855;
   background-color: #fff9e6;
-  color: #0a0127;
+  color: #171512;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   overflow-x: clip;
@@ -126,7 +135,7 @@ html {
 
 body {
   background-color: #fff9e6;
-  color: #0a0127;
+  color: #171512;
   font-family: var(--font-plus-jakarta), sans-serif;
   overflow-x: clip;
 }
@@ -477,11 +486,11 @@ body {
 .btn-basic {
   border-color: #e1dbc8;
   background-color: #fffff0;
-  color: #0a0127;
+  color: #171512;
 }
 
 .btn-basic:hover:not(:disabled):not([aria-disabled="true"]) {
-  border-color: #0a0127;
+  border-color: #171512;
   background-color: #fff9e6;
 }
 
@@ -490,11 +499,11 @@ body {
   padding: 0.5em;
   border-color: #e1dbc8;
   background-color: #fffff0;
-  color: #0a0127;
+  color: #171512;
 }
 
 .btn-icon:hover:not(:disabled):not([aria-disabled="true"]) {
-  border-color: #0a0127;
+  border-color: #171512;
   background-color: #fff9e6;
 }
 
@@ -715,7 +724,7 @@ body {
   .activity-tile:hover {
     transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--color-taupe) 70%, var(--color-cream-3));
-    box-shadow: 0 8px 24px rgb(10 1 39 / 0.06);
+    box-shadow: 0 8px 24px rgb(23 21 18 / 0.06);
   }
 
   .activity-tile:hover .activity-media {
@@ -782,7 +791,7 @@ html[data-accent-light] .career-arc-scrim {
 /* Contribution skyline: legend swatches follow the same cream to Spray ramp the canvas draws. */
 .skyline-swatch {
   background-color: color-mix(in srgb, var(--color-cream-3) 70%, var(--color-cream-1));
-  box-shadow: inset 0 0 0 1px rgb(10 1 39 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(23 21 18 / 0.08);
 }
 
 .skyline-swatch[data-level="1"] {

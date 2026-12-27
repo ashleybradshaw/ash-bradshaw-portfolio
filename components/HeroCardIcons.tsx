@@ -17,18 +17,22 @@ function IconFrame({ children }: { children: ReactNode }) {
   );
 }
 
-function DottedOrbit({ className }: { className: string }) {
+function DottedOrbit() {
   return (
-    <circle
-      className={className}
-      cx="31"
-      cy="31"
-      r="28.4"
-      stroke="currentColor"
-      strokeWidth={STROKE}
-      strokeDasharray="1.5 3.5"
-      strokeLinecap="round"
-    />
+    <g className={styles.collapseReticle}>
+      <g className={styles.spin24}>
+        <circle
+          className={styles.iconReticle}
+          cx="31"
+          cy="31"
+          r="28.4"
+          stroke="currentColor"
+          strokeWidth={STROKE}
+          strokeDasharray="1.5 3.5"
+          strokeLinecap="round"
+        />
+      </g>
+    </g>
   );
 }
 
@@ -36,58 +40,77 @@ function DottedOrbit({ className }: { className: string }) {
 export function WhoIAmIcon() {
   return (
     <IconFrame>
-      <DottedOrbit className={styles.spin24} />
-      <path
-        d="M3.5 11.5V3.5H11.5"
-        stroke="currentColor"
-        strokeWidth={STROKE}
-        strokeLinecap="square"
-      />
-      <path
-        d="M50.5 3.5H58.5V11.5"
-        stroke="currentColor"
-        strokeWidth={STROKE}
-        strokeLinecap="square"
-      />
-      <path
-        d="M58.5 50.5V58.5H50.5"
-        stroke="currentColor"
-        strokeWidth={STROKE}
-        strokeLinecap="square"
-      />
-      <path
-        d="M11.5 58.5H3.5V50.5"
-        stroke="currentColor"
-        strokeWidth={STROKE}
-        strokeLinecap="square"
-      />
-      <circle
-        cx="31"
-        cy="31"
-        r="14.2"
-        stroke="currentColor"
-        strokeWidth={STROKE}
-      />
-      <g className={styles.spin20}>
-        <ellipse
-          cx="31"
-          cy="31"
-          rx="14.2"
-          ry="5.4"
+      <DottedOrbit />
+      <g className={`${styles.cropNw} ${styles.iconMid}`}>
+        <path
+          d="M3.5 11.5V3.5H11.5"
           stroke="currentColor"
           strokeWidth={STROKE}
-          transform="rotate(-22 31 31)"
+          strokeLinecap="square"
         />
-        <ellipse
-          cx="31"
-          cy="31"
-          rx="5.4"
-          ry="14.2"
+      </g>
+      <g className={`${styles.cropNe} ${styles.iconMid}`}>
+        <path
+          d="M50.5 3.5H58.5V11.5"
           stroke="currentColor"
           strokeWidth={STROKE}
-          transform="rotate(68 31 31)"
+          strokeLinecap="square"
         />
-        <circle cx="43.4" cy="24.6" r="1.35" fill="currentColor" />
+      </g>
+      <g className={`${styles.cropSe} ${styles.iconMid}`}>
+        <path
+          d="M58.5 50.5V58.5H50.5"
+          stroke="currentColor"
+          strokeWidth={STROKE}
+          strokeLinecap="square"
+        />
+      </g>
+      <g className={`${styles.cropSw} ${styles.iconMid}`}>
+        <path
+          d="M11.5 58.5H3.5V50.5"
+          stroke="currentColor"
+          strokeWidth={STROKE}
+          strokeLinecap="square"
+        />
+      </g>
+      <g className={styles.collapseSphere}>
+        <circle
+          className={styles.iconMid}
+          cx="31"
+          cy="31"
+          r="14.2"
+          stroke="currentColor"
+          strokeWidth={STROKE}
+        />
+        <g className={styles.spin20}>
+          <ellipse
+            className={styles.iconMid}
+            cx="31"
+            cy="31"
+            rx="14.2"
+            ry="5.4"
+            stroke="currentColor"
+            strokeWidth={STROKE}
+            transform="rotate(-22 31 31)"
+          />
+          <ellipse
+            className={styles.iconFocal}
+            cx="31"
+            cy="31"
+            rx="5.4"
+            ry="14.2"
+            stroke="currentColor"
+            strokeWidth={STROKE}
+            transform="rotate(68 31 31)"
+          />
+          <circle
+            className={styles.iconFocal}
+            cx="43.4"
+            cy="24.6"
+            r="1.35"
+            fill="currentColor"
+          />
+        </g>
       </g>
     </IconFrame>
   );
@@ -97,46 +120,52 @@ export function WhoIAmIcon() {
 export function RightNowIcon() {
   return (
     <IconFrame>
-      <DottedOrbit className={styles.spin24} />
+      <DottedOrbit />
       <path
+        className={styles.iconReticle}
         d="M31 6.6V9.4M31 52.6V55.4M6.6 31H9.4M52.6 31H55.4"
         stroke="currentColor"
         strokeWidth={STROKE}
         strokeLinecap="round"
       />
-      <g className={styles.spin24Reverse}>
-        <circle
-          cx="31"
-          cy="31"
-          r="21.8"
-          stroke="currentColor"
-          strokeWidth={STROKE}
-          strokeDasharray="18 10 8 14 22 12"
-          strokeLinecap="round"
-        />
-        <circle
-          cx="31"
-          cy="31"
-          r="16.4"
-          stroke="currentColor"
-          strokeWidth={STROKE}
-          strokeDasharray="12 9 16 8 10 11"
-          strokeLinecap="round"
-        />
+      <g className={styles.collapseArcs}>
+        <g className={`${styles.spin24Reverse} ${styles.iconMid}`}>
+          <circle
+            cx="31"
+            cy="31"
+            r="21.8"
+            stroke="currentColor"
+            strokeWidth={STROKE}
+            strokeDasharray="18 10 8 14 22 12"
+            strokeLinecap="round"
+          />
+          <circle
+            cx="31"
+            cy="31"
+            r="16.4"
+            stroke="currentColor"
+            strokeWidth={STROKE}
+            strokeDasharray="12 9 16 8 10 11"
+            strokeLinecap="round"
+          />
+        </g>
       </g>
-      <g className={`${styles.spin18} ${styles.needle}`}>
-        <line
-          x1="31"
-          y1="31"
-          x2="45.8"
-          y2="16.6"
-          stroke="currentColor"
-          strokeWidth={STROKE}
-          strokeLinecap="round"
-        />
-        <circle cx="45.8" cy="16.6" r="1.5" fill="currentColor" />
+      <g className={styles.collapseNeedle}>
+        <g className={`${styles.spin18} ${styles.iconFocal}`}>
+          <line
+            x1="31"
+            y1="31"
+            x2="45.8"
+            y2="16.6"
+            stroke="currentColor"
+            strokeWidth={STROKE}
+            strokeLinecap="round"
+          />
+          <circle cx="45.8" cy="16.6" r="1.5" fill="currentColor" />
+        </g>
       </g>
       <circle
+        className={styles.iconFocal}
         cx="31"
         cy="31"
         r="4.1"
@@ -144,6 +173,7 @@ export function RightNowIcon() {
         strokeWidth={STROKE}
       />
       <circle
+        className={styles.iconFocal}
         cx="31"
         cy="31"
         r="1.55"
@@ -158,56 +188,66 @@ export function RightNowIcon() {
 export function CorePhilosophyIcon() {
   return (
     <IconFrame>
-      <DottedOrbit className={styles.spin24} />
-      <g className={styles.spin22}>
-        <circle
-          cx="31"
-          cy="31"
-          r="20.6"
-          stroke="currentColor"
-          strokeWidth={STROKE}
-          strokeDasharray="28 14 10 18"
-          strokeLinecap="round"
-        />
-        <circle
-          cx="31"
-          cy="31"
-          r="15.6"
-          stroke="currentColor"
-          strokeWidth={STROKE}
-          strokeDasharray="3.2 4.4"
-          strokeLinecap="round"
-        />
-        <circle
-          cx="31"
-          cy="31"
-          r="13.2"
-          stroke="currentColor"
-          strokeWidth={STROKE}
-          strokeDasharray="22 16 8 12"
-          strokeLinecap="round"
-        />
-      </g>
-      <circle cx="31" cy="31" r="1.35" fill="currentColor" />
-      <g className={styles.spin18}>
-        <g transform="translate(31 10.4)">
+      <DottedOrbit />
+      <g className={styles.collapseRings}>
+        <g className={`${styles.spin22} ${styles.iconMid}`}>
           <circle
-            cx="0"
-            cy="0"
-            r="4.3"
+            cx="31"
+            cy="31"
+            r="20.6"
             stroke="currentColor"
             strokeWidth={STROKE}
+            strokeDasharray="28 14 10 18"
+            strokeLinecap="round"
           />
-          <ellipse
-            cx="0"
-            cy="0"
-            rx="6.1"
-            ry="2.15"
+          <circle
+            cx="31"
+            cy="31"
+            r="15.6"
             stroke="currentColor"
             strokeWidth={STROKE}
-            transform="rotate(-24)"
+            strokeDasharray="3.2 4.4"
+            strokeLinecap="round"
           />
-          <circle cx="1.45" cy="-1.35" r="0.7" fill="currentColor" />
+          <circle
+            cx="31"
+            cy="31"
+            r="13.2"
+            stroke="currentColor"
+            strokeWidth={STROKE}
+            strokeDasharray="22 16 8 12"
+            strokeLinecap="round"
+          />
+        </g>
+      </g>
+      <circle
+        className={styles.iconFocal}
+        cx="31"
+        cy="31"
+        r="1.35"
+        fill="currentColor"
+      />
+      <g className={styles.collapsePlanet}>
+        <g className={`${styles.spin18} ${styles.iconFocal}`}>
+          <g transform="translate(31 10.4)">
+            <circle
+              cx="0"
+              cy="0"
+              r="4.3"
+              stroke="currentColor"
+              strokeWidth={STROKE}
+            />
+            <ellipse
+              cx="0"
+              cy="0"
+              rx="6.1"
+              ry="2.15"
+              stroke="currentColor"
+              strokeWidth={STROKE}
+              transform="rotate(-24)"
+            />
+            <circle cx="1.45" cy="-1.35" r="0.7" fill="currentColor" />
+          </g>
         </g>
       </g>
     </IconFrame>
@@ -229,8 +269,9 @@ const HUB_NODES = [0, 1, 2, 3, 4, 5].map((index) => {
 export function CaseStudyIcon() {
   return (
     <IconFrame>
-      <DottedOrbit className={styles.spin24} />
+      <DottedOrbit />
       <circle
+        className={styles.iconFocal}
         cx="31"
         cy="31"
         r="6.2"
@@ -238,34 +279,39 @@ export function CaseStudyIcon() {
         strokeWidth={STROKE}
       />
       <circle
+        className={styles.iconFocal}
         cx="31"
         cy="31"
         r="2.5"
         stroke="currentColor"
         strokeWidth={STROKE}
       />
-      <g className={styles.spin22}>
-        {HUB_NODES.map((node) => (
-          <g key={`${node.x}-${node.y}`}>
-            <line
-              x1={node.x1}
-              y1={node.y1}
-              x2={node.x}
-              y2={node.y}
-              stroke="currentColor"
-              strokeWidth={STROKE}
-              strokeLinecap="round"
-            />
-            <circle
-              cx={node.x}
-              cy={node.y}
-              r="2.15"
-              fill={node.highlight ? "#FFF9E6" : "none"}
-              stroke="currentColor"
-              strokeWidth={STROKE}
-            />
-          </g>
-        ))}
+      <g className={styles.collapseHub}>
+        <g className={styles.spin22}>
+          {HUB_NODES.map((node) => (
+            <g key={`${node.x}-${node.y}`}>
+              <line
+                className={styles.iconMid}
+                x1={node.x1}
+                y1={node.y1}
+                x2={node.x}
+                y2={node.y}
+                stroke="currentColor"
+                strokeWidth={STROKE}
+                strokeLinecap="round"
+              />
+              <circle
+                className={node.highlight ? styles.iconFocal : styles.iconMid}
+                cx={node.x}
+                cy={node.y}
+                r="2.15"
+                fill={node.highlight ? "currentColor" : "none"}
+                stroke="currentColor"
+                strokeWidth={STROKE}
+              />
+            </g>
+          ))}
+        </g>
       </g>
     </IconFrame>
   );

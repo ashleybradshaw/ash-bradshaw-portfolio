@@ -40,7 +40,7 @@ export function ReferralsSection() {
               className="h-full"
               entryEnd="start 78%"
             >
-              <figure className="flex h-full flex-col justify-between gap-8 rounded-sm border border-cream-3 bg-[#FFFDF7] p-7 sm:p-8 lg:min-h-[240px]">
+              <figure className="flex h-full flex-col justify-between gap-8 rounded-[4px] border border-cream-3/60 bg-cream-2/40 p-7 sm:p-8 lg:min-h-[240px]">
                 <blockquote className="font-sans text-[17px] font-normal leading-[1.55] tracking-[-0.01em] text-pretty text-text-dark sm:text-[18px]">
                   {formatQuote(item.quote)}
                 </blockquote>
@@ -62,7 +62,7 @@ export function ReferralsSection() {
                     <span className="font-sans text-[15px] font-bold leading-snug tracking-[-0.01em] text-text-dark">
                       {item.name}
                     </span>
-                    <span className="font-sans text-[13px] font-normal leading-snug text-text-dark/65">
+                    <span className="font-sans text-[13px] font-normal leading-snug text-taupe-ink">
                       {item.role}
                     </span>
                   </span>

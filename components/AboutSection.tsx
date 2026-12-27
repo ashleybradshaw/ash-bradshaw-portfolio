@@ -81,7 +81,7 @@ export function AboutSection({
   );
 
   const rightColumn = (
-        <div className="flex w-full max-w-[620px] shrink-0 flex-col lg:pt-5">
+        <div className="flex w-full max-w-[620px] flex-col xl:shrink-0 xl:pt-5">
           <header className="flex flex-col pb-8">
             <p className={`${typeKicker} text-taupe-ink`}>{experience.subtitle}</p>
             <Subheading className={`${typeDeck} text-taupe-ink`}>
@@ -109,8 +109,8 @@ export function AboutSection({
         )}
 
         <div
-          className={`flex flex-col items-start gap-12 pb-16 lg:flex-row lg:justify-between lg:gap-10 lg:pb-24 ${
-            hideHeader ? "pt-12 lg:pt-16" : ""
+          className={`flex flex-col items-start gap-12 pb-16 xl:flex-row xl:justify-between xl:gap-10 xl:pb-24 ${
+            hideHeader ? "pt-12 xl:pt-16" : ""
           }`}
         >
           {focalMotion ? (
@@ -125,7 +125,7 @@ export function AboutSection({
                   {leftRest}
                 </ScrollFocal>
               </div>
-              <ScrollFocal className="flex w-full max-w-[620px] shrink-0 flex-col">
+              <ScrollFocal className="flex w-full max-w-[620px] flex-col xl:shrink-0">
                 {rightColumn}
               </ScrollFocal>
             </>

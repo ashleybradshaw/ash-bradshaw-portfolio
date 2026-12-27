@@ -325,7 +325,7 @@ function TotalLine({ total, className = "" }: { total: number; className?: strin
 /** One GitHub card for every breakpoint: 2D below 768px, 3D from 768px. */
 async function GithubCard({ idPrefix }: { idPrefix: string }) {
   const data = await getSkylineData();
-  const tile = tileClass + " gap-3 p-3 sm:col-span-2 sm:p-4 lg:col-span-4";
+  const tile = tileClass + " gap-3 p-3 sm:col-span-2 sm:p-4 xl:col-span-4";
 
   if (!data) {
     return (
@@ -370,7 +370,7 @@ export async function Activity({ idPrefix = "activity", className = "" }: Activi
 
   return (
     <div data-activity={idPrefix} className={"w-full " + className}>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {xPosts.slice(0, 4).map((post) => (
           <PostTile key={post.url} post={post} />
         ))}

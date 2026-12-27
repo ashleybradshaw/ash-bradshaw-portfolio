@@ -27,13 +27,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
         href={"/works/" + project.slug}
         data-ui-sound=""
         aria-label={"Open project: " + project.title}
-        className="group relative flex h-full cursor-pointer flex-col items-start gap-2.5 rounded-[4px] bg-cream-2 p-7 text-text-dark outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 lg:px-14 lg:py-7"
+        className="group relative flex h-full cursor-pointer flex-col items-start gap-2.5 rounded-[4px] bg-cream-2 p-7 text-text-dark outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 md:px-8 lg:px-10 lg:py-7 xl:px-14"
       >
         <div className="relative aspect-[547/271] w-full overflow-hidden rounded-[4px]">
           <ProjectHeroMedia
             project={project}
             className="object-cover object-center"
-            sizes="(min-width: 1024px) 547px, 100vw"
+            sizes="(min-width: 1280px) 547px, (min-width: 768px) 50vw, 100vw"
           />
         </div>
         <div className="flex w-full flex-col gap-3">

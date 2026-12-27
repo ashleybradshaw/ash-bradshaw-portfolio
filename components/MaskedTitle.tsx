@@ -108,7 +108,8 @@ export function MaskedTitle({
     );
   }
 
-  const words = text.split(/\s+/).filter(Boolean);
+  // Split on regular spaces only so a non-breaking space can keep pairs like "WITH AI" together.
+  const words = text.split(/ +/).filter(Boolean);
   const isUp = entryDirection === "up";
 
   return (

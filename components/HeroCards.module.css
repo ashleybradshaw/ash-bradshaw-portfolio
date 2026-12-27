@@ -480,7 +480,30 @@
   }
 }
 
+/* Landscape tablet keeps the 2×2 grid; four columns start at xl (1280px). */
 @media (min-width: 1024px) {
+  .card {
+    min-height: 360px;
+    padding: 28px 26px 24px;
+  }
+
+  .cardBordered {
+    padding-top: 27px;
+    padding-bottom: 23px;
+  }
+
+  .icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .copy {
+    margin-top: 26px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;

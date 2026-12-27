@@ -12,6 +12,10 @@ export const typeBodyRegular =
 export const typeBodyFlush =
   "font-sans text-base font-bold leading-[1.7] tracking-[-0.01em]";
 
+/** Compact body at regular weight, matching About supporting copy. */
+export const typeBodyFlushRegular =
+  "font-sans text-base font-normal leading-[1.7] tracking-[-0.01em]";
+
 /** Section deck titles (H2/H3 visual size). */
 export const typeDeck =
   "font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em]";

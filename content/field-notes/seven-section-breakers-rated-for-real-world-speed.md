@@ -3,7 +3,7 @@ title: "Front End: Seven section breakers, rated"
 seoTitle: "Seven Section Breakers Rated for Speed"
 navTitle: "Section Breakers, Rated"
 slug: "seven-section-breakers-rated-for-real-world-speed"
-summary: "I wanted to swap the pixel divider on my site for something quieter. Five picks, two honourable mentions, and how each holds up under the hood."
+summary: "I swapped the pixel divider on my site for Ink Bleed. Five picks, two honourable mentions, and how each holds up under the hood."
 publishedAt: "2026-12-22"
 category: "Design engineering"
 subject: "Front End"
@@ -16,7 +16,7 @@ coverImage: "/field-notes/seven-section-breakers-rated-for-real-world-speed/cove
 coverAlt: "Speed light trails over dark pixel squares with the heading: breakers rated for real world speed."
 ---
 
-My portfolio uses a 2D canvas pixel divider between the dark hero and the cream body. It does a job, though pixelated transitions feel a couple of years old now. I wanted something quieter: the kind of small detail another dev scrolls past twice to figure out how you pulled it off.
+My portfolio used a 2D canvas pixel divider between the dark hero and the cream body. It did a job, though pixelated transitions felt a couple of years old. I wanted something quieter: the kind of small detail another dev scrolls past twice to figure out how you pulled it off.
 
 Before swapping it out, we dug through the source code and docs for the best current section breakers on the web and scored them out of ten on what matters in production: dependency weight, frame rate on cheap phones, browser support and clean reduced-motion fallbacks.
 
@@ -98,4 +98,4 @@ A smooth GLSL blur ramp that softens a hard photo boundary like shallow depth of
 
 Hard pass on tile-flip transitions like [Mosaic by Flabbergast](https://mosaic.flabbergast.agency/) and Seam 02 Crumble. That square-flip look is what we are moving on from.
 
-If you want zero WebGL risk and dead-simple maintenance, build the **Velocity Elastic SVG Curve** (9.5/10). If you already load `ogl` and want the quiet "how did they do that?" hit, **Ink Bleed** (9/10) takes it. We are prototyping Ink Bleed and Mist on `ashleybradshaw.co.uk` now.
+If you want zero WebGL risk and dead-simple maintenance, build the **Velocity Elastic SVG Curve** (9.5/10). If you already load `ogl` and want the quiet "how did they do that?" hit, **Ink Bleed** (9/10) takes it. That is what now runs on `ashleybradshaw.co.uk` as the InkDivider between the dark hero and the cream body.

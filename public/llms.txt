@@ -13,19 +13,24 @@
 
 ## Work
 - [Works](https://www.ashleybradshaw.co.uk/works): every case study in one place.
-- [CREDABILITY](https://www.ashleybradshaw.co.uk/works/credability): regulated fintech, founding product designer.
-- [RepDaily](https://www.ashleybradshaw.co.uk/works/repdaily): own product, a camera-based press-up tracker, live on iOS and Android with around 500 users.
-- [ReadyGo](https://www.ashleybradshaw.co.uk/works/readygo): own product, a planning app for runners and cyclists, launching summer 2027.
-- [Gamer Wager](https://www.ashleybradshaw.co.uk/works/gamer-wager): product design for a peer-to-peer esports wagering platform.
-- [Emma savings concept](https://www.ashleybradshaw.co.uk/works/emma-finance): a 4-day late-stage product design task exploring flexible shared savings pots.
-- [Reebok ZOKU Runner](https://www.ashleybradshaw.co.uk/works/reebok-zoku-runner): three launch microsites and two lookbooks across the UK, USA and Australia in six weeks.
+- [CREDABILITY](https://www.ashleybradshaw.co.uk/works/credability): founding product designer at CredAbility from launch to 2.5 million users. Onboarding, DarkWeb Shield, design system and 3 to 4x conversion growth.
+- [RepDaily](https://www.ashleybradshaw.co.uk/works/repdaily): two people, 103 days from concept to a shipped iOS and Android app. Product design, coded prototype handover and AI workflow for RepDaily.
+- [ReadyGo](https://www.ashleybradshaw.co.uk/works/readygo): pre-activity planner for runners and cyclists, built with my Build Partner. User testing, guest mode, coded Cursor demo and summer 2027 launch.
+- [ErgTrainer](https://www.ashleybradshaw.co.uk/works/ergtrainer): tablet-first indoor cycling ERG app and launch site built under TODO Engineering. Pick a workout and ERG holds the watts. Live demo.
+- [Carter & Stone](https://www.ashleybradshaw.co.uk/works/carter-and-stone): a zero-clutter fine jewellery concept store built around an Infinite Wall and a "sell at checkout" flow. Designed in pen.dev and coded in Next.js.
+- [Reebok ZOKU Runner](https://www.ashleybradshaw.co.uk/works/reebok-zoku-runner): three launch microsites and two lookbooks for Reebok Zoku Runner across the UK, USA and Australia, delivered in six weeks with an internal team.
+- [Emma Finance](https://www.ashleybradshaw.co.uk/works/emma-finance): a 4-day late-stage product design task for Emma Finance exploring shared savings pots, edge cases, multi-member controls and brand-native UI.
+- [Gamer Wager](https://www.ashleybradshaw.co.uk/works/gamer-wager): peer-to-peer esports wagering platform designed from pitch to 100+ shipped screens across player, admin and KYC flows, built around real API limits.
 
 ## Field Notes
-- [RepDaily: How we built a mobile app in 103 days](https://www.ashleybradshaw.co.uk/field-notes/repdaily-how-we-built-an-app-in-103-days): how two of us took RepDaily from a camera press-up counter idea to a 40+ screen mobile product, brand and habit loop in 103 days.
+- [ErgTrainer, Part One: Two distances and tablet screens](https://www.ashleybradshaw.co.uk/field-notes/ergtrainer-part-one): designing an indoor cycling app when you are not a cyclist: smartwatch-style bento blocks, two-distance UX, audio cues and disciplined MVP branding.
+- [Front End: Seven section breakers, rated](https://www.ashleybradshaw.co.uk/field-notes/seven-section-breakers-rated-for-real-world-speed): I swapped the pixel divider on my site for Ink Bleed. Five picks, two honourable mentions, and how each holds up under the hood.
+- [Carter & Stone: Selling closer to checkout](https://www.ashleybradshaw.co.uk/field-notes/carter-and-stone-pushing-fine-jewellery-closer-to-checkout): most jewellery sites lean into brand storytelling. Carter & Stone tests the other end of the scale: open on the wall, pick metal and size, check out.
 - [ReadyGo: It's not a coach. It's not a tracker.](https://www.ashleybradshaw.co.uk/field-notes/readygo-not-a-coach-not-a-tracker): how I designed and prototyped ReadyGo using a parallel AI workflow, LLM-ready design tokens and strict MVP scope control.
-- [National Graphene Institute: Facility App & CMS Case Study](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-national-graphene-institute-app): how I led an eight-month research-driven UX and CMS project for the National Graphene Institute in Manchester across mobile, tablet and desktop.
-- [Archive Spotlight: Rebranding Car Craft in a 10-day sprint](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-car-craft-rebrand-in-10-days): how a 10-day brand sprint for UK car auction site Car Craft used behavioural insights to turn everyday car-owner habits into a full identity concept.
-- [LANX Brand Design: What Missing Deadlines Taught Me](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-lanx-shoe-brand-with-soul): looking back at building the brand world for British shoe company LANX, where strong creative work collided with weak delivery discipline.
+- [RepDaily: How we built an app in 103 days](https://www.ashleybradshaw.co.uk/field-notes/repdaily-how-we-built-an-app-in-103-days): how two of us took RepDaily from a camera press-up counter idea to a 40+ screen mobile product, brand and habit loop in 103 days.
+- [LANX: What missing deadlines taught me](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-lanx-shoe-brand-with-soul): looking back at building the brand world for British shoe company LANX, where strong creative work collided with weak delivery discipline.
+- [NGI: Facility app and CMS case study](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-national-graphene-institute-app): how I led an eight-month research-driven UX and CMS project for the National Graphene Institute in Manchester across mobile, tablet and desktop.
+- [Car Craft: Rebranding in a 10-day sprint](https://www.ashleybradshaw.co.uk/field-notes/archive-spotlight-car-craft-rebrand-in-10-days): how a 10-day brand sprint for UK car auction site Car Craft used behavioural insights to turn everyday car-owner habits into a full identity concept.
 
 ## Skills
 Product strategy, discovery, service design, journey mapping, information architecture, interaction design, prototyping, usability testing, accessibility (WCAG), design systems, stakeholder management, mentoring, analytics-informed iteration. Tools: Figma, React, Cursor, Claude, Gemini, Grok.

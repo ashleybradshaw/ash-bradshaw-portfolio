@@ -47,9 +47,9 @@ void main() {
 `;
 
 const DEFAULT_COLOR: [number, number, number] = [
-  19 / 255,
-  1 / 255,
-  76 / 255,
+  216 / 255,
+  195 / 255,
+  154 / 255,
 ];
 
 function parseCssColor(value: string): [number, number, number] | null {
@@ -133,9 +133,9 @@ export function Iridescence({
     let lastAccent = "";
 
     const syncColor = () => {
-      const accent = getComputedStyle(container)
-        .getPropertyValue("--hero-accent")
-        .trim();
+      const styles = getComputedStyle(container);
+      const shader = styles.getPropertyValue("--hero-shader").trim();
+      const accent = shader || styles.getPropertyValue("--hero-accent").trim();
       if (accent === lastAccent) {
         return;
       }
@@ -189,7 +189,7 @@ export function Iridescence({
       frame = 0;
     };
 
-    // Follow Spray changes to --hero-accent instead of polling getComputedStyle every frame.
+    // Follow Spray changes to --hero-shader instead of polling getComputedStyle every frame.
     const accentObserver = new MutationObserver(() => {
       const before = lastAccent;
       syncColor();

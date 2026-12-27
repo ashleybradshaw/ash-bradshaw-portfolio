@@ -60,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-GB"
       className={`${palanquinDark.variable} ${plusJakartaSans.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
+      data-house=""
     >
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
         <script dangerouslySetInnerHTML={{ __html: SPRAY_RESTORE_SCRIPT }} />

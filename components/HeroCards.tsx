@@ -13,7 +13,7 @@ function cardSurfaceClass(id: string) {
     case "who-i-am":
       return styles.who;
     case "where-i-am":
-      return styles.now;
+      return `${styles.now} ${styles.cardBordered}`;
     case "core-philosophy":
       return `${styles.philosophy} ${styles.cardBordered}`;
     case "case-study":

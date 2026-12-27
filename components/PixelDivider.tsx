@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { useHeroTokens } from "@/components/HeroTokensProvider";
 
 const PALETTES = {
-  "hero-to-cream": { from: "#FF0E00", to: "#FFF9E6" },
-  "cream-to-hero": { from: "#FFF9E6", to: "#FF0E00" },
+  "hero-to-cream": { from: "#FFF9E6", to: "#FFF9E6" },
+  "cream-to-hero": { from: "#FFF9E6", to: "#FFF9E6" },
 } as const;
 
 const DENSITY = 1 / Math.sqrt(1.5);

@@ -1,17 +1,29 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import {
   SprayCanIcon,
   type SprayCanIconHandle,
 } from "@animateicons/react/lucide";
 import { outlinedControlClass } from "@/components/Buttons";
 import { useHeroTokens } from "@/components/HeroTokensProvider";
+import { LiquidMetalSurface } from "@/components/LiquidMetalSurface";
 
 const SPRAY_DURATION = 1.15;
 
 const compactSprayClass =
-  "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-[4px] before:absolute before:-inset-2 before:content-[''] border border-current p-0 font-sans text-xs font-bold uppercase leading-4 tracking-wider text-current transition-colors duration-[400ms] ease-in-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-current";
+  "spray-metal relative inline-flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-[4px] before:absolute before:-inset-2 before:content-[''] p-0 font-sans text-xs font-bold uppercase leading-4 tracking-wider text-[#171512] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#171512]";
+
+function sprayOrigin(event: MouseEvent<HTMLButtonElement>) {
+  if (event.detail === 0) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    };
+  }
+  return { x: event.clientX, y: event.clientY };
+}
 
 export function HeroColorControls({
   compact = false,
@@ -60,11 +72,12 @@ export function HeroColorControls({
       className={
         compact
           ? compactSprayClass
-          : `${outlinedControlClass} btn-clip relative`
+          : `${outlinedControlClass} spray-metal btn-clip relative overflow-hidden`
       }
-      onClick={randomize}
+      onClick={(event) => randomize(sprayOrigin(event))}
     >
-      <span className="relative z-10 inline-flex items-center gap-2">
+      <LiquidMetalSurface />
+      <span className="relative z-10 inline-flex items-center gap-2 text-[#171512]">
         <SprayCanIcon
           ref={iconRef}
           size={16}
@@ -82,8 +95,6 @@ export function HeroColorControls({
           <span aria-hidden="true">{label}</span>
         )}
       </span>
-      <span aria-hidden="true" className="spray-shine-wash" />
-      <span aria-hidden="true" className="spray-shine-edge" />
     </button>
   );
 }

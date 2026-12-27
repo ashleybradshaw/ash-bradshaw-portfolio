@@ -13,7 +13,7 @@ const config: Config = {
         "cream-1": "#FFF9E6",
         "cream-2": "#FFFFF0",
         "cream-3": "#E1DBC8",
-        "text-dark": "#0A0127",
+        "text-dark": "#171512",
         taupe: "#A59F8A",
         "taupe-ink": "#6E6855",
         "badge-current": "#78FC00",

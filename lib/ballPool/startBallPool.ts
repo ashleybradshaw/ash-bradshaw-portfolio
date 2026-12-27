@@ -19,8 +19,8 @@ const RESIZE_DEBOUNCE_MS = 160;
 
 function readPalette(): Palette {
   const style = window.getComputedStyle(document.documentElement);
-  const bg = style.getPropertyValue("--hero-bg").trim() || "#FF0E00";
-  const ink = style.getPropertyValue("--hero-text").trim() || "#13014C";
+  const bg = style.getPropertyValue("--hero-bg").trim() || "#FFF9E6";
+  const ink = style.getPropertyValue("--hero-text").trim() || "#171512";
   return { bg, ink };
 }
 

@@ -7,7 +7,7 @@
   --color-cream-1: #fff9e6;
   --color-cream-2: #fffff0;
   --color-cream-3: #e1dbc8;
-  --color-text-dark: #0a0127;
+  --color-text-dark: #171512;
   --color-taupe: #a59f8a;
   --color-taupe-ink: #6e6855;
   --color-badge-current: #78fc00;
@@ -28,18 +28,30 @@
 }
 
 html {
-  --hero-bg: #FF0E00;
-  --hero-text: #13014C;
-  --hero-accent: #13014C;
-  --hero-on-accent: #FF0E00;
-  --hero-border: color-mix(in srgb, #13014C 22%, transparent);
-  --hero-muted: #13014C;
-  --hero-selection-bg: #13014C;
-  --hero-selection-fg: #FF0E00;
-  --hero-on-cream: #13014C;
-  --hero-on-cream-ink: #FF0E00;
+  --hero-bg: #FFF9E6;
+  --hero-text: #171512;
+  --hero-accent: #171512;
+  --hero-on-accent: #FFF9E6;
+  --hero-border: color-mix(in srgb, #171512 22%, transparent);
+  --hero-muted: #6E6855;
+  --hero-selection-bg: #171512;
+  --hero-selection-fg: #FFF9E6;
+  --hero-on-cream: #171512;
+  --hero-on-cream-ink: #FFF9E6;
+  --hero-shader: #D8C39A;
+  --hero-card-who-bg: #171512;
+  --hero-card-who-ink: #FFF9E6;
+  --hero-card-now-bg: #EFE9D8;
+  --hero-card-now-border: #E1DBC8;
+  --hero-card-now-ink: #171512;
+  --hero-card-now-eyebrow: #6E6855;
+  --hero-card-philosophy-bg: #D8C39A;
+  --hero-card-study-eyebrow: #6E6855;
+  --spray-origin-x: 92vw;
+  --spray-origin-y: 32px;
+  --spray-radius: 140vmax;
   background-color: #fff9e6;
-  color: #0a0127;
+  color: #171512;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   overflow-x: clip;
@@ -54,6 +66,52 @@ html {
   background-color: var(--hero-bg);
   color: var(--hero-text);
   transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+html[data-spray-vt] .hero-canvas,
+html[data-spray-vt] .hero-canvas *,
+html[data-spray-vt] .site-nav,
+html[data-spray-vt] .site-nav * {
+  transition-duration: 0s !important;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: spray-radial-bloom 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes spray-radial-bloom {
+  from {
+    clip-path: circle(0px at var(--spray-origin-x) var(--spray-origin-y));
+  }
+  to {
+    clip-path: circle(var(--spray-radius) at var(--spray-origin-x) var(--spray-origin-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas {
+    transition: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
 
 .site-nav {
@@ -126,9 +184,59 @@ html {
 
 body {
   background-color: #fff9e6;
-  color: #0a0127;
+  color: #171512;
   font-family: var(--font-plus-jakarta), sans-serif;
   overflow-x: clip;
+}
+
+.spray-metal {
+  border-color: rgb(23 21 18 / 0.28) !important;
+  color: #171512 !important;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 41%,
+      rgb(255 255 255 / 0.42) 48.6%,
+      rgb(168 198 230 / 0.16) 50%,
+      rgb(232 176 196 / 0.14) 51.2%,
+      transparent 56%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.10) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(162deg, #f4f4f1 0%, #c8c8c3 36%, #ecece7 52%, #b5b5b0 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.spray-metal:hover:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 1;
+}
+
+.spray-metal-surface {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.spray-metal-surface.is-live {
+  background: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spray-metal:hover:not(:disabled):not([aria-disabled="true"]) {
+    filter: brightness(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spray-metal:hover:not(:disabled):not([aria-disabled="true"]) {
+    filter: none;
+  }
 }
 
 .spray-shine-wash,
@@ -477,11 +585,11 @@ body {
 .btn-basic {
   border-color: #e1dbc8;
   background-color: #fffff0;
-  color: #0a0127;
+  color: #171512;
 }
 
 .btn-basic:hover:not(:disabled):not([aria-disabled="true"]) {
-  border-color: #0a0127;
+  border-color: #171512;
   background-color: #fff9e6;
 }
 
@@ -490,11 +598,11 @@ body {
   padding: 0.5em;
   border-color: #e1dbc8;
   background-color: #fffff0;
-  color: #0a0127;
+  color: #171512;
 }
 
 .btn-icon:hover:not(:disabled):not([aria-disabled="true"]) {
-  border-color: #0a0127;
+  border-color: #171512;
   background-color: #fff9e6;
 }
 
@@ -715,7 +823,7 @@ body {
   .activity-tile:hover {
     transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--color-taupe) 70%, var(--color-cream-3));
-    box-shadow: 0 8px 24px rgb(10 1 39 / 0.06);
+    box-shadow: 0 8px 24px rgb(23 21 18 / 0.06);
   }
 
   .activity-tile:hover .activity-media {
@@ -782,7 +890,7 @@ html[data-accent-light] .career-arc-scrim {
 /* Contribution skyline: legend swatches follow the same cream to Spray ramp the canvas draws. */
 .skyline-swatch {
   background-color: color-mix(in srgb, var(--color-cream-3) 70%, var(--color-cream-1));
-  box-shadow: inset 0 0 0 1px rgb(10 1 39 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(23 21 18 / 0.08);
 }
 
 .skyline-swatch[data-level="1"] {

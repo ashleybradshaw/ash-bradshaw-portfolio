@@ -23,7 +23,7 @@ const LIVE: Record<CopyState, string> = {
 };
 
 const CREAM = "#FFF9E6";
-const FALLBACK_COLORS = ["#FF0E00", "#13014C", CREAM] as const;
+const FALLBACK_COLORS = ["#FFF9E6", "#171512", CREAM] as const;
 
 function randomInRange(min: number, max: number) {
   return Math.random() * (max - min) + min;

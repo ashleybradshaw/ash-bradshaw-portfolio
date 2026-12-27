@@ -180,7 +180,7 @@ function readPalette(el: HTMLElement): Palette {
   const own = getComputedStyle(el);
   const cream1 = toRGB(root.getPropertyValue("--color-cream-1").trim(), [255, 249, 230]);
   const cream3 = toRGB(root.getPropertyValue("--color-cream-3").trim(), [225, 219, 200]);
-  const ink = toRGB(root.getPropertyValue("--color-text-dark").trim(), [10, 1, 39]);
+  const ink = toRGB(root.getPropertyValue("--color-text-dark").trim(), [23, 21, 18]);
   const label = toRGB(root.getPropertyValue("--color-taupe-ink").trim(), [110, 104, 85]);
   let accent = toRGB(root.getPropertyValue("--hero-on-cream").trim(), ink);
   const empty = mix(cream3, cream1, 0.3);
@@ -1099,7 +1099,7 @@ export function ContributionSkyline({ days, total, idPrefix, stats, githubHref }
           ref={tipRef}
           hidden
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-20 flex w-max flex-col gap-1 rounded-[4px] bg-text-dark px-2.5 py-2 text-left font-sans text-[12px] leading-4 text-cream-1 shadow-[0_6px_20px_rgb(10_1_39/0.18)]"
+          className="pointer-events-none absolute left-0 top-0 z-20 flex w-max flex-col gap-1 rounded-[4px] bg-text-dark px-2.5 py-2 text-left font-sans text-[12px] leading-4 text-cream-1 shadow-[0_6px_20px_rgb(23_21_18/0.18)]"
           data-skyline-tip=""
         />
       </div>

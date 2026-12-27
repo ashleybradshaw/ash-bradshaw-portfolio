@@ -12,6 +12,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import {
   relativeLuminance,
   deriveSprayTokens,
@@ -28,10 +29,15 @@ export type HeroTokens = {
   accent: string;
 };
 
+export type SprayOrigin = {
+  x: number;
+  y: number;
+};
+
 type HeroTokensContextValue = {
   tokens: HeroTokens;
   isHouse: boolean;
-  randomize: () => void;
+  randomize: (origin?: SprayOrigin) => void;
   reset: () => void;
 };
 
@@ -39,6 +45,19 @@ const HeroTokensContext = createContext<HeroTokensContextValue | null>(null);
 
 const SPRAY_STORAGE_KEY = "ab-spray-pair";
 const HEX = /^#[0-9a-f]{6}$/i;
+
+type ViewTransitionLike = {
+  finished: Promise<void>;
+  skipTransition: () => void;
+};
+
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (
+    update: () => void | Promise<void>,
+  ) => ViewTransitionLike;
+};
+
+let activeSprayTransition: ViewTransitionLike | null = null;
 
 /** Spray choice lives in sessionStorage so it survives full page loads and reloads within the tab. */
 function readStoredPair(): AccessibleColorPair | null {
@@ -87,15 +106,34 @@ function applyPair(pair: AccessibleColorPair) {
     root.removeAttribute("data-accent-light");
   }
   if (isHousePair(pair)) {
+    root.setAttribute("data-house", "");
     for (const name of SPRAY_TOKEN_NAMES) {
       root.style.removeProperty(name);
     }
     return;
   }
+  root.removeAttribute("data-house");
   const derived = deriveSprayTokens(pair);
   for (const name of SPRAY_TOKEN_NAMES) {
     root.style.setProperty(name, derived[name]);
   }
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function setSprayOrigin(origin?: SprayOrigin) {
+  const root = document.documentElement;
+  const x = origin?.x ?? Math.max(24, window.innerWidth - 56);
+  const y = origin?.y ?? 32;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+  root.style.setProperty("--spray-origin-x", `${Math.round(x)}px`);
+  root.style.setProperty("--spray-origin-y", `${Math.round(y)}px`);
+  root.style.setProperty("--spray-radius", `${Math.ceil(radius + 24)}px`);
 }
 
 const storeListeners = new Set<() => void>();
@@ -131,6 +169,12 @@ function notifyStoredPair() {
   for (const listener of storeListeners) listener();
 }
 
+function commitPair(pair: AccessibleColorPair) {
+  writeStoredPair(isHousePair(pair) ? null : pair);
+  applyPair(pair);
+  notifyStoredPair();
+}
+
 export function HeroTokensProvider({ children }: { children: ReactNode }) {
   const pair = useSyncExternalStore(
     subscribeStoredPair,
@@ -158,10 +202,7 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const randomize = useCallback(() => {
-    const next = getRandomAccessiblePair();
-    writeStoredPair(isHousePair(next) ? null : next);
-    notifyStoredPair();
+  const announce = useCallback(() => {
     setAnnouncement("");
     if (announceTimer.current !== null) {
       window.clearTimeout(announceTimer.current);
@@ -171,6 +212,46 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
       setAnnouncement("New colour palette applied");
     }, 30);
   }, []);
+
+  const randomize = useCallback((origin?: SprayOrigin) => {
+    const next = getRandomAccessiblePair();
+    const applyNext = () => {
+      flushSync(() => {
+        commitPair(next);
+      });
+    };
+
+    const doc = document as DocumentWithViewTransition;
+    const canBloom =
+      typeof doc.startViewTransition === "function" && !prefersReducedMotion();
+
+    if (!canBloom) {
+      commitPair(next);
+      announce();
+      return;
+    }
+
+    try {
+      activeSprayTransition?.skipTransition();
+      setSprayOrigin(origin);
+      document.documentElement.setAttribute("data-spray-vt", "");
+      const transition = doc.startViewTransition(() => {
+        applyNext();
+      });
+      activeSprayTransition = transition;
+      void transition.finished.finally(() => {
+        if (activeSprayTransition === transition) {
+          activeSprayTransition = null;
+          document.documentElement.removeAttribute("data-spray-vt");
+        }
+      });
+    } catch {
+      document.documentElement.removeAttribute("data-spray-vt");
+      commitPair(next);
+    }
+
+    announce();
+  }, [announce]);
 
   const reset = useCallback(() => {
     writeStoredPair(null);
@@ -209,7 +290,7 @@ export function useHeroTokens() {
 
 /**
  * Inline script for the root layout. Runs before first paint on full page loads
- * and reloads, so a stored Spray colour never flashes the default house red.
+ * and reloads, so a stored Spray colour never flashes the default house cream.
  * The provider then syncs its React state from the same stored pair.
  */
-export const SPRAY_RESTORE_SCRIPT = `(function(){try{var d=JSON.parse(sessionStorage.getItem("ab-spray-pair")||"null");if(!d||!d.tokens)return;var t=d.tokens,s=document.documentElement.style;${JSON.stringify(SPRAY_TOKEN_NAMES)}.forEach(function(n){if(typeof t[n]==="string")s.setProperty(n,t[n]);});if(typeof d.bg==="string"&&typeof d.text==="string"){var L=function(h){var c=[1,3,5].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};if(L(d.text)>L(d.bg))document.documentElement.setAttribute("data-accent-light","");}}catch(e){}})();`;
+export const SPRAY_RESTORE_SCRIPT = `(function(){try{var d=JSON.parse(sessionStorage.getItem("ab-spray-pair")||"null");if(!d||!d.tokens)return;var t=d.tokens,s=document.documentElement.style;${JSON.stringify(SPRAY_TOKEN_NAMES)}.forEach(function(n){if(typeof t[n]==="string")s.setProperty(n,t[n]);});document.documentElement.removeAttribute("data-house");if(typeof d.bg==="string"&&typeof d.text==="string"){var L=function(h){var c=[1,3,5].map(function(i){var v=parseInt(h.slice(i,i+2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};if(L(d.text)>L(d.bg))document.documentElement.setAttribute("data-accent-light","");}}catch(e){}})();`;

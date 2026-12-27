@@ -1,0 +1,161 @@
+.stage {
+  --cci-ink: #171512;
+  --cci-graphite: #3a3832;
+  --cci-stone: #6e6855;
+  --cci-taupe: #a59f8a;
+  --cci-cream: #fff9e6;
+  --cci-guide: #e1dbc8;
+  --cci-accent: var(--hero-on-cream, #171512);
+  --cci-vellum-14: color-mix(in srgb, var(--hero-on-cream, #171512) 14%, #fff9e6);
+  --cci-vellum-22: color-mix(in srgb, var(--hero-on-cream, #171512) 22%, #fff9e6);
+  --cci-vellum-32: color-mix(in srgb, var(--hero-on-cream, #171512) 32%, #fff9e6);
+  --cci-vellum-38: color-mix(in srgb, var(--hero-on-cream, #171512) 38%, #e1dbc8);
+  --cci-shadow: color-mix(in srgb, #171512 16%, transparent);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: transparent;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.inkFill,
+.inkStroke,
+.graphiteFill,
+.graphiteStroke,
+.stoneFill,
+.stoneStroke,
+.taupeFill,
+.creamFill,
+.guideStroke,
+.guideStrongStroke,
+.accentFill,
+.accentStroke,
+.vellum14,
+.vellum22,
+.vellum32,
+.vellum38,
+.shadowFill,
+.ribStart,
+.ribMid,
+.ribEnd {
+  transition:
+    fill 400ms ease-in-out,
+    stroke 400ms ease-in-out,
+    stop-color 400ms ease-in-out;
+}
+
+.inkFill {
+  fill: var(--cci-ink);
+}
+
+.inkStroke {
+  stroke: var(--cci-ink);
+}
+
+.graphiteFill {
+  fill: var(--cci-graphite);
+}
+
+.graphiteStroke {
+  stroke: var(--cci-graphite);
+}
+
+.stoneFill {
+  fill: var(--cci-stone);
+}
+
+.stoneStroke {
+  stroke: var(--cci-stone);
+}
+
+.taupeFill {
+  fill: var(--cci-taupe);
+}
+
+.creamFill {
+  fill: var(--cci-cream);
+}
+
+.guideStroke {
+  stroke: var(--cci-guide);
+}
+
+.guideStrongStroke {
+  stroke: color-mix(in srgb, var(--cci-taupe) 70%, var(--cci-guide));
+}
+
+.accentFill {
+  fill: var(--cci-accent);
+}
+
+.accentStroke {
+  stroke: var(--cci-accent);
+}
+
+.vellum14 {
+  fill: var(--cci-vellum-14);
+}
+
+.vellum22 {
+  fill: var(--cci-vellum-22);
+}
+
+.vellum32 {
+  fill: var(--cci-vellum-32);
+}
+
+.vellum38 {
+  fill: var(--cci-vellum-38);
+}
+
+.shadowFill {
+  fill: var(--cci-shadow);
+}
+
+.ribStart {
+  stop-color: var(--cci-vellum-14);
+  stop-opacity: 0.02;
+}
+
+.ribMid {
+  stop-color: var(--cci-vellum-32);
+  stop-opacity: 0.52;
+}
+
+.ribEnd {
+  stop-color: var(--cci-vellum-14);
+  stop-opacity: 0.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inkFill,
+  .inkStroke,
+  .graphiteFill,
+  .graphiteStroke,
+  .stoneFill,
+  .stoneStroke,
+  .taupeFill,
+  .creamFill,
+  .guideStroke,
+  .guideStrongStroke,
+  .accentFill,
+  .accentStroke,
+  .vellum14,
+  .vellum22,
+  .vellum32,
+  .vellum38,
+  .shadowFill,
+  .ribStart,
+  .ribMid,
+  .ribEnd {
+    transition: none;
+  }
+}

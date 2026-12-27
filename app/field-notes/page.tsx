@@ -71,7 +71,7 @@ export default function FieldNotesPage() {
 
       <section
         aria-label="Field Notes list"
-        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark max-md:-mt-[155px] md:pt-12"
+        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark md:pt-12"
       >
         <div className={sectionShell}>
           <FieldNotesIndex notes={notes} categories={categories} />

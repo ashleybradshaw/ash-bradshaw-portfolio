@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { applyContentTokens } from "@/lib/site";
 import { cache } from "react";
+import { asString, slugifyHeading } from "@/lib/content/strings";
 import type {
   AboutContent,
   CareerArcContent,
@@ -40,18 +41,6 @@ function readMarkdown(relativePath: string) {
   };
 }
 
-function asString(value: unknown, fallback = "") {
-  if (typeof value === "string") {
-    return value.trim();
-  }
-
-  if (typeof value === "number" || typeof value === "boolean") {
-    return String(value);
-  }
-
-  return fallback;
-}
-
 function asOptionalString(value: unknown) {
   const next = asString(value);
   return next || undefined;
@@ -81,14 +70,6 @@ function splitBullets(value: string): string[] {
     .split("\n")
     .map((line) => line.replace(/^[-*]\s+/, "").trim())
     .filter((line) => Boolean(line) && line !== "-");
-}
-
-function slugifyHeading(title: string) {
-  return title
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 function isBulletBody(value: string) {

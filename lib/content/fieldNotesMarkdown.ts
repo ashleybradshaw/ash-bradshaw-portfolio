@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { slugifyHeading } from "@/lib/content/strings";
+
+export { slugifyHeading };
 
 /**
  * Small block parser for Field Notes markdown.
@@ -59,14 +62,6 @@ function readWebpSize(file: string): { width: number; height: number } {
     };
   }
   throw new Error(`unsupported WebP chunk ${chunk}: ${file}`);
-}
-
-export function slugifyHeading(title: string) {
-  return title
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 function isAllowedHref(href: string) {

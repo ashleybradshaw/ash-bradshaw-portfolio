@@ -16,8 +16,11 @@ import { getCareerArc, getFeaturedProjects, getHero, getSelectedWorks } from "@/
 const cardTitleClass =
   "font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em]";
 
-const cardBodyClass =
+const cardBodyLeadClass =
   "font-sans text-base font-bold leading-6 tracking-[-0.01em]";
+
+const cardBodySupportClass =
+  "font-sans text-base font-normal leading-6 tracking-[-0.01em] text-[color-mix(in_srgb,var(--hero-on-accent)_85%,transparent)]";
 
 export default function Home() {
   const hero = getHero();
@@ -91,10 +94,14 @@ export default function Home() {
                 </h3>
               ) : null}
               <div className="flex flex-col gap-6">
-                {careerArc.paragraphs.map((paragraph) => (
+                {careerArc.paragraphs.map((paragraph, index) => (
                   <p
                     key={paragraph}
-                    className={`${cardBodyClass} text-[var(--hero-on-accent)]`}
+                    className={
+                      index === 0
+                        ? `${cardBodyLeadClass} text-[var(--hero-on-accent)]`
+                        : cardBodySupportClass
+                    }
                   >
                     {paragraph}
                   </p>

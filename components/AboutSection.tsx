@@ -6,13 +6,23 @@ import { RoleBreakdown } from "@/components/RoleBreakdown";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getAbout, getExperience } from "@/lib/content";
-import { typeBody, typeDeck, typeKicker } from "@/lib/typography";
+import { typeBody, typeBodyRegular, typeDeck, typeKicker } from "@/lib/typography";
 
 type AboutSectionProps = {
   hideHeader?: boolean;
   /** Homepage prototype: swap the one-shot MotionSection fade for scroll-linked focal motion. */
   focalMotion?: boolean;
 };
+
+/** Closing sell sentence styled as secondary taupe ink via ScrollWordReveal @@marker@@. */
+const IR35_PREFERENCE = "Outside IR35 roles suit me best.";
+
+function withTaupeInkPhrase(paragraph: string, phrase: string) {
+  if (!paragraph.includes(phrase)) {
+    return paragraph;
+  }
+  return paragraph.replace(phrase, `@@${phrase}@@`);
+}
 
 export function AboutSection({
   hideHeader = false,
@@ -45,7 +55,7 @@ export function AboutSection({
   const leftColumn = (
         <div className="flex max-w-[65ch] flex-col items-start gap-8 p-5 pt-8 pb-0">
           {middleSell.map((paragraph, index) => (
-            <p key={`sell-${index + 1}`} className={`${typeBody} text-text-dark`}>
+            <p key={`sell-${index + 1}`} className={`${typeBodyRegular} text-text-dark`}>
               {paragraph}
             </p>
           ))}
@@ -55,27 +65,29 @@ export function AboutSection({
   const leftClosing = closingParagraph ? (
         <div className="w-full max-w-[65ch] px-5 pt-8">
           <ScrollWordReveal
-            text={closingParagraph}
-            className={`${typeBody} text-text-dark`}
+            text={withTaupeInkPhrase(closingParagraph, IR35_PREFERENCE)}
+            className={`${typeBodyRegular} text-text-dark`}
           />
         </div>
   ) : null;
 
   const leftRest = (
-        <div className="flex max-w-[65ch] flex-col items-start gap-8 p-5 pt-8">
+        <div className="flex max-w-[65ch] flex-col items-start p-5 pt-8">
           <div id="availability" className="flex flex-wrap items-center gap-3">
             <CheckAvailabilityButton>{about.availabilityCta}</CheckAvailabilityButton>
             <CopyEmailButton />
           </div>
-          <Subheading className={`${typeKicker} text-text-dark`}>
-            {about.originsTitle}
-          </Subheading>
-          <div className="flex w-full flex-col gap-8">
-            {about.origins.map((paragraph, index) => (
-              <p key={`origins-${index}`} className={`${typeBody} text-text-dark`}>
-                {paragraph}
-              </p>
-            ))}
+          <div className="mt-10 flex w-full flex-col items-start gap-8 border-t border-cream-3/60 pt-8">
+            <Subheading className={`${typeKicker} text-text-dark`}>
+              {about.originsTitle}
+            </Subheading>
+            <div className="flex w-full flex-col gap-8">
+              {about.origins.map((paragraph, index) => (
+                <p key={`origins-${index}`} className={`${typeBodyRegular} text-text-dark`}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
   );

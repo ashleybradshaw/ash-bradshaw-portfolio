@@ -4,6 +4,10 @@
 export const typeBody =
   "max-w-[65ch] font-sans text-base font-bold leading-[1.7] tracking-[-0.01em]";
 
+/** Supporting body copy at regular weight (400) for hierarchy under a lead. */
+export const typeBodyRegular =
+  "max-w-[65ch] font-sans text-base font-normal leading-[1.7] tracking-[-0.01em]";
+
 /** Card / compact body where the parent already constrains width. */
 export const typeBodyFlush =
   "font-sans text-base font-bold leading-[1.7] tracking-[-0.01em]";

@@ -19,12 +19,13 @@ type RevealWord = { text: string; className?: string };
 /**
  * Splits copy into words while honouring inline markers used in project copy:
  * **bold** renders bold, ==figure== renders the semibold ink highlight (same
- * classes as renderProjectInline on the project page). Markers are stripped.
- * Text without markers yields plain words, so existing paragraphs are unchanged.
+ * classes as renderProjectInline on the project page), @@phrase@@ renders
+ * secondary taupe-ink. Markers are stripped. Text without markers yields
+ * plain words, so existing paragraphs are unchanged.
  */
 function splitRevealWords(text: string): RevealWord[] {
   const words: RevealWord[] = [];
-  for (const part of text.split(/(\*\*[^*]+\*\*|==[^=]+==)/g)) {
+  for (const part of text.split(/(\*\*[^*]+\*\*|==[^=]+==|@@[^@]+@@)/g)) {
     if (!part) continue;
     let body = part;
     let className: string | undefined;
@@ -34,6 +35,9 @@ function splitRevealWords(text: string): RevealWord[] {
     } else if (part.startsWith("==") && part.endsWith("==") && part.length > 4) {
       body = part.slice(2, -2);
       className = "font-semibold text-text-dark";
+    } else if (part.startsWith("@@") && part.endsWith("@@") && part.length > 4) {
+      body = part.slice(2, -2);
+      className = "text-taupe-ink";
     }
     for (const word of body.split(/\s+/).filter(Boolean)) {
       words.push(className ? { text: word, className } : { text: word });

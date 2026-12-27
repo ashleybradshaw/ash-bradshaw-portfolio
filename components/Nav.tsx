@@ -11,8 +11,10 @@ import {
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { BrandMark } from "@/components/BrandMark";
 import { HeroColorControls } from "@/components/HeroColorControls";
+import { MobileMenu } from "@/components/nav/MobileMenu";
 import { NavCrumb } from "@/components/nav/NavCrumb";
 import { useNavTrail } from "@/components/nav/NavTrail";
+import { isCurrentRoute, resolveHref } from "@/components/nav/route";
 import { ReadingRunner } from "@/components/nav/ReadingRunner";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { NavLink } from "@/lib/content/types";
@@ -24,57 +26,8 @@ const overlayVariants = {
   exit: { opacity: 0 },
 };
 
-// House timing: the menu fade and the whole link stagger finish within 400ms.
+// House timing: the menu fade finishes within 400ms.
 const MENU_MOTION_S = 0.4;
-const MENU_ITEM_S = 0.24;
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: MENU_ITEM_S, ease: "easeOut" as const },
-  },
-};
-
-/** Stagger and delay sized so the last menu item lands at 400ms. */
-function menuListVariants(itemCount: number) {
-  const delayChildren = 0.04;
-  const gaps = Math.max(1, itemCount - 1);
-  return {
-    hidden: {},
-    visible: {
-      transition: {
-        delayChildren,
-        staggerChildren: (MENU_MOTION_S - MENU_ITEM_S - delayChildren) / gaps,
-      },
-    },
-  };
-}
-
-/** Marks the nav link for the current route. Home section links are never current. */
-function isCurrentRoute(item: NavLink, pathname: string) {
-  if (item.external) {
-    return false;
-  }
-
-  const href = resolveHref(item);
-  const within = (route: string) =>
-    pathname === route || pathname.startsWith(`${route}/`);
-
-  if (href.includes("#")) {
-    const section = href.slice(href.indexOf("#"));
-    if (section === "#about") {
-      return within("/about");
-    }
-    if (section === "#works") {
-      return within("/works");
-    }
-    return false;
-  }
-
-  return within(href);
-}
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -109,10 +62,6 @@ const pillSpring = {
   damping: 34,
   mass: 0.45,
 };
-
-function resolveHref(item: NavLink) {
-  return item.href.startsWith("#") ? `/${item.href}` : item.href;
-}
 
 /** Two bars → X. Absolute bars + matching transform stacks so open/close reverse cleanly. */
 function MenuIcon({ open }: { open: boolean }) {
@@ -311,14 +260,12 @@ export function Nav({
   const pillClassName =
     "absolute inset-0 rounded-[4px] bg-[color-mix(in_srgb,var(--hero-text)_18%,transparent)]";
 
-  const menuButtonClassName =
-    "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] transition-[background-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:scale-[0.99] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden";
+  const menuButtonClassName = isOpen
+    ? "relative inline-flex size-11 shrink-0 items-center justify-center overflow-visible rounded-[4px] border border-[var(--hero-card-now-border,#E1DBC8)] bg-[var(--hero-card-now-bg,#EFE9D8)] text-[var(--hero-text)] transition-[background-color,border-color,transform,color] duration-[400ms] ease-in-out hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden"
+    : "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] transition-[background-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:scale-[0.99] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden";
 
   const overlayClassName =
-    "fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out lg:hidden";
-
-  const mobileLinkClassName =
-    "font-display text-3xl font-bold uppercase tracking-[-0.02em] text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
+    "fixed inset-0 z-40 flex h-dvh flex-col overflow-hidden overscroll-contain bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out lg:hidden";
 
   const spacerClassName =
     "hidden h-6 shrink-0 bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out xl:block";
@@ -420,7 +367,6 @@ export function Nav({
   }, [isOpen]);
 
   const closeMenu = () => setIsOpen(false);
-  const allLinks = [...primary, ...secondary];
 
   return (
     <>
@@ -504,15 +450,12 @@ export function Nav({
           </LayoutGroup>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
-            {/* While the menu is open its own Spray is the only one in the tab order. */}
-            <span
-              data-ui-sound="toggle"
-              className="contents"
-              inert={isOpen}
-              aria-hidden={isOpen ? true : undefined}
-            >
-              <HeroColorControls compact label={sprayLabel} />
-            </span>
+            {/* Header stays pure while open: Spray lives only in the drawer utility band. */}
+            {!isOpen ? (
+              <span data-ui-sound="toggle" className="contents">
+                <HeroColorControls compact label={sprayLabel} />
+              </span>
+            ) : null}
             <button
               ref={menuButtonRef}
               type="button"
@@ -546,6 +489,8 @@ export function Nav({
           <motion.div
             key="mobile-navigation"
             id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
             aria-label="Mobile navigation"
             className={overlayClassName}
             variants={reduceMotion ? undefined : overlayVariants}
@@ -558,37 +503,14 @@ export function Nav({
                 : { duration: MENU_MOTION_S, ease: "easeOut" }
             }
           >
-            <motion.ul
-              className="flex min-h-full flex-col gap-6 px-5 pb-10 pt-28"
-              variants={
-                reduceMotion ? undefined : menuListVariants(allLinks.length + 1)
-              }
-              initial={reduceMotion ? false : "hidden"}
-              animate={reduceMotion ? undefined : "visible"}
-            >
-              {allLinks.map((item, index) => (
-                <motion.li
-                  key={item.href}
-                  variants={reduceMotion ? undefined : itemVariants}
-                >
-                  {index > 0 ? <TextSeparator /> : null}
-                  <NavAnchor
-                    item={item}
-                    onClick={closeMenu}
-                    className={mobileLinkClassName}
-                    current={isCurrentRoute(item, pathname)}
-                  />
-                </motion.li>
-              ))}
-              <motion.li
-                variants={reduceMotion ? undefined : itemVariants}
-                className="pt-4"
-              >
-                <span data-ui-sound="toggle" className="contents">
-                <HeroColorControls label={sprayLabel} />
-              </span>
-              </motion.li>
-            </motion.ul>
+            <MobileMenu
+              primary={primary}
+              secondary={secondary}
+              sprayLabel={sprayLabel}
+              pathname={pathname}
+              reduceMotion={Boolean(reduceMotion)}
+              onClose={closeMenu}
+            />
           </motion.div>
         ) : null}
       </AnimatePresence>

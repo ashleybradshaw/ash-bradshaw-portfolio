@@ -53,7 +53,9 @@ To echo the curves, asymmetry and tactile feel of car design, I built logo proto
 
 Pairing those soft shapes with a compact, rounded typeface gave us a visual language that felt friendly and human, worked hard across social and digital channels, and held together across branding, advertising and product interfaces.
 
-The funny part? "The Blob" started as a joke in the studio. Then we tested it across typefaces, print tests and UI mocks, and it stuck. Sometimes the idea you don't overthink is where the gold hides.
+The funny part? "The Blob" started as a joke in the studio. Then we tested it across typefaces, print tests and UI mocks, and it stuck.
+
+> Sometimes the idea you don't overthink is where the gold hides.
 
 ![Typeface options for the Car Craft wordmark, from thin and light sans serif versions to a bold rounded red wordmark.](/field-notes/archive-spotlight-car-craft-rebrand-in-10-days/04-typeface-options.webp "Typeface options for the wordmark.")
 

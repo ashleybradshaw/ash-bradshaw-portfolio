@@ -78,7 +78,9 @@ Zero JS, zero dependencies, off the main thread. Loses two points on browser sup
 
 **Reference:** [PaperDrops](https://tympanus.net/Demos/PaperDrops/) ([Codrops write-up](https://tympanus.net/codrops/2026/10/19/paper-shaders-off-background/))
 
-Jesper Landberg's torn paper edge drifts slowly at rest and widens on scroll, with a razor-thin hairline option between two light sections. Looks brilliant. The catch is WebGPU, which is still a gamble on budget Android and older Safari. Worth using as visual reference or porting down to a hairline `ogl` shader, not dropping in as WebGPU.
+Jesper Landberg's torn paper edge drifts slowly at rest and widens on scroll, with a razor-thin hairline option between two light sections. Looks brilliant.
+
+The catch is WebGPU, which is still a gamble on budget Android and older Safari. Worth using as visual reference or porting down to a hairline `ogl` shader, not dropping in as WebGPU.
 
 ![PaperDrops: editorial torn-paper framing and hairline edge reference.](/field-notes/seven-section-breakers-rated-for-real-world-speed/mention-1-torn-paper.webp "PaperDrops reference: sharp editorial contrast with an animated edge.")
 
@@ -89,6 +91,8 @@ Jesper Landberg's torn paper edge drifts slowly at rest and widens on scroll, wi
 A smooth GLSL blur ramp that softens a hard photo boundary like shallow depth of field. Lightweight `ogl` underneath, though it is built for images rather than flat colour-to-colour dividers and burns more per-pixel sampling than a plain noise edge.
 
 ![Progressive Blur Edge: smooth GLSL blur ramp softening a photo boundary.](/field-notes/seven-section-breakers-rated-for-real-world-speed/mention-2-progressive-blur.webp "Codrops Progressive Blur with OGL: shallow depth-of-field fade.")
+
+---
 
 ## The short version
 

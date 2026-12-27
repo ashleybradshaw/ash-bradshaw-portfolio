@@ -81,7 +81,9 @@ Every part of V1 maps back to the habit loop:
 
 Fitness apps love safe dark grey and polite blue. We went bold early with a sharp lime green, backed by dark olive, soft cream tones and muted supporting greens.
 
-Yes, it's very green. That's the point. If someone glances at it and says, "It's a bit green", good. They noticed.
+Yes, it's very green. That's the point.
+
+> If someone glances at it and says, "It's a bit green", good. They noticed.
 
 We paired that palette with motion-led textures (curves and grooves), high-contrast UI and punchy, pared-back typography. Imagery splits into two clear states: day-one users starting from zero, and people in motion putting in real effort. A lime overlay ties the whole visual system together.
 

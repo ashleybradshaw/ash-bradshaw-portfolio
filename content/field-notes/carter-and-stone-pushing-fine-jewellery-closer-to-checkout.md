@@ -19,7 +19,9 @@ relatedWork: carter-and-stone
 
 When I started on Carter & Stone, I spent an afternoon clicking through fine and demi-fine jewellery sites like a normal buyer. Nearly all of them felt like the same template, even the pricey hand-built ones.
 
-The original client dropped out late in 2026, so I stripped every real client detail and rebuilt it as a live concept showcase under TODO Engineering. No fake sales numbers, no static deck. A working storefront to test one bet in code: where a jewellery store should sit on the scale between slow brand storytelling and selling straight at checkout.
+The original client dropped out late in 2026, so I stripped every real client detail and rebuilt it as a live concept showcase under TODO Engineering. No fake sales numbers, no static deck.
+
+A working storefront to test one bet in code: where a jewellery store should sit on the scale between slow brand storytelling and selling straight at checkout.
 
 ## What seven jewellery stores all do the same way
 
@@ -38,7 +40,9 @@ At the other end of the scale, social and ads already do the heavy lifting off-s
 
 In the same survey, 45.4% discovered and bought on the same day, with another 40.0% buying within a week.
 
-Meanwhile, [Baymard Institute](https://baymard.com/lists/cart-abandonment-rate) puts average documented cart abandonment at 70.22% across 50 studies, noting that 42% of US online shoppers abandon a cart because they were browsing or not ready to buy. Add [Baymard's homepage carousel research](https://baymard.com/blog/homepage-carousel) (33% of top sites use one, and 46% have usability issues) and the trade-off gets clear.
+Meanwhile, [Baymard Institute](https://baymard.com/lists/cart-abandonment-rate) puts average documented cart abandonment at 70.22% across 50 studies, noting that 42% of US online shoppers abandon a cart because they were browsing or not ready to buy.
+
+Add [Baymard's homepage carousel research](https://baymard.com/blog/homepage-carousel) (33% of top sites use one, and 46% have usability issues) and the trade-off gets clear.
 
 When someone taps in from TikTok or Instagram already picturing a piece, or comes back on visit two ready to pay, throwing banners, discount pop-ups and category pockets in their face kills the momentum. Sliding further towards checkout makes more sense than forcing a reset.
 
@@ -53,7 +57,9 @@ Think of the shelves beside a physical shop till. You are already in the queue; 
 
 ## What carries the feel
 
-Cutting template clutter only works if what stays feels sharp. A strict monochrome palette lets white space do the work so the eye goes straight to the metal and stones, while tuned Lenis smooth scroll and small details like a two-tap bag trash can (first tap arms in red, second tap removes) swap clunky confirmation modals for tactile feedback.
+> Cutting template clutter only works if what stays feels sharp.
+
+A strict monochrome palette lets white space do the work so the eye goes straight to the metal and stones, while tuned Lenis smooth scroll and small details like a two-tap bag trash can (first tap arms in red, second tap removes) swap clunky confirmation modals for tactile feedback.
 
 You can read the full build breakdown on the [Carter & Stone case study](/works/carter-and-stone), or click through the [live demo](https://cs-demo-795d73dc-58bd.vercel.app).
 

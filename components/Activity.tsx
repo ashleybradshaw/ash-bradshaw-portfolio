@@ -28,7 +28,7 @@ type ActivitySectionProps = {
 };
 
 const tileClass =
-  "activity-tile flex min-w-0 flex-col rounded-[4px] border border-cream-3 bg-cream-2 text-taupe-ink";
+  "activity-tile flex min-w-0 flex-col rounded-[4px] border border-cream-3/60 bg-cream-2/40 text-taupe-ink";
 
 const labelClass =
   "font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-taupe-ink";
@@ -109,7 +109,7 @@ function PostTile({ post, className = "" }: { post: ActivityPost; className?: st
   return (
     <li className={tileClass + " overflow-hidden " + className} data-activity-tile="post">
       {post.image ? (
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-cream-3 bg-cream-3">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-cream-3/60 bg-cream-3">
           <Image
             src={post.image.src}
             alt={post.image.alt}

@@ -260,9 +260,13 @@ export function Nav({
   const pillClassName =
     "absolute inset-0 rounded-[4px] bg-[color-mix(in_srgb,var(--hero-text)_18%,transparent)]";
 
-  const menuButtonClassName = isOpen
-    ? "relative inline-flex size-11 shrink-0 items-center justify-center overflow-visible rounded-[4px] border border-[var(--hero-card-now-border,#E1DBC8)] bg-[var(--hero-card-now-bg,#EFE9D8)] text-[var(--hero-text)] transition-[background-color,border-color,transform,color] duration-[400ms] ease-in-out hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden"
-    : "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] transition-[background-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:scale-[0.99] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden";
+  // Keep size-8 + hit pad in both states so the = / × morph stays locked in place.
+  const menuButtonClassName = [
+    "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden",
+    isOpen
+      ? "border border-[var(--hero-card-now-border,#E1DBC8)] bg-[var(--hero-card-now-bg,#EFE9D8)] transition-[background-color,border-color,color,transform] duration-[400ms] ease-in-out hover:opacity-90"
+      : "border border-transparent transition-[background-color,border-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)]",
+  ].join(" ");
 
   const overlayClassName =
     "fixed inset-0 z-40 flex h-dvh flex-col overflow-hidden overscroll-contain bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out lg:hidden";
@@ -450,12 +454,10 @@ export function Nav({
           </LayoutGroup>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
-            {/* Header stays pure while open: Spray lives only in the drawer utility band. */}
-            {!isOpen ? (
-              <span data-ui-sound="toggle" className="contents">
-                <HeroColorControls compact label={sprayLabel} />
-              </span>
-            ) : null}
+            {/* Compact Spray stays beside the toggle in both states so layout never jumps. */}
+            <span data-ui-sound="toggle" className="contents">
+              <HeroColorControls compact label={sprayLabel} />
+            </span>
             <button
               ref={menuButtonRef}
               type="button"
@@ -506,7 +508,6 @@ export function Nav({
             <MobileMenu
               primary={primary}
               secondary={secondary}
-              sprayLabel={sprayLabel}
               pathname={pathname}
               reduceMotion={Boolean(reduceMotion)}
               onClose={closeMenu}

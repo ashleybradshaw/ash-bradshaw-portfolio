@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { HeroColorControls } from "@/components/HeroColorControls";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { NavLink } from "@/lib/content/types";
 import { isAvailabilityHref } from "@/lib/site";
@@ -24,7 +23,7 @@ const itemVariants = {
   },
 };
 
-/** Stagger and delay sized so the last menu item lands at 400ms. */
+/** Stagger and delay sized so the last staggered item lands at 400ms. */
 function menuListVariants(itemCount: number) {
   const delayChildren = 0.04;
   const gaps = Math.max(1, itemCount - 1);
@@ -38,6 +37,20 @@ function menuListVariants(itemCount: number) {
     },
   };
 }
+
+/** Availability lands last: delayed fade + tiny upward settle. */
+const availabilityVariants = {
+  hidden: { opacity: 0, y: 5 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: 0.2,
+      duration: 0.38,
+      ease: "easeOut" as const,
+    },
+  },
+};
 
 function MenuHairline() {
   return (
@@ -138,7 +151,6 @@ const columnClass =
 type MobileMenuProps = {
   primary: readonly NavLink[];
   secondary: readonly NavLink[];
-  sprayLabel: string;
   pathname: string;
   reduceMotion: boolean;
   onClose: () => void;
@@ -147,7 +159,6 @@ type MobileMenuProps = {
 export function MobileMenu({
   primary,
   secondary,
-  sprayLabel,
   pathname,
   reduceMotion,
   onClose,
@@ -156,18 +167,20 @@ export function MobileMenu({
   const availability =
     secondary.find((item) => isAvailabilityHref(resolveHref(item))) ?? null;
 
-  // Primary pages + availability CTA + elsewhere row + Spray.
-  const staggerCount = primary.length + (availability ? 1 : 0) + 2;
+  // Primary pages + elsewhere band (Availability animates on its own, last).
+  const staggerCount = primary.length + 1;
 
   return (
     <div className="flex h-dvh min-h-0 flex-col justify-between pt-[5.5rem] md:pt-28">
-      <motion.div
+      <div
         className={`${columnClass} min-h-0 flex-1 justify-between gap-8 overflow-y-auto overscroll-contain px-5 pb-6 md:px-8`}
-        variants={reduceMotion ? undefined : menuListVariants(staggerCount)}
-        initial={reduceMotion ? false : "hidden"}
-        animate={reduceMotion ? undefined : "visible"}
       >
-        <nav aria-label="Pages">
+        <motion.nav
+          aria-label="Pages"
+          variants={reduceMotion ? undefined : menuListVariants(staggerCount)}
+          initial={reduceMotion ? false : "hidden"}
+          animate={reduceMotion ? undefined : "visible"}
+        >
           <ul className="flex flex-col">
             {primary.map((item, index) => {
               const current = isCurrentRoute(item, pathname);
@@ -209,12 +222,14 @@ export function MobileMenu({
               );
             })}
           </ul>
-        </nav>
+        </motion.nav>
 
         {availability ? (
           <motion.div
-            variants={reduceMotion ? undefined : itemVariants}
             className="mt-auto pt-4"
+            variants={reduceMotion ? undefined : availabilityVariants}
+            initial={reduceMotion ? false : "hidden"}
+            animate={reduceMotion ? undefined : "visible"}
           >
             <NavAnchor
               item={availability}
@@ -230,12 +245,17 @@ export function MobileMenu({
             </NavAnchor>
           </motion.div>
         ) : null}
-      </motion.div>
+      </div>
 
       <motion.div
         variants={reduceMotion ? undefined : itemVariants}
         initial={reduceMotion ? false : "hidden"}
         animate={reduceMotion ? undefined : "visible"}
+        transition={
+          reduceMotion
+            ? undefined
+            : { duration: MENU_ITEM_S, ease: "easeOut", delay: 0.08 }
+        }
         className="mobile-menu-utility shrink-0 border-t border-[var(--hero-card-now-border,#E1DBC8)] bg-[var(--hero-card-now-bg,#EFE9D8)] text-[var(--hero-card-now-ink,var(--hero-text))] transition-[background-color,border-color,color] duration-[400ms] ease-in-out"
         style={{
           paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))",
@@ -277,10 +297,6 @@ export function MobileMenu({
               </ul>
             </div>
           ) : null}
-
-          <span data-ui-sound="toggle" className="contents">
-            <HeroColorControls label={sprayLabel} />
-          </span>
         </div>
       </motion.div>
     </div>

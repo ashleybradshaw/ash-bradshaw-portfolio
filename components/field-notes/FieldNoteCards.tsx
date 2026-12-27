@@ -31,7 +31,7 @@ export function FieldNoteCard({
     <article
       className={
         matchedToMoreWork
-          ? `${plateClass} bg-cream-2 p-7 lg:px-14 lg:py-7`
+          ? `${plateClass} bg-cream-2 p-7 md:px-8 lg:px-10 lg:py-7 xl:px-14`
           : `${plateClass} bg-cream-1`
       }
       data-field-note-card={note.slug}
@@ -42,7 +42,7 @@ export function FieldNoteCard({
         sizes={
           matchedToMoreWork
             ? "(min-width: 1024px) 547px, 100vw"
-            : "(max-width: 833px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            : "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
         }
         className={matchedToMoreWork ? "aspect-[547/271]!" : "rounded-b-none"}
       />

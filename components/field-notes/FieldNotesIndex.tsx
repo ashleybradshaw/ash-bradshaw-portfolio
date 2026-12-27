@@ -69,11 +69,11 @@ export function FieldNotesIndex({
 
   return (
     <div className="flex flex-col gap-10 md:gap-12">
-      <div className="flex flex-col gap-4 min-[834px]:flex-row min-[834px]:items-center min-[834px]:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div
           role="radiogroup"
           aria-label="Filter Field Notes by category"
-          className="flex flex-wrap gap-2 pb-1 min-[834px]:flex-nowrap"
+          className="flex flex-wrap gap-2 pb-1 md:flex-nowrap"
         >
           {filters.map((item, index) => {
             const active = item === filter;
@@ -142,7 +142,7 @@ export function FieldNotesIndex({
         </div>
 
         {rest.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-6 min-[834px]:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {rest.map((note) => (
               <li key={note.slug} className="min-w-0">
                 <ScrollFocal className="h-full" entryEnd="start 80%">

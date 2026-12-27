@@ -10,21 +10,22 @@ const metaClass =
 const logoClass =
   "shrink-0 font-display text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out";
 
-// Mobile: extend each footer link's touch area to >=44px tall and wide without moving the text.
+// Mobile and tablet: extend each footer link's touch area to >=44px tall and wide without moving the text.
 const linkHitClass =
-  "max-lg:relative max-lg:-mx-2 max-lg:-my-2.5 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center max-lg:px-2 max-lg:py-2.5";
+  "max-xl:relative max-xl:-mx-2 max-xl:-my-2.5 max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center max-xl:justify-center max-xl:px-2 max-xl:py-2.5";
 
 const linkClass = `${metaClass} ${linkHitClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]`;
 
+// Spacers stay flexible so the xl single-row footer never overflows at 1280px.
 const spacerClass =
-  "hidden h-6 min-w-8 flex-1 bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out xl:block";
+  "hidden h-6 min-w-0 flex-1 bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out xl:block";
 
 export function Footer() {
   const footer = getFooter();
 
   return (
     <footer className="hero-canvas relative -mt-px w-full shadow-[0_-1px_0_0_var(--hero-bg)]">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-6 px-5 py-10 sm:px-8 lg:flex-row lg:flex-nowrap lg:items-center lg:justify-between lg:gap-5 lg:px-[50px] lg:py-12">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-6 px-5 py-10 sm:px-8 lg:px-[50px] lg:py-12 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-between xl:gap-4">
         <p className={logoClass}>{footer.brand}</p>
 
         <div aria-hidden="true" className={spacerClass} />
@@ -39,7 +40,7 @@ export function Footer() {
 
         <div aria-hidden="true" className={spacerClass} />
 
-        <div className="flex flex-wrap items-center gap-5 lg:shrink-0">
+        <div className="flex flex-wrap items-center gap-5 xl:shrink-0 xl:gap-4">
           {footer.social.map((item, index) => (
             <Fragment key={item.label}>
             {index > 0 ? <TextSeparator /> : null}

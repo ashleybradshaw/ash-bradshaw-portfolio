@@ -57,21 +57,21 @@ export default function Home() {
       >
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 sm:px-8 md:pb-16 lg:px-[50px]">
           <ScrollFocal>
-          <div className="relative min-h-[609px] overflow-hidden rounded-sm bg-[var(--hero-accent)] shadow-[0_4px_60px_20px_rgb(0_0_85/0.2)] transition-colors duration-[400ms] ease-in-out">
+          <div className="relative min-h-[609px] overflow-hidden rounded-sm bg-[var(--hero-accent)] shadow-[0_4px_60px_20px_rgb(0_0_85/0.2)] transition-colors duration-[400ms] ease-in-out md:min-h-[680px] xl:min-h-[609px]">
             <Image
               src="/ashley-portrait.webp"
               alt="Ashley Bradshaw"
               fill
               priority
               sizes="(min-width: 1440px) 1340px, 100vw"
-              className="object-cover object-[50%_68%]"
+              className="object-cover object-[50%_68%] md:object-[72%_60%] xl:object-[50%_68%]"
             />
             <PortraitRevealGate />
             <div
               aria-hidden="true"
-              className="absolute inset-0 career-arc-scrim bg-[linear-gradient(24deg,var(--hero-accent)_30.5%,transparent_69.5%)] mix-blend-multiply"
+              className="absolute inset-0 career-arc-scrim bg-[linear-gradient(24deg,var(--hero-accent)_30.5%,transparent_69.5%)] mix-blend-multiply md:bg-[linear-gradient(90deg,var(--hero-accent)_0%,var(--hero-accent)_42%,transparent_72%)] xl:bg-[linear-gradient(24deg,var(--hero-accent)_30.5%,transparent_69.5%)]"
             />
-            <div className="relative z-10 flex min-h-[609px] flex-col justify-end gap-5 px-8 pb-[50px] pt-8 lg:max-w-[660px] lg:px-10">
+            <div className="relative z-10 flex min-h-[609px] w-full flex-col justify-end gap-5 px-8 pb-[50px] pt-8 md:min-h-[680px] md:w-[48%] md:max-w-[50%] md:px-8 md:pb-12 md:pt-10 xl:min-h-[609px] xl:w-auto xl:max-w-[660px] xl:px-10 xl:pb-[50px] xl:pt-8">
               <header className="flex flex-col">
                 {careerArc.kicker ? (
                   <p className="font-sans text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-[var(--hero-on-accent)]">
@@ -81,8 +81,8 @@ export default function Home() {
                 <MaskedTitle
                   as="h2"
                   id="career-arc-title"
-                  className="font-display text-[clamp(2.75rem,6vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[var(--hero-on-accent)]"
-                  text={careerArc.title}
+                  className="font-display text-[clamp(2.5rem,5.2vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[var(--hero-on-accent)] md:text-[clamp(2.35rem,3.6vw,3.5rem)] xl:text-[clamp(2.75rem,6vw,4.25rem)]"
+                  text={careerArc.title.replace(/\bWITH AI\b/, "WITH\u00A0AI")}
                 />
               </header>
               {careerArc.heading ? (

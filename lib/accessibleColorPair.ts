@@ -15,64 +15,28 @@ export const CREAM_RULE = "#E1DBC8";
 export const TAUPE_INK = "#6E6855";
 export const SHADER_SAND = "#D8C39A";
 
-/** Ashley's favourite Spray pair, kept as one card in the curated deck. */
+/** Ashley's favourite Spray pair, kept as a rare curated accent (~5% of clicks). */
 export const COBALT_CHARTREUSE: AccessibleColorPair = {
   bg: "#060888",
   text: "#D7E24C",
 };
 
-/**
- * Twenty-eight art-directed Spray pairs spanning berries, studio blues, forests,
- * warm papers, terracotta, tonal stationery, and graphic dual-tones.
- * Every pair passes WCAG 2.1 AA and APCA |Lc| >= 65.
- */
+/** Curated Spray accents. Cobalt/Lime only, so the endless generator stays vivid. */
 export const CURATED_SPRAY_PAIRS: readonly AccessibleColorPair[] = [
   COBALT_CHARTREUSE,
-  // Deep editorial berries and plums
-  { bg: "#831843", text: "#FCE7F3" },
-  { bg: "#4C1D3D", text: "#F7EBD6" },
-  { bg: "#7A1430", text: "#F5E8EC" },
-  { bg: "#3D1A40", text: "#D4E85A" },
-  // Studio blues, cobalts and slate navies
-  { bg: "#0B1220", text: "#D7E8F7" },
-  { bg: "#1A0AAB", text: "#F4EDE0" },
-  { bg: "#1A2744", text: "#F0E6D2" },
-  { bg: "#1A1540", text: "#E8D5A3" },
-  // Forest, moss and pine greens
-  { bg: "#0F2E1C", text: "#D4F5E2" },
-  { bg: "#2A3018", text: "#F3EBD8" },
-  { bg: "#E4E9D8", text: "#2A1F14" },
-  { bg: "#1A2E1A", text: "#F0ECD8" },
-  // Warm papers, chalks and pastels with rich dark inks
-  { bg: "#F8E8E4", text: "#6B1C23" },
-  { bg: "#F5E6A3", text: "#1F1C18" },
-  { bg: "#EDE4F7", text: "#1E1A4A" },
-  { bg: "#E4F0F8", text: "#0F2040" },
-  { bg: "#E8C4A8", text: "#1A1210" },
-  // Terracotta, rust, burnt orange and ochre
-  { bg: "#5C1A1A", text: "#F5C4A0" },
-  { bg: "#F0D9A0", text: "#1A140C" },
-  { bg: "#2C1810", text: "#FFC08A" },
-  { bg: "#8B3A1A", text: "#F7E8D8" },
-  // Tonal and monochrome editorial
-  { bg: "#1C1C1C", text: "#F2F0EB" },
-  { bg: "#D9D2C5", text: "#1A1814" },
-  { bg: "#E8EAED", text: "#1F2933" },
-  // High-craft graphic and studio dual-tones
-  { bg: "#0A3033", text: "#F8C4B0" },
-  { bg: "#0E2F35", text: "#F0E9A8" },
-  { bg: "#4A1528", text: "#D8E5D0" },
 ];
 
 const WCAG_AA_CONTRAST = 4.5;
+const WCAG_PREFER = 6;
 const WCAG_AAA_PREFER = 7;
 const APCA_MIN = 65;
 const APCA_PREFER = 75;
-const APCA_STUDIO_MIN = 70;
-const MAX_ATTEMPTS = 160;
-const CURATED_DRAW_CHANCE = 0.7;
-const MIN_HUE_JUMP = 45;
-const NEUTRAL_SATURATION = 18;
+const MAX_ATTEMPTS = 200;
+const CURATED_CHANCE = 0.05;
+const MIN_HUE_JUMP = 55;
+const POLARITY_HUE_JUMP = 35;
+const MIN_VIVID_SATURATION = 60;
+const RECENT_HISTORY_LIMIT = 5;
 
 export const SPRAY_TOKEN_NAMES = [
   "--hero-bg",
@@ -474,13 +438,13 @@ function pairsEqual(a: AccessibleColorPair, b: AccessibleColorPair) {
   );
 }
 
+function isCobaltPair(pair: AccessibleColorPair) {
+  return pairsEqual(pair, COBALT_CHARTREUSE);
+}
+
 function hueDistance(a: number, b: number) {
   const delta = Math.abs(a - b) % 360;
   return Math.min(delta, 360 - delta);
-}
-
-function isNeutralCanvas(hex: string) {
-  return hexToHsl(hex).s < NEUTRAL_SATURATION;
 }
 
 function canvasIsDark(hex: string) {
@@ -497,13 +461,11 @@ function isVisiblyDistinct(
 
   const prevBg = hexToHsl(previous.bg);
   const nextBg = hexToHsl(candidate.bg);
+  const jump = hueDistance(prevBg.h, nextBg.h);
   const polarityFlip = canvasIsDark(previous.bg) !== canvasIsDark(candidate.bg);
 
-  if (isNeutralCanvas(previous.bg) || isNeutralCanvas(candidate.bg)) {
-    return polarityFlip || hueDistance(prevBg.h, nextBg.h) >= MIN_HUE_JUMP;
-  }
-
-  return hueDistance(prevBg.h, nextBg.h) >= MIN_HUE_JUMP || polarityFlip;
+  // Hard hue jump, or polarity flip paired with a clear hue shift.
+  return jump >= MIN_HUE_JUMP || (polarityFlip && jump >= POLARITY_HUE_JUMP);
 }
 
 function randomInRange(min: number, max: number) {
@@ -515,105 +477,59 @@ function wrapHue(hue: number) {
   return wrapped < 0 ? wrapped + 360 : wrapped;
 }
 
+/** Complementary, triadic, or split-complementary tension (90 to 270 degrees). */
+function vividHueOffset() {
+  const modes = [120, 150, 180, 210, 240];
+  const base = modes[Math.floor(Math.random() * modes.length)]!;
+  return base + randomInRange(-18, 18);
+}
+
+function isWashedOut(hex: string) {
+  return hexToHsl(hex).s < MIN_VIVID_SATURATION;
+}
+
 function isMuddyClash(bg: string, text: string) {
   const bgHsl = hexToHsl(bg);
   const textHsl = hexToHsl(text);
   const bothMid =
-    bgHsl.l > 28 && bgHsl.l < 72 && textHsl.l > 28 && textHsl.l < 72;
-  const bothHyper = bgHsl.s > 70 && textHsl.s > 70;
-  return bothMid && bothHyper;
+    bgHsl.l > 32 && bgHsl.l < 68 && textHsl.l > 32 && textHsl.l < 68;
+  return bothMid || isWashedOut(bg) || isWashedOut(text);
 }
 
 function scorePair(pair: AccessibleColorPair) {
   const wcag = contrastRatio(pair.bg, pair.text);
   const apca = Math.abs(apcaContrast(pair.text, pair.bg));
-  let score = wcag * 10 + apca;
+  const bgSat = hexToHsl(pair.bg).s;
+  const textSat = hexToHsl(pair.text).s;
+  let score = wcag * 10 + apca + (bgSat + textSat) * 0.35;
   if (apca >= APCA_PREFER) score += 40;
-  if (wcag >= WCAG_AAA_PREFER) score += 20;
+  if (wcag >= WCAG_PREFER) score += 25;
+  if (wcag >= WCAG_AAA_PREFER) score += 15;
   return score;
 }
 
-type EditorialMood = "deepInk" | "warmChalk" | "studioDual" | "tonal";
-
-function pickMood(): EditorialMood {
-  const roll = Math.random();
-  if (roll < 0.28) return "deepInk";
-  if (roll < 0.56) return "warmChalk";
-  if (roll < 0.8) return "studioDual";
-  return "tonal";
-}
-
-function generateDeepInkPop(): AccessibleColorPair {
+/** Saturated deep canvas with electric light ink (Swiss poster / risograph punch). */
+function generateDeepCanvasElectricInk(): AccessibleColorPair {
   const bgHue = Math.random() * 360;
-  const bg = hslToHex(bgHue, randomInRange(25, 85), randomInRange(10, 26));
-  const textHue = wrapHue(bgHue + randomInRange(20, 160));
-  const text = hslToHex(
-    textHue,
-    randomInRange(20, 85),
-    randomInRange(78, 95),
-  );
+  const textHue = wrapHue(bgHue + vividHueOffset());
+  const bg = hslToHex(bgHue, randomInRange(65, 100), randomInRange(8, 28));
+  const text = hslToHex(textHue, randomInRange(65, 100), randomInRange(72, 96));
   return { bg, text };
 }
 
-function generateWarmChalkInk(): AccessibleColorPair {
+/** Acid bright canvas with deep saturated ink (colour-on-colour graphic tension). */
+function generateAcidCanvasDeepInk(): AccessibleColorPair {
   const bgHue = Math.random() * 360;
-  const bg = hslToHex(bgHue, randomInRange(15, 55), randomInRange(82, 95));
-  const textHue = wrapHue(bgHue + randomInRange(8, 140));
-  const text = hslToHex(
-    textHue,
-    randomInRange(25, 80),
-    randomInRange(10, 28),
-  );
+  const textHue = wrapHue(bgHue + vividHueOffset());
+  const bg = hslToHex(bgHue, randomInRange(70, 100), randomInRange(55, 88));
+  const text = hslToHex(textHue, randomInRange(65, 100), randomInRange(6, 26));
   return { bg, text };
 }
 
-function generateStudioDualTone(): AccessibleColorPair {
-  const bgHue = Math.random() * 360;
-  const bgLight = Math.random() < 0.55;
-  const bg = hslToHex(
-    bgHue,
-    randomInRange(40, 90),
-    bgLight ? randomInRange(72, 92) : randomInRange(12, 36),
-  );
-  const split = Math.random() < 0.5 ? 150 : 180;
-  const textHue = wrapHue(bgHue + split + randomInRange(-18, 18));
-  const text = hslToHex(
-    textHue,
-    randomInRange(35, 90),
-    bgLight ? randomInRange(10, 30) : randomInRange(72, 94),
-  );
-  return { bg, text };
-}
-
-function generateTonalEditorial(): AccessibleColorPair {
-  const hue = Math.random() * 360;
-  const lightCanvas = Math.random() < 0.5;
-  const sat = randomInRange(10, 38);
-  const bg = hslToHex(
-    hue,
-    sat,
-    lightCanvas ? randomInRange(82, 94) : randomInRange(12, 28),
-  );
-  const textHue = wrapHue(hue + randomInRange(-18, 18));
-  const text = hslToHex(
-    textHue,
-    randomInRange(10, 38),
-    lightCanvas ? randomInRange(10, 26) : randomInRange(78, 94),
-  );
-  return { bg, text };
-}
-
-function generateMoodPair(mood: EditorialMood): AccessibleColorPair {
-  switch (mood) {
-    case "deepInk":
-      return generateDeepInkPop();
-    case "warmChalk":
-      return generateWarmChalkInk();
-    case "studioDual":
-      return generateStudioDualTone();
-    case "tonal":
-      return generateTonalEditorial();
-  }
+function generateVividPair(): AccessibleColorPair {
+  return Math.random() < 0.5
+    ? generateDeepCanvasElectricInk()
+    : generateAcidCanvasDeepInk();
 }
 
 function generateAccessiblePair(
@@ -623,27 +539,13 @@ function generateAccessiblePair(
   let bestScore = Number.NEGATIVE_INFINITY;
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
-    const mood = pickMood();
-    const pair = generateMoodPair(mood);
+    const pair = generateVividPair();
 
     if (isMuddyClash(pair.bg, pair.text)) {
       continue;
     }
 
-    const minApca = mood === "studioDual" ? APCA_STUDIO_MIN : APCA_MIN;
-    if (!pairPassesAccessibility(pair, minApca)) {
-      // Keep a softer AA+APCA candidate when the studio floor is unmet.
-      if (
-        mood === "studioDual" &&
-        pairPassesAccessibility(pair, APCA_MIN) &&
-        (!previous || isVisiblyDistinct(pair, previous))
-      ) {
-        const softScore = scorePair(pair);
-        if (softScore > bestScore) {
-          bestAa = pair;
-          bestScore = softScore;
-        }
-      }
+    if (!pairPassesAccessibility(pair, APCA_MIN)) {
       continue;
     }
 
@@ -659,7 +561,7 @@ function generateAccessiblePair(
 
     if (
       Math.abs(apcaContrast(pair.text, pair.bg)) >= APCA_PREFER &&
-      contrastRatio(pair.bg, pair.text) >= WCAG_AA_CONTRAST
+      contrastRatio(pair.bg, pair.text) >= WCAG_PREFER
     ) {
       return pair;
     }
@@ -668,67 +570,28 @@ function generateAccessiblePair(
   return bestAa;
 }
 
-/** In-memory Fisher-Yates deck of curated Spray pairs. */
-let curatedDeck: AccessibleColorPair[] = [];
 let lastReturnedPair: AccessibleColorPair | null = null;
+const recentPairs: AccessibleColorPair[] = [];
 
-function shufflePairs(source: readonly AccessibleColorPair[]) {
-  const deck = source.map((pair) => ({ ...pair }));
-  for (let i = deck.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const current = deck[i]!;
-    deck[i] = deck[j]!;
-    deck[j] = current;
-  }
-  return deck;
-}
-
-function refillCuratedDeck(avoid: AccessibleColorPair | null) {
-  curatedDeck = shufflePairs(CURATED_SPRAY_PAIRS);
-  if (
-    avoid &&
-    curatedDeck.length > 1 &&
-    pairsEqual(curatedDeck[0]!, avoid)
-  ) {
-    const swapWith = 1 + Math.floor(Math.random() * (curatedDeck.length - 1));
-    const first = curatedDeck[0]!;
-    curatedDeck[0] = curatedDeck[swapWith]!;
-    curatedDeck[swapWith] = first;
+function rememberPair(pair: AccessibleColorPair) {
+  lastReturnedPair = pair;
+  recentPairs.unshift(pair);
+  if (recentPairs.length > RECENT_HISTORY_LIMIT) {
+    recentPairs.length = RECENT_HISTORY_LIMIT;
   }
 }
 
-function drawCuratedPair(
-  previous: AccessibleColorPair | null,
-): AccessibleColorPair | null {
-  if (curatedDeck.length === 0) {
-    refillCuratedDeck(previous ?? lastReturnedPair);
+function cobaltAllowed(previous: AccessibleColorPair | null) {
+  if (previous && isCobaltPair(previous)) {
+    return false;
   }
-
-  for (let probe = 0; probe < curatedDeck.length; probe += 1) {
-    const candidate = curatedDeck[probe]!;
-    if (!previous || isVisiblyDistinct(candidate, previous)) {
-      curatedDeck.splice(probe, 1);
-      return candidate;
-    }
-  }
-
-  // Every remaining card conflicts with hue memory; reshuffle and try once more.
-  refillCuratedDeck(previous);
-  for (let probe = 0; probe < curatedDeck.length; probe += 1) {
-    const candidate = curatedDeck[probe]!;
-    if (!previous || isVisiblyDistinct(candidate, previous)) {
-      curatedDeck.splice(probe, 1);
-      return candidate;
-    }
-  }
-
-  return curatedDeck.shift() ?? null;
+  return !recentPairs.some((pair) => isCobaltPair(pair));
 }
 
 /**
- * Hybrid Spray picker: draws from a shuffled 28-card curated deck most of the
- * time, and from a four-mood endless generator the rest, with no-repeat and
- * hue-jump guards so consecutive clicks always feel distinct.
+ * Pure high-chroma Spray picker: ~95% vivid RandomA11y-style endless pairs,
+ * ~5% Cobalt/Lime (never back-to-back or within recent history), with APCA +
+ * WCAG floors and a hard background hue-jump guard.
  */
 export function getRandomAccessiblePair(
   previous?: AccessibleColorPair | null,
@@ -744,38 +607,31 @@ export function getRandomAccessiblePair(
 
   let next: AccessibleColorPair | null = null;
 
-  if (curatedDeck.length > 0 || CURATED_SPRAY_PAIRS.length > 0) {
-    const preferCurated =
-      curatedDeck.length > 0
-        ? Math.random() < CURATED_DRAW_CHANCE
-        : Math.random() < CURATED_DRAW_CHANCE;
-
-    if (preferCurated) {
-      next = tryAccept(drawCuratedPair(prior));
-    }
+  if (Math.random() < CURATED_CHANCE && cobaltAllowed(prior)) {
+    next = tryAccept({ ...COBALT_CHARTREUSE });
   }
 
   if (!next) {
     next = tryAccept(generateAccessiblePair(prior));
   }
 
-  if (!next) {
-    next = tryAccept(drawCuratedPair(prior));
+  if (!next && cobaltAllowed(prior)) {
+    next = tryAccept({ ...COBALT_CHARTREUSE });
   }
 
   if (!next) {
-    // Last-resort: any curated pair that is not an exact repeat.
-    const fallbackPool = CURATED_SPRAY_PAIRS.filter(
-      (pair) =>
-        pairPassesAccessibility(pair) &&
-        (!prior || !pairsEqual(pair, prior)) &&
-        !isHousePair(pair),
-    );
-    next =
-      fallbackPool[Math.floor(Math.random() * fallbackPool.length)] ??
-      COBALT_CHARTREUSE;
+    // Last-resort vivid hunt without the early-prefer exit, still AA+APCA.
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+      const pair = generateVividPair();
+      if (isMuddyClash(pair.bg, pair.text)) continue;
+      if (!pairPassesAccessibility(pair, APCA_MIN)) continue;
+      if (prior && pairsEqual(pair, prior)) continue;
+      next = pair;
+      break;
+    }
   }
 
-  lastReturnedPair = next;
+  next = next ?? { ...COBALT_CHARTREUSE };
+  rememberPair(next);
   return next;
 }

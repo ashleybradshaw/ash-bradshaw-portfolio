@@ -773,7 +773,9 @@ export function ContributionSkyline({ days, total, idPrefix, stats, githubHref }
       if (target === 1) {
         try {
           canvas.setPointerCapture(e.pointerId);
-        } catch {}
+        } catch {
+          // Pointer capture is best effort.
+        }
       }
     };
 

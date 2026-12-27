@@ -249,9 +249,6 @@ function play(kind: UiSoundKind) {
   }, 500);
 }
 
-/** Kept for API compatibility. The synth has nothing to preload. */
-export function preloadUiSounds() {}
-
 /** True once audio is unlocked and running. */
 export function isUiAudioRunning() {
   return ctx !== null && ctx.state === "running";

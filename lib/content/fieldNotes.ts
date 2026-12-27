@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { cache } from "react";
 import { formatFieldNoteDate } from "@/lib/content/fieldNoteDates";
 import { pickFeaturedFieldNote } from "@/lib/content/fieldNotePick";
+import { asString } from "@/lib/content/strings";
 import { applyContentTokens } from "@/lib/site";
 
 export { formatFieldNoteDate };
@@ -78,12 +79,6 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function fail(file: string, message: string): never {
   throw new Error(`content/field-notes/${file}: ${message}`);
-}
-
-function asString(value: unknown) {
-  if (typeof value === "string") return value.trim();
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
-  return "";
 }
 
 function asDate(value: unknown, file: string, field: string) {
@@ -170,7 +165,7 @@ function parseFile(file: string): FieldNote {
   const relatedWork = asString(data.relatedWork) || undefined;
 
   const tags = Array.isArray(data.tags)
-    ? data.tags.map(asString).filter(Boolean)
+    ? data.tags.map((tag) => asString(tag)).filter(Boolean)
     : [];
 
   const blocks = parseFieldNoteMarkdown(parsed.content, `content/field-notes/${file}`);

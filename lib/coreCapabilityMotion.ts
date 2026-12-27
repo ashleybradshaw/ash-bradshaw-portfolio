@@ -174,3 +174,57 @@ export function staticSignalPose(t = STATIC_T) {
     trace: signalTrace(ts, buoyYs),
   };
 }
+
+export const REVEAL_MS = 750;
+export const BLOOM_IN_MS = 128;
+export const BLOOM_OUT_MS = 280;
+export const BLOOM_SCALE = 0.93;
+
+/** Deterministic scramble so SSR and hydration share the same assembly order. */
+export const SIGNAL_BAR_ORDER = [8, 3, 12, 1, 15, 6, 10, 0, 16, 4, 13, 2, 9, 7, 14, 5, 11];
+export const PINWHEEL_SPOKE_ORDER = [2, 5, 0, 7, 3, 1, 6, 4];
+export const PLANE_ORDER = [2, 0, 3, 1];
+export const TUNNEL_DISC_ORDER = [3, 0, 5, 2, 4, 1];
+
+export function cubicOut(t: number) {
+  const x = Math.max(0, Math.min(1, t));
+  return 1 - (1 - x) ** 3;
+}
+
+export function revealAmount(elapsedMs: number, delayMs: number, durationMs: number) {
+  if (elapsedMs <= delayMs) return 0;
+  return cubicOut((elapsedMs - delayMs) / durationMs);
+}
+
+export function bloomScale(elapsedMs: number) {
+  if (elapsedMs < 0) return 1;
+  if (elapsedMs <= BLOOM_IN_MS) {
+    const t = elapsedMs / BLOOM_IN_MS;
+    return 1 - (1 - BLOOM_SCALE) * t * t;
+  }
+  const t = Math.min(1, (elapsedMs - BLOOM_IN_MS) / BLOOM_OUT_MS);
+  return BLOOM_SCALE + (1 - BLOOM_SCALE) * cubicOut(t);
+}
+
+export function bloomTransform(scale: number) {
+  return `translate(120 120) scale(${scale.toFixed(3)}) translate(-120 -120)`;
+}
+
+export function polar(cx: number, cy: number, r: number, deg: number) {
+  const rad = (deg * Math.PI) / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+export function arcPath(
+  cx: number,
+  cy: number,
+  r: number,
+  startDeg: number,
+  endDeg: number,
+) {
+  const start = polar(cx, cy, r, startDeg);
+  const end = polar(cx, cy, r, endDeg);
+  const delta = ((endDeg - startDeg) % 360 + 360) % 360;
+  const large = delta > 180 ? 1 : 0;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+}

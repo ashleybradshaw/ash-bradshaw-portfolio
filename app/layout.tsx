@@ -16,6 +16,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { getNav } from "@/lib/content";
 import { HOME_INTRO_SCRIPT } from "@/lib/homeIntro";
+import { NAV_TONE_SCRIPT } from "@/lib/navTone";
 import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
 import "./globals.css";
@@ -99,6 +100,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             >
               {children}
             </main>
+            {/* Inline, so the nav intro never waits for hydration. After main, so
+                the parser cannot pause here and paint the nav before the hero. */}
+            <script dangerouslySetInnerHTML={{ __html: NAV_TONE_SCRIPT }} />
             <Footer />
             </NavTrailProvider>
           </AvailabilityProvider>

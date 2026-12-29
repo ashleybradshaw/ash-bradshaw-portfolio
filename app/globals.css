@@ -940,7 +940,6 @@ html[data-accent-light] .career-arc-scrim {
 --------------------------------------------------------------------------- */
 html {
   --home-intro-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --home-intro-nav-ease: cubic-bezier(0.22, 1.18, 0.36, 1);
   --home-intro-strip-base: 120ms;
   --home-intro-strip-1-offset: 0ms;
   --home-intro-strip-2-offset: 70ms;
@@ -955,9 +954,16 @@ html {
   --home-intro-card-stagger: 70ms;
   --home-intro-card-duration: 400ms;
   --home-intro-card-rise: 14px;
-  --home-intro-nav-delay: 250ms;
-  --home-intro-nav-duration: 400ms;
-  --home-intro-nav-rise: -12px;
+  --home-intro-nav-launch: 500ms;
+  --home-intro-nav-latest: 700ms;
+  --home-intro-nav-travel: 520ms;
+  --home-intro-nav-dry: 220ms;
+  --home-intro-nav-deadline: 1500ms;
+  --home-intro-nav-push: 0.06;
+  --home-intro-nav-give: 24;
+  --home-intro-nav-compact-delay: 680ms;
+  --home-intro-nav-compact-duration: 300ms;
+  --home-intro-nav-compact-rise: 6px;
   --home-reveal-duration: 400ms;
   --home-reveal-distance: 12px;
 }
@@ -988,16 +994,6 @@ html {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes home-nav-drop {
-  from {
-    transform: translateY(var(--home-intro-nav-rise));
-  }
-
-  to {
-    transform: translateY(0);
   }
 }
 
@@ -1101,10 +1097,127 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
   );
 }
 
-html.js-home-intro:not(.js-home-intro-done) .site-nav {
-  animation: home-nav-drop var(--home-intro-nav-duration)
-    var(--home-intro-nav-ease) both;
-  animation-delay: var(--home-intro-nav-delay);
+/* Nav tone. One piece of colour that builds the desktop nav on first load, then
+   stays on as the hover and focus indicator. lib/navTone.ts moves it. Edge
+   springs are in radians per second: higher is quicker. */
+html {
+  --nav-tone-lead: 40;
+  --nav-tone-trail: 28;
+  --nav-tone-damping: 0.9;
+  --nav-tone-thinnest: 0.82;
+  --nav-tone-settle: 400ms;
+  --nav-tone-fade: 160ms;
+  --nav-tone-mix: 10%;
+  --nav-tone-mix-touched: 18%;
+}
+
+.nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-tone,
+.nav-cover {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .nav-tone {
+    position: absolute;
+    top: calc(50% - 14px);
+    left: 0;
+    z-index: 0;
+    display: block;
+    height: 28px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Opaque tone, so the overlapping caps and middle read as one shape. */
+  .nav-tone > span {
+    position: absolute;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    border-radius: 4px;
+    background-color: color-mix(
+      in srgb,
+      var(--hero-text) var(--nav-tone-mix),
+      var(--hero-bg)
+    );
+    transition: background-color 400ms var(--home-intro-ease);
+  }
+
+  .nav-tone > :nth-child(2) {
+    width: 100px;
+    border-radius: 0;
+    transform-origin: left center;
+  }
+
+  .site-nav:has(li:hover, li a:focus-visible) .nav-tone > span {
+    background-color: color-mix(
+      in srgb,
+      var(--hero-text) var(--nav-tone-mix-touched),
+      var(--hero-bg)
+    );
+  }
+}
+
+/* First load, compact nav: fades in as one piece. */
+@media (max-width: 1023.98px) {
+  html.js-home-intro:not(.js-home-intro-done) .site-nav {
+    animation: nav-compact-in var(--home-intro-nav-compact-duration)
+      var(--home-intro-ease) both;
+    animation-delay: var(--home-intro-nav-compact-delay);
+  }
+}
+
+/* First load, desktop nav: a page-coloured cover hides each group until the tone
+   has passed. The covers let go by themselves at the deadline, so a stalled
+   script can never leave the nav hidden. */
+@media (min-width: 1024px) {
+  html.js-home-intro:not(.js-home-intro-done) .brand-letter-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  html.js-home-intro:not(.js-home-intro-done) .nav-cover {
+    position: absolute;
+    inset: -6px;
+    z-index: 20;
+    display: block;
+    overflow: hidden;
+    animation: nav-cover-release 1ms var(--home-intro-nav-deadline) both;
+  }
+
+  .nav-cover > span {
+    display: block;
+    height: 100%;
+    background-color: var(--hero-bg);
+  }
+}
+
+@keyframes nav-cover-release {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes nav-compact-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--home-intro-nav-compact-rise));
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
 html.js-home-intro[data-home-reveal-ready]
@@ -1131,12 +1244,18 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   html.js-home-intro [data-hero-card],
   html.js-home-intro .site-nav,
   html.js-home-intro [data-home-reveal],
-  html.js-home-intro [data-home-reveal]:not([data-revealed]) {
+  html.js-home-intro [data-home-reveal]:not([data-revealed]),
+  html.js-home-intro .brand-letter-rise {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+    visibility: visible !important;
+  }
+
+  html.js-home-intro .nav-cover {
+    display: none !important;
   }
 
   #hero-title,

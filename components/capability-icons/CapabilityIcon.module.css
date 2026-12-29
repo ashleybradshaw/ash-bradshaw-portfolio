@@ -1,0 +1,117 @@
+/*
+ * Two Spray colours reach the working parts: "spray" is the pair's text colour and
+ * "tone" is its canvas colour. On the house pair they fall back to ink and taupe.
+ */
+.icon {
+  --ink: #171512;
+  --stone: #6e6855;
+  --cream: #fff9e6;
+  --guide: #d2cbb5;
+  --spray: var(--hero-on-cream, #171512);
+  --tone: #8f8975;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Lightness is held where each colour reads on cream. Chroma drives the lift, so a
+ * deep Spray ink opens up while house ink, which has almost none, stays ink.
+ */
+@supports (color: oklch(from red clamp(l, calc(c * 3), 0.58) c h)) {
+  .icon {
+    --spray: oklch(from var(--hero-on-cream, #171512) clamp(l, calc(c * 3), 0.58) c h);
+    --tone: oklch(from var(--hero-bg, #fff9e6) clamp(0.42, l, 0.64) c h);
+  }
+}
+
+.inkFill,
+.stoneFill,
+.creamFill,
+.sprayFill,
+.toneFill,
+.sprayTint,
+.toneTint,
+.stoneTint,
+.inkLine,
+.stoneLine,
+.sprayLine,
+.toneLine {
+  transition:
+    fill 400ms ease-in-out,
+    stroke 400ms ease-in-out;
+}
+
+.inkFill {
+  fill: var(--ink);
+}
+
+.stoneFill {
+  fill: var(--stone);
+}
+
+.creamFill {
+  fill: var(--cream);
+}
+
+.sprayFill {
+  fill: var(--spray);
+}
+
+.toneFill {
+  fill: var(--tone);
+}
+
+.sprayTint {
+  fill: color-mix(in srgb, var(--spray) 20%, var(--cream));
+}
+
+.toneTint {
+  fill: color-mix(in srgb, var(--tone) 34%, var(--cream));
+}
+
+.stoneTint {
+  fill: color-mix(in srgb, var(--stone) 15%, var(--cream));
+}
+
+.inkLine,
+.stoneLine,
+.sprayLine,
+.toneLine,
+.guide {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inkLine {
+  stroke: var(--ink);
+}
+
+.stoneLine {
+  stroke: var(--stone);
+}
+
+.sprayLine {
+  stroke: var(--spray);
+}
+
+.toneLine {
+  stroke: var(--tone);
+}
+
+.guide {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 1.2;
+  stroke-dasharray: 0.5 6;
+}
+
+.hairline {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon * {
+    transition: none;
+  }
+}

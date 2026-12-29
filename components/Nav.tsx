@@ -364,7 +364,7 @@ export function Nav({
             <span />
           </span>
 
-          <span className="nav-group" data-nav-stop="">
+          <span className="nav-group shrink-0" data-nav-stop="">
             <BrandMark className={logoClassName} onClick={closeMenu} />
             <NavCover />
           </span>

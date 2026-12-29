@@ -7,9 +7,6 @@ availabilityCta: Check Availability
 fieldNotes:
   label: Field Notes
   href: /field-notes
-contact:
-  label: Contact
-  href: /contact
 social:
   - label: LinkedIn
     href: "https://www.linkedin.com/in/ashleyjohnbradshaw/"

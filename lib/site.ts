@@ -14,8 +14,7 @@ export function pageTitle(page: string) {
 export const CONTENT_UPDATED = "2026-12-17";
 
 export const AVAILABILITY_HASH = "availability";
-export const CONTACT_PATH = "/contact";
-export const CONTACT_URL = `${SITE_URL}${CONTACT_PATH}`;
+export const AVAILABILITY_URL = `${SITE_URL}/#${AVAILABILITY_HASH}`;
 export const CAL_BOOKING_PATH = "ashley-bradshaw-58q0ny/30min";
 export const CAL_BOOKING_URL = `https://cal.com/${CAL_BOOKING_PATH}`;
 

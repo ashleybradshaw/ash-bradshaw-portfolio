@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
-  LayoutGroup,
   motion,
 } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
@@ -55,13 +54,6 @@ function focusableIn(root: ParentNode | null) {
     isVisibleFocusable,
   );
 }
-
-const pillSpring = {
-  type: "spring" as const,
-  stiffness: 420,
-  damping: 34,
-  mass: 0.45,
-};
 
 /** Two bars → X. Absolute bars + matching transform stacks so open/close reverse cleanly. */
 function MenuIcon({ open }: { open: boolean }) {
@@ -157,84 +149,37 @@ function NavAnchor({
   );
 }
 
-/** Hand-tuned piece timing so the ripple is fixed, not an even stagger. */
-const NAV_PIECE_MS = [
-  { delay: 860, duration: 320 },
-  { delay: 840, duration: 300 },
-  { delay: 868, duration: 310 },
-  { delay: 902, duration: 290 },
-  { delay: 944, duration: 320 },
-  { delay: 930, duration: 300 },
-  { delay: 962, duration: 310 },
-  { delay: 998, duration: 290 },
-  { delay: 1040, duration: 320 },
-  { delay: 1060, duration: 280 },
-] as const;
-
-function pieceStyle(index: number): CSSProperties {
-  const piece = NAV_PIECE_MS[index] ?? NAV_PIECE_MS[0];
-  return {
-    "--nav-piece-delay": `${piece.delay}ms`,
-    "--nav-piece-duration": `${piece.duration}ms`,
-    "--nav-word-delay": `${piece.delay + 70}ms`,
-  } as CSSProperties;
-}
-
 function NavCluster({
   items,
-  hovered,
-  onHover,
-  pillClassName,
   linkClassName,
-  reduceMotion,
   pathname,
-  pieceStart,
 }: {
   items: readonly NavLink[];
-  hovered: string | null;
-  reduceMotion: boolean;
   pathname: string;
-  onHover: (href: string | null) => void;
-  pillClassName: string;
   linkClassName: string;
-  pieceStart: number;
 }) {
   return (
     <ul className="flex items-center gap-1">
       {items.map((item, index) => (
-        <li
-          key={item.href}
-          className="relative"
-          onMouseEnter={() => onHover(item.href)}
-          onFocusCapture={() => onHover(item.href)}
-        >
-          {hovered === item.href ? (
-            <motion.span
-              layoutId="nav-hover-pill"
-              // Only re-run the shared layout animation when the hovered link changes.
-              // Otherwise a route change that jumps the page scroll makes the pill
-              // animate from its old scroll-offset position up the screen.
-              layoutDependency={hovered}
-              className={`${pillClassName} pointer-events-none`}
-              transition={reduceMotion ? { duration: 0 } : pillSpring}
-            />
-          ) : null}
+        <li key={item.href} className="relative" data-nav-stop="">
           {index > 0 ? <TextSeparator /> : null}
-          <span
-            className="nav-piece"
-            data-nav-piece=""
-            style={pieceStyle(pieceStart + index)}
-          >
-            <NavAnchor
-              item={item}
-              className={linkClassName}
-              current={isCurrentRoute(item, pathname)}
-            />
-            <span className="nav-piece-slab" aria-hidden="true" />
-          </span>
+          <NavAnchor
+            item={item}
+            className={linkClassName}
+            current={isCurrentRoute(item, pathname)}
+          />
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Hides a nav group until the tone has passed. Only shown by the first-load CSS. */
+function NavCover() {
+  return (
+    <span className="nav-cover" aria-hidden="true">
+      <span />
+    </span>
   );
 }
 
@@ -250,7 +195,6 @@ export function Nav({
   const pathname = usePathname();
   const reduceMotion = usePrefersReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
-  const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -289,9 +233,6 @@ export function Nav({
   const linkClassName =
     "relative z-10 inline-flex px-3 py-1.5 type-nav text-[var(--hero-text)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
 
-  const pillClassName =
-    "absolute inset-0 rounded-[4px] bg-[color-mix(in_srgb,var(--hero-text)_18%,transparent)]";
-
   // Keep size-8 + hit pad in both states so the = / × morph stays locked in place.
   const menuButtonClassName = [
     "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden",
@@ -304,7 +245,7 @@ export function Nav({
     "fixed inset-0 z-40 flex h-dvh flex-col overflow-hidden overscroll-contain bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out lg:hidden";
 
   const spacerClassName =
-    "hidden h-6 shrink-0 bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out xl:block";
+    "relative z-[1] hidden h-6 shrink-0 bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out xl:block";
 
   useEffect(() => {
     if (!isOpen) {
@@ -415,35 +356,17 @@ export function Nav({
         <nav
           aria-label="Primary"
           className="relative mx-auto flex w-full max-w-[1440px] items-center gap-5 px-5 py-4 md:px-[50px] md:py-5"
-          onMouseLeave={() => setHovered(null)}
-          onBlur={(event) => {
-            // Keyboard focus leaving the nav clears the pill, unless the pointer
-            // is still resting on a link.
-            if (
-              !event.currentTarget.contains(event.relatedTarget as Node | null) &&
-              !event.currentTarget.matches(":hover")
-            ) {
-              setHovered(null);
-            }
-          }}
-          onFocusCapture={(event) => {
-            // Focus on a nav control that is not a link (Spray, menu button)
-            // clears the pill left behind by the last focused link.
-            const target = event.target as HTMLElement;
-            if (!target.closest("a[href]") && !target.closest("li")?.querySelector("a[href]")) {
-              setHovered(null);
-            }
-          }}
         >
-          <span
-            className="nav-group nav-piece"
-            data-nav-group="brand"
-            data-nav-piece=""
-            style={pieceStyle(0)}
-          >
+          {/* Moved by lib/navTone.ts: left cap, stretching middle, right cap. */}
+          <span className="nav-tone" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+
+          <span className="nav-group" data-nav-stop="">
             <BrandMark className={logoClassName} onClick={closeMenu} />
-            <span className="nav-piece-slab" aria-hidden="true" />
-            <span className="nav-slab" aria-hidden="true" />
+            <NavCover />
           </span>
 
           {trail ? (
@@ -461,53 +384,37 @@ export function Nav({
             className={`${spacerClassName} min-w-8 flex-1`}
           />
 
-          <LayoutGroup>
-            <div className="ml-auto hidden items-center gap-5 lg:flex xl:ml-0">
-              <div className="nav-group" data-nav-group="centre">
-                <NavCluster
-                  items={primary}
-                  hovered={hovered}
-                  onHover={setHovered}
-                  pillClassName={pillClassName}
-                  reduceMotion={Boolean(reduceMotion)}
-                  pathname={pathname}
-                  linkClassName={linkClassName}
-                  pieceStart={1}
-                />
-                <span className="nav-slab" aria-hidden="true" />
-              </div>
-
-              <div
-                aria-hidden="true"
-                className={`${spacerClassName} w-[72px]`}
+          <div className="ml-auto hidden items-center gap-5 lg:flex xl:ml-0">
+            <div className="nav-group">
+              <NavCluster
+                items={primary}
+                pathname={pathname}
+                linkClassName={linkClassName}
               />
-
-              <div className="nav-group" data-nav-group="edge">
-                <NavCluster
-                  items={secondary}
-                  hovered={hovered}
-                  onHover={setHovered}
-                  pillClassName={pillClassName}
-                  reduceMotion={Boolean(reduceMotion)}
-                  pathname={pathname}
-                  linkClassName={linkClassName}
-                  pieceStart={1 + primary.length}
-                />
-
-                <span data-ui-sound="toggle" className="contents">
-                  <span
-                    className="nav-piece nav-piece-cta"
-                    data-nav-piece=""
-                    style={pieceStyle(1 + primary.length + secondary.length)}
-                  >
-                    <HeroColorControls label={sprayLabel} />
-                    <span className="nav-piece-slab" aria-hidden="true" />
-                  </span>
-                </span>
-                <span className="nav-slab" aria-hidden="true" />
-              </div>
+              <NavCover />
             </div>
-          </LayoutGroup>
+
+            <div
+              aria-hidden="true"
+              className={`${spacerClassName} w-[72px]`}
+            />
+
+            <div className="nav-group">
+              <NavCluster
+                items={secondary}
+                pathname={pathname}
+                linkClassName={linkClassName}
+              />
+              <span
+                data-ui-sound="toggle"
+                data-nav-stop=""
+                className="relative inline-flex"
+              >
+                <HeroColorControls label={sprayLabel} />
+              </span>
+              <NavCover />
+            </div>
+          </div>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
             {/* Compact Spray stays beside the toggle in both states so layout never jumps. */}

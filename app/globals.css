@@ -940,39 +940,6 @@ html[data-accent-light] .career-arc-scrim {
 --------------------------------------------------------------------------- */
 html {
   --home-intro-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --home-intro-nav-slab-mix: 10%;
-  --home-intro-nav-slab: color-mix(
-    in srgb,
-    var(--hero-bg) calc(100% - var(--home-intro-nav-slab-mix)),
-    var(--hero-text)
-  );
-  --home-intro-nav-spring-brand: linear(
-    0,
-    0.22,
-    0.58,
-    0.86,
-    1.018,
-    1.008,
-    1
-  );
-  --home-intro-nav-spring-centre: linear(
-    0,
-    0.28,
-    0.64,
-    0.9,
-    1.024,
-    1.01,
-    1
-  );
-  --home-intro-nav-spring-edge: linear(
-    0,
-    0.18,
-    0.5,
-    0.8,
-    1.016,
-    1.006,
-    1
-  );
   --home-intro-strip-base: 120ms;
   --home-intro-strip-1-offset: 0ms;
   --home-intro-strip-2-offset: 70ms;
@@ -987,14 +954,14 @@ html {
   --home-intro-card-stagger: 70ms;
   --home-intro-card-duration: 400ms;
   --home-intro-card-rise: 14px;
-  --home-intro-nav-delay: 680ms;
-  --home-intro-nav-slab-brand: 420ms;
-  --home-intro-nav-slab-centre: 400ms;
-  --home-intro-nav-slab-edge: 440ms;
-  --home-intro-nav-slab-centre-delay: 710ms;
-  --home-intro-nav-slab-edge-delay: 760ms;
-  --home-intro-nav-word: 220ms;
-  --home-intro-nav-word-rise: 3px;
+  --home-intro-nav-launch: 500ms;
+  --home-intro-nav-latest: 700ms;
+  --home-intro-nav-travel: 520ms;
+  --home-intro-nav-dry: 220ms;
+  --home-intro-nav-deadline: 1500ms;
+  --home-intro-nav-push: 0.12;
+  --home-intro-nav-give: 24;
+  --home-intro-nav-compact-delay: 680ms;
   --home-intro-nav-compact-duration: 300ms;
   --home-intro-nav-compact-rise: 6px;
   --home-reveal-duration: 400ms;
@@ -1130,35 +1097,86 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
   );
 }
 
-/* Nav intro. Compact nav below lg fades in as one piece. Full desktop nav
-   starts as tone slabs, then splits into pieces. Layout stays reserved. */
-.nav-group,
-.nav-piece {
+/* Nav tone. One piece of colour that builds the desktop nav on first load, then
+   stays on as the hover and focus indicator. lib/navTone.ts moves it. Edge
+   springs are in radians per second: higher is quicker. */
+html {
+  --nav-tone-lead: 40;
+  --nav-tone-trail: 28;
+  --nav-tone-damping: 0.9;
+  --nav-tone-thinnest: 0.82;
+  --nav-tone-settle: 400ms;
+  --nav-tone-fade: 160ms;
+  --nav-tone-mix: 10%;
+  --nav-tone-mix-touched: 18%;
+}
+
+.nav-group {
   position: relative;
   display: inline-flex;
   align-items: center;
-  max-width: 100%;
-  vertical-align: middle;
-}
-
-.nav-group[data-nav-group="centre"],
-.nav-group[data-nav-group="edge"] {
   gap: 20px;
 }
 
-.nav-slab,
-.nav-piece-slab {
+.nav-tone,
+.nav-cover {
   display: none;
 }
 
+@media (min-width: 1024px) {
+  .nav-tone {
+    position: absolute;
+    top: calc(50% - 14px);
+    left: 0;
+    z-index: 0;
+    display: block;
+    height: 28px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Opaque tone, so the overlapping caps and middle read as one shape. */
+  .nav-tone > span {
+    position: absolute;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    border-radius: 4px;
+    background-color: color-mix(
+      in srgb,
+      var(--hero-text) var(--nav-tone-mix),
+      var(--hero-bg)
+    );
+    transition: background-color 400ms var(--home-intro-ease);
+  }
+
+  .nav-tone > :nth-child(2) {
+    width: 100px;
+    border-radius: 0;
+    transform-origin: left center;
+  }
+
+  .site-nav:has(li:hover, li a:focus-visible) .nav-tone > span {
+    background-color: color-mix(
+      in srgb,
+      var(--hero-text) var(--nav-tone-mix-touched),
+      var(--hero-bg)
+    );
+  }
+}
+
+/* First load, compact nav: fades in as one piece. */
 @media (max-width: 1023.98px) {
   html.js-home-intro:not(.js-home-intro-done) .site-nav {
     animation: nav-compact-in var(--home-intro-nav-compact-duration)
       var(--home-intro-ease) both;
-    animation-delay: var(--home-intro-nav-delay);
+    animation-delay: var(--home-intro-nav-compact-delay);
   }
 }
 
+/* First load, desktop nav: a page-coloured cover hides each group until the tone
+   has passed. The covers let go by themselves at the deadline, so a stalled
+   script can never leave the nav hidden. */
 @media (min-width: 1024px) {
   html.js-home-intro:not(.js-home-intro-done) .brand-letter-rise {
     animation: none;
@@ -1166,90 +1184,26 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
     transform: none;
   }
 
-  html.js-home-intro:not(.js-home-intro-done) .nav-slab,
-  html.js-home-intro:not(.js-home-intro-done) .nav-piece-slab {
-    display: block;
-    pointer-events: none;
+  html.js-home-intro:not(.js-home-intro-done) .nav-cover {
     position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: 4px;
-    background-color: var(--home-intro-nav-slab);
+    inset: -6px;
+    z-index: 20;
+    display: block;
+    overflow: hidden;
+    animation: nav-cover-release 1ms var(--home-intro-nav-deadline) both;
   }
 
-  html.js-home-intro:not(.js-home-intro-done) .nav-slab {
-    opacity: 0;
-    animation-fill-mode: both;
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    [data-nav-group="brand"]
-    > .nav-slab {
-    animation-name: nav-slab-brand;
-    animation-duration: var(--home-intro-nav-slab-brand);
-    animation-delay: var(--home-intro-nav-delay);
-    animation-timing-function: var(--home-intro-nav-spring-brand);
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    [data-nav-group="centre"]
-    > .nav-slab {
-    animation-name: nav-slab-centre;
-    animation-duration: var(--home-intro-nav-slab-centre);
-    animation-delay: var(--home-intro-nav-slab-centre-delay);
-    animation-timing-function: var(--home-intro-nav-spring-centre);
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    [data-nav-group="edge"]
-    > .nav-slab {
-    animation-name: nav-slab-edge;
-    animation-duration: var(--home-intro-nav-slab-edge);
-    animation-delay: var(--home-intro-nav-slab-edge-delay);
-    animation-timing-function: var(--home-intro-nav-spring-edge);
-  }
-
-  html.js-home-intro:not(.js-home-intro-done) .nav-piece-slab {
-    opacity: 0;
-    transform: scaleX(0.94);
-    transform-origin: left center;
-    animation: nav-piece-split var(--nav-piece-duration, 300ms)
-      var(--home-intro-nav-spring-centre) both;
-    animation-delay: var(--nav-piece-delay, 860ms);
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    [data-nav-group="brand"]
-    .nav-piece-slab {
-    animation-timing-function: var(--home-intro-nav-spring-brand);
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    [data-nav-group="edge"]
-    .nav-piece-slab {
-    animation-timing-function: var(--home-intro-nav-spring-edge);
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    .nav-piece
-    > :not(.nav-piece-slab):not(.nav-slab) {
-    opacity: 0;
-    visibility: hidden;
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(var(--home-intro-nav-word-rise));
-    animation: nav-word-in var(--home-intro-nav-word) var(--home-intro-ease)
-      both;
-    animation-delay: var(--nav-word-delay, 930ms);
+  .nav-cover > span {
+    display: block;
+    height: 100%;
+    background-color: var(--hero-bg);
   }
 }
 
-/* After the sequence, slabs and pieces must not linger. */
-html.js-home-intro-done .nav-slab,
-html.js-home-intro-done .nav-piece-slab,
-html:not(.js-home-intro) .nav-slab,
-html:not(.js-home-intro) .nav-piece-slab {
-  display: none !important;
-  opacity: 0 !important;
+@keyframes nav-cover-release {
+  to {
+    visibility: hidden;
+  }
 }
 
 @keyframes nav-compact-in {
@@ -1262,110 +1216,6 @@ html:not(.js-home-intro) .nav-piece-slab {
   to {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
-  }
-}
-
-@keyframes nav-slab-brand {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.96);
-  }
-
-  28% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  62% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes nav-slab-centre {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.97);
-  }
-
-  24% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  58% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes nav-slab-edge {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.95);
-  }
-
-  30% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  64% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes nav-piece-split {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.94);
-  }
-
-  38% {
-    opacity: 1;
-    transform: scaleX(1.02);
-  }
-
-  62% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes nav-word-in {
-  from {
-    opacity: 0;
-    visibility: hidden;
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(var(--home-intro-nav-word-rise));
-  }
-
-  to {
-    opacity: 1;
-    visibility: visible;
-    clip-path: none;
     transform: translateY(0);
   }
 }
@@ -1395,9 +1245,6 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   html.js-home-intro .site-nav,
   html.js-home-intro [data-home-reveal],
   html.js-home-intro [data-home-reveal]:not([data-revealed]),
-  html.js-home-intro .nav-group,
-  html.js-home-intro .nav-piece,
-  html.js-home-intro .nav-piece > :not(.nav-piece-slab):not(.nav-slab),
   html.js-home-intro .brand-letter-rise {
     animation: none !important;
     transition: none !important;
@@ -1407,10 +1254,8 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     visibility: visible !important;
   }
 
-  html.js-home-intro .nav-slab,
-  html.js-home-intro .nav-piece-slab {
+  html.js-home-intro .nav-cover {
     display: none !important;
-    opacity: 0 !important;
   }
 
   #hero-title,

@@ -16,6 +16,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { getNav } from "@/lib/content";
 import { HOME_INTRO_SCRIPT } from "@/lib/homeIntro";
+import { NAV_TONE_SCRIPT } from "@/lib/navTone";
 import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
 import "./globals.css";
@@ -92,6 +93,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               secondary={nav.secondary}
               sprayLabel={nav.sprayLabel}
             />
+            {/* Right after the nav, so the intro never waits for hydration. */}
+            <script dangerouslySetInnerHTML={{ __html: NAV_TONE_SCRIPT }} />
             <main
               id="main-content"
               tabIndex={-1}

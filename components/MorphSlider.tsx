@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
+import { GalleryLoopingVideo } from "@/components/GalleryLoopingVideo";
+import type { ProjectGalleryItem } from "@/lib/content/types";
 import {
   useCallback,
   useEffect,
@@ -16,7 +18,7 @@ import {
 } from "react";
 
 type MorphSliderProps = {
-  images: string[];
+  images: ProjectGalleryItem[];
   title: string;
   /**
    * Optional frame ratio for every slide, e.g. "1 / 1", "16 / 9", "4 / 5" or "auto".
@@ -86,12 +88,12 @@ export function MorphSlider({
   const reduceMotion = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const slideSrcs = useMemo(
-    () => images.filter((src) => src.length > 0),
+  const slideItems = useMemo(
+    () => images.filter((item) => item.src.length > 0),
     [images],
   );
   const slideCount =
-    slideSrcs.length > 0 ? slideSrcs.length : PLACEHOLDER_SLIDES;
+    slideItems.length > 0 ? slideItems.length : PLACEHOLDER_SLIDES;
   const slides = Array.from({ length: slideCount }, (_, index) => index);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -108,7 +110,16 @@ export function MorphSlider({
   const autoplayAllowed = !reduceMotion && !fitsAll;
   const playing = isPlaying && autoplayAllowed && !hovering && !dragging;
 
-  const ratioFor = (index: number) => slideAspectRatios?.[index] ?? aspectRatio;
+  const ratioFor = (index: number) => {
+    if (slideAspectRatios?.[index]) {
+      return slideAspectRatios[index];
+    }
+    const item = slideItems[index];
+    if (item?.video || item?.videoWebm) {
+      return "16 / 10";
+    }
+    return aspectRatio;
+  };
 
   const frameStyle = (index: number): CSSProperties => {
     const ratio = ratioFor(index);
@@ -341,7 +352,15 @@ export function MorphSlider({
           style={{ transform: "translate3d(" + -offset + "px, 0, 0)" }}
         >
           {slides.map((index) => {
-            const src = slideSrcs[index];
+            const item = slideItems[index];
+            const src = item?.src;
+            const slideAlt =
+              item?.alt ?? title + ", slide " + (index + 1) + " of " + slideCount;
+            const slideSizes = "(max-width: 1024px) 85vw, 600px";
+            const mediaClass =
+              "pointer-events-none select-none " +
+              (ratioFor(index) === "auto" ? "object-contain" : "object-cover") +
+              " object-center";
 
             return (
               <li
@@ -361,18 +380,23 @@ export function MorphSlider({
                         }),
                   }}
                 >
-                  {src ? (
+                  {item && (item.video || item.videoWebm) ? (
+                    <GalleryLoopingVideo
+                      mp4={item.video}
+                      webm={item.videoWebm}
+                      poster={item.src}
+                      label={slideAlt}
+                      className={mediaClass}
+                      sizes={slideSizes}
+                    />
+                  ) : src ? (
                     <Image
                       src={src}
-                      alt={title + ", slide " + (index + 1) + " of " + slideCount}
+                      alt={slideAlt}
                       fill
                       draggable={false}
-                      className={
-                        "pointer-events-none select-none " +
-                        (ratioFor(index) === "auto" ? "object-contain" : "object-cover") +
-                        " object-center"
-                      }
-                      sizes="(max-width: 1024px) 85vw, 600px"
+                      className={mediaClass}
+                      sizes={slideSizes}
                       onLoad={
                         ratioFor(index) === "auto"
                           ? (event) => {

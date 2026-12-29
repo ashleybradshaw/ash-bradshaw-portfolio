@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CarterStoneHeroEffect } from "@/components/CarterStoneHeroEffect";
+import { LoopingVideo } from "@/components/LoopingVideo";
 import type { Project } from "@/lib/content/types";
 import { projectHeroAlt } from "@/lib/projectHeroAlt";
 
@@ -8,6 +9,7 @@ type ProjectHeroMediaProps = {
     Project,
     | "heroImage"
     | "heroVideo"
+    | "heroVideoWebm"
     | "heroEffect"
     | "heroAlt"
     | "title"
@@ -36,21 +38,20 @@ export function ProjectHeroMedia({
   }
 
   const objectPosition = project.objectPosition ?? "center center";
+  const heroVideo = project.heroVideo;
+  const heroVideoWebm = project.heroVideoWebm;
 
-  if (project.heroVideo) {
+  if (heroVideo || heroVideoWebm) {
     return (
       <>
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
+        <LoopingVideo
+          mp4={heroVideo}
+          webm={heroVideoWebm}
           poster={project.heroImage}
-          aria-label={projectHeroAlt(project)}
+          label={projectHeroAlt(project)}
+          preload="metadata"
           className={`${className} motion-reduce:hidden absolute inset-0 h-full w-full`}
-          style={{ objectPosition }}
-          src={project.heroVideo}
+          objectPosition={objectPosition}
         />
         <Image
           src={project.heroImage}

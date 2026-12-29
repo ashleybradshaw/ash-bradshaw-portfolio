@@ -126,6 +126,16 @@ export type ProjectLink = {
   href: string;
 };
 
+/** Gallery still, or a looping clip whose WebP `src` is the poster and reduced-motion fallback. */
+export type ProjectGalleryItem = {
+  src: string;
+  alt?: string;
+  /** Optional MP4 source for a silent looping gallery clip. */
+  video?: string;
+  /** Optional WebM source, listed before the MP4 when both exist. */
+  videoWebm?: string;
+};
+
 export type Project = {
   slug: ProjectSlug;
   /** Display order across the homepage, /works and prev/next pairs (ascending). */
@@ -145,12 +155,14 @@ export type Project = {
   metaDescription?: string;
   sections: ProjectSection[];
   heroImage: string;
-  /** Optional looping hero video. The WebP `heroImage` is the poster and reduced-motion fallback. */
+  /** Optional looping hero video (MP4). The WebP `heroImage` is the poster and reduced-motion fallback. */
   heroVideo?: string;
+  /** Optional WebM hero source, listed before `heroVideo` when both exist. */
+  heroVideoWebm?: string;
   /** Optional live hero treatment (WebGL overlay with static fallbacks). */
   heroEffect?: "carter-stone-aurora";
   objectPosition?: string;
-  images: string[];
+  images: ProjectGalleryItem[];
   links: ProjectLink[];
   /** Optional Field Note slug linked from the end of this case study. */
   relatedFieldNote?: string;

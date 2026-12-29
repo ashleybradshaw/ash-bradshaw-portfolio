@@ -16,6 +16,7 @@ import type {
   NavContent,
   NavLink,
   Project,
+  ProjectGalleryItem,
   ProjectLink,
   ProjectSection,
   Referral,
@@ -52,6 +53,40 @@ function asStringArray(value: unknown): string[] {
   }
 
   return value.map((item) => asString(item)).filter(Boolean);
+}
+
+/** Gallery entries are a WebP path, or an object with poster, optional videos and alt. */
+function asGalleryItems(value: unknown): ProjectGalleryItem[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value
+    .map((item) => {
+      if (typeof item === "string") {
+        const src = asString(item);
+        return src ? ({ src } satisfies ProjectGalleryItem) : null;
+      }
+
+      const record = (item ?? {}) as Record<string, unknown>;
+      const src =
+        asString(record.src) || asString(record.poster) || asString(record.image);
+      if (!src) {
+        return null;
+      }
+
+      const alt = asOptionalString(record.alt);
+      const video = asOptionalString(record.video);
+      const videoWebm = asOptionalString(record.videoWebm);
+
+      return {
+        src,
+        ...(alt ? { alt } : {}),
+        ...(video ? { video } : {}),
+        ...(videoWebm ? { videoWebm } : {}),
+      } satisfies ProjectGalleryItem;
+    })
+    .filter((item): item is ProjectGalleryItem => item !== null);
 }
 
 function stripComments(value: string) {
@@ -372,12 +407,13 @@ function loadProject(filename: string): Project {
     metaDescription: asOptionalString(data.metaDescription),
     heroImage: asString(data.heroImage),
     heroVideo: asOptionalString(data.heroVideo),
+    heroVideoWebm: asOptionalString(data.heroVideoWebm),
     heroEffect:
       asOptionalString(data.heroEffect) === "carter-stone-aurora"
         ? "carter-stone-aurora"
         : undefined,
     objectPosition: asOptionalString(data.objectPosition),
-    images: asStringArray(data.images),
+    images: asGalleryItems(data.images),
     links,
     sections: parseProjectSections(body),
     ...(asOptionalString(data.relatedFieldNote)

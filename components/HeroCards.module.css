@@ -533,6 +533,50 @@
   }
 }
 
+/* Orbit motion waits until each card has landed in the first-load reveal. */
+:global(html.js-home-intro) .card[data-hero-card="0"] .spin18,
+:global(html.js-home-intro) .card[data-hero-card="0"] .spin20,
+:global(html.js-home-intro) .card[data-hero-card="0"] .spin22,
+:global(html.js-home-intro) .card[data-hero-card="0"] .spin24,
+:global(html.js-home-intro) .card[data-hero-card="0"] .spin24Reverse {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-duration)
+  );
+}
+
+:global(html.js-home-intro) .card[data-hero-card="1"] .spin18,
+:global(html.js-home-intro) .card[data-hero-card="1"] .spin20,
+:global(html.js-home-intro) .card[data-hero-card="1"] .spin22,
+:global(html.js-home-intro) .card[data-hero-card="1"] .spin24,
+:global(html.js-home-intro) .card[data-hero-card="1"] .spin24Reverse {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-stagger) +
+      var(--home-intro-card-duration)
+  );
+}
+
+:global(html.js-home-intro) .card[data-hero-card="2"] .spin18,
+:global(html.js-home-intro) .card[data-hero-card="2"] .spin20,
+:global(html.js-home-intro) .card[data-hero-card="2"] .spin22,
+:global(html.js-home-intro) .card[data-hero-card="2"] .spin24,
+:global(html.js-home-intro) .card[data-hero-card="2"] .spin24Reverse {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-stagger) * 2 +
+      var(--home-intro-card-duration)
+  );
+}
+
+:global(html.js-home-intro) .card[data-hero-card="3"] .spin18,
+:global(html.js-home-intro) .card[data-hero-card="3"] .spin20,
+:global(html.js-home-intro) .card[data-hero-card="3"] .spin22,
+:global(html.js-home-intro) .card[data-hero-card="3"] .spin24,
+:global(html.js-home-intro) .card[data-hero-card="3"] .spin24Reverse {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-stagger) * 3 +
+      var(--home-intro-card-duration)
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .whoCta,

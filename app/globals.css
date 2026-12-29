@@ -932,6 +932,221 @@ html[data-accent-light] .career-arc-scrim {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Homepage first-load reveal. Timing lives here so delays can be tweaked
+   without touching component code. Hidden start states apply only when the
+   inline head script has set html.js-home-intro. No script, reduced motion,
+   or a later visit in the same session: everything is visible at once.
+--------------------------------------------------------------------------- */
+html {
+  --home-intro-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --home-intro-nav-ease: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --home-intro-strip-base: 120ms;
+  --home-intro-strip-1-offset: 0ms;
+  --home-intro-strip-2-offset: 70ms;
+  --home-intro-strip-3-offset: 40ms;
+  --home-intro-strip-4-offset: 110ms;
+  --home-intro-strip-1-duration: 340ms;
+  --home-intro-strip-2-duration: 300ms;
+  --home-intro-strip-3-duration: 360ms;
+  --home-intro-strip-4-duration: 320ms;
+  --home-intro-strip-rule-gap: 50ms;
+  --home-intro-card-base: 250ms;
+  --home-intro-card-stagger: 70ms;
+  --home-intro-card-duration: 400ms;
+  --home-intro-card-rise: 14px;
+  --home-intro-nav-delay: 250ms;
+  --home-intro-nav-duration: 400ms;
+  --home-intro-nav-rise: -12px;
+  --home-reveal-duration: 400ms;
+  --home-reveal-distance: 12px;
+}
+
+/* Frame 0: eyebrow and title stay fully painted. Protect LCP. */
+#hero-title,
+[data-hero-eyebrow] {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes home-strip-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes home-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--home-intro-card-rise)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes home-nav-drop {
+  from {
+    transform: translateY(var(--home-intro-nav-rise));
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-strip] {
+  clip-path: inset(0 100% 0 0);
+  animation-name: home-strip-draw;
+  animation-timing-function: var(--home-intro-ease);
+  animation-fill-mode: both;
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-strip="0"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-1-offset)
+  );
+  animation-duration: var(--home-intro-strip-1-duration);
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-strip="1"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-2-offset)
+  );
+  animation-duration: var(--home-intro-strip-2-duration);
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-strip="2"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-3-offset)
+  );
+  animation-duration: var(--home-intro-strip-3-duration);
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-strip="3"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-4-offset)
+  );
+  animation-duration: var(--home-intro-strip-4-duration);
+}
+
+html.js-home-intro:not(.js-home-intro-done)
+  [data-hero-strips="after-cards"]
+  [data-hero-strip="0"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-1-offset) +
+      var(--home-intro-strip-rule-gap)
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done)
+  [data-hero-strips="after-cards"]
+  [data-hero-strip="1"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-2-offset) +
+      var(--home-intro-strip-rule-gap)
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done)
+  [data-hero-strips="after-cards"]
+  [data-hero-strip="2"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-3-offset) +
+      var(--home-intro-strip-rule-gap)
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done)
+  [data-hero-strips="after-cards"]
+  [data-hero-strip="3"] {
+  animation-delay: calc(
+    var(--home-intro-strip-base) + var(--home-intro-strip-4-offset) +
+      var(--home-intro-strip-rule-gap)
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-card] {
+  opacity: 0;
+  transform: translateY(var(--home-intro-card-rise)) scale(0.98);
+  animation: home-card-rise var(--home-intro-card-duration) var(--home-intro-ease)
+    both;
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-card="0"] {
+  animation-delay: var(--home-intro-card-base);
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-card="1"] {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-stagger)
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-card="2"] {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-stagger) * 2
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
+  animation-delay: calc(
+    var(--home-intro-card-base) + var(--home-intro-card-stagger) * 3
+  );
+}
+
+html.js-home-intro:not(.js-home-intro-done) .site-nav {
+  animation: home-nav-drop var(--home-intro-nav-duration)
+    var(--home-intro-nav-ease) both;
+  animation-delay: var(--home-intro-nav-delay);
+}
+
+html.js-home-intro[data-home-reveal-ready]
+  [data-home-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(var(--home-reveal-distance));
+}
+
+html.js-home-intro[data-home-reveal-ready]
+  [data-home-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--home-reveal-duration) var(--home-intro-ease),
+    transform var(--home-reveal-duration) var(--home-intro-ease);
+}
+
+html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-home-intro [data-hero-strip],
+  html.js-home-intro [data-hero-card],
+  html.js-home-intro .site-nav,
+  html.js-home-intro [data-home-reveal],
+  html.js-home-intro [data-home-reveal]:not([data-revealed]) {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  #hero-title,
+  [data-hero-eyebrow] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Print / Save as PDF: clean black on white, no chrome, no mid-card breaks. */
 @media print {
   html, body, main, article, .hero-canvas, .bg-cream-1, .bg-cream-2 {

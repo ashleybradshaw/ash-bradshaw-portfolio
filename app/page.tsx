@@ -47,13 +47,14 @@ export default function Home() {
             rule="after"
             titleId="hero-title"
             shatterTitle
+            introReveal
             subtitle={hero.subtitle}
             title={hero.title}
           />
 
           <HeroCards cards={hero.cards} />
 
-          <DottedRule tone="red" />
+          <DottedRule tone="red" introStrips="after-cards" />
         </div>
       </section>
 
@@ -61,6 +62,7 @@ export default function Home() {
         id="career-arc"
         aria-labelledby="career-arc-title"
         className="hero-canvas m-0 w-full"
+        data-home-reveal=""
       >
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-12 sm:px-8 md:pb-16 lg:px-[50px]">
           <ScrollFocal>
@@ -125,6 +127,7 @@ export default function Home() {
         id="works"
         aria-labelledby="selected-works-title"
         className="m-0 w-full bg-cream-1 text-text-dark"
+        data-home-reveal=""
       >
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-[50px] lg:pb-24">
           <SectionHeader

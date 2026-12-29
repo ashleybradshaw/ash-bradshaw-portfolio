@@ -16,33 +16,73 @@ type SectionHeaderProps = {
   maskedTitle?: boolean;
   /** Homepage hero only: wrap the h1 in the interactive shatter layer. */
   shatterTitle?: boolean;
+  /** Homepage hero only: mark eyebrow, title and dotted strips for the first-load reveal. */
+  introReveal?: boolean;
 };
+
+function DottedRuleSvg({ tone }: { tone: HeaderTone }) {
+  return (
+    <svg
+      viewBox="0 0 1340 2"
+      preserveAspectRatio="none"
+      className="h-px w-full overflow-visible"
+    >
+      <path
+        d="M0 1H1340"
+        fill="none"
+        stroke={tone === "red" ? "var(--hero-accent)" : "#E1DBC8"}
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeDasharray="6 3"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
 
 export function DottedRule({
   tone = "cream",
+  introStrips,
 }: {
   tone?: HeaderTone;
+  /** Homepage hero only: split the rule into four drafted strips for the first-load reveal. */
+  introStrips?: "title" | "after-cards";
 }) {
+  if (!introStrips) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex w-full min-w-0 items-center py-[50px]"
+      >
+        <DottedRuleSvg tone={tone} />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
       className="flex w-full min-w-0 items-center py-[50px]"
+      data-hero-strips={introStrips}
     >
-      <svg
-        viewBox="0 0 1340 2"
-        preserveAspectRatio="none"
-        className="h-px w-full overflow-visible"
-      >
-        <path
-          d="M0 1H1340"
-          fill="none"
-          stroke={tone === "red" ? "var(--hero-accent)" : "#E1DBC8"}
-          strokeWidth="1"
-          strokeLinecap="round"
-          strokeDasharray="6 3"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
+      {[0, 1, 2, 3].map((index) => (
+        <span
+          key={index}
+          className="hero-strip block min-w-0 flex-1 overflow-hidden"
+          data-hero-strip={index}
+        >
+          {/* Shift a full-width rule so the four strips still read as one line at rest. */}
+          <span
+            className="block h-px"
+            style={{
+              width: "400%",
+              marginLeft: `${index * -100}%`,
+            }}
+          >
+            <DottedRuleSvg tone={tone} />
+          </span>
+        </span>
+      ))}
     </div>
   );
 }
@@ -57,6 +97,7 @@ export function SectionHeader({
   rule = "before",
   maskedTitle = false,
   shatterTitle = false,
+  introReveal = false,
 }: SectionHeaderProps) {
   const Heading = as;
   const inkClass = tone === "red" ? "text-[var(--hero-text)]" : "text-text-dark";
@@ -73,6 +114,7 @@ export function SectionHeader({
       >
         <p
           className={`w-full ${typeKickerLg}`}
+          data-hero-eyebrow={introReveal ? "" : undefined}
         >
           {heroBreak > 0 ? (
             <>
@@ -97,7 +139,9 @@ export function SectionHeader({
           </Heading>
         )}
       </header>
-      {rule === "after" ? <DottedRule tone={tone} /> : null}
+      {rule === "after" ? (
+        <DottedRule tone={tone} introStrips={introReveal ? "title" : undefined} />
+      ) : null}
     </div>
   );
 }

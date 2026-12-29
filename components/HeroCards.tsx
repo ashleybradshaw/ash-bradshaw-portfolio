@@ -38,7 +38,13 @@ function ctaClass(id: string) {
   }
 }
 
-function HeroCardArticle({ card }: { card: HeroCard }) {
+function HeroCardArticle({
+  card,
+  index,
+}: {
+  card: HeroCard;
+  index: number;
+}) {
   const copy = (
     <div className={styles.copy}>
       <p className={styles.eyebrow}>{card.title}</p>
@@ -60,7 +66,10 @@ function HeroCardArticle({ card }: { card: HeroCard }) {
 
   if (card.id === "core-philosophy") {
     return (
-      <article className={`${styles.card} ${cardSurfaceClass(card.id)}`}>
+      <article
+        className={`${styles.card} ${cardSurfaceClass(card.id)}`}
+        data-hero-card={index}
+      >
         <Iridescence className={styles.shader} />
         <div className={styles.scrim} aria-hidden="true" />
         <div className={styles.philosophyInner}>
@@ -77,7 +86,10 @@ function HeroCardArticle({ card }: { card: HeroCard }) {
   const showDots = card.id === "who-i-am" || card.id === "where-i-am";
 
   return (
-    <article className={`${styles.card} ${cardSurfaceClass(card.id)}`}>
+    <article
+      className={`${styles.card} ${cardSurfaceClass(card.id)}`}
+      data-hero-card={index}
+    >
       {showDots ? <div className={styles.dots} aria-hidden="true" /> : null}
       <div className={styles.icon}>
         <HeroCardIcon id={card.id} />
@@ -91,8 +103,8 @@ function HeroCardArticle({ card }: { card: HeroCard }) {
 export function HeroCards({ cards }: { cards: HeroCard[] }) {
   return (
     <div className={styles.grid}>
-      {cards.map((card) => (
-        <HeroCardArticle key={card.id} card={card} />
+      {cards.map((card, index) => (
+        <HeroCardArticle key={card.id} card={card} index={index} />
       ))}
     </div>
   );

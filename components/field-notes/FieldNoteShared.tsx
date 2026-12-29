@@ -10,7 +10,7 @@ export const focusRingCream =
   "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1";
 
 export const focusRingHero =
-  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
+  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-surface)]";
 
 const chipBase =
   "inline-flex w-fit items-center rounded-[4px] px-2.5 py-1 type-label transition-[background-color,color,border-color] duration-[400ms] ease-in-out";

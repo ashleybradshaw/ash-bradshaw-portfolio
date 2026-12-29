@@ -36,6 +36,8 @@ html {
   text-rendering: auto;
   -webkit-text-size-adjust: 100%;
   --hero-bg: #FFF9E6;
+  /* Quiet Spray band: 6% ink into the canvas, darker than the cream page. */
+  --hero-surface: color-mix(in srgb, var(--hero-text) 6%, var(--hero-bg));
   --hero-text: #171512;
   --hero-accent: #171512;
   --hero-on-accent: #FFF9E6;
@@ -54,6 +56,15 @@ html {
   --hero-card-now-eyebrow: #6E6855;
   --hero-card-philosophy-bg: #D8C39A;
   --hero-card-study-eyebrow: #6E6855;
+  /* Quiet seam: 15% ink into the Spray band, so the wave tracks the palette. */
+  --hero-divider: color-mix(in srgb, var(--hero-text) 15%, var(--hero-surface));
+  /* Layered elevation: short contact shadow through a wide ambient falloff. */
+  --shadow-card-elevated:
+    0 1px 1px rgb(19 1 76 / 0.07),
+    0 2px 3px rgb(19 1 76 / 0.06),
+    0 4px 8px rgb(19 1 76 / 0.05),
+    0 8px 14px rgb(23 21 18 / 0.04),
+    0 14px 18px rgb(23 21 18 / 0.03);
   background-color: #fff9e6;
   color: #171512;
   scroll-behavior: smooth;
@@ -67,9 +78,37 @@ html {
 }
 
 .hero-canvas {
-  background-color: var(--hero-bg);
+  background-color: var(--hero-surface);
   color: var(--hero-text);
   transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.shadow-card-elevated {
+  box-shadow: var(--shadow-card-elevated);
+}
+
+@media (min-width: 768px) {
+  html {
+    --shadow-card-elevated:
+      0 1px 1px rgb(19 1 76 / 0.07),
+      0 2px 4px rgb(19 1 76 / 0.06),
+      0 4px 8px rgb(19 1 76 / 0.055),
+      0 8px 16px rgb(19 1 76 / 0.045),
+      0 16px 24px rgb(23 21 18 / 0.04),
+      0 22px 28px rgb(23 21 18 / 0.03);
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    --shadow-card-elevated:
+      0 1px 1px rgb(19 1 76 / 0.06),
+      0 2px 4px rgb(19 1 76 / 0.055),
+      0 4px 8px rgb(19 1 76 / 0.05),
+      0 8px 16px rgb(19 1 76 / 0.045),
+      0 16px 32px rgb(23 21 18 / 0.04),
+      0 28px 48px rgb(23 21 18 / 0.03);
+  }
 }
 
 .site-nav {

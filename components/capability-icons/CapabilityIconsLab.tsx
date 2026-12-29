@@ -72,11 +72,11 @@ function Sizes({ children }: { children: ReactNode }) {
   );
 }
 
-function OptionNotes({ letter, option }: { letter: string; option: CapabilityIconOption }) {
+function OptionNotes({ label, option }: { label: string; option: CapabilityIconOption }) {
   return (
     <figcaption className="max-w-[48ch]">
       <h3 className={typeCardTitle}>
-        {letter}. {option.name}
+        {label}. {option.name}
       </h3>
       <p className={`mt-1 ${typeSmall}`}>{option.rationale}</p>
       <dl className={`mt-4 grid gap-3 text-taupe-ink ${typeSmall}`}>
@@ -117,7 +117,7 @@ export function CapabilityIconsLab() {
           ))}
           <Control onClick={randomize}>Spray</Control>
         </ControlGroup>
-        <ControlGroup label="Tempo, options A and B">
+        <ControlGroup label="Tempo, new options">
           {TEMPOS.map(({ label, value }) => (
             <Control key={label} pressed={tempo === value} onClick={() => setTempo(value)}>
               {label}
@@ -132,7 +132,7 @@ export function CapabilityIconsLab() {
         </ControlGroup>
       </div>
 
-      {CAPABILITY_ICON_ROWS.map(({ kind, title, options }) => (
+      {CAPABILITY_ICON_ROWS.map(({ kind, title, options, refinements }) => (
         <section key={kind} aria-labelledby={`lab-${kind}`} className="border-b border-cream-3 py-14">
           <h2 id={`lab-${kind}`} className={typeTitle}>
             {title}
@@ -149,10 +149,22 @@ export function CapabilityIconsLab() {
                 <Sizes>
                   <option.Icon tempo={tempo} still={still} replay={replay} />
                 </Sizes>
-                <OptionNotes letter={i === 0 ? "A" : "B"} option={option} />
+                <OptionNotes label={i === 0 ? "A" : "B"} option={option} />
               </figure>
             ))}
           </div>
+          {refinements.map((option, i) => (
+            <figure
+              key={option.id}
+              data-option={option.id}
+              className="mt-14 grid items-center gap-8 border-t border-cream-3 pt-14 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-16"
+            >
+              <Sizes>
+                <option.Icon tempo={tempo} still={still} replay={replay} />
+              </Sizes>
+              <OptionNotes label={i === 0 ? "B1" : "B2"} option={option} />
+            </figure>
+          ))}
         </section>
       ))}
     </div>

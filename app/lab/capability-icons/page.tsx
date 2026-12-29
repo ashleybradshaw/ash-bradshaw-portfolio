@@ -23,8 +23,9 @@ export default function CapabilityIconsLabPage() {
           <h1 className={typePageTitle}>Icon motion review</h1>
           <p className={`mt-6 max-w-[60ch] ${typeIntro}`}>
             Two directions for each icon. Option A is a mechanism, where one part drives the next.
-            Option B is a transformation, from complex to simple and back. Hover an icon to wind it
-            a little faster.
+            Option B is a transformation, from complex to simple and back. B1 and B2 take the
+            chosen B further: B1 is playful, B2 is quiet and layered. Hover an icon to wind it a
+            little faster.
           </p>
         </div>
       </section>

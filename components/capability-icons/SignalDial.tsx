@@ -24,7 +24,7 @@ const COUNT = 16;
 export const BARS = Array.from({ length: COUNT }, (_, i) => i);
 /** Half a turn apart, so they face each other once the row closes into a dial. */
 export const FINDINGS = [4, 12];
-const RADIUS = 60;
+export const RADIUS = 60;
 export const LINE_STEP = 11.6;
 const DIAL_STEP = (RADIUS * Math.PI * 2) / COUNT;
 const MIDDLE = (COUNT - 1) / 2;
@@ -44,7 +44,7 @@ export const DIAL = {
 /** How far a bar is from the nearest finding. Noise nearest a finding goes first. */
 export const rank = (i: number) => Math.min(...FINDINGS.map((finding) => Math.abs(i - finding)));
 
-const envelope = (i: number) =>
+export const envelope = (i: number) =>
   Math.max(Math.exp(-(((i - 4) / 2.7) ** 2)), 0.62 * Math.exp(-(((i - 12) / 3) ** 2)));
 
 /** 0 in a row, 1 in a circle. The middle of the row leads and its ends follow. */
@@ -53,10 +53,13 @@ export function bendAt(i: number, s: number) {
   return smooth(s, DIAL.curl + lag, 1.1) - smooth(s, DIAL.open + 0.3 - lag, 1.1);
 }
 
-/** Bends the row into a circle around its middle, keeping the bars evenly spaced. */
-function bendRow(i: number, bend: number) {
+/**
+ * Bends the row into a circle around its middle, keeping the bars evenly spaced.
+ * A `spread` below `bend` widens the spacing later, which keeps the row narrower on the way.
+ */
+export function bendRow(i: number, bend: number, spread = bend) {
   const along = i - MIDDLE;
-  const step = lerp(LINE_STEP, DIAL_STEP, bend);
+  const step = lerp(LINE_STEP, DIAL_STEP, spread);
   const angle = along * bend * (360 / COUNT);
   if (bend < 0.001) return { x: along * step, y: 0, angle };
   const radius = step / ((bend * Math.PI * 2) / COUNT);

@@ -387,6 +387,7 @@ export async function ActivitySection({ titleId, maskedTitle = false }: Activity
       id="activity"
       aria-labelledby={titleId}
       className="relative z-0 -mt-px bg-cream-1 text-text-dark"
+      data-home-reveal={maskedTitle ? "" : undefined}
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
         <SectionHeader

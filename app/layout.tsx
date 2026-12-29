@@ -8,12 +8,14 @@ import {
   HeroTokensProvider,
   SPRAY_RESTORE_SCRIPT,
 } from "@/components/HeroTokensProvider";
+import { HomeIntroRuntime } from "@/components/HomeIntroRuntime";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { NavTrailProvider } from "@/components/nav/NavTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
 import { getNav } from "@/lib/content";
+import { HOME_INTRO_SCRIPT } from "@/lib/homeIntro";
 import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
 import "./globals.css";
@@ -66,10 +68,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-GB"
       className={`${palanquinDark.variable} ${plusJakartaSans.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: HOME_INTRO_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
         <link rel="author" href="/humans.txt" />
         <script dangerouslySetInnerHTML={{ __html: SPRAY_RESTORE_SCRIPT }} />
+        <HomeIntroRuntime />
         <ConsoleGreeting />
         <JsonLd data={buildSiteGraph()} />
         <a href="#main-content" className="skip-link">

@@ -24,6 +24,7 @@ export function ReferralsSection() {
     <section
       aria-labelledby="referrals-title"
       className="m-0 w-full bg-cream-1 text-text-dark"
+      data-home-reveal=""
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
         <SectionHeader

@@ -21,6 +21,7 @@ export function ServicesSection() {
       id="services"
       aria-labelledby="capabilities-title"
       className="relative -mt-px m-0 bg-cream-1 text-text-dark"
+      data-home-reveal=""
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
         <SectionHeader

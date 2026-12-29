@@ -295,7 +295,7 @@ export function Modal({
                 <>
                   <h2
                     id={headingId}
-                    className="font-display text-base font-bold uppercase leading-6 tracking-[-0.01em]"
+                    className="type-wordmark"
                   >
                     {title}
                   </h2>

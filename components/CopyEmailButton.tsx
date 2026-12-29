@@ -19,7 +19,7 @@ const LABELS: Record<CopyState, string> = {
 const LIVE: Record<CopyState, string> = {
   idle: "",
   copied: "Email address copied",
-  failed: "Couldn't copy the email address",
+  failed: "Couldn\u2019t copy the email address",
 };
 
 const CREAM = "#FFF9E6";

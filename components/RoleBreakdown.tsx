@@ -3,18 +3,26 @@
 import { Fragment, useState } from "react";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { EarlyCareer, ExperienceRole, RoleBadge } from "@/lib/content/types";
+import {
+  typeBody,
+  typeBodyFlush,
+  typeFact,
+  typeLabel,
+  typeSmallCompact,
+  typeWordmark,
+} from "@/lib/typography";
 
 function Badge({ type }: { type: RoleBadge }) {
   if (type === "current") {
     return (
-      <span className="inline-flex shrink-0 items-center justify-center rounded-[4px] bg-badge-current px-[10px] font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-badge-current-ink">
+      <span className={`inline-flex shrink-0 items-center justify-center rounded-[4px] bg-badge-current px-[10px] ${typeFact} text-badge-current-ink`}>
         Current
       </span>
     );
   }
 
   return (
-    <span className="inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink">
+    <span className={`inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 ${typeLabel} font-normal text-taupe-ink`}>
       Contract
     </span>
   );
@@ -75,7 +83,7 @@ function RoleItem({
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-            <span className="font-display text-base font-bold uppercase leading-6 tracking-[-0.01em]">
+            <span className={typeWordmark}>
               {role.title}
             </span>
             {role.badges.map((badge) => (
@@ -85,13 +93,13 @@ function RoleItem({
               </Fragment>
             ))}
           </div>
-          <p className="w-[72px] shrink-0 text-right font-sans text-base font-bold leading-6 tracking-[-0.01em]">
+          <p className={`type-numeric w-[72px] shrink-0 text-right ${typeBodyFlush}`}>
             {role.dates}
           </p>
         </div>
 
         <div className="flex items-center justify-between gap-4">
-          <p className="font-sans text-base font-bold leading-6 tracking-[-0.01em]">
+          <p className={typeBodyFlush}>
             {role.company}
           </p>
           <span className="flex w-[72px] shrink-0 justify-end">
@@ -111,7 +119,7 @@ function RoleItem({
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <ul className="w-full max-w-[65ch] space-y-5 pt-[30px] font-sans text-base font-normal leading-[1.7] tracking-[-0.01em] text-taupe-ink">
+          <ul className={`w-full max-w-[var(--measure)] space-y-5 pt-[30px] ${typeBody} text-taupe-ink`}>
             {role.bulletPoints.map((item) => (
               <li key={item} className="grid grid-cols-[1.25em_minmax(0,1fr)]">
                 <span className="shrink-0" aria-hidden="true">
@@ -135,14 +143,14 @@ function EarlyCareerRow({ earlyCareer }: { earlyCareer: EarlyCareer }) {
   return (
     <div className="flex w-full flex-col gap-2 text-taupe-ink">
       <div className="flex items-start justify-between gap-4">
-        <span className="font-display text-[13px] font-bold uppercase leading-5 tracking-[-0.01em]">
+        <span className={typeFact}>
           {earlyCareer.label}
         </span>
-        <p className="shrink-0 whitespace-nowrap text-right font-sans text-[13px] font-bold leading-5 tracking-[-0.01em]">
+        <p className={`type-numeric shrink-0 whitespace-nowrap text-right ${typeSmallCompact} font-bold`}>
           {earlyCareer.dates}
         </p>
       </div>
-      <p className="font-sans text-[13px] font-normal leading-5 tracking-[-0.01em]">
+      <p className={typeSmallCompact}>
         {earlyCareer.copy}
       </p>
     </div>

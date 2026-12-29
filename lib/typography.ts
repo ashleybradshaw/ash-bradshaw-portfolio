@@ -1,25 +1,38 @@
-/** Shared type tokens so body copy stays readable across pages. */
+/** Shared type tokens. Complete styles live in app/globals.css. */
 
-/** Body copy: 16px, 1.7 leading, 65ch measure. */
-export const typeBody =
-  "max-w-[65ch] font-sans text-base font-bold leading-[1.7] tracking-[-0.01em]";
+export const typeDisplay = "type-display";
+export const typePageTitle = "type-page-title";
+export const typeIndexTitle = "type-index-title";
+export const typeSection = "type-section";
+export const typeNarrowTitle = "type-narrow-title";
+export const typeTitle = "type-title";
+export const typeDeck = "type-deck";
+export const typeSubhead = "type-subhead";
+export const typeIntro = "type-intro";
+export const typeQuote = "type-quote";
+export const typeReading = "type-reading";
+
+/** Body copy: 16px, 1.6 leading, 48ch measure. Bold keeps the homepage voice. */
+export const typeBody = "type-body type-body-bold type-measure";
 
 /** Supporting body copy at regular weight (400) for hierarchy under a lead. */
-export const typeBodyRegular =
-  "max-w-[65ch] font-sans text-base font-normal leading-[1.7] tracking-[-0.01em]";
+export const typeBodyRegular = "type-body type-measure";
 
-/** Card / compact body where the parent already constrains width. */
-export const typeBodyFlush =
-  "font-sans text-base font-bold leading-[1.7] tracking-[-0.01em]";
+/** Card or compact body where the parent already constrains width. */
+export const typeBodyFlush = "type-body type-body-bold";
 
 /** Compact body at regular weight, matching About supporting copy. */
-export const typeBodyFlushRegular =
-  "font-sans text-base font-normal leading-[1.7] tracking-[-0.01em]";
+export const typeBodyFlushRegular = "type-body";
 
-/** Section deck titles (H2/H3 visual size). */
-export const typeDeck =
-  "font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em]";
-
-/** Small uppercase labels. */
-export const typeKicker =
-  "font-sans text-base font-bold uppercase leading-6 tracking-[-0.01em]";
+export const typeCardTitle = "type-card-title";
+export const typeSmall = "type-small";
+export const typeSmallCompact = "type-small-compact";
+export const typeKicker = "type-kicker";
+export const typeKickerLg = "type-kicker-lg";
+export const typeLabel = "type-label";
+export const typeNav = "type-nav";
+export const typeBreadcrumb = "type-breadcrumb";
+export const typeWordmark = "type-wordmark";
+export const typeFact = "type-fact";
+export const typeNumeric = "type-numeric";
+export const typeMeasure = "type-measure";

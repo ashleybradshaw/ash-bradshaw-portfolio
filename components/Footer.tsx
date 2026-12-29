@@ -3,12 +3,13 @@ import { Fragment } from "react";
 import { LiveClock } from "@/components/LiveClock";
 import { TextSeparator } from "@/components/TextSeparator";
 import { getFooter } from "@/lib/content";
+import { typeLabel, typeWordmark } from "@/lib/typography";
 
 const metaClass =
-  "shrink-0 font-sans text-[12px] font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color,transform,opacity] duration-[400ms] ease-in-out";
+  `shrink-0 ${typeLabel} text-[var(--hero-text)] transition-[color,transform,opacity] duration-[400ms] ease-in-out`;
 
 const logoClass =
-  "shrink-0 font-display text-base font-bold uppercase leading-6 tracking-[-0.01em] text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out";
+  `shrink-0 ${typeWordmark} text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out`;
 
 // Mobile and tablet: extend each footer link's touch area to >=44px tall and wide without moving the text.
 const linkHitClass =

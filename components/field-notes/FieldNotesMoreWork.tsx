@@ -56,7 +56,7 @@ export function FieldNotesMoreWork({ projects }: { projects: Project[] }) {
     >
       <h2
         id="field-notes-closing-title"
-        className="font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark md:text-[36px] md:leading-[1.1]"
+        className="type-title text-text-dark"
       >
         More of the work
       </h2>

@@ -39,7 +39,7 @@ export function AboutSection({
   const middleSell = restSell.slice(0, -1);
 
   const leftLead = (
-        <div className="flex w-full max-w-[65ch] flex-col items-start gap-8 p-5 pb-0">
+        <div className="flex w-full max-w-[var(--measure)] flex-col items-start gap-8 p-5 pb-0">
           <Subheading className={`${typeKicker} text-text-dark`}>
             {about.headline}
           </Subheading>
@@ -53,7 +53,7 @@ export function AboutSection({
   );
 
   const leftColumn = (
-        <div className="flex max-w-[65ch] flex-col items-start gap-8 p-5 pt-8 pb-0">
+        <div className="flex max-w-[var(--measure)] flex-col items-start gap-8 p-5 pt-8 pb-0">
           {middleSell.map((paragraph, index) => (
             <p key={`sell-${index + 1}`} className={`${typeBodyRegular} text-text-dark`}>
               {paragraph}
@@ -63,7 +63,7 @@ export function AboutSection({
   );
 
   const leftClosing = closingParagraph ? (
-        <div className="w-full max-w-[65ch] px-5 pt-8">
+        <div className="w-full max-w-[var(--measure)] px-5 pt-8">
           <ScrollWordReveal
             text={withTaupeInkPhrase(closingParagraph, IR35_PREFERENCE)}
             className={`${typeBodyRegular} text-text-dark`}
@@ -72,7 +72,7 @@ export function AboutSection({
   ) : null;
 
   const leftRest = (
-        <div className="flex max-w-[65ch] flex-col items-start p-5 pt-8">
+        <div className="flex max-w-[var(--measure)] flex-col items-start p-5 pt-8">
           <div id="availability" className="flex flex-wrap items-center gap-3">
             <CheckAvailabilityButton>{about.availabilityCta}</CheckAvailabilityButton>
             <CopyEmailButton />
@@ -127,13 +127,13 @@ export function AboutSection({
         >
           {focalMotion ? (
             <>
-              <div className="flex w-full max-w-[65ch] flex-col items-start">
+              <div className="flex w-full max-w-[var(--measure)] flex-col items-start">
                 {leftLead}
-                <ScrollFocal className="w-full max-w-[65ch]">
+                <ScrollFocal className="w-full max-w-[var(--measure)]">
                   {leftColumn}
                 </ScrollFocal>
                 {leftClosing}
-                <ScrollFocal className="w-full max-w-[65ch]">
+                <ScrollFocal className="w-full max-w-[var(--measure)]">
                   {leftRest}
                 </ScrollFocal>
               </div>
@@ -143,7 +143,7 @@ export function AboutSection({
             </>
           ) : (
             <>
-              <div className="flex w-full max-w-[65ch] flex-col items-start">
+              <div className="flex w-full max-w-[var(--measure)] flex-col items-start">
                 {leftLead}
                 {leftColumn}
                 {leftClosing}

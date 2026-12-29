@@ -15,7 +15,7 @@ const DESC_ID = "availability-modal-desc";
 function AvailabilityEmbedFallback() {
   return (
     <div className="flex min-h-[640px] w-full flex-1 items-center justify-center bg-[#0A0127]">
-      <p className="font-sans text-sm font-bold uppercase tracking-[0.16em] text-cream-1/70">
+      <p className="type-label text-cream-1/70">
         Loading calendar
       </p>
     </div>
@@ -142,18 +142,18 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
       >
         <div className="flex min-h-0 flex-1 flex-col gap-6">
           <header className="flex max-w-[40rem] flex-col gap-3 pr-12">
-            <p className="font-sans text-xs font-bold uppercase leading-4 tracking-[0.16em] text-cream-1/70">
+            <p className="type-label text-cream-1/70">
               Let&apos;s talk product
             </p>
             <h2
               id={TITLE_ID}
-              className="font-display text-[28px] font-bold leading-9 tracking-[-0.02em] text-cream-1 md:text-[36px]"
+              className="type-title text-cream-1"
             >
               Book a 30 min chat
             </h2>
             <p
               id={DESC_ID}
-              className="font-sans text-base font-normal leading-6 tracking-[-0.01em] text-cream-1/85"
+              className="type-body text-cream-1/85"
             >
               Book 30 minutes to talk through your roadmap, where things are
               stuck, or how design that reaches production code can help.
@@ -164,7 +164,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
             {open ? <AvailabilityEmbed /> : <AvailabilityEmbedFallback />}
           </div>
 
-          <p className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-cream-1/70">
+          <p className="type-label text-cream-1/70">
             <a
               href={CAL_BOOKING_URL}
               target="_blank"

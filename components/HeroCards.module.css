@@ -69,28 +69,31 @@
 .eyebrow {
   margin: 0 0 12px;
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: 10.5px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
   text-transform: uppercase;
 }
 
 .lead {
   margin: 0 0 10px;
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: 17.5px;
+  font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: -0.012em;
-  line-height: 1.24;
+  letter-spacing: normal;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .body {
   margin: 0;
   font-family: var(--font-plus-jakarta), sans-serif;
-  font-size: 13.5px;
+  font-size: 0.8125rem;
   font-weight: 400;
-  line-height: 1.54;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .cta {

@@ -200,7 +200,7 @@ export function MobileMenu({
                   >
                     <span
                       aria-hidden="true"
-                      className={`shrink-0 pt-1 font-mono text-[11px] font-normal uppercase leading-none tracking-[0.08em] transition-colors duration-[400ms] ease-in-out ${
+                      className={`type-numeric shrink-0 pt-1 font-mono text-[12px] font-normal uppercase leading-none tracking-[0.08em] transition-colors duration-[400ms] ease-in-out ${
                         current
                           ? "text-[var(--hero-accent)]"
                           : "text-[color-mix(in_srgb,var(--hero-text)_42%,transparent)]"
@@ -209,7 +209,7 @@ export function MobileMenu({
                       {indexLabel}
                     </span>
                     <span
-                      className={`font-display text-[clamp(1.75rem,6vw,2.25rem)] font-bold uppercase leading-[1.05] tracking-[-0.02em] transition-colors duration-[400ms] ease-in-out ${
+                      className={`type-title transition-colors duration-[400ms] ease-in-out ${
                         current
                           ? "text-[var(--hero-accent)] underline decoration-[color-mix(in_srgb,var(--hero-accent)_55%,transparent)] decoration-1 underline-offset-[0.35em]"
                           : "text-[var(--hero-text)]"
@@ -236,10 +236,10 @@ export function MobileMenu({
               onClick={onClose}
               className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-[4px] bg-[var(--hero-text)] px-4 py-3 text-[var(--hero-bg)] transition-[opacity,transform] duration-[400ms] ease-in-out hover:opacity-90 active:scale-[0.99] motion-reduce:active:scale-100 ${focusRing}`}
             >
-              <span className="font-display text-lg font-bold uppercase leading-none tracking-[-0.02em]">
+              <span className="type-title">
                 {availability.label}
               </span>
-              <span className="shrink-0 font-sans text-[12px] font-normal normal-case leading-none tracking-[-0.01em] text-[color-mix(in_srgb,var(--hero-bg)_72%,transparent)]">
+              <span className="type-label shrink-0 font-normal normal-case tracking-normal text-[color-mix(in_srgb,var(--hero-bg)_72%,transparent)]">
                 {AVAILABILITY_NOTE}
               </span>
             </NavAnchor>
@@ -264,7 +264,7 @@ export function MobileMenu({
         <div className={`${columnClass} gap-5 px-5 pt-5 md:px-8`}>
           {externals.length > 0 ? (
             <div className="flex flex-col gap-2">
-              <p className="font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.12em] text-[var(--hero-card-now-eyebrow,var(--hero-muted))]">
+              <p className="type-label text-[var(--hero-card-now-eyebrow,var(--hero-muted))]">
                 {ELSEWHERE_LABEL}
               </p>
               <ul className="flex flex-wrap items-center gap-x-1 gap-y-1">
@@ -274,7 +274,7 @@ export function MobileMenu({
                     {index > 0 ? (
                       <span
                         aria-hidden="true"
-                        className="mx-1 font-sans text-[11px] text-[color-mix(in_srgb,var(--hero-card-now-ink,var(--hero-text))_28%,transparent)]"
+                        className="mx-1 type-label font-normal tracking-normal text-[color-mix(in_srgb,var(--hero-card-now-ink,var(--hero-text))_28%,transparent)]"
                       >
                         /
                       </span>
@@ -282,12 +282,12 @@ export function MobileMenu({
                     <NavAnchor
                       item={item}
                       onClick={onClose}
-                      className={`inline-flex min-h-11 items-center gap-1 px-1.5 font-sans text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-card-now-ink,var(--hero-text))] transition-opacity duration-[400ms] ease-in-out hover:opacity-80 ${focusRing} focus-visible:ring-offset-[var(--hero-card-now-bg,#EFE9D8)]`}
+                      className={`inline-flex min-h-11 items-center gap-1 px-1.5 type-breadcrumb text-[var(--hero-card-now-ink,var(--hero-text))] transition-opacity duration-[400ms] ease-in-out hover:opacity-80 ${focusRing} focus-visible:ring-offset-[var(--hero-card-now-bg,#EFE9D8)]`}
                     >
                       <span>{item.label}</span>
                       <span
                         aria-hidden="true"
-                        className="translate-y-px text-[10px] font-normal leading-none opacity-70"
+                        className="translate-y-px text-[12px] font-normal leading-none opacity-70"
                       >
                         ↗
                       </span>

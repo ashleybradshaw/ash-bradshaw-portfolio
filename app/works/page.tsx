@@ -5,6 +5,7 @@ import { InkDivider } from "@/components/InkDivider";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { getProjects } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
+import { typeIndexTitle, typeLabel, typeReading } from "@/lib/typography";
 import { buildWorksIndex } from "@/lib/structuredData";
 
 const TITLE = "Works";
@@ -47,18 +48,18 @@ export default function WorksPage() {
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
           <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
-            <p className="inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-3 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
+            <p className={`inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-3 py-1 ${typeLabel} text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`}>
               Works
             </p>
             <h1
               id="works-title"
-              className="mt-5 w-full font-display text-[clamp(2.75rem,8vw,5.5rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em]"
+              className={`mt-5 w-full ${typeIndexTitle}`}
             >
               Selected
               <br />
               works
             </h1>
-            <p className="mt-5 max-w-[34rem] font-sans text-lead font-normal leading-[1.6] tracking-[-0.01em]">
+            <p className={`mt-5 max-w-[34rem] ${typeReading}`}>
               Product design, design engineering and brand case studies, from
               regulated fintech and shipped apps to global campaigns.
             </p>

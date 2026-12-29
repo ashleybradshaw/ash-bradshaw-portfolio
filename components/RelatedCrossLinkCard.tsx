@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
+import { typeBody, typeLabel, typeSubhead } from "@/lib/typography";
 
 type RelatedCrossLinkCardProps = {
   href: string;
@@ -66,22 +67,22 @@ export function RelatedCrossLinkCard({
           {chips.map((chip) => (
             <span
               key={chip}
-              className="inline-flex w-fit items-center rounded-[4px] border border-cream-3 px-2 py-0.5 font-sans text-[11px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink"
+              className={`inline-flex w-fit items-center rounded-[4px] border border-cream-3 px-2 py-0.5 ${typeLabel} text-taupe-ink`}
             >
               {chip}
             </span>
           ))}
-          <span className="font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink">
+          <span className={`${typeLabel} text-taupe-ink`}>
             {kicker}
           </span>
         </span>
-        <span className="font-display text-[1.25rem] font-bold uppercase leading-[1.15] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)] sm:text-[1.5rem]">
+        <span className={`${typeSubhead} text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)] sm:text-[1.5rem]`}>
           {title}
         </span>
-        <span className="line-clamp-2 max-w-[60ch] font-sans text-base font-normal leading-[1.55] text-taupe-ink">
+        <span className={`line-clamp-2 ${typeBody} text-taupe-ink`}>
           {summary}
         </span>
-        <span className="mt-1 inline-flex w-fit items-center gap-1.5 font-sans text-sm font-bold uppercase leading-5 tracking-[0.04em] text-text-dark">
+        <span className="mt-1 inline-flex w-fit items-center gap-1.5 type-label text-text-dark">
           <span className="underline decoration-1 underline-offset-4">{cta}</span>
           <ArrowRight
             aria-hidden="true"

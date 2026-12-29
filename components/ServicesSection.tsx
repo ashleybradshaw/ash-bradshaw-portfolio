@@ -7,7 +7,7 @@ import {
   CORE_CAPABILITY_ICON_KINDS,
   type CoreCapabilityIconKind,
 } from "@/lib/coreCapabilityMotion";
-import { typeBodyFlushRegular, typeDeck } from "@/lib/typography";
+import { typeBodyFlush, typeBodyFlushRegular, typeDeck } from "@/lib/typography";
 
 function iconKindForIndex(index: number): CoreCapabilityIconKind {
   return CORE_CAPABILITY_ICON_KINDS[index] ?? "signal";
@@ -44,11 +44,11 @@ export function ServicesSection() {
               <ScrollFocal className="h-full">
                 <article className="grid h-full grid-cols-1 items-start gap-6 py-8 md:gap-5 md:px-5 md:py-8 lg:px-6 xl:grid-cols-[minmax(0,463px)_minmax(0,322px)_minmax(0,428px)] xl:items-center xl:gap-[46px] xl:px-0 xl:py-10 xl:min-h-[216px]">
                   <div className="flex flex-col justify-center">
-                    <p className="font-sans text-base font-bold leading-6 tracking-[-0.01em]">
+                    <p className={`${typeBodyFlush} type-numeric`}>
                       {item.number}
                     </p>
-                    <h3 className={`${typeDeck} text-balance`}>{item.title}</h3>
-                    <p className="font-sans text-base font-normal leading-6 tracking-[-0.01em] text-taupe-ink text-pretty">
+                    <h3 className={typeDeck}>{item.title}</h3>
+                    <p className={`${typeBodyFlushRegular} text-taupe-ink`}>
                       {item.subtitle}
                     </p>
                   </div>

@@ -13,7 +13,7 @@ export const focusRingHero =
   "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]";
 
 const chipBase =
-  "inline-flex w-fit items-center rounded-[4px] px-2.5 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-[background-color,color,border-color] duration-[400ms] ease-in-out";
+  "inline-flex w-fit items-center rounded-[4px] px-2.5 py-1 type-label transition-[background-color,color,border-color] duration-[400ms] ease-in-out";
 
 export function CategoryChip({
   children,
@@ -67,7 +67,7 @@ export function ReadTimeTile({ minutes }: { minutes: number }) {
   return (
     <span
       data-read-time
-      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-cream-3 px-2.5 py-1 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink"
+      className="type-numeric inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-cream-3 px-2.5 py-1 type-label text-taupe-ink"
     >
       {minutes} min read
     </span>
@@ -100,7 +100,7 @@ export function AuthorByline({
 
   if (layout === "pills") {
     const pill =
-      "inline-flex w-fit items-center whitespace-nowrap rounded-[4px] border border-[color-mix(in_srgb,var(--hero-text)_55%,transparent)] px-2 py-0.5 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out";
+      "type-numeric inline-flex w-fit items-center whitespace-nowrap rounded-[4px] border border-[color-mix(in_srgb,var(--hero-text)_55%,transparent)] px-2 py-0.5 type-label text-[var(--hero-text)] transition-[border-color,color] duration-[400ms] ease-in-out";
     return (
       <div className="flex items-center gap-3" data-author-byline data-byline-layout="pills">
         <AuthorAvatar
@@ -110,7 +110,7 @@ export function AuthorByline({
           size={size}
         />
         <div className="flex min-w-0 flex-col gap-1.5">
-          <p className={`font-sans text-[13px] leading-[18px] tracking-[-0.01em] ${ink}`}>
+          <p className={`type-small-compact ${ink}`}>
             <span className="font-bold">{author.name}</span>
             {showRole ? (
               <span className={`block font-normal sm:inline ${muted}`}>
@@ -153,13 +153,13 @@ export function AuthorByline({
     <div className="flex items-center gap-3" data-author-byline>
       <AuthorAvatar name={author.name} initials={author.initials} isGuest={author.isGuest} size={size} />
       <div className="flex min-w-0 flex-col gap-0.5">
-        <p className={`font-sans text-sm font-bold leading-5 tracking-[-0.01em] ${ink}`}>
+        <p className={`type-small font-bold ${ink}`}>
           {author.name}
           {showRole ? (
             <span className={`font-normal ${muted}`}> | {author.role}</span>
           ) : null}
         </p>
-        <p className={`flex flex-wrap items-center gap-x-2 font-sans text-[13px] font-normal leading-5 ${muted}`}>
+        <p className={`type-numeric flex flex-wrap items-center gap-x-2 type-small-compact ${muted}`}>
           {items.map((item, index) => (
             <span key={item.label} className="inline-flex items-center gap-x-2">
               {index > 0 ? <span aria-hidden="true">/</span> : null}
@@ -231,10 +231,10 @@ export function FieldNoteCover({
         className="pointer-events-none absolute -right-[12%] -top-[30%] aspect-square w-[55%] rounded-full border-[10px] border-[var(--hero-accent)] opacity-80 transition-colors duration-[400ms] ease-in-out"
       />
       <div className="pointer-events-none absolute bottom-[14%] right-[10%] h-3 w-3 rounded-full bg-[var(--hero-accent)] transition-colors duration-[400ms] ease-in-out" />
-      <p className="relative font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em]">
+      <p className="relative type-label">
         Field Notes / {number}
       </p>
-      <p className="relative max-w-[80%] font-display text-[clamp(1.5rem,3.2vw,2.5rem)] font-bold uppercase leading-[1.05] tracking-[-0.02em]">
+      <p className="relative max-w-[80%] type-title">
         {note.category}
       </p>
     </div>

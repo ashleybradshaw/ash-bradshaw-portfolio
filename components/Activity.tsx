@@ -14,6 +14,7 @@ import {
   getGithubContributions,
   type ContributionDay,
 } from "@/lib/githubContributions";
+import { typographQuotes } from "@/lib/content/strings";
 
 type ActivityProps = {
   /** Prefix for ids, so the section can appear on more than one page. */
@@ -30,14 +31,12 @@ type ActivitySectionProps = {
 const tileClass =
   "activity-tile flex min-w-0 flex-col rounded-[4px] border border-cream-3/60 bg-cream-2/40 text-taupe-ink";
 
-const labelClass =
-  "font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-taupe-ink";
+const labelClass = "type-label text-taupe-ink";
 
-const metaClass =
-  "font-sans text-[12px] font-normal leading-4 tracking-[0.02em] text-taupe-ink";
+const metaClass = "type-label font-normal tracking-normal text-taupe-ink";
 
 const linkClass =
-  "inline-flex min-h-11 w-fit items-center rounded-[4px] font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink underline decoration-1 underline-offset-4 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
+  "inline-flex min-h-11 w-fit items-center rounded-[4px] type-label text-taupe-ink underline decoration-1 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
   focusRingCream;
 
 const platformName: Record<ActivityPlatform, string> = {
@@ -69,7 +68,7 @@ export function postExcerpt(text: string) {
   while (lines.length > 1 && /^(#\w+\s*)+$/.test(lines[lines.length - 1])) {
     lines.pop();
   }
-  return lines.join(" ");
+  return typographQuotes(lines.join(" "));
 }
 
 /** Small label top left, quiet meta top right: the bento stat card header. */
@@ -94,7 +93,7 @@ function PlayBadge() {
   return (
     <span
       aria-hidden="true"
-      className="absolute bottom-2 left-2 inline-flex h-6 items-center gap-1 rounded-[4px] bg-text-dark/85 px-1.5 font-sans text-[10px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-cream-1"
+      className="absolute bottom-2 left-2 inline-flex h-6 items-center gap-1 rounded-[4px] bg-text-dark/85 px-1.5 type-label text-cream-1"
     >
       <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true">
         <path d="M7 4.5v15l12-7.5z" />
@@ -112,7 +111,7 @@ function PostTile({ post, className = "" }: { post: ActivityPost; className?: st
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-cream-3/60 bg-cream-3">
           <Image
             src={post.image.src}
-            alt={post.image.alt}
+            alt={typographQuotes(post.image.alt)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
             className="activity-media object-cover"
@@ -122,7 +121,7 @@ function PostTile({ post, className = "" }: { post: ActivityPost; className?: st
       ) : null}
       <div className="flex flex-1 flex-col gap-3 p-4">
         <TileHeader label={"Post on " + name} meta={formatDate(post.date)} dateTime={post.date} />
-        <p className="line-clamp-2 break-words font-sans text-md font-normal leading-[1.6] text-text-dark">
+        <p className="type-small line-clamp-2 break-words text-text-dark">
           {postExcerpt(post.text)}
         </p>
         <a
@@ -172,7 +171,7 @@ function InstagramTile({ className = "" }: { className?: string }) {
           </svg>
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="font-display text-deck-sm font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark">
+          <span className="type-subhead text-text-dark">
             Follow along on Instagram
           </span>
           <span className={metaClass}>{profile.handle}</span>
@@ -210,15 +209,14 @@ const githubLink = (
 const chipClass =
   "inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2";
 
-const chipLabelClass =
-  "font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
+const chipLabelClass = "type-label font-normal text-taupe-ink";
 
 function HandleChip() {
   return (
     <span
       className={
         chipClass +
-        " px-1.5 py-0.5 font-sans text-[11px] max-lg:text-[12px] font-normal leading-4 tracking-[0.02em] text-taupe-ink"
+        " px-1.5 py-0.5 type-label font-normal tracking-normal text-taupe-ink"
       }
     >
       @{socialProfiles.github.handle}
@@ -226,8 +224,7 @@ function HandleChip() {
   );
 }
 
-const nameClass =
-  "font-sans text-[15px] font-bold leading-5 tracking-[-0.01em] text-text-dark";
+const nameClass = "type-small font-bold text-text-dark";
 
 /** Desktop identity: avatar, then name with the @handle chip inline. */
 function GithubIdentity() {
@@ -303,7 +300,7 @@ async function getSkylineData(): Promise<SkylineData | null> {
 
 function UnavailableNote() {
   return (
-    <p className="font-sans text-[13px] font-normal leading-[1.5]">
+    <p className="type-small-compact">
       Contribution data is unavailable right now.
     </p>
   );
@@ -312,7 +309,7 @@ function UnavailableNote() {
 function TotalLine({ total, className = "" }: { total: number; className?: string }) {
   return (
     <p className={"flex shrink-0 items-baseline gap-1.5 " + className}>
-      <span className="font-display text-[22px] font-bold leading-none tracking-[-0.02em] text-text-dark">
+      <span className="type-numeric font-sans text-[22px] font-bold leading-none tracking-normal text-text-dark">
         {total.toLocaleString("en-GB")}
       </span>
       <span className={chipLabelClass}>

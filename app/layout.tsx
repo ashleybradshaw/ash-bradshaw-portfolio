@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Palanquin_Dark, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AvailabilityProvider } from "@/components/AvailabilityModal";
+import { ConsoleGreeting } from "@/components/ConsoleGreeting";
 import { Footer } from "@/components/Footer";
 import {
   HeroTokensProvider,
@@ -47,9 +48,14 @@ export const metadata: Metadata = {
     locale: "en_GB",
   },
   twitter: { card: "summary_large_image" },
+  authors: [{ name: SITE_NAME }],
   verification: {
     google: "8txJZflvvG6xWCBHpgXBkijL1y6mxRtya5mCB16swTg",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FFF9E6",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -62,7 +68,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-cream-1 font-sans text-text-dark">
+        <link rel="author" href="/humans.txt" />
         <script dangerouslySetInnerHTML={{ __html: SPRAY_RESTORE_SCRIPT }} />
+        <ConsoleGreeting />
         <JsonLd data={buildSiteGraph()} />
         <a href="#main-content" className="skip-link">
           Skip to main content

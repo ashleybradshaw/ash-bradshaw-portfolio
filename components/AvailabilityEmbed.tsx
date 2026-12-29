@@ -52,8 +52,7 @@ export function AvailabilityEmbed() {
           light: darkThemeVars,
         },
         });
-      } catch (error) {
-        console.error("Cal.com booking embed failed to load", error);
+      } catch {
         if (!cancelled) {
           setFailed(true);
         }

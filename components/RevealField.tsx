@@ -216,16 +216,6 @@ function parseCssColor(value: string): [number, number, number] | null {
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-let shaderWarned = false;
-
-function warnOnce(message: string) {
-  if (shaderWarned) {
-    return;
-  }
-  shaderWarned = true;
-  console.warn(message);
-}
-
 type RevealFieldProps = {
   src: string;
   width: number;
@@ -481,7 +471,6 @@ export default function RevealField({
         gl!.shaderSource(shader, source);
         gl!.compileShader(shader);
         if (!gl!.getShaderParameter(shader, gl!.COMPILE_STATUS)) {
-          warnOnce(gl!.getShaderInfoLog(shader) || "Reveal shader failed to compile");
           gl!.deleteShader(shader);
           return null;
         }
@@ -508,7 +497,6 @@ export default function RevealField({
       gl.bindAttribLocation(program, 0, "a");
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        warnOnce(gl.getProgramInfoLog(program) || "Reveal shader failed to link");
         setBlocked(true);
         release();
         return;

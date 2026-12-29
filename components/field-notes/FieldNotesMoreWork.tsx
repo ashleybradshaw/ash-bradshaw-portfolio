@@ -49,8 +49,7 @@ export function FieldNotesMoreWork({ projects }: { projects: Project[] }) {
   const picked = randomPair ?? projects.slice(0, COUNT);
 
   return (
-    <section
-      aria-labelledby="field-notes-closing-title"
+    <div
       data-field-notes-more-work
       className="flex flex-col gap-8 md:gap-10"
     >
@@ -67,6 +66,6 @@ export function FieldNotesMoreWork({ projects }: { projects: Project[] }) {
           </ScrollFocal>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

@@ -348,6 +348,9 @@ export const getFooter = cache((): FooterContent => {
   const fieldNotesRecord = (data.fieldNotes ?? {}) as Record<string, unknown>;
   const fieldNotesHref = asString(fieldNotesRecord.href);
   const fieldNotesLabel = asCopy(fieldNotesRecord.label);
+  const contactRecord = (data.contact ?? {}) as Record<string, unknown>;
+  const contactHref = asString(contactRecord.href);
+  const contactLabel = asCopy(contactRecord.label);
 
   return {
     brand: asCopy(data.brand),
@@ -360,6 +363,14 @@ export const getFooter = cache((): FooterContent => {
           fieldNotes: {
             href: fieldNotesHref,
             label: fieldNotesLabel,
+          },
+        }
+      : {}),
+    ...(contactHref && contactLabel
+      ? {
+          contact: {
+            href: contactHref,
+            label: contactLabel,
           },
         }
       : {}),

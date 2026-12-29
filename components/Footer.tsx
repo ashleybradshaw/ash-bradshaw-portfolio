@@ -15,7 +15,7 @@ const logoClass =
 const linkHitClass =
   "max-xl:relative max-xl:-mx-2 max-xl:-my-2.5 max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center max-xl:justify-center max-xl:px-2 max-xl:py-2.5";
 
-const linkClass = `${metaClass} ${linkHitClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)]`;
+const linkClass = `${metaClass} ${linkHitClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-surface)]`;
 
 // Spacers stay flexible so the xl single-row footer never overflows at 1280px.
 const spacerClass =
@@ -25,7 +25,7 @@ export function Footer() {
   const footer = getFooter();
 
   return (
-    <footer className="hero-canvas relative -mt-px w-full shadow-[0_-1px_0_0_var(--hero-bg)]">
+    <footer className="hero-canvas relative -mt-px w-full shadow-[0_-1px_0_0_var(--hero-surface)]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-6 px-5 py-10 sm:px-8 lg:px-[50px] lg:py-12 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-between xl:gap-4">
         <p className={logoClass}>{footer.brand}</p>
 

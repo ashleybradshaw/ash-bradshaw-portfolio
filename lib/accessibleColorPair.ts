@@ -40,6 +40,7 @@ const RECENT_HISTORY_LIMIT = 5;
 
 export const SPRAY_TOKEN_NAMES = [
   "--hero-bg",
+  "--hero-surface",
   "--hero-text",
   "--hero-accent",
   "--hero-on-accent",
@@ -273,13 +274,32 @@ export function fitHueAgainstBackground(
   return best;
 }
 
-function mutedAgainstBand(pair: AccessibleColorPair) {
+const HERO_SURFACE_MIX_STEPS = [0.06, 0.05, 0.04] as const;
+
+/** Spray band: a quiet step darker than the canvas, kept only while text stays AA. */
+export function heroSurface(pair: AccessibleColorPair) {
+  for (const amount of HERO_SURFACE_MIX_STEPS) {
+    const surface = mixHex(pair.text, pair.bg, amount);
+    if (contrastRatio(pair.text, surface) >= WCAG_AA_CONTRAST) {
+      return surface;
+    }
+  }
+  return pair.bg;
+}
+
+function mutedAgainstBand(
+  pair: AccessibleColorPair,
+  background = pair.bg,
+) {
   let bestWeight = 1;
 
   for (let step = 0; step < 100; step += 1) {
     const weight = step / 100;
-    const mixed = mixHex(pair.text, pair.bg, weight);
-    if (contrastRatio(mixed, pair.bg) >= WCAG_AA_CONTRAST && weight < bestWeight) {
+    const mixed = mixHex(pair.text, background, weight);
+    if (
+      contrastRatio(mixed, background) >= WCAG_AA_CONTRAST &&
+      weight < bestWeight
+    ) {
       bestWeight = weight;
     }
   }
@@ -288,7 +308,7 @@ function mutedAgainstBand(pair: AccessibleColorPair) {
     return pair.text;
   }
 
-  return mixHex(pair.text, pair.bg, bestWeight);
+  return mixHex(pair.text, background, bestWeight);
 }
 
 function onCreamFill(text: string) {
@@ -372,14 +392,16 @@ function nowCardSurface(pair: AccessibleColorPair) {
 }
 
 const HOUSE_NOW = nowCardSurface(HOUSE_PAIR);
+const HOUSE_SURFACE = heroSurface(HOUSE_PAIR);
 
 const HOUSE_TOKENS: Record<SprayToken, string> = {
   "--hero-bg": HOUSE_PAIR.bg,
+  "--hero-surface": HOUSE_SURFACE,
   "--hero-text": HOUSE_PAIR.text,
   "--hero-accent": HOUSE_PAIR.text,
   "--hero-on-accent": HOUSE_PAIR.bg,
   "--hero-border": `color-mix(in srgb, ${HOUSE_PAIR.text} 22%, transparent)`,
-  "--hero-muted": mutedAgainstBand(HOUSE_PAIR),
+  "--hero-muted": mutedAgainstBand(HOUSE_PAIR, HOUSE_SURFACE),
   "--hero-selection-bg": HOUSE_PAIR.text,
   "--hero-selection-fg": HOUSE_PAIR.bg,
   "--hero-on-cream": HOUSE_PAIR.text,
@@ -407,14 +429,16 @@ export function deriveSprayTokens(
   const whoBg = textIsLight ? deepTonalShade(pair.bg) : pair.text;
   const now = nowCardSurface(pair);
   const shader = shaderTint(pair);
+  const surface = heroSurface(pair);
 
   return {
     "--hero-bg": pair.bg,
+    "--hero-surface": surface,
     "--hero-text": pair.text,
     "--hero-accent": pair.text,
     "--hero-on-accent": pair.bg,
     "--hero-border": `color-mix(in srgb, ${pair.text} 22%, transparent)`,
-    "--hero-muted": mutedAgainstBand(pair),
+    "--hero-muted": mutedAgainstBand(pair, surface),
     "--hero-selection-bg": pair.text,
     "--hero-selection-fg": pair.bg,
     "--hero-on-cream": onCream,

@@ -216,7 +216,7 @@
 }
 
 .study {
-  background: var(--hero-bg);
+  background: var(--hero-surface);
   border: 1px solid var(--hero-text);
   color: var(--hero-text);
   --icon-focal: var(--hero-text);

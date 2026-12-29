@@ -2,6 +2,7 @@
 
 import { Mesh, Program, Renderer, Triangle, Vec2, Vec3 } from "ogl";
 import { useEffect, useRef, useState } from "react";
+import { hexToRgb, mixHex } from "@/lib/accessibleColorPair";
 
 const vertexShader = /* glsl */ `
 attribute vec2 uv;
@@ -25,12 +26,13 @@ uniform float uVelocity;
 uniform float uInvert;
 uniform float uSeed;
 uniform vec3 uCream;
+uniform vec3 uRim;
 
 varying vec2 vUv;
 
 const float EDGE_MARGIN = 6.0;
 const float RIM_WIDTH = 14.0;
-const float RIM_ALPHA = 0.12;
+const float RIM_ALPHA = 0.78;
 const float GHOST_TINT = 0.10;
 const float TOOTH_AMOUNT = 0.015;
 
@@ -142,15 +144,59 @@ void main() {
   rimAlpha *= 1.0 + tooth * TOOTH_AMOUNT * wetMask;
 
   vec3 rgb = uCream * creamAlpha;
-  rgb *= 1.0 - rimAlpha;
-  float alpha = creamAlpha + rimAlpha * (1.0 - creamAlpha);
+  float alpha = creamAlpha;
+  // Composite the Spray-tinted rim over the cream seam.
+  rgb = uRim * rimAlpha + rgb * (1.0 - rimAlpha);
+  alpha = rimAlpha + alpha * (1.0 - rimAlpha);
   gl_FragColor = vec4(rgb, alpha);
 }
 `;
 
 const CREAM: [number, number, number] = [1.0, 0.9765, 0.902];
+const HOUSE_BG = "#FFF9E6";
+const HOUSE_TEXT = "#171512";
+const DIVIDER_MIX = 0.15;
 const VELOCITY_CLAMP = 4000;
 const VELOCITY_SNAP = 2;
+
+function parseCssColor(value: string, fallback: string) {
+  const trimmed = value.trim();
+  if (/^#[0-9a-f]{6}$/i.test(trimmed)) {
+    return trimmed;
+  }
+  const toHex = (channel: number) =>
+    Math.round(channel).toString(16).padStart(2, "0");
+  const rgb = trimmed.match(
+    /^rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)/i,
+  );
+  if (rgb) {
+    return `#${toHex(Number(rgb[1]))}${toHex(Number(rgb[2]))}${toHex(Number(rgb[3]))}`;
+  }
+  const srgb = trimmed.match(
+    /^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i,
+  );
+  if (srgb) {
+    return `#${toHex(Number(srgb[1]) * 255)}${toHex(Number(srgb[2]) * 255)}${toHex(Number(srgb[3]) * 255)}`;
+  }
+  return fallback;
+}
+
+function unitRgb(hex: string): [number, number, number] {
+  const { r, g, b } = hexToRgb(hex);
+  return [r / 255, g / 255, b / 255];
+}
+
+/** Rim colour follows the live Spray pair: 15% text mixed into the Spray band. */
+function readDividerRim(): [number, number, number] {
+  const styles = getComputedStyle(document.documentElement);
+  const bg = parseCssColor(styles.getPropertyValue("--hero-bg"), HOUSE_BG);
+  const text = parseCssColor(styles.getPropertyValue("--hero-text"), HOUSE_TEXT);
+  const surface = parseCssColor(
+    styles.getPropertyValue("--hero-surface"),
+    mixHex(text, bg, 0.06),
+  );
+  return unitRgb(mixHex(text, surface, DIVIDER_MIX));
+}
 
 export type InkDividerDirection = "hero-to-cream" | "cream-to-hero";
 
@@ -276,6 +322,7 @@ export function InkDivider({
           uInvert: { value: direction === "cream-to-hero" ? 1 : 0 },
           uSeed: { value: direction === "cream-to-hero" ? 37.4 : 0.0 },
           uCream: { value: new Vec3(...CREAM) },
+          uRim: { value: new Vec3(...readDividerRim()) },
         },
       });
       if (!gl.getProgramParameter(program.program, gl.LINK_STATUS)) {
@@ -304,6 +351,7 @@ export function InkDivider({
         program.uniforms.uTravel.value = travel;
         program.uniforms.uProgress.value = progress;
         program.uniforms.uVelocity.value = velocity;
+        program.uniforms.uRim.value.set(...readDividerRim());
         renderer.render({ scene: mesh });
       };
       drawFrame = draw;
@@ -398,6 +446,16 @@ export function InkDivider({
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
 
+      const paletteObserver = new MutationObserver(() => {
+        if (visible) {
+          draw();
+        }
+      });
+      paletteObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["style", "data-accent-light"],
+      });
+
       draw();
       setActive(true);
 
@@ -405,6 +463,7 @@ export function InkDivider({
         stopLoop();
         resizeObserver.disconnect();
         intersectionObserver.disconnect();
+        paletteObserver.disconnect();
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
         if (canvas && container.contains(canvas)) {
@@ -450,8 +509,12 @@ export function InkDivider({
     <div
       ref={containerRef}
       aria-hidden="true"
+      data-ink-divider=""
       className="relative -mb-px m-0 h-[clamp(260px,30vw,360px)] min-h-[260px] w-full overflow-hidden p-0 transition-[background-color] duration-[400ms] ease-in-out"
-      style={{ backgroundColor: "var(--hero-bg)" }}
+      style={{
+        backgroundColor: "var(--hero-surface)",
+        color: "var(--hero-divider)",
+      }}
     >
       {webglActive ? null : (
         <div

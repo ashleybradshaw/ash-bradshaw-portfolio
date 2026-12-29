@@ -32,9 +32,12 @@
 .toneFill,
 .sprayTint,
 .toneTint,
+.sprayMid,
+.spraySoft,
 .stoneTint,
 .inkLine,
 .stoneLine,
+.creamLine,
 .sprayLine,
 .toneLine {
   transition:
@@ -70,12 +73,22 @@
   fill: color-mix(in srgb, var(--tone) 34%, var(--cream));
 }
 
+/* Depth on the B options: sprayFill in front, then these two, then toneTint at the back. */
+.sprayMid {
+  fill: color-mix(in srgb, var(--spray) 60%, var(--cream));
+}
+
+.spraySoft {
+  fill: color-mix(in srgb, var(--spray) 34%, var(--cream));
+}
+
 .stoneTint {
   fill: color-mix(in srgb, var(--stone) 15%, var(--cream));
 }
 
 .inkLine,
 .stoneLine,
+.creamLine,
 .sprayLine,
 .toneLine,
 .guide {
@@ -89,6 +102,10 @@
 
 .stoneLine {
   stroke: var(--stone);
+}
+
+.creamLine {
+  stroke: var(--cream);
 }
 
 .sprayLine {

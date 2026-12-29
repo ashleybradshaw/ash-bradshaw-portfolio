@@ -1,11 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import {
   cos,
   lerp,
   move,
   natural,
   scale,
+  settle,
   sin,
   smooth,
   snap,
@@ -15,28 +17,45 @@ import {
   type Pose,
 } from "@/lib/capabilityIconMotion";
 import { Bar, DotRing, Pin, barPose } from "./parts";
-import { createCapabilityIcon } from "./createCapabilityIcon";
+import { createCapabilityIcon, type Part } from "./createCapabilityIcon";
 import styles from "./CapabilityIcon.module.css";
 
 const COUNT = 16;
-const BARS = Array.from({ length: COUNT }, (_, i) => i);
+export const BARS = Array.from({ length: COUNT }, (_, i) => i);
 /** Half a turn apart, so they face each other once the row closes into a dial. */
-const FINDINGS = [4, 12];
+export const FINDINGS = [4, 12];
 const RADIUS = 60;
-const LINE_STEP = 11.6;
+export const LINE_STEP = 11.6;
 const DIAL_STEP = (RADIUS * Math.PI * 2) / COUNT;
+const MIDDLE = (COUNT - 1) / 2;
 
-const LOOP = 9;
-const CLOSE = 4.2;
-const RESOLVE = 5.3;
-const OPEN = 7.2;
+/** Seconds. The loop rests on the waveform from REGROW to RIPPLE, and on the dial before RELEASE. */
+export const DIAL = {
+  loop: 8.7,
+  ripple: 0.9,
+  curl: 2.3,
+  meet: 3.7,
+  lock: 3.85,
+  release: 5.9,
+  open: 6.15,
+  regrow: 7.2,
+} as const;
+
+/** How far a bar is from the nearest finding. Noise nearest a finding goes first. */
+export const rank = (i: number) => Math.min(...FINDINGS.map((finding) => Math.abs(i - finding)));
 
 const envelope = (i: number) =>
   Math.max(Math.exp(-(((i - 4) / 2.7) ** 2)), 0.62 * Math.exp(-(((i - 12) / 3) ** 2)));
 
+/** 0 in a row, 1 in a circle. The middle of the row leads and its ends follow. */
+export function bendAt(i: number, s: number) {
+  const lag = (0.3 * Math.abs(i - MIDDLE)) / MIDDLE;
+  return smooth(s, DIAL.curl + lag, 1.1) - smooth(s, DIAL.open + 0.3 - lag, 1.1);
+}
+
 /** Bends the row into a circle around its middle, keeping the bars evenly spaced. */
 function bendRow(i: number, bend: number) {
-  const along = i - (COUNT - 1) / 2;
+  const along = i - MIDDLE;
   const step = lerp(LINE_STEP, DIAL_STEP, bend);
   const angle = along * bend * (360 / COUNT);
   if (bend < 0.001) return { x: along * step, y: 0, angle };
@@ -48,25 +67,51 @@ function bendRow(i: number, bend: number) {
   };
 }
 
-function pose(t: number): Pose {
-  const s = t % LOOP;
-  const bend = smooth(s, 3, 1.2) - smooth(s, OPEN, 1.2);
-  const resolved = snap(s, RESOLVE) - smooth(s, OPEN, 0.8);
-  const swell = 1 - 0.75 * smooth(s, 2.7, 0.5) + 0.28 * spring(s, CLOSE) + 0.47 * spring(s, 8.1);
+export function barHeight(i: number, s: number) {
+  const { ripple, curl, meet, lock, release, regrow } = DIAL;
+  const rippling = smooth(s, ripple, 0.5) - smooth(s, curl - 0.2, 0.6);
+  const wave = 0.86 + 0.15 * rippling * natural(s - ripple - i * 0.13, 1.4);
+  const swell =
+    1 - 0.7 * smooth(s, curl - 0.2, 0.6) + 0.2 * spring(s, meet) + 0.5 * settle(s, regrow);
+  const finding = FINDINGS.includes(i);
+  const quiet = finding
+    ? snap(s, lock) - smooth(s, release, 0.7)
+    : settle(s, lock + rank(i) * 0.08) - smooth(s, release + 0.1 + rank(i) * 0.05, 0.7);
+  return lerp(6 + 62 * envelope(i) * wave * swell, finding ? 15 : 5, quiet);
+}
+
+/** `breath` adds to the height of each bar, for the versions that never fully rest. */
+export function dialPose(t: number, breath: (i: number) => number = () => 0): Pose {
+  const { loop, curl, meet, lock, release, open } = DIAL;
+  const s = t % loop;
+  const closed = bendAt(MIDDLE, s);
 
   const parts: Pose = {
-    dial: { transform: turn(12 * strike(s, CLOSE)) },
-    baseline: { opacity: 1 - bend },
-    orbit: { opacity: bend, transform: turn(-t * 6) },
-    focus: { transform: scale(spring(s, RESOLVE) - smooth(s, OPEN, 0.5)) },
-    link: { transform: `${turn(bendRow(FINDINGS[0], 1).angle)} ${scale(1, resolved)}` },
+    dial: { transform: turn(10 * strike(s, meet)) },
+    baseline: { opacity: 1 - closed },
+    orbit: { opacity: closed, transform: turn(-60 * smooth(s, curl, 2.4) - 60 * smooth(s, release, 2)) },
+    focus: { transform: scale(Math.max(0, spring(s, lock + 0.25) - smooth(s, release, 0.35))) },
+    link: {
+      transform: `${turn(bendRow(FINDINGS[0], 1).angle)} ${scale(1, settle(s, lock + 0.1) - smooth(s, release, 0.4))}`,
+    },
   };
 
+  // Each soft swell behind the row becomes one ring of the dial face.
+  const faces = [
+    { x: -40, rx: 40, ry: 54, ring: 43 },
+    { x: 52, rx: 38, ry: 35, ring: 27 },
+  ];
+  faces.forEach(({ x, rx, ry, ring }, i) => {
+    const lag = 0.1 + i * 0.16;
+    const g = settle(s, curl + 0.4 + lag) - smooth(s, open + lag, 1);
+    parts[`face${i}`] = {
+      transform: `${move(lerp(x, 0, g), 0)} ${scale(lerp(rx, ring, g), lerp(ry, ring, g))}`,
+    };
+  });
+
   for (const i of BARS) {
-    const { x, y, angle } = bendRow(i, bend);
-    const wave = 0.8 + 0.14 * natural(t - i * 0.24, 3) + 0.08 * natural(t + i * 0.3, 4.4);
-    const calm = FINDINGS.includes(i) ? 15 : 5;
-    const half = lerp(6 + 62 * envelope(i) * wave * swell, calm, resolved);
+    const { x, y, angle } = bendRow(i, bendAt(i, s));
+    const half = barHeight(i, s) + breath(i);
     parts[`bar${i}`] = { transform: `${move(x, y)} ${turn(angle)}` };
     Object.assign(parts, barPose(`rod${i}`, 0, half));
     if (FINDINGS.includes(i)) parts[`pin${i}`] = { transform: move(0, -half) };
@@ -74,47 +119,65 @@ function pose(t: number): Pose {
   return parts;
 }
 
-/** B: the waveform curls into a dial, then the noise drops away to leave two findings. */
-export const SignalDial = createCapabilityIcon({
-  name: "SignalDial",
-  rest: 6.6,
-  pose,
-  art: (part) => (
+export function DialArt({
+  part,
+  under,
+  over,
+}: {
+  part: Part;
+  under?: ReactNode;
+  over?: ReactNode;
+}) {
+  return (
     <>
       <g {...part("baseline")}>
         <path className={styles.guide} d="M-104 0H104" />
       </g>
+      <circle {...part("face0")} r="1" className={styles.toneTint} fillOpacity="0.6" />
+      <circle {...part("face1")} r="1" className={styles.spraySoft} fillOpacity="0.5" />
+      {under}
       <g {...part("orbit")}>
-        <DotRing r={36} count={32} className={styles.toneLine} />
+        <DotRing r={35} count={32} className={styles.toneLine} />
       </g>
       <g {...part("dial")}>
         <g {...part("link")}>
-          <path d="M0-41V41" className={styles.sprayLine} strokeWidth="1.8" />
+          <path d="M0-41V41" className={styles.sprayLine} strokeWidth="2.2" />
         </g>
         {BARS.map((i) => {
           const finding = FINDINGS.includes(i);
-          const peak = envelope(i) > 0.5;
+          const noise = envelope(i) > 0.5 ? styles.sprayMid : styles.spraySoft;
           return (
             <g key={i} {...part(`bar${i}`)}>
               <Bar
                 part={part}
                 name={`rod${i}`}
-                width={finding ? 4.2 : 3.4}
-                className={finding ? styles.sprayFill : peak ? styles.inkFill : styles.toneFill}
+                width={finding ? 5 : 4.2}
+                className={finding ? styles.sprayFill : noise}
               />
               {finding ? (
                 <g {...part(`pin${i}`)}>
-                  <Pin ring={styles.sprayLine} r={6.2} />
+                  <Pin ring={styles.sprayLine} r={6.4} />
                 </g>
               ) : null}
             </g>
           );
         })}
       </g>
+      {over}
       <g {...part("focus")}>
-        <circle r="12" className={`${styles.creamFill} ${styles.inkLine}`} strokeWidth="2.4" />
-        <circle r="4" className={styles.sprayFill} />
+        <circle r="12" className={`${styles.creamFill} ${styles.sprayLine}`} strokeWidth="2.6" />
+        <circle r="4.2" className={styles.sprayFill} />
       </g>
     </>
-  ),
+  );
+}
+
+export const DIAL_REST = 5.6;
+
+/** B: the waveform curls into a dial, then the noise drops away to leave two findings. */
+export const SignalDial = createCapabilityIcon({
+  name: "SignalDial",
+  rest: DIAL_REST,
+  pose: dialPose,
+  art: (part) => <DialArt part={part} />,
 });

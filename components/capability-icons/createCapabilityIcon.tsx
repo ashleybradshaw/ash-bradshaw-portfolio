@@ -33,6 +33,11 @@ type IconSpec = {
 const MAX_STEP = 0.05;
 const HOVER_RATE = 1.6;
 
+/** Skips values that have not changed, so a part at rest costs no repaint. */
+function write(node: SVGElement, name: string, value: string | undefined) {
+  if (value !== undefined && node.getAttribute(name) !== value) node.setAttribute(name, value);
+}
+
 export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
   const restPose = pose(rest);
   const drawing = art((part) => ({ "data-part": part, ...restPose[part] }));
@@ -60,8 +65,8 @@ export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
         const next = pose(t);
         for (const node of nodes) {
           const { transform, opacity } = next[node.dataset.part ?? ""] ?? {};
-          if (transform !== undefined) node.setAttribute("transform", transform);
-          if (opacity !== undefined) node.setAttribute("opacity", opacity.toFixed(3));
+          write(node, "transform", transform);
+          write(node, "opacity", opacity?.toFixed(3));
         }
       };
 

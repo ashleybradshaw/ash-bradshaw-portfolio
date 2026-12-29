@@ -6,6 +6,8 @@ import { typeBodyFlush, typeDeck } from "@/lib/typography";
 
 type ProjectCardProps = {
   project: Project;
+  /** Works index sits under the page h1, so those cards use h2. Nested lists keep h3. */
+  headingLevel?: "h2" | "h3";
 };
 
 /**
@@ -20,7 +22,8 @@ const openProjectClass = [
   "[@media(hover:hover)]:group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0",
 ].join(" ");
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) {
+  const Heading = headingLevel;
   return (
     <article className="h-full">
       <Link
@@ -37,7 +40,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           />
         </div>
         <div className="flex w-full flex-col gap-3">
-          <h3 className={typeDeck}>{project.title}</h3>
+          <Heading className={typeDeck}>{project.title}</Heading>
           <p className={typeBodyFlush}>{project.hookSummary}</p>
         </div>
         <span aria-hidden="true" className={openProjectClass}>

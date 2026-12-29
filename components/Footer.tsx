@@ -65,6 +65,14 @@ export function Footer() {
             </Link>
             </>
           ) : null}
+          {footer.contact ? (
+            <>
+            <TextSeparator />
+            <Link href={footer.contact.href} className={linkClass}>
+              {footer.contact.label}
+            </Link>
+            </>
+          ) : null}
           <TextSeparator />
           <Link
             href="/#availability"

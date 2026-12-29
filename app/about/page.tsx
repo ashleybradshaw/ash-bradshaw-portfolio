@@ -23,7 +23,16 @@ export async function generateMetadata(
       url: "/about",
       siteName: SITE_NAME,
       locale: "en_GB",
+      title: "About Ashley Bradshaw | Product Designer, Manchester",
+      description:
+        "Over 11 years owning design end to end, from founding designer at CredAbility to J3 Debt Solutions, Latus Group and Lloyds.",
       ...(images ? { images } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "About Ashley Bradshaw | Product Designer, Manchester",
+      description:
+        "Over 11 years owning design end to end, from founding designer at CredAbility to J3 Debt Solutions, Latus Group and Lloyds.",
     },
   };
 }

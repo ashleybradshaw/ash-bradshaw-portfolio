@@ -106,6 +106,7 @@ export type FooterContent = {
   timezone: string;
   availabilityCta: string;
   fieldNotes?: NavLink;
+  contact?: NavLink;
   social: NavLink[];
 };
 

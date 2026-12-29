@@ -157,8 +157,27 @@ function NavAnchor({
   );
 }
 
-function unfoldStyle(index: number): CSSProperties {
-  return { "--nav-unfold-i": index } as CSSProperties;
+/** Hand-tuned piece timing so the ripple is fixed, not an even stagger. */
+const NAV_PIECE_MS = [
+  { delay: 860, duration: 320 },
+  { delay: 840, duration: 300 },
+  { delay: 868, duration: 310 },
+  { delay: 902, duration: 290 },
+  { delay: 944, duration: 320 },
+  { delay: 930, duration: 300 },
+  { delay: 962, duration: 310 },
+  { delay: 998, duration: 290 },
+  { delay: 1040, duration: 320 },
+  { delay: 1060, duration: 280 },
+] as const;
+
+function pieceStyle(index: number): CSSProperties {
+  const piece = NAV_PIECE_MS[index] ?? NAV_PIECE_MS[0];
+  return {
+    "--nav-piece-delay": `${piece.delay}ms`,
+    "--nav-piece-duration": `${piece.duration}ms`,
+    "--nav-word-delay": `${piece.delay + 70}ms`,
+  } as CSSProperties;
 }
 
 function NavCluster({
@@ -169,7 +188,7 @@ function NavCluster({
   linkClassName,
   reduceMotion,
   pathname,
-  unfoldStart,
+  pieceStart,
 }: {
   items: readonly NavLink[];
   hovered: string | null;
@@ -178,7 +197,7 @@ function NavCluster({
   onHover: (href: string | null) => void;
   pillClassName: string;
   linkClassName: string;
-  unfoldStart: number;
+  pieceStart: number;
 }) {
   return (
     <ul className="flex items-center gap-1">
@@ -202,16 +221,16 @@ function NavCluster({
           ) : null}
           {index > 0 ? <TextSeparator /> : null}
           <span
-            className="nav-unfold"
-            data-nav-unfold=""
-            style={unfoldStyle(unfoldStart + index)}
+            className="nav-piece"
+            data-nav-piece=""
+            style={pieceStyle(pieceStart + index)}
           >
             <NavAnchor
               item={item}
               className={linkClassName}
               current={isCurrentRoute(item, pathname)}
             />
-            <span className="nav-unfold-block" aria-hidden="true" />
+            <span className="nav-piece-slab" aria-hidden="true" />
           </span>
         </li>
       ))}
@@ -417,12 +436,14 @@ export function Nav({
           }}
         >
           <span
-            className="nav-unfold nav-unfold-brand"
-            data-nav-unfold=""
-            style={unfoldStyle(0)}
+            className="nav-group nav-piece"
+            data-nav-group="brand"
+            data-nav-piece=""
+            style={pieceStyle(0)}
           >
             <BrandMark className={logoClassName} onClick={closeMenu} />
-            <span className="nav-unfold-block" aria-hidden="true" />
+            <span className="nav-piece-slab" aria-hidden="true" />
+            <span className="nav-slab" aria-hidden="true" />
           </span>
 
           {trail ? (
@@ -438,73 +459,61 @@ export function Nav({
           <div
             aria-hidden="true"
             className={`${spacerClassName} min-w-8 flex-1`}
-            data-nav-chrome=""
           />
 
           <LayoutGroup>
             <div className="ml-auto hidden items-center gap-5 lg:flex xl:ml-0">
-              <NavCluster
-                items={primary}
-                hovered={hovered}
-                onHover={setHovered}
-                pillClassName={pillClassName}
-                reduceMotion={Boolean(reduceMotion)}
-                pathname={pathname}
-                linkClassName={linkClassName}
-                unfoldStart={1}
-              />
+              <div className="nav-group" data-nav-group="centre">
+                <NavCluster
+                  items={primary}
+                  hovered={hovered}
+                  onHover={setHovered}
+                  pillClassName={pillClassName}
+                  reduceMotion={Boolean(reduceMotion)}
+                  pathname={pathname}
+                  linkClassName={linkClassName}
+                  pieceStart={1}
+                />
+                <span className="nav-slab" aria-hidden="true" />
+              </div>
 
               <div
                 aria-hidden="true"
                 className={`${spacerClassName} w-[72px]`}
-                data-nav-chrome=""
               />
 
-              <NavCluster
-                items={secondary}
-                hovered={hovered}
-                onHover={setHovered}
-                pillClassName={pillClassName}
-                reduceMotion={Boolean(reduceMotion)}
-                pathname={pathname}
-                linkClassName={linkClassName}
-                unfoldStart={1 + primary.length}
-              />
+              <div className="nav-group" data-nav-group="edge">
+                <NavCluster
+                  items={secondary}
+                  hovered={hovered}
+                  onHover={setHovered}
+                  pillClassName={pillClassName}
+                  reduceMotion={Boolean(reduceMotion)}
+                  pathname={pathname}
+                  linkClassName={linkClassName}
+                  pieceStart={1 + primary.length}
+                />
 
-              <span data-ui-sound="toggle" className="contents">
-                <span
-                  className="nav-unfold nav-unfold-cta"
-                  data-nav-unfold=""
-                  data-nav-unfold-cta=""
-                  style={unfoldStyle(1 + primary.length + secondary.length)}
-                >
-                  <HeroColorControls label={sprayLabel} />
-                  <span className="nav-unfold-block" aria-hidden="true" />
+                <span data-ui-sound="toggle" className="contents">
+                  <span
+                    className="nav-piece nav-piece-cta"
+                    data-nav-piece=""
+                    style={pieceStyle(1 + primary.length + secondary.length)}
+                  >
+                    <HeroColorControls label={sprayLabel} />
+                    <span className="nav-piece-slab" aria-hidden="true" />
+                  </span>
                 </span>
-              </span>
+                <span className="nav-slab" aria-hidden="true" />
+              </div>
             </div>
           </LayoutGroup>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
             {/* Compact Spray stays beside the toggle in both states so layout never jumps. */}
             <span data-ui-sound="toggle" className="contents">
-              <span
-                className="nav-unfold"
-                data-nav-unfold=""
-                data-nav-unfold-mobile=""
-                style={unfoldStyle(1)}
-              >
-                <HeroColorControls compact label={sprayLabel} />
-                <span className="nav-unfold-block" aria-hidden="true" />
-              </span>
+              <HeroColorControls compact label={sprayLabel} />
             </span>
-            <span
-              className="nav-unfold nav-unfold-cta"
-              data-nav-unfold=""
-              data-nav-unfold-cta=""
-              data-nav-unfold-mobile=""
-              style={unfoldStyle(2)}
-            >
             <button
               ref={menuButtonRef}
               type="button"
@@ -525,8 +534,6 @@ export function Nav({
             >
               <MenuIcon open={isOpen} />
             </button>
-            <span className="nav-unfold-block" aria-hidden="true" />
-            </span>
           </div>
         </nav>
 

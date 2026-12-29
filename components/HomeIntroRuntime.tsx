@@ -9,7 +9,7 @@ import {
   HOME_REVEAL_READY_ATTR,
 } from "@/lib/homeIntro";
 
-const INTRO_WINDOW_MS = 1800;
+const INTRO_WINDOW_MS = 1500;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;

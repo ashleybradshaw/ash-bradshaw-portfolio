@@ -940,7 +940,39 @@ html[data-accent-light] .career-arc-scrim {
 --------------------------------------------------------------------------- */
 html {
   --home-intro-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --home-intro-nav-settle-ease: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --home-intro-nav-slab-mix: 10%;
+  --home-intro-nav-slab: color-mix(
+    in srgb,
+    var(--hero-bg) calc(100% - var(--home-intro-nav-slab-mix)),
+    var(--hero-text)
+  );
+  --home-intro-nav-spring-brand: linear(
+    0,
+    0.22,
+    0.58,
+    0.86,
+    1.018,
+    1.008,
+    1
+  );
+  --home-intro-nav-spring-centre: linear(
+    0,
+    0.28,
+    0.64,
+    0.9,
+    1.024,
+    1.01,
+    1
+  );
+  --home-intro-nav-spring-edge: linear(
+    0,
+    0.18,
+    0.5,
+    0.8,
+    1.016,
+    1.006,
+    1
+  );
   --home-intro-strip-base: 120ms;
   --home-intro-strip-1-offset: 0ms;
   --home-intro-strip-2-offset: 70ms;
@@ -955,14 +987,14 @@ html {
   --home-intro-card-stagger: 70ms;
   --home-intro-card-duration: 400ms;
   --home-intro-card-rise: 14px;
-  --home-intro-nav-delay: 700ms;
-  --home-intro-nav-appear: 80ms;
-  --home-intro-nav-unfold: 140ms;
-  --home-intro-nav-unfold-stagger: 20ms;
-  --home-intro-nav-wipe: 140ms;
-  --home-intro-nav-wipe-stagger: 40ms;
-  --home-intro-nav-settle: 80ms;
-  --home-intro-nav-compact: 0.28;
+  --home-intro-nav-delay: 680ms;
+  --home-intro-nav-slab-brand: 420ms;
+  --home-intro-nav-slab-centre: 400ms;
+  --home-intro-nav-slab-edge: 440ms;
+  --home-intro-nav-slab-centre-delay: 710ms;
+  --home-intro-nav-slab-edge-delay: 760ms;
+  --home-intro-nav-word: 220ms;
+  --home-intro-nav-word-rise: 3px;
   --home-intro-nav-compact-duration: 300ms;
   --home-intro-nav-compact-rise: 6px;
   --home-reveal-duration: 400ms;
@@ -1099,15 +1131,23 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
 }
 
 /* Nav intro. Compact nav below lg fades in as one piece. Full desktop nav
-   unfolds from reserved blocks. Layout stays reserved either way. */
-.nav-unfold {
+   starts as tone slabs, then splits into pieces. Layout stays reserved. */
+.nav-group,
+.nav-piece {
   position: relative;
   display: inline-flex;
+  align-items: center;
   max-width: 100%;
   vertical-align: middle;
 }
 
-.nav-unfold-block {
+.nav-group[data-nav-group="centre"],
+.nav-group[data-nav-group="edge"] {
+  gap: 20px;
+}
+
+.nav-slab,
+.nav-piece-slab {
   display: none;
 }
 
@@ -1126,91 +1166,90 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
     transform: none;
   }
 
-  html.js-home-intro:not(.js-home-intro-done) .site-nav [data-nav-chrome] {
-    opacity: 0;
-  }
-
-  html.js-home-intro:not(.js-home-intro-done)
-    .nav-unfold
-    > :not(.nav-unfold-block) {
-    opacity: 0;
-    visibility: hidden;
-    animation: nav-unfold-label var(--home-intro-nav-wipe) var(--home-intro-ease)
-      both;
-    animation-delay: calc(
-      var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
-        var(--home-intro-nav-unfold) + var(--nav-unfold-i, 0) *
-        (
-          var(--home-intro-nav-unfold-stagger) +
-            var(--home-intro-nav-wipe-stagger)
-        )
-    );
-  }
-
-  html.js-home-intro:not(.js-home-intro-done) .nav-unfold-block {
+  html.js-home-intro:not(.js-home-intro-done) .nav-slab,
+  html.js-home-intro:not(.js-home-intro-done) .nav-piece-slab {
     display: block;
     pointer-events: none;
     position: absolute;
     inset: 0;
     z-index: 2;
     border-radius: 4px;
-    background-color: var(--hero-text);
-    transform: scaleX(0);
+    background-color: var(--home-intro-nav-slab);
+  }
+
+  html.js-home-intro:not(.js-home-intro-done) .nav-slab {
+    opacity: 0;
+    animation-fill-mode: both;
+  }
+
+  html.js-home-intro:not(.js-home-intro-done)
+    [data-nav-group="brand"]
+    > .nav-slab {
+    animation-name: nav-slab-brand;
+    animation-duration: var(--home-intro-nav-slab-brand);
+    animation-delay: var(--home-intro-nav-delay);
+    animation-timing-function: var(--home-intro-nav-spring-brand);
+  }
+
+  html.js-home-intro:not(.js-home-intro-done)
+    [data-nav-group="centre"]
+    > .nav-slab {
+    animation-name: nav-slab-centre;
+    animation-duration: var(--home-intro-nav-slab-centre);
+    animation-delay: var(--home-intro-nav-slab-centre-delay);
+    animation-timing-function: var(--home-intro-nav-spring-centre);
+  }
+
+  html.js-home-intro:not(.js-home-intro-done)
+    [data-nav-group="edge"]
+    > .nav-slab {
+    animation-name: nav-slab-edge;
+    animation-duration: var(--home-intro-nav-slab-edge);
+    animation-delay: var(--home-intro-nav-slab-edge-delay);
+    animation-timing-function: var(--home-intro-nav-spring-edge);
+  }
+
+  html.js-home-intro:not(.js-home-intro-done) .nav-piece-slab {
+    opacity: 0;
+    transform: scaleX(0.94);
     transform-origin: left center;
-    clip-path: inset(0 0 0 0);
+    animation: nav-piece-split var(--nav-piece-duration, 300ms)
+      var(--home-intro-nav-spring-centre) both;
+    animation-delay: var(--nav-piece-delay, 860ms);
   }
 
   html.js-home-intro:not(.js-home-intro-done)
-    .nav-unfold-brand
-    .nav-unfold-block {
-    animation:
-      nav-unfold-appear var(--home-intro-nav-appear) var(--home-intro-ease) both,
-      nav-unfold-grow-brand var(--home-intro-nav-unfold) var(--home-intro-ease)
-        both,
-      nav-unfold-wipe var(--home-intro-nav-wipe) var(--home-intro-ease) both;
-    animation-delay:
-      var(--home-intro-nav-delay),
-      calc(var(--home-intro-nav-delay) + var(--home-intro-nav-appear)),
-      calc(
-        var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
-          var(--home-intro-nav-unfold)
-      );
+    [data-nav-group="brand"]
+    .nav-piece-slab {
+    animation-timing-function: var(--home-intro-nav-spring-brand);
   }
 
   html.js-home-intro:not(.js-home-intro-done)
-    .nav-unfold:not(.nav-unfold-brand)
-    .nav-unfold-block {
-    animation:
-      nav-unfold-grow var(--home-intro-nav-unfold) var(--home-intro-ease) both,
-      nav-unfold-wipe var(--home-intro-nav-wipe) var(--home-intro-ease) both;
-    animation-delay:
-      calc(
-        var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
-          var(--nav-unfold-i, 0) * var(--home-intro-nav-unfold-stagger)
-      ),
-      calc(
-        var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
-          var(--home-intro-nav-unfold) + var(--nav-unfold-i, 0) *
-          (
-            var(--home-intro-nav-unfold-stagger) +
-              var(--home-intro-nav-wipe-stagger)
-          )
-      );
+    [data-nav-group="edge"]
+    .nav-piece-slab {
+    animation-timing-function: var(--home-intro-nav-spring-edge);
   }
 
-  html.js-home-intro:not(.js-home-intro-done) .nav-unfold-cta {
-    animation: nav-unfold-settle var(--home-intro-nav-settle)
-      var(--home-intro-nav-settle-ease) both;
-    animation-delay: calc(
-      var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
-        var(--home-intro-nav-unfold) + var(--home-intro-nav-wipe) +
-        var(--nav-unfold-i, 0) *
-        (
-          var(--home-intro-nav-unfold-stagger) +
-            var(--home-intro-nav-wipe-stagger)
-        )
-    );
+  html.js-home-intro:not(.js-home-intro-done)
+    .nav-piece
+    > :not(.nav-piece-slab):not(.nav-slab) {
+    opacity: 0;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(var(--home-intro-nav-word-rise));
+    animation: nav-word-in var(--home-intro-nav-word) var(--home-intro-ease)
+      both;
+    animation-delay: var(--nav-word-delay, 930ms);
   }
+}
+
+/* After the sequence, slabs and pieces must not linger. */
+html.js-home-intro-done .nav-slab,
+html.js-home-intro-done .nav-piece-slab,
+html:not(.js-home-intro) .nav-slab,
+html:not(.js-home-intro) .nav-piece-slab {
+  display: none !important;
+  opacity: 0 !important;
 }
 
 @keyframes nav-compact-in {
@@ -1227,73 +1266,107 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
   }
 }
 
-@keyframes nav-unfold-appear {
-  from {
+@keyframes nav-slab-brand {
+  0% {
     opacity: 0;
-    transform: scaleX(var(--home-intro-nav-compact));
+    transform: scaleX(0.96);
   }
 
-  to {
+  28% {
     opacity: 1;
-    transform: scaleX(var(--home-intro-nav-compact));
-  }
-}
-
-@keyframes nav-unfold-grow {
-  from {
-    transform: scaleX(0);
+    transform: scaleX(1);
   }
 
-  to {
+  62% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
     transform: scaleX(1);
   }
 }
 
-@keyframes nav-unfold-grow-brand {
-  from {
-    transform: scaleX(var(--home-intro-nav-compact));
+@keyframes nav-slab-centre {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.97);
   }
 
-  to {
+  24% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  58% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
     transform: scaleX(1);
   }
 }
 
-@keyframes nav-unfold-wipe {
-  from {
-    clip-path: inset(0 0 0 0);
+@keyframes nav-slab-edge {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.95);
+  }
+
+  30% {
+    opacity: 1;
     transform: scaleX(1);
   }
 
-  to {
-    clip-path: inset(0 0 0 100%);
+  64% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
     transform: scaleX(1);
   }
 }
 
-@keyframes nav-unfold-label {
+@keyframes nav-piece-split {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.94);
+  }
+
+  38% {
+    opacity: 1;
+    transform: scaleX(1.02);
+  }
+
+  62% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nav-word-in {
   from {
     opacity: 0;
     visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(var(--home-intro-nav-word-rise));
   }
 
   to {
     opacity: 1;
     visibility: visible;
-  }
-}
-
-@keyframes nav-unfold-settle {
-  0% {
-    transform: scale(1);
-  }
-
-  55% {
-    transform: scale(1.02);
-  }
-
-  100% {
-    transform: scale(1);
+    clip-path: none;
+    transform: translateY(0);
   }
 }
 
@@ -1322,10 +1395,9 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   html.js-home-intro .site-nav,
   html.js-home-intro [data-home-reveal],
   html.js-home-intro [data-home-reveal]:not([data-revealed]),
-  html.js-home-intro .nav-unfold,
-  html.js-home-intro .nav-unfold > :not(.nav-unfold-block),
-  html.js-home-intro .nav-unfold-block,
-  html.js-home-intro .site-nav [data-nav-chrome],
+  html.js-home-intro .nav-group,
+  html.js-home-intro .nav-piece,
+  html.js-home-intro .nav-piece > :not(.nav-piece-slab):not(.nav-slab),
   html.js-home-intro .brand-letter-rise {
     animation: none !important;
     transition: none !important;
@@ -1335,8 +1407,10 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     visibility: visible !important;
   }
 
-  html.js-home-intro .nav-unfold-block {
+  html.js-home-intro .nav-slab,
+  html.js-home-intro .nav-piece-slab {
     display: none !important;
+    opacity: 0 !important;
   }
 
   #hero-title,

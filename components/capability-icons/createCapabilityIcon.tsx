@@ -20,6 +20,7 @@ export type Part = (name: string) => {
   "data-part": string;
   transform?: string;
   opacity?: number;
+  strokeDashoffset?: string;
 };
 
 type IconSpec = {
@@ -33,6 +34,9 @@ type IconSpec = {
 const MAX_STEP = 0.05;
 const HOVER_RATE = 1.6;
 
+/** Drawn lines are one dash as long as the path, slid along by its offset. */
+const dashOffset = (draw: number | undefined) => (draw === undefined ? undefined : (1 - draw).toFixed(3));
+
 /** Skips values that have not changed, so a part at rest costs no repaint. */
 function write(node: SVGElement, name: string, value: string | undefined) {
   if (value !== undefined && node.getAttribute(name) !== value) node.setAttribute(name, value);
@@ -40,7 +44,10 @@ function write(node: SVGElement, name: string, value: string | undefined) {
 
 export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
   const restPose = pose(rest);
-  const drawing = art((part) => ({ "data-part": part, ...restPose[part] }));
+  const drawing = art((part) => {
+    const { draw, ...attributes } = restPose[part] ?? {};
+    return { "data-part": part, ...attributes, strokeDashoffset: dashOffset(draw) };
+  });
 
   function CapabilityIcon({
     className = "",
@@ -64,9 +71,10 @@ export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
       const paint = (t: number) => {
         const next = pose(t);
         for (const node of nodes) {
-          const { transform, opacity } = next[node.dataset.part ?? ""] ?? {};
+          const { transform, opacity, draw } = next[node.dataset.part ?? ""] ?? {};
           write(node, "transform", transform);
           write(node, "opacity", opacity?.toFixed(3));
+          write(node, "stroke-dashoffset", dashOffset(draw));
         }
       };
 
@@ -115,15 +123,17 @@ export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
     }, [hold, replay]);
 
     return (
-      <svg
-        ref={svgRef}
-        className={`${styles.icon} ${className}`}
-        viewBox="-120 -120 240 240"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {drawing}
-      </svg>
+      <div className={styles.frame}>
+        <svg
+          ref={svgRef}
+          className={`${styles.icon} ${className}`}
+          viewBox="-120 -120 240 240"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {drawing}
+        </svg>
+      </div>
     );
   }
 

@@ -1,3 +1,10 @@
+/* The drawn icons pick their line weights from the size they are shown at. */
+.frame {
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+
 /*
  * Two Spray colours reach the working parts: "spray" is the pair's text colour and
  * "tone" is its canvas colour. On the house pair they fall back to ink and taupe.

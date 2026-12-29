@@ -35,8 +35,6 @@ import styles from "./CoreCapabilityIcon.module.css";
 type CoreCapabilityIconProps = {
   kind: CoreCapabilityIconKind;
   className?: string;
-  /** Hold the static pose, as reduced motion does. */
-  still?: boolean;
 };
 
 type HoverState = {
@@ -804,10 +802,10 @@ function TunnelIcon() {
   );
 }
 
-export function CoreCapabilityIcon({ kind, className, still = false }: CoreCapabilityIconProps) {
+export function CoreCapabilityIcon({ kind, className }: CoreCapabilityIconProps) {
   const rawId = useId();
   const uid = rawId.replace(/:/g, "");
-  const reduceMotion = usePrefersReducedMotion() || still;
+  const reduceMotion = usePrefersReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 

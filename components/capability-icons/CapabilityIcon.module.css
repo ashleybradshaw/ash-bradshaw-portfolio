@@ -1,17 +1,9 @@
-/* The drawn icons pick their line weights from the size they are shown at. */
-.frame {
-  width: 100%;
-  height: 100%;
-  container-type: inline-size;
-}
-
 /*
  * Two Spray colours reach the working parts: "spray" is the pair's text colour and
  * "tone" is its canvas colour. On the house pair they fall back to ink and taupe.
  */
 .icon {
   --ink: #171512;
-  --stone: #6e6855;
   --cream: #fff9e6;
   --guide: #d2cbb5;
   --spray: var(--hero-on-cream, #171512);
@@ -33,18 +25,12 @@
 }
 
 .inkFill,
-.stoneFill,
 .creamFill,
 .sprayFill,
 .toneFill,
-.sprayTint,
 .toneTint,
 .sprayMid,
 .spraySoft,
-.stoneTint,
-.inkLine,
-.stoneLine,
-.creamLine,
 .sprayLine,
 .toneLine {
   transition:
@@ -54,10 +40,6 @@
 
 .inkFill {
   fill: var(--ink);
-}
-
-.stoneFill {
-  fill: var(--stone);
 }
 
 .creamFill {
@@ -72,15 +54,11 @@
   fill: var(--tone);
 }
 
-.sprayTint {
-  fill: color-mix(in srgb, var(--spray) 20%, var(--cream));
-}
-
 .toneTint {
   fill: color-mix(in srgb, var(--tone) 34%, var(--cream));
 }
 
-/* Depth on the B options: sprayFill in front, then these two, then toneTint at the back. */
+/* Depth: sprayFill in front, then these two, then toneTint at the back. */
 .sprayMid {
   fill: color-mix(in srgb, var(--spray) 60%, var(--cream));
 }
@@ -89,30 +67,11 @@
   fill: color-mix(in srgb, var(--spray) 34%, var(--cream));
 }
 
-.stoneTint {
-  fill: color-mix(in srgb, var(--stone) 15%, var(--cream));
-}
-
-.inkLine,
-.stoneLine,
-.creamLine,
 .sprayLine,
 .toneLine,
 .guide {
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.inkLine {
-  stroke: var(--ink);
-}
-
-.stoneLine {
-  stroke: var(--stone);
-}
-
-.creamLine {
-  stroke: var(--cream);
 }
 
 .sprayLine {
@@ -128,10 +87,6 @@
   stroke: var(--guide);
   stroke-width: 1.2;
   stroke-dasharray: 0.5 6;
-}
-
-.hairline {
-  vector-effect: non-scaling-stroke;
 }
 
 @media (prefers-reduced-motion: reduce) {

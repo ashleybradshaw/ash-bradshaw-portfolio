@@ -44,56 +44,6 @@ export function Pin({ ring, r = 5.6 }: { ring: string; r?: number }) {
   );
 }
 
-/** A card seen from slightly above: a tinted face with a solid edge under it. */
-export function Plate({
-  size,
-  radius,
-  face,
-  edge,
-  line,
-}: {
-  size: number;
-  radius: number;
-  face: string;
-  edge: string;
-  line: string;
-}) {
-  const box = { x: -size / 2, width: size, height: size, rx: radius };
-  return (
-    <>
-      <rect {...box} y={-size / 2 + 4} className={edge} />
-      <rect {...box} y={-size / 2} className={`${face} ${line}`} strokeWidth="1.4" />
-    </>
-  );
-}
-
-const CORNERS = [
-  [-1, -1],
-  [1, -1],
-  [1, 1],
-  [-1, 1],
-] as const;
-
-/** Four crop marks. Each corner is its own part, so the frame can close without scaling its stroke. */
-export function CropMarks({ part, arm = 17 }: { part: Part; arm?: number }) {
-  return CORNERS.map(([x, y], i) => (
-    <path
-      key={i}
-      {...part(`crop${i}`)}
-      d={`M0 ${-y * arm}V0H${-x * arm}`}
-      fill="none"
-      className={styles.inkLine}
-      strokeWidth="2"
-    />
-  ));
-}
-
-export function cropPose(half: number): Pose {
-  return Object.fromEntries(
-    CORNERS.map(([x, y], i) => [`crop${i}`, { transform: move(x * half, y * half) }]),
-  );
-}
-
 /** Evenly spaced dots on a circle. The first sits at three o'clock. */
 export function DotRing({
   r,

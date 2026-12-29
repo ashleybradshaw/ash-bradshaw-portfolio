@@ -27,12 +27,14 @@ type IconSpec = {
   name: string;
   /** The moment, in seconds, that reads best when nothing moves. */
   rest: number;
+  /** How much faster it runs under the pointer. */
+  hoverRate?: number;
+  viewBox?: string;
   pose: (t: number) => Pose;
   art: (part: Part) => ReactNode;
 };
 
 const MAX_STEP = 0.05;
-const HOVER_RATE = 1.6;
 
 /** Drawn lines are one dash as long as the path, slid along by its offset. */
 const dashOffset = (draw: number | undefined) => (draw === undefined ? undefined : (1 - draw).toFixed(3));
@@ -42,7 +44,14 @@ function write(node: SVGElement, name: string, value: string | undefined) {
   if (value !== undefined && node.getAttribute(name) !== value) node.setAttribute(name, value);
 }
 
-export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
+export function createCapabilityIcon({
+  name,
+  rest,
+  hoverRate = 1,
+  viewBox = "-120 -120 240 240",
+  pose,
+  art,
+}: IconSpec) {
   const restPose = pose(rest);
   const drawing = art((part) => {
     const { draw, ...attributes } = restPose[part] ?? {};
@@ -92,7 +101,7 @@ export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
       const tick = (now: number) => {
         const step = last ? Math.min(MAX_STEP, (now - last) / 1000) : 0;
         last = now;
-        rate += ((hovered ? HOVER_RATE : 1) - rate) * Math.min(1, step * 6);
+        rate += ((hovered ? hoverRate : 1) - rate) * Math.min(1, step * 6);
         time += step * rate * tempoRef.current;
         paint(time);
         frame = requestAnimationFrame(tick);
@@ -123,17 +132,16 @@ export function createCapabilityIcon({ name, rest, pose, art }: IconSpec) {
     }, [hold, replay]);
 
     return (
-      <div className={styles.frame}>
-        <svg
-          ref={svgRef}
-          className={`${styles.icon} ${className}`}
-          viewBox="-120 -120 240 240"
-          aria-hidden="true"
-          focusable="false"
-        >
-          {drawing}
-        </svg>
-      </div>
+      <svg
+        ref={svgRef}
+        className={`${styles.icon} ${className}`}
+        viewBox={viewBox}
+        data-still={hold || undefined}
+        aria-hidden="true"
+        focusable="false"
+      >
+        {drawing}
+      </svg>
     );
   }
 

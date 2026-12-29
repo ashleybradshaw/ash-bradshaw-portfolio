@@ -22,11 +22,10 @@ export default function CapabilityIconsLabPage() {
           <p className={typeKickerLg}>Core Capabilities</p>
           <h1 className={typePageTitle}>Icon motion review</h1>
           <p className={`mt-6 max-w-[60ch] ${typeIntro}`}>
-            Two directions for each icon. Option A is a mechanism, where one part drives the next.
-            Option B is a transformation, from complex to simple and back. B1 and B2 take the
-            chosen B further: B1 is playful, B2 is quiet and layered. C1 and C2 redraw B as technical
-            illustration: C1 is a blueprint, C2 is an instrument. Hover an icon to wind it a little
-            faster.
+            Two options remain. B1 is the playful waveform from round two. D redraws all four icons in
+            the line art of the home page cards: parts drift out of order, a small core laps the
+            orbit and puts each one back, then it comes home to the hub. Hover a D icon to draw it
+            inwards, as on the cards.
           </p>
         </div>
       </section>

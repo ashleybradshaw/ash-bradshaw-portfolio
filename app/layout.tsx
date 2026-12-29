@@ -93,8 +93,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               secondary={nav.secondary}
               sprayLabel={nav.sprayLabel}
             />
-            {/* Right after the nav, so the intro never waits for hydration. */}
-            <script dangerouslySetInnerHTML={{ __html: NAV_TONE_SCRIPT }} />
             <main
               id="main-content"
               tabIndex={-1}
@@ -102,6 +100,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             >
               {children}
             </main>
+            {/* Inline, so the nav intro never waits for hydration. After main, so
+                the parser cannot pause here and paint the nav before the hero. */}
+            <script dangerouslySetInnerHTML={{ __html: NAV_TONE_SCRIPT }} />
             <Footer />
             </NavTrailProvider>
           </AvailabilityProvider>

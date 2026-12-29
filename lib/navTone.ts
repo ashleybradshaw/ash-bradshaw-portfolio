@@ -226,7 +226,7 @@ export function navTone() {
       play(
         cover.firstElementChild as HTMLElement,
         path.map(({ x }, i) => ({
-          transform: `translateX(${i < land ? Math.max(0, Math.min(to, x[0]) - from) : to - from}px)`,
+          transform: `translateX(${i < land ? `${Math.max(0, Math.min(to, x[0]) - from)}px` : "100%"})`,
         })),
         (path.length - 1) * STEP,
         start,
@@ -243,6 +243,8 @@ export function navTone() {
     [spray, tone].forEach((element) => push(element, path[impact].v[1], landed));
 
     setTimeout(() => {
+      // Cleared by hand: a timer can fire before the timeline's next frame.
+      landed = 0;
       const wanted = at;
       at = null;
       if (wanted) go(wanted);
@@ -254,25 +256,39 @@ export function navTone() {
     return stop === stops[0] ? null : stop;
   };
 
-  nav.addEventListener("pointerover", (event) => {
+  // Captured on window: until the nav hydrates, React stops these events at the
+  // document, so a listener on the nav itself would miss them.
+  const within = <T extends "pointerover" | "focusin" | "focusout">(
+    type: T,
+    handle: (event: WindowEventMap[T]) => void,
+  ) =>
+    window.addEventListener(
+      type,
+      (event) => {
+        if (nav.contains(event.target as Node)) handle(event);
+      },
+      true,
+    );
+
+  within("pointerover", (event) => {
     const stop = stopFor(event.target);
     if (stop) go(stop);
   });
-  nav.addEventListener("pointerleave", () => {
-    const focused = nav.querySelector("li a:focus-visible");
-    const stop = focused && stopFor(focused);
-    if (stop) go(stop);
-    else rest();
-  });
-  nav.addEventListener("focusin", (event) => {
+  within("focusin", (event) => {
     // Never leave keyboard focus on something the intro has yet to show.
     if (now() < landed) uncover(0);
     const stop = stopFor(event.target);
     if (stop) go(stop);
     else rest();
   });
-  nav.addEventListener("focusout", (event) => {
+  within("focusout", (event) => {
     if (!nav.contains(event.relatedTarget as Node | null) && !nav.matches(":hover")) rest();
+  });
+  nav.addEventListener("pointerleave", () => {
+    const focused = nav.querySelector("li a:focus-visible");
+    const stop = focused && stopFor(focused);
+    if (stop) go(stop);
+    else rest();
   });
 
   const resize = new ResizeObserver(() => {
@@ -285,8 +301,18 @@ export function navTone() {
   const clock = covers[0]?.getAnimations()[0];
   if (clock) {
     landed = Infinity;
+    // Measure with the real fonts, but wait no longer than the launch: Safari can
+    // hold fonts.ready back until well after the fonts are usable.
+    const fonts = () =>
+      document.fonts.status === "loaded" ||
+      Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) =>
+          setTimeout(resolve, token("--home-intro-nav-launch") - Number(clock.currentTime)),
+        ),
+      ]);
     clock.ready
-      .then(() => document.fonts.ready)
+      .then(fonts)
       .then(() => intro(clock))
       .catch(() => uncover(0));
   }

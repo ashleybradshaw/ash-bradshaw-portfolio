@@ -32,6 +32,7 @@ type HeroTokensContextValue = {
   tokens: HeroTokens;
   isHouse: boolean;
   randomize: () => void;
+  apply: (pair: AccessibleColorPair) => void;
   reset: () => void;
 };
 
@@ -158,8 +159,7 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const randomize = useCallback(() => {
-    const next = getRandomAccessiblePair(pair);
+  const apply = useCallback((next: AccessibleColorPair) => {
     writeStoredPair(isHousePair(next) ? null : next);
     notifyStoredPair();
     setAnnouncement("");
@@ -170,7 +170,11 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
       announceTimer.current = null;
       setAnnouncement("New colour palette applied");
     }, 30);
-  }, [pair]);
+  }, []);
+
+  const randomize = useCallback(() => {
+    apply(getRandomAccessiblePair(pair));
+  }, [apply, pair]);
 
   const reset = useCallback(() => {
     writeStoredPair(null);
@@ -183,8 +187,8 @@ export function HeroTokensProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ tokens, isHouse, randomize, reset }),
-    [isHouse, randomize, reset, tokens],
+    () => ({ tokens, isHouse, randomize, apply, reset }),
+    [apply, isHouse, randomize, reset, tokens],
   );
 
   return (

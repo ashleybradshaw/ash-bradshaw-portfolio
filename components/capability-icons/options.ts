@@ -3,18 +3,26 @@ import type { CoreCapabilityIconKind } from "@/lib/coreCapabilityMotion";
 import type { CapabilityIconProps } from "./createCapabilityIcon";
 import { LayersCrank } from "./LayersCrank";
 import { LayersRegister } from "./LayersRegister";
+import { LayersRegisterBlueprint } from "./LayersRegisterBlueprint";
+import { LayersRegisterInstrument } from "./LayersRegisterInstrument";
 import { LayersRegisterMicro } from "./LayersRegisterMicro";
 import { LayersRegisterPlayful } from "./LayersRegisterPlayful";
 import { LensCouple } from "./LensCouple";
 import { LensIris } from "./LensIris";
+import { LensIrisBlueprint } from "./LensIrisBlueprint";
+import { LensIrisInstrument } from "./LensIrisInstrument";
 import { LensIrisMicro } from "./LensIrisMicro";
 import { LensIrisPlayful } from "./LensIrisPlayful";
 import { RotorEscapement } from "./RotorEscapement";
 import { RotorFrame } from "./RotorFrame";
+import { RotorFrameBlueprint } from "./RotorFrameBlueprint";
+import { RotorFrameInstrument } from "./RotorFrameInstrument";
 import { RotorFrameMicro } from "./RotorFrameMicro";
 import { RotorFramePlayful } from "./RotorFramePlayful";
 import { SignalBeam } from "./SignalBeam";
 import { SignalDial } from "./SignalDial";
+import { SignalDialBlueprint } from "./SignalDialBlueprint";
+import { SignalDialInstrument } from "./SignalDialInstrument";
 import { SignalDialMicro } from "./SignalDialMicro";
 import { SignalDialPlayful } from "./SignalDialPlayful";
 
@@ -33,6 +41,8 @@ export type CapabilityIconRow = {
   options: readonly [CapabilityIconOption, CapabilityIconOption];
   /** Both are built on option B. B1 is playful, B2 is rich micro movement. */
   refinements: readonly [CapabilityIconOption, CapabilityIconOption];
+  /** Option B again, as technical drawings. C1 is a blueprint, C2 is an instrument. */
+  drawings: readonly [CapabilityIconOption, CapabilityIconOption];
 };
 
 /** Option A is always a mechanism. Option B always resolves from complex to simple. */
@@ -82,6 +92,30 @@ export const CAPABILITY_ICON_ROWS: readonly CapabilityIconRow[] = [
         spray: "Light travels along the bars from pale to mid tint, and the dial face fades between the two colours.",
       },
     ],
+    drawings: [
+      {
+        id: "signal-c1",
+        name: "Noise to findings, blueprint",
+        Icon: SignalDialBlueprint,
+        rationale:
+          "A pitch circle is drawn, the waveform wraps on to it, and the two findings are measured against each other.",
+        tempo:
+          "Lines draw at a constant speed, then the wave wraps in one even move while a dimension stays tied to both findings. The noise drops in steps and an arc reads half a turn.",
+        spray:
+          "The dimension, the angle arc and the final diameter in the text colour. Everything else is ink and taupe.",
+      },
+      {
+        id: "signal-c2",
+        name: "Noise to findings, instrument",
+        Icon: SignalDialInstrument,
+        rationale:
+          "The waveform winds on to a dial, then a hand checks every bar until two findings hold.",
+        tempo:
+          "Eight clicks to wind, then twenty for the hand, which draws the dial as it goes. Each click moves the bezel one tick and its pinion a quarter turn.",
+        spray:
+          "The hand and the index mark in the text colour, so the reading is the only thing in colour.",
+      },
+    ],
   },
   {
     kind: "pinwheel",
@@ -126,6 +160,30 @@ export const CAPABILITY_ICON_ROWS: readonly CapabilityIconRow[] = [
         rationale: "A pale wheel never stops turning behind the frame, so the finished shape has a movement inside it.",
         tempo: "The rear wheel turns once a minute and the fine ring in front turns three times as fast the other way. The frame and its dots sway gently apart.",
         spray: "Tints pass from blade to blade, and the rear wheel fades between the two colours.",
+      },
+    ],
+    drawings: [
+      {
+        id: "pinwheel-c1",
+        name: "Blades to frame, blueprint",
+        Icon: RotorFrameBlueprint,
+        rationale:
+          "A square is set out first, then eight blades slide and pivot on to its lines and meet in mitred corners.",
+        tempo:
+          "The rotor makes a measured quarter turn, the blades travel at machine speed, and the centre marks drop into the gaps to lock it.",
+        spray:
+          "The quarter turn, the blade angle and the frame width are each measured in the text colour, one after another.",
+      },
+      {
+        id: "pinwheel-c2",
+        name: "Blades to frame, instrument",
+        Icon: RotorFrameInstrument,
+        rationale:
+          "Twelve clicks turn the blades and unfold them, uncovering the gear train that drives them.",
+        tempo:
+          "Six clicks to turn, six to unfold, and the same in reverse. The sun gear drives four planets round a fixed ring, at true gear ratios.",
+        spray:
+          "The pointer and the arc it leaves behind in the text colour, counting clicks round the bezel.",
       },
     ],
   },
@@ -174,6 +232,30 @@ export const CAPABILITY_ICON_ROWS: readonly CapabilityIconRow[] = [
         spray: "The three rear plates fade up and down in turn, and the wheel fades between the two colours.",
       },
     ],
+    drawings: [
+      {
+        id: "planes-c1",
+        name: "In register, blueprint",
+        Icon: LayersRegisterBlueprint,
+        rationale:
+          "Four sheets each carry part of a target. They are measured out to a grid, then line up as one drawing.",
+        tempo:
+          "Each sheet moves like a plotter, across and then down, with the front one leading. The last move ends in a crisp lock and the crop marks draw.",
+        spray:
+          "Two dimensions in the text colour read the gap between sheets, across and down, until it closes.",
+      },
+      {
+        id: "planes-c2",
+        name: "In register, instrument",
+        Icon: LayersRegisterInstrument,
+        rationale:
+          "A centre knob steps four plates apart and back, while two scales read the gap down to zero.",
+        tempo:
+          "Eight clicks out and eight back. The corner gears turn three times as fast as the knob, and four pins drop in at zero.",
+        spray:
+          "The knob's pointer and the jaws on both scales in the text colour.",
+      },
+    ],
   },
   {
     kind: "tunnel",
@@ -218,6 +300,30 @@ export const CAPABILITY_ICON_ROWS: readonly CapabilityIconRow[] = [
         rationale: "The discs circle slightly off centre, one inside the next, so the target always has depth.",
         tempo: "Everything runs at whole multiples of one slow drive. Inner discs swing wider and later than the ones behind.",
         spray: "Tints ripple inwards from disc to disc, with a cream ring turning over them.",
+      },
+    ],
+    drawings: [
+      {
+        id: "tunnel-c1",
+        name: "Rosette to target, blueprint",
+        Icon: LensIrisBlueprint,
+        rationale:
+          "Six compass circles slide down their axes and pair up as the three rings of a target.",
+        tempo:
+          "Axes and centre line draw first, then one even move closes and turns the circles together. Four ticks draw at the lock.",
+        spray:
+          "The radius line and the 60 degree arc in the text colour, both live while the circles move.",
+      },
+      {
+        id: "tunnel-c2",
+        name: "Rosette to target, instrument",
+        Icon: LensIrisInstrument,
+        rationale:
+          "Six pinned levers click inwards together until six circles read as one.",
+        tempo:
+          "Eight even clicks. The lever arms and their pinions turn as one, and the ring behind them creeps an eighth as far.",
+        spray:
+          "Both ends of the reading lever, and the arc it sweeps along the scale, in the text colour.",
       },
     ],
   },

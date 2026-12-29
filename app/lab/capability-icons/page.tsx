@@ -24,8 +24,9 @@ export default function CapabilityIconsLabPage() {
           <p className={`mt-6 max-w-[60ch] ${typeIntro}`}>
             Two directions for each icon. Option A is a mechanism, where one part drives the next.
             Option B is a transformation, from complex to simple and back. B1 and B2 take the
-            chosen B further: B1 is playful, B2 is quiet and layered. Hover an icon to wind it a
-            little faster.
+            chosen B further: B1 is playful, B2 is quiet and layered. C1 and C2 redraw B as technical
+            illustration: C1 is a blueprint, C2 is an instrument. Hover an icon to wind it a little
+            faster.
           </p>
         </div>
       </section>

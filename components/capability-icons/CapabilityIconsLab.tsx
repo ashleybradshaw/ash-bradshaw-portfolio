@@ -21,6 +21,8 @@ const TEMPOS = [
   { label: "Brisk", value: 1.5 },
 ];
 
+const BUILT_ON_B = ["B1", "B2", "C1", "C2"];
+
 function Control({
   pressed,
   onClick,
@@ -132,7 +134,7 @@ export function CapabilityIconsLab() {
         </ControlGroup>
       </div>
 
-      {CAPABILITY_ICON_ROWS.map(({ kind, title, options, refinements }) => (
+      {CAPABILITY_ICON_ROWS.map(({ kind, title, options, refinements, drawings }) => (
         <section key={kind} aria-labelledby={`lab-${kind}`} className="border-b border-cream-3 py-14">
           <h2 id={`lab-${kind}`} className={typeTitle}>
             {title}
@@ -153,7 +155,7 @@ export function CapabilityIconsLab() {
               </figure>
             ))}
           </div>
-          {refinements.map((option, i) => (
+          {[...refinements, ...drawings].map((option, i) => (
             <figure
               key={option.id}
               data-option={option.id}
@@ -162,7 +164,7 @@ export function CapabilityIconsLab() {
               <Sizes>
                 <option.Icon tempo={tempo} still={still} replay={replay} />
               </Sizes>
-              <OptionNotes label={i === 0 ? "B1" : "B2"} option={option} />
+              <OptionNotes label={BUILT_ON_B[i]} option={option} />
             </figure>
           ))}
         </section>

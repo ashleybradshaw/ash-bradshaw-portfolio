@@ -118,7 +118,7 @@ export function MaskedTitle({
         <Fragment key={`${word}-${index}`}>
           <span
             aria-hidden="true"
-            className="scroll-reveal-mask inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
+            className="scroll-reveal-mask inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em]"
           >
             <motion.span
               className="scroll-reveal inline-block will-change-transform"

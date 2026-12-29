@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { applyContentTokens } from "@/lib/site";
 import { cache } from "react";
-import { asString, slugifyHeading } from "@/lib/content/strings";
+import { asCopy, asString, slugifyHeading, typographQuotes } from "@/lib/content/strings";
 import type {
   AboutContent,
   CareerArcContent,
@@ -47,6 +47,11 @@ function asOptionalString(value: unknown) {
   return next || undefined;
 }
 
+function asOptionalCopy(value: unknown) {
+  const next = asCopy(value);
+  return next || undefined;
+}
+
 function asStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) {
     return [];
@@ -75,7 +80,7 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
         return null;
       }
 
-      const alt = asOptionalString(record.alt);
+      const alt = asOptionalCopy(record.alt);
       const video = asOptionalString(record.video);
       const videoWebm = asOptionalString(record.videoWebm);
 
@@ -96,14 +101,14 @@ function stripComments(value: string) {
 function splitParagraphs(value: string): string[] {
   return stripComments(value)
     .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
+    .map((paragraph) => typographQuotes(paragraph.replace(/\s*\n\s*/g, " ").trim()))
     .filter(Boolean);
 }
 
 function splitBullets(value: string): string[] {
   return stripComments(value)
     .split("\n")
-    .map((line) => line.replace(/^[-*]\s+/, "").trim())
+    .map((line) => typographQuotes(line.replace(/^[-*]\s+/, "").trim()))
     .filter((line) => Boolean(line) && line !== "-");
 }
 
@@ -129,6 +134,7 @@ function parseProjectSections(markdown: string): ProjectSection[] {
       const newlineIndex = part.indexOf("\n");
       const title =
         newlineIndex === -1 ? part.trim() : part.slice(0, newlineIndex).trim();
+      const displayTitle = typographQuotes(title);
       const body = newlineIndex === -1 ? "" : part.slice(newlineIndex + 1);
       const kind = isBulletBody(body) ? "list" : "prose";
       // Mixed section: intro paragraphs followed by a bullet list.
@@ -142,7 +148,7 @@ function parseProjectSections(markdown: string): ProjectSection[] {
 
       return {
         id: slugifyHeading(title),
-        title,
+        title: displayTitle,
         kind: mixed ? "prose" : kind,
         blocks: mixed
           ? splitParagraphs(lines.slice(0, firstBullet).join("\n"))
@@ -164,7 +170,7 @@ function asProjectLinks(value: unknown): ProjectLink[] {
     .map((item) => {
       const record = (item ?? {}) as Record<string, unknown>;
       return {
-        label: asString(record.label),
+        label: asCopy(record.label),
         href: asString(record.href),
       } satisfies ProjectLink;
     })
@@ -180,7 +186,7 @@ function asLinks(value: unknown): NavLink[] {
     const record = (item ?? {}) as Record<string, unknown>;
     return {
       href: asString(record.href),
-      label: asString(record.label),
+      label: asCopy(record.label),
       ...(record.external === true ? { external: true } : {}),
     };
   });
@@ -196,7 +202,7 @@ export const getNav = cache((): NavContent => {
   const { data } = readMarkdown("nav.md");
 
   return {
-    sprayLabel: asString(data.sprayLabel, "Spray"),
+    sprayLabel: asCopy(data.sprayLabel, "Spray"),
     primary: asLinks(data.primary),
     secondary: asLinks(data.secondary),
   };
@@ -207,17 +213,17 @@ export const getHero = cache((): HeroContent => {
   const cards = Array.isArray(data.cards) ? data.cards : [];
 
   return {
-    subtitle: asString(data.subtitle),
-    title: asString(data.title),
+    subtitle: asCopy(data.subtitle),
+    title: asCopy(data.title),
     cards: cards.map((item) => {
       const record = (item ?? {}) as Record<string, unknown>;
       return {
         id: asString(record.id),
-        title: asString(record.title),
-        lead: asString(record.lead),
-        cta: asString(record.cta),
+        title: asCopy(record.title),
+        lead: asCopy(record.lead),
+        cta: asCopy(record.cta),
         href: asString(record.href),
-        body: asString(record.body),
+        body: asCopy(record.body),
       } satisfies HeroCard;
     }),
   };
@@ -225,11 +231,11 @@ export const getHero = cache((): HeroContent => {
 
 export const getCareerArc = cache((): CareerArcContent => {
   const { data, body } = readMarkdown("homepage/career-arc.md");
-  const kicker = asOptionalString(data.kicker);
-  const heading = asOptionalString(data.heading);
+  const kicker = asOptionalCopy(data.kicker);
+  const heading = asOptionalCopy(data.heading);
 
   return {
-    title: asString(data.title),
+    title: asCopy(data.title),
     paragraphs: splitParagraphs(asString(data.body) || body),
     ...(kicker ? { kicker } : {}),
     ...(heading ? { heading } : {}),
@@ -241,17 +247,17 @@ export const getServices = cache((): ServicesContent => {
   const items = Array.isArray(data.items) ? data.items : [];
 
   return {
-    subtitle: asString(data.subtitle),
-    title: asString(data.title),
+    subtitle: asCopy(data.subtitle),
+    title: asCopy(data.title),
     items: items.map((item) => {
       const record = (item ?? {}) as Record<string, unknown>;
       return {
         number: asString(record.number),
-        title: asString(record.title),
-        subtitle: asString(record.subtitle),
-        body: asString(record.body),
+        title: asCopy(record.title),
+        subtitle: asCopy(record.subtitle),
+        body: asCopy(record.body),
         image: asString(record.image),
-        imageAlt: asString(record.imageAlt),
+        imageAlt: asCopy(record.imageAlt),
       } satisfies ServiceItem;
     }),
   };
@@ -261,8 +267,8 @@ export const getSelectedWorks = cache((): SectionHeading => {
   const { data } = readMarkdown("homepage/selected-works.md");
 
   return {
-    subtitle: asString(data.subtitle),
-    title: asString(data.title),
+    subtitle: asCopy(data.subtitle),
+    title: asCopy(data.title),
   };
 });
 
@@ -271,14 +277,14 @@ export const getReferrals = cache((): ReferralsContent => {
   const items = Array.isArray(data.items) ? data.items : [];
 
   return {
-    subtitle: asString(data.subtitle),
-    title: asString(data.title),
+    subtitle: asCopy(data.subtitle),
+    title: asCopy(data.title),
     items: items.map((item) => {
       const record = (item ?? {}) as Record<string, unknown>;
       return {
-        quote: asString(record.quote),
-        name: asString(record.name),
-        role: asString(record.role),
+        quote: asCopy(record.quote),
+        name: asCopy(record.name),
+        role: asCopy(record.role),
         avatar: asString(record.avatar),
       } satisfies Referral;
     }),
@@ -291,14 +297,14 @@ export const getAbout = cache((): AboutContent => {
   const originSection = parseProjectSections(body)[0];
 
   return {
-    subtitle: asString(data.subtitle),
-    title: asString(data.title),
-    headline: asString(data.headline),
-    availabilityCta: asString(data.availabilityCta, "Check Availability"),
+    subtitle: asCopy(data.subtitle),
+    title: asCopy(data.title),
+    headline: asCopy(data.headline),
+    availabilityCta: asCopy(data.availabilityCta, "Check Availability"),
     sell: splitParagraphs(stripped.split(/^##\s+/m)[0] ?? ""),
     originsTitle:
       originSection?.title ??
-      asString(data.originsTitle, "Foundations & Origins"),
+      asCopy(data.originsTitle, "Foundations & Origins"),
     origins: originSection?.blocks ?? [],
   };
 });
@@ -308,17 +314,17 @@ export const getExperience = cache((): ExperienceContent => {
   const roles = Array.isArray(data.roles) ? data.roles : [];
 
   return {
-    subtitle: asString(data.subtitle),
-    title: asString(data.title),
+    subtitle: asCopy(data.subtitle),
+    title: asCopy(data.title),
     roles: roles.map((item) => {
       const record = (item ?? {}) as Record<string, unknown>;
       return {
         id: asString(record.id),
-        title: asString(record.title),
-        company: asString(record.company),
-        dates: asString(record.dates),
+        title: asCopy(record.title),
+        company: asCopy(record.company),
+        dates: asCopy(record.dates),
         badges: asBadges(record.badges),
-        bulletPoints: asStringArray(record.bullets),
+        bulletPoints: asStringArray(record.bullets).map((item) => typographQuotes(item)),
       } satisfies ExperienceRole;
     }),
     ...earlyCareerFrom(data.earlyCareer),
@@ -330,9 +336,9 @@ function earlyCareerFrom(value: unknown): { earlyCareer?: EarlyCareer } {
   const record = value as Record<string, unknown>;
   return {
     earlyCareer: {
-      label: asString(record.label),
-      dates: asString(record.dates),
-      copy: asString(record.copy),
+      label: asCopy(record.label),
+      dates: asCopy(record.dates),
+      copy: asCopy(record.copy),
     },
   };
 }
@@ -341,14 +347,14 @@ export const getFooter = cache((): FooterContent => {
   const { data } = readMarkdown("footer.md");
   const fieldNotesRecord = (data.fieldNotes ?? {}) as Record<string, unknown>;
   const fieldNotesHref = asString(fieldNotesRecord.href);
-  const fieldNotesLabel = asString(fieldNotesRecord.label);
+  const fieldNotesLabel = asCopy(fieldNotesRecord.label);
 
   return {
-    brand: asString(data.brand),
-    copyright: asString(data.copyright),
-    location: asString(data.location),
+    brand: asCopy(data.brand),
+    copyright: asCopy(data.copyright),
+    location: asCopy(data.location),
     timezone: asString(data.timezone, "GMT"),
-    availabilityCta: asString(data.availabilityCta, "Check Availability"),
+    availabilityCta: asCopy(data.availabilityCta, "Check Availability"),
     ...(fieldNotesHref && fieldNotesLabel
       ? {
           fieldNotes: {
@@ -388,23 +394,23 @@ function loadProject(filename: string): Project {
   }
 
   const headerSubtitle =
-    asOptionalString(data.headerSubtitle) ?? asString(data.hookSummary);
+    asOptionalCopy(data.headerSubtitle) ?? asCopy(data.hookSummary);
   const links = asProjectLinks(data.links);
 
   return {
     slug: slugValue,
     order: asOrder(data.order),
     featured: asFeatured(data.featured),
-    heroAlt: asOptionalString(data.heroAlt),
-    client: asString(data.client),
+    heroAlt: asOptionalCopy(data.heroAlt),
+    client: asCopy(data.client),
     year: asString(data.year),
-    role: asString(data.role),
-    service: asString(data.service),
-    title: asString(data.title),
-    hookSummary: asString(data.hookSummary),
+    role: asCopy(data.role),
+    service: asCopy(data.service),
+    title: asCopy(data.title),
+    hookSummary: asCopy(data.hookSummary),
     headerSubtitle,
-    seoTitle: asOptionalString(data.seoTitle),
-    metaDescription: asOptionalString(data.metaDescription),
+    seoTitle: asOptionalCopy(data.seoTitle),
+    metaDescription: asOptionalCopy(data.metaDescription),
     heroImage: asString(data.heroImage),
     heroVideo: asOptionalString(data.heroVideo),
     heroVideoWebm: asOptionalString(data.heroVideoWebm),

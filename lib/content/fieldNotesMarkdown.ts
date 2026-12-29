@@ -1,6 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
-import { slugifyHeading } from "@/lib/content/strings";
+import { slugifyHeading, typographQuotes } from "@/lib/content/strings";
+
+function typographInline(nodes: InlineNode[], state = { doubleOpen: true }): InlineNode[] {
+  return nodes.map((node) => {
+    if (node.type === "text") {
+      return { type: "text", value: typographQuotes(node.value, state) };
+    }
+    if (node.type === "code") {
+      return node;
+    }
+    return { ...node, children: typographInline(node.children, state) };
+  });
+}
+
+function parseCopy(source: string) {
+  return typographInline(parseInline(source));
+}
 
 export { slugifyHeading };
 
@@ -253,8 +269,8 @@ export function parseFieldNoteMarkdown(
       blocks.push({
         type: "image",
         src,
-        alt: image[1].trim(),
-        ...(caption ? { caption } : {}),
+        alt: typographQuotes(image[1].trim()),
+        ...(caption ? { caption: typographQuotes(caption) } : {}),
         ...readWebpSize(path.join(PUBLIC_DIR, src)),
       });
       i += 1;
@@ -268,8 +284,8 @@ export function parseFieldNoteMarkdown(
         type: "heading",
         level: heading[1].length === 2 ? 2 : 3,
         id: uniqueId(text),
-        text,
-        children: parseInline(text),
+        text: typographQuotes(text),
+        children: parseCopy(text),
       });
       i += 1;
       continue;
@@ -297,7 +313,7 @@ export function parseFieldNoteMarkdown(
         quoted[0] = first.replace(/^note\b:?\s*/i, "");
       }
       const text = quoted.filter(Boolean).join(" ");
-      blocks.push({ type: isNote ? "note" : "blockquote", children: parseInline(text) });
+      blocks.push({ type: isNote ? "note" : "blockquote", children: parseCopy(text) });
       continue;
     }
 
@@ -318,7 +334,7 @@ export function parseFieldNoteMarkdown(
           item += ` ${lines[i].trim()}`;
           i += 1;
         }
-        items.push(parseInline(item));
+        items.push(parseCopy(item));
       }
       blocks.push({ type: "list", ordered, items });
       continue;
@@ -330,7 +346,7 @@ export function parseFieldNoteMarkdown(
       paragraph.push(lines[i].trim());
       i += 1;
     }
-    blocks.push({ type: "paragraph", children: parseInline(paragraph.join(" ")) });
+    blocks.push({ type: "paragraph", children: parseCopy(paragraph.join(" ")) });
   }
 
   return blocks;

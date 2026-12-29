@@ -68,7 +68,7 @@ export function FieldNoteCard({
             </>
           ) : null}
         </div>
-        <h3 className="font-display text-deck-sm font-bold uppercase leading-[1.2] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
+        <h3 className="type-subhead text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
           <Link
             href={`/field-notes/${note.slug}`}
             data-ui-sound=""
@@ -78,7 +78,7 @@ export function FieldNoteCard({
             {note.cardTitle ?? note.title}
           </Link>
         </h3>
-        <p className="line-clamp-2 font-sans text-base font-normal leading-[1.6] tracking-[-0.01em] text-taupe-ink">
+        <p className="type-body line-clamp-2 text-taupe-ink">
           {note.summary}
         </p>
         <div className="mt-auto flex items-center justify-between gap-4 pt-2">
@@ -128,7 +128,7 @@ export function FieldNoteFeatured({
         }
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex w-fit items-center rounded-[4px] bg-[var(--hero-on-cream)] px-2.5 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-[var(--hero-on-cream-ink)] transition-[background-color,color] duration-[400ms] ease-in-out">
+          <span className="inline-flex w-fit items-center rounded-[4px] bg-[var(--hero-on-cream)] px-2.5 py-1 type-label text-[var(--hero-on-cream-ink)] transition-[background-color,color] duration-[400ms] ease-in-out">
             Featured
           </span>
           <TextSeparator />
@@ -147,10 +147,8 @@ export function FieldNoteFeatured({
           ) : null}
         </div>
         <h2
-          className={`font-display font-bold uppercase text-text-dark ${
-            besidePool
-              ? "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em] lg:text-deck-sm lg:leading-[1.2] lg:tracking-[-0.01em]"
-              : "text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em]"
+          className={`text-text-dark ${
+            besidePool ? "type-title lg:type-subhead" : "type-title"
           } transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]`}
         >
           <Link
@@ -163,8 +161,8 @@ export function FieldNoteFeatured({
           </Link>
         </h2>
         <p
-          className={`line-clamp-2 max-w-[52ch] font-sans font-normal leading-[1.6] tracking-[-0.01em] text-taupe-ink ${
-            besidePool ? "text-lead lg:text-base" : "text-lead"
+          className={`line-clamp-2 max-w-[var(--measure)] text-taupe-ink ${
+            besidePool ? "type-reading lg:type-body" : "type-reading"
           }`}
         >
           {note.summary}
@@ -175,7 +173,7 @@ export function FieldNoteFeatured({
             <ReadTimeTile minutes={note.readingTime} />
             <span
               aria-hidden="true"
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-bold uppercase leading-5 tracking-[0.04em] text-text-dark"
+              className="inline-flex items-center gap-1.5 type-label text-text-dark"
             >
               Read
               <ArrowRight className="h-4 w-4 transition-transform duration-[400ms] ease-in-out group-hover:translate-x-1" />

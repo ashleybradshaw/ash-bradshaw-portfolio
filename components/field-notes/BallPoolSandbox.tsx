@@ -123,7 +123,7 @@ export function BallPoolSandbox() {
     >
         <div className="flex h-full flex-col overflow-hidden rounded-[4px] border border-cream-3 bg-[var(--hero-bg)] text-[var(--hero-text)] transition-[background-color,color] duration-[400ms] ease-in-out">
           <div className="flex min-h-[61px] flex-nowrap items-center justify-between gap-2 border-b border-[var(--hero-border)] px-4 py-2 transition-colors duration-[400ms] ease-in-out md:px-5">
-            <p className="flex shrink-0 items-center gap-2 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] sm:gap-3">
+            <p className="flex shrink-0 items-center gap-2 type-label sm:gap-3">
               <span>Ball pool</span>
               <span
                 aria-hidden="true"
@@ -168,7 +168,7 @@ export function BallPoolSandbox() {
             {!live ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-5 text-center">
                 {shown === "paused" ? (
-                  <p className="rounded-[4px] bg-[var(--hero-bg)] px-4 py-2 font-display text-[22px] font-bold uppercase leading-7 tracking-[-0.01em] md:text-[28px]">
+                  <p className="rounded-[4px] bg-[var(--hero-bg)] px-4 py-2 type-deck">
                     Playground paused
                   </p>
                 ) : (
@@ -183,7 +183,7 @@ export function BallPoolSandbox() {
                     >
                       {shown === "loading" ? "Loading" : "Click to play"}
                     </button>
-                    <p className="rounded-[4px] bg-[var(--hero-bg)] px-3 py-1 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-[var(--hero-muted)]">
+                    <p className="rounded-[4px] bg-[var(--hero-bg)] px-3 py-1 type-label text-[var(--hero-muted)]">
                       Drag the balls around
                     </p>
                   </>

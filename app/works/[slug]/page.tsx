@@ -19,11 +19,18 @@ import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
 import { getFieldNote, getProject, getProjects } from "@/lib/content";
 import { SITE_NAME, pageTitle } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
-import { typeBody, typeDeck } from "@/lib/typography";
+import {
+  typeBody,
+  typeBreadcrumb,
+  typeDeck,
+  typeFact,
+  typeLabel,
+  typePageTitle,
+  typeReading,
+} from "@/lib/typography";
 
-/** Project body copy: the Field Notes lead style (17 to 18px, regular), 65ch measure. */
-const typeProjectBody =
-  "max-w-[65ch] font-sans text-lead font-normal leading-[1.7] tracking-[-0.005em]";
+/** Project body copy: 17 to 18px reading style, 48ch measure. */
+const typeProjectBody = typeReading;
 
 /**
  * Inline project copy: **bold** renders as <strong>, ==figure== as a semibold ink highlight.
@@ -141,7 +148,7 @@ export default async function ProjectPage({
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-10 md:pb-16 lg:pt-12`}>
           <nav aria-label="Breadcrumb" data-in-page-breadcrumb className="mb-6">
-            <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13px] font-bold uppercase leading-5 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+            <ol className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${typeBreadcrumb} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
               <li>
                 <Link
                   href="/"
@@ -169,7 +176,7 @@ export default async function ProjectPage({
           </nav>
           <WaveInkTitle
             text={project.title}
-            className="max-w-[1320px] font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out"
+            className={`max-w-[1320px] ${typePageTitle} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}
           />
           <p
             className={`mt-4 ${typeBody} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}
@@ -179,10 +186,10 @@ export default async function ProjectPage({
           <dl className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             {metadataMarkers.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <dt className="inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+                <dt className={`inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 ${typeLabel} font-normal text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
                   {item.label}
                 </dt>
-                <dd className="font-display text-[13px] font-bold uppercase leading-4 tracking-[-0.01em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+                <dd className={`${typeFact} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
                   {item.value}
                 </dd>
               </div>
@@ -244,7 +251,7 @@ export default async function ProjectPage({
               ) : null}
               {section.items && section.items.length > 0 ? (
                 <ul
-                  className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
+                  className={`flex list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
                 >
                   {section.items.map((item, index) => (
                     <li key={`${section.id}-item-${index}`} className="pl-1">
@@ -279,7 +286,7 @@ export default async function ProjectPage({
               />
               {section.kind === "list" ? (
                 <ul
-                  className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
+                  className={`flex list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
                 >
                   {section.blocks.map((item, index) => (
                     <li key={`${section.id}-${index}`} className="pl-1">
@@ -301,7 +308,7 @@ export default async function ProjectPage({
               )}
               {section.items && section.items.length > 0 ? (
                 <ul
-                  className={`flex max-w-[65ch] list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
+                  className={`flex list-disc flex-col gap-4 pl-6 marker:text-[var(--hero-on-cream)] ${typeProjectBody}`}
                 >
                   {section.items.map((item, index) => (
                     <li key={`${section.id}-item-${index}`} className="pl-1">

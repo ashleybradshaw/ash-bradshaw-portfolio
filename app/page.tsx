@@ -12,15 +12,19 @@ import { DottedRule, SectionHeader } from "@/components/SectionHeader";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { ServicesSection } from "@/components/ServicesSection";
 import { getCareerArc, getFeaturedProjects, getHero, getSelectedWorks } from "@/lib/content";
+import {
+  typeBodyFlush,
+  typeBodyFlushRegular,
+  typeDeck,
+  typeKickerLg,
+  typeNarrowTitle,
+} from "@/lib/typography";
 
-const cardTitleClass =
-  "font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em]";
+const cardTitleClass = typeDeck;
 
-const cardBodyLeadClass =
-  "font-sans text-base font-bold leading-6 tracking-[-0.01em]";
+const cardBodyLeadClass = typeBodyFlush;
 
-const cardBodySupportClass =
-  "font-sans text-base font-normal leading-6 tracking-[-0.01em] text-[color-mix(in_srgb,var(--hero-on-accent)_85%,transparent)]";
+const cardBodySupportClass = `${typeBodyFlushRegular} text-[color-mix(in_srgb,var(--hero-on-accent)_85%,transparent)]`;
 
 export default function Home() {
   const hero = getHero();
@@ -77,14 +81,14 @@ export default function Home() {
             <div className="relative z-10 flex min-h-[609px] w-full flex-col justify-end gap-5 px-8 pb-[50px] pt-8 md:min-h-[680px] md:w-[48%] md:max-w-[50%] md:px-8 md:pb-12 md:pt-10 xl:min-h-[609px] xl:w-auto xl:max-w-[660px] xl:px-10 xl:pb-[50px] xl:pt-8">
               <header className="flex flex-col">
                 {careerArc.kicker ? (
-                  <p className="font-sans text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-[var(--hero-on-accent)]">
+                  <p className={`${typeKickerLg} text-[var(--hero-on-accent)]`}>
                     {careerArc.kicker}
                   </p>
                 ) : null}
                 <MaskedTitle
                   as="h2"
                   id="career-arc-title"
-                  className="font-display text-[clamp(2.5rem,5.2vw,4.25rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[var(--hero-on-accent)] md:text-[clamp(2.35rem,3.6vw,3.5rem)] xl:text-[clamp(2.75rem,6vw,4.25rem)]"
+                  className={`${typeNarrowTitle} text-[var(--hero-on-accent)]`}
                   text={careerArc.title.replace(/\bWITH AI\b/, "WITH\u00A0AI")}
                 />
               </header>

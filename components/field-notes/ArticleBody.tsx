@@ -8,20 +8,24 @@ import {
   type InlineNode,
   type MarkdownBlock,
 } from "@/lib/content/fieldNotesMarkdown";
+import {
+  typeBody,
+  typeDeck,
+  typeIntro,
+  typeLabel,
+  typeQuote,
+  typeReading,
+  typeSmallCompact,
+  typeSubhead,
+} from "@/lib/typography";
 
-/**
- * Long-form reading styles: Plus Jakarta regular (400), 17 to 18px, 1.7 leading.
- */
-const prose =
-  "font-sans text-lead font-normal leading-[1.7] tracking-[-0.005em] text-text-dark";
+const prose = `${typeReading} text-text-dark`;
 
 /** Opening body paragraph: a quiet step above body, below the deck summary. */
-const leadProse =
-  "font-sans text-deck-sm font-normal leading-[1.65] tracking-[-0.005em] text-text-dark";
+const leadProse = `${typeIntro} max-w-[var(--measure)] text-text-dark`;
 
 /** Quiet meta line for `**Reference:**` entries in the section-breakers note. */
-const referenceProse =
-  "font-sans text-[13px] font-normal leading-5 tracking-[-0.005em] text-taupe-ink";
+const referenceProse = `${typeSmallCompact} text-taupe-ink`;
 
 const linkBase =
   "rounded-[4px] font-normal underline decoration-1 underline-offset-[3px] transition-colors duration-[400ms] ease-in-out focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)]";
@@ -128,7 +132,7 @@ function renderBlock(
             as="h2"
             id={block.id}
             text={block.text}
-            className="mt-14 scroll-mt-28 text-balance font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark"
+            className={`mt-14 scroll-mt-28 ${typeDeck} text-text-dark`}
           />
         );
       }
@@ -136,7 +140,7 @@ function renderBlock(
         <h3
           key={key}
           id={block.id}
-          className="mt-10 scroll-mt-28 text-balance font-display text-deck-sm font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
+          className={`mt-10 scroll-mt-28 ${typeSubhead} text-text-dark`}
         >
           {renderInline(block.children)}
         </h3>
@@ -188,7 +192,7 @@ function renderBlock(
         <ScrollFocal key={key}>
           <blockquote
             data-article-pull-quote=""
-            className="my-10 border-l-2 border-[var(--hero-accent)] py-1 pl-5 font-sans text-[1.375rem] font-normal leading-[1.4] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out md:text-[1.5rem]"
+            className={`my-10 max-w-[var(--measure)] border-l-2 border-[var(--hero-accent)] py-1 pl-5 ${typeQuote} text-text-dark transition-colors duration-[400ms] ease-in-out`}
           >
             {renderInline(block.children)}
           </blockquote>
@@ -202,10 +206,10 @@ function renderBlock(
             aria-label="Note"
             className="mt-8 rounded-[4px] border border-cream-3 bg-cream-2 p-5"
           >
-            <p className="mb-2 inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-2 py-0.5 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out">
+            <p className={`mb-2 inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-2 py-0.5 ${typeLabel} text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`}>
               Note
             </p>
-            <p className="font-sans text-base font-normal leading-[1.7] text-text-dark">
+            <p className={`${typeBody} text-text-dark`}>
               {renderInline(block.children)}
             </p>
           </aside>

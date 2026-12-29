@@ -253,17 +253,17 @@ type Props = {
 };
 
 const chipLabelClass =
-  "font-sans text-[11px] max-lg:text-[12px] font-normal uppercase leading-4 tracking-[0.04em] text-taupe-ink";
+  "type-label font-normal text-taupe-ink";
 const metaClass =
-  "font-sans text-[12px] font-normal leading-4 tracking-[0.02em] text-taupe-ink";
+  "type-label font-normal tracking-normal text-taupe-ink";
 const githubLinkClass =
-  "inline-flex min-h-11 w-fit shrink-0 items-center whitespace-nowrap rounded-[4px] font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] text-taupe-ink underline decoration-1 underline-offset-4 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
+  "inline-flex min-h-11 w-fit shrink-0 items-center whitespace-nowrap rounded-[4px] type-label text-taupe-ink underline decoration-1 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
   focusRingCream;
 
 const toolGroup =
   "relative inline-flex items-center rounded-[4px] border border-cream-3 bg-cream-2 p-0.5";
 const toolButton =
-  "relative inline-flex h-7 min-w-8 cursor-pointer items-center justify-center rounded-[4px] px-2 font-sans text-[11px] max-lg:text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-colors duration-[400ms] " +
+  "relative inline-flex h-7 min-w-8 cursor-pointer items-center justify-center rounded-[4px] px-2 type-label transition-colors duration-[400ms] " +
   "before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2 before:content-[''] " +
   "disabled:cursor-default disabled:opacity-40 " +
   focusRingCream;
@@ -1101,7 +1101,7 @@ export function ContributionSkyline({ days, total, idPrefix, stats, githubHref }
           ref={tipRef}
           hidden
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-20 flex w-max flex-col gap-1 rounded-[4px] bg-text-dark px-2.5 py-2 text-left font-sans text-[12px] leading-4 text-cream-1 shadow-[0_6px_20px_rgb(23_21_18/0.18)]"
+          className="pointer-events-none absolute left-0 top-0 z-20 flex w-max flex-col gap-1 rounded-[4px] bg-text-dark px-2.5 py-2 text-left type-label font-normal tracking-normal text-cream-1 shadow-[0_6px_20px_rgb(23_21_18/0.18)]"
           data-skyline-tip=""
         />
       </div>
@@ -1158,7 +1158,7 @@ export function ContributionSkyline({ days, total, idPrefix, stats, githubHref }
               data-skyline-stat=""
             >
               <dt className={chipLabelClass}>{s.label}</dt>
-              <dd className="font-sans text-[13px] font-bold leading-4 text-text-dark">{s.value}</dd>
+              <dd className="type-numeric type-small-compact font-bold leading-4 text-text-dark">{s.value}</dd>
             </div>
           ))}
         </dl>

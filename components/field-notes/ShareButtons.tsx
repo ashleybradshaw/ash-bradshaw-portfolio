@@ -134,7 +134,7 @@ export function ShareButtons({
   const copyLabel = copied
     ? "Link copied"
     : copyState === "failed"
-      ? "Couldn't copy link"
+      ? "Couldn\u2019t copy link"
       : "Copy link";
 
   return (
@@ -146,7 +146,7 @@ export function ShareButtons({
     >
       <span
         aria-hidden="true"
-        className="font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink"
+        className="type-label text-taupe-ink"
       >
         Share
       </span>
@@ -198,7 +198,7 @@ export function ShareButtons({
       <span
         aria-live="polite"
         data-share-live
-        className={`font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] transition-opacity duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`type-label transition-opacity duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           copyState === "idle" ? "opacity-0" : "opacity-100"
         } ${copied ? "text-[var(--hero-on-cream)]" : "text-taupe-ink"}`}
       >

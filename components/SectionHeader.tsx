@@ -1,5 +1,6 @@
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ShatterHeadline } from "@/components/ShatterHeadline";
+import { typeDisplay, typeKickerLg, typeSection } from "@/lib/typography";
 
 type HeaderTone = "cream" | "red";
 
@@ -60,10 +61,7 @@ export function SectionHeader({
   const Heading = as;
   const inkClass = tone === "red" ? "text-[var(--hero-text)]" : "text-text-dark";
   const heroBreak = size === "hero" ? subtitle.indexOf(" & ") : -1;
-  const titleClass =
-    size === "hero"
-      ? "w-full font-display text-[clamp(3.25rem,11vw,10rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em]"
-      : "w-full font-display text-[clamp(2.75rem,7vw,4.25rem)] font-bold uppercase leading-[1.2] tracking-[-0.04em]";
+  const titleClass = size === "hero" ? `w-full ${typeDisplay}` : `w-full ${typeSection}`;
 
   return (
     <div className={`min-w-0 ${inkClass}`}>
@@ -74,9 +72,7 @@ export function SectionHeader({
         }`}
       >
         <p
-          className={`w-full font-sans text-[clamp(1.125rem,2.2vw,1.75rem)] font-bold uppercase leading-9 tracking-[-0.01em] ${
-            size === "hero" ? "max-md:leading-[1.3]" : ""
-          }`}
+          className={`w-full ${typeKickerLg}`}
         >
           {heroBreak > 0 ? (
             <>

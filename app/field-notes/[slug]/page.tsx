@@ -35,6 +35,15 @@ import {
   type FieldNoteSummary,
 } from "@/lib/content";
 import { SITE_NAME, SITE_URL, pageTitle } from "@/lib/site";
+import {
+  typeBody,
+  typeBreadcrumb,
+  typeDeck,
+  typeIntro,
+  typeLabel,
+  typePageTitle,
+  typeTitle,
+} from "@/lib/typography";
 
 const sectionShell = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -148,10 +157,10 @@ function AdjacentCell({
           isNext ? "md:items-end md:text-right" : ""
         }`}
       >
-        <span className="font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink">
+        <span className={`${typeLabel} text-taupe-ink`}>
           {label}
         </span>
-        <span className="font-sans text-base font-normal leading-6 text-taupe-ink">
+        <span className={`${typeBody} text-taupe-ink`}>
           <Link href="/field-notes" data-ui-sound="" className={`rounded-[4px] underline underline-offset-4 ${focusRingCream}`}>
             Back to all Field Notes
           </Link>
@@ -169,7 +178,7 @@ function AdjacentCell({
         isNext ? "md:items-end md:text-right" : ""
       }`}
     >
-      <span className="inline-flex items-center gap-1.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink">
+      <span className={`inline-flex items-center gap-1.5 ${typeLabel} text-taupe-ink`}>
         {!isNext ? <ArrowLeft
           aria-hidden="true"
           data-adjacent-arrow=""
@@ -182,14 +191,14 @@ function AdjacentCell({
           className={"h-3.5 w-3.5 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 " + adjacentArrowMotion}
         /> : null}
       </span>
-      <span className="font-display text-[22px] font-bold uppercase leading-[1.15] tracking-[-0.01em] text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]">
+      <span className={`${typeTitle} text-text-dark transition-colors duration-[400ms] ease-in-out group-hover:text-[var(--hero-on-cream)]`}>
         {titleParts ? (
           <>
             <span className="block" data-adjacent-title-main="">
               {titleParts.main}
             </span>{" "}
             <span
-              className="mt-0.5 block text-[1.125rem] leading-[1.2] text-taupe-ink"
+              className="mt-0.5 block text-[1.125rem] leading-[1.2] tracking-normal text-taupe-ink"
               data-adjacent-title-hook=""
             >
               {titleParts.hook}
@@ -232,7 +241,7 @@ export default async function FieldNoteArticlePage({
         <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
           <div className="mx-auto flex w-full max-w-[960px] flex-col items-start">
             <nav aria-label="Breadcrumb" data-in-page-breadcrumb>
-              <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13px] font-bold uppercase leading-5 tracking-[0.04em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+              <ol className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${typeBreadcrumb} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
                 <li>
                   <Link
                     href="/field-notes"
@@ -265,14 +274,14 @@ export default async function FieldNoteArticlePage({
               ) : null}
             </div>
 
-            <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+            <h1 className={`mt-4 ${typePageTitle} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
               {titleParts ? (
                 <>
                   <span className="block text-balance" data-title-main>
                     {titleParts.main}
                   </span>{" "}
                   <span
-                    className="mt-1 block text-balance text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.08] md:mt-1.5"
+                    className="mt-1 block text-balance text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.08] tracking-[-0.01em] md:mt-1.5"
                     data-title-hook
                   >
                     {titleParts.hook}
@@ -313,7 +322,7 @@ export default async function FieldNoteArticlePage({
       <div className="relative -mt-px w-full bg-cream-1">
         <div className={`${sectionShell} pb-16 pt-1 lg:pb-24 lg:pt-3`}>
           <ShareButtons slug={note.slug} title={note.title} placement="top" />
-          <p className="mx-auto w-full max-w-[688px] pt-8 font-sans text-[1.125rem] font-normal leading-[1.6] tracking-[-0.005em] text-text-dark md:text-deck-sm lg:pt-10">
+          <p className={`mx-auto w-full max-w-[var(--measure)] pt-8 ${typeIntro} text-text-dark lg:pt-10`}>
             {note.summary}
           </p>
 
@@ -357,12 +366,12 @@ export default async function FieldNoteArticlePage({
               >
                 <AuthorAvatar name={note.author.name} initials={note.author.initials} isGuest={note.author.isGuest} size={64} />
                 <div className="flex min-w-0 flex-col gap-2">
-                  <p className="font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink">
+                  <p className={`${typeLabel} text-taupe-ink`}>
                     {note.author.isGuest ? "Guest author" : "Written by"}
                   </p>
                   <h2
                     id="author-band-title"
-                    className="font-display text-[1.75rem] font-bold uppercase leading-7 tracking-[-0.01em] text-text-dark"
+                    className={`${typeTitle} text-text-dark`}
                   >
                     {note.author.url ? (
                       <a href={note.author.url} target="_blank" rel="noopener noreferrer" data-ui-sound="" className={`rounded-[4px] ${focusRingCream}`}>
@@ -372,14 +381,14 @@ export default async function FieldNoteArticlePage({
                       note.author.name
                     )}
                   </h2>
-                  <p className="font-sans text-base font-normal leading-[1.6] text-taupe-ink">
+                  <p className={`${typeBody} text-taupe-ink`}>
                     {note.author.isGuest
                       ? note.author.role
                       : "Senior Product Designer and Design Engineer in Manchester, owning design end to end across enterprise systems and consumer products."}
                   </p>
                   <RetractUnderlineLink
                     href="/field-notes"
-                    className={`mt-1 font-sans text-sm font-bold uppercase leading-5 tracking-[0.04em] text-text-dark ${focusRingCream}`}
+                    className={`mt-1 type-label text-text-dark ${focusRingCream}`}
                   >
                     More Field Notes
                   </RetractUnderlineLink>
@@ -401,11 +410,11 @@ export default async function FieldNoteArticlePage({
               >
                 <h2
                   id="article-cta-title"
-                  className="font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark"
+                  className={`${typeDeck} text-text-dark`}
                 >
                   Working on something similar?
                 </h2>
-                <p className="max-w-[52ch] font-sans text-base font-normal leading-[1.6] text-taupe-ink">
+                <p className={`${typeBody} max-w-[var(--measure)] text-taupe-ink`}>
                   I am available from January 2027 for senior and lead product
                   design, design engineering and UX contracts.
                 </p>
@@ -424,7 +433,7 @@ export default async function FieldNoteArticlePage({
           <div className={sectionShell}>
             <h2
               id="more-field-notes-title"
-              className="mb-8 font-display text-[28px] font-bold uppercase leading-9 tracking-[-0.01em] text-text-dark md:mb-10 md:text-[36px] md:leading-[1.1]"
+              className={`mb-8 ${typeTitle} text-text-dark md:mb-10`}
             >
               More Field Notes
             </h2>

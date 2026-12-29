@@ -17,6 +17,13 @@ export function SmoothScroll() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const skipReset = useRef(true);
+  const restoreOnPop = useRef(false);
+  const pathnameRef = useRef(pathname);
+  const scrollByPath = useRef(new Map<string, number>());
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)");
@@ -61,8 +68,16 @@ export function SmoothScroll() {
       });
     };
 
+    const saveScroll = () => {
+      scrollByPath.current.set(pathnameRef.current, window.scrollY);
+    };
+
+    const onPopState = () => {
+      restoreOnPop.current = true;
+    };
+
     const onClick = (event: MouseEvent) => {
-      if (!lenis || event.defaultPrevented || event.button !== 0) {
+      if (event.defaultPrevented || event.button !== 0) {
         return;
       }
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
@@ -77,6 +92,14 @@ export function SmoothScroll() {
       const link = node.closest("a");
       // The skip link keeps native behaviour so focus moves to <main>.
       if (!link || link.target === "_blank" || link.origin !== location.origin || link.classList.contains("skip-link")) {
+        return;
+      }
+
+      if (link.pathname !== location.pathname) {
+        saveScroll();
+      }
+
+      if (!lenis) {
         return;
       }
 
@@ -122,12 +145,14 @@ export function SmoothScroll() {
     fine.addEventListener("change", mount);
     reduce.addEventListener("change", mount);
     document.addEventListener("click", onClick);
+    window.addEventListener("popstate", onPopState);
     window.addEventListener("ab-lenis", onLenis);
 
     return () => {
       fine.removeEventListener("change", mount);
       reduce.removeEventListener("change", mount);
       document.removeEventListener("click", onClick);
+      window.removeEventListener("popstate", onPopState);
       window.removeEventListener("ab-lenis", onLenis);
       destroy();
     };
@@ -140,7 +165,28 @@ export function SmoothScroll() {
     }
 
     const lenis = lenisRef.current;
-    if (!lenis || window.location.hash) {
+    if (window.location.hash) {
+      restoreOnPop.current = false;
+      return;
+    }
+
+    if (restoreOnPop.current) {
+      restoreOnPop.current = false;
+      const y = scrollByPath.current.get(pathname) ?? 0;
+      const restore = () => {
+        if (lenis) {
+          lenis.scrollTo(y, { immediate: true, force: true });
+          lenis.resize();
+        } else {
+          window.scrollTo(0, y);
+        }
+      };
+      restore();
+      requestAnimationFrame(restore);
+      return;
+    }
+
+    if (!lenis) {
       return;
     }
 

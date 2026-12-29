@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { cache } from "react";
 import { formatFieldNoteDate } from "@/lib/content/fieldNoteDates";
 import { pickFeaturedFieldNote } from "@/lib/content/fieldNotePick";
-import { asString } from "@/lib/content/strings";
+import { asCopy, asString } from "@/lib/content/strings";
 import { applyContentTokens } from "@/lib/site";
 
 export { formatFieldNoteDate };
@@ -112,13 +112,13 @@ function parseAuthor(value: unknown, file: string): FieldNoteAuthor {
     fail(file, "author must be a mapping with name and role");
   }
   const record = value as Record<string, unknown>;
-  const name = asString(record.name);
+  const name = asCopy(record.name);
   if (!name) fail(file, "author.name is required when author is set");
   const url = asString(record.url);
   if (url && !url.startsWith("https://")) fail(file, "author.url must start with https://");
   return {
     name,
-    role: asString(record.role) || "Guest author",
+    role: asCopy(record.role) || "Guest author",
     ...(url ? { url } : {}),
     initials: asString(record.avatarInitials) || initialsOf(name),
     isGuest: name !== DEFAULT_AUTHOR.name,
@@ -133,11 +133,11 @@ function parseFile(file: string): FieldNote {
   const data = parsed.data as Record<string, unknown>;
   const fileSlug = file.replace(/\.md$/, "");
 
-  const title = asString(data.title);
+  const title = asCopy(data.title);
   if (!title) fail(file, "title is required");
   const slug = asString(data.slug) || fileSlug;
   if (slug !== fileSlug) fail(file, `slug "${slug}" must match the filename "${fileSlug}"`);
-  const summary = asString(data.summary);
+  const summary = asCopy(data.summary);
   if (!summary) fail(file, "summary is required");
   const publishedAt = asDate(data.publishedAt, file, "publishedAt");
   const updatedAt =
@@ -158,10 +158,10 @@ function parseFile(file: string): FieldNote {
     }
   }
 
-  const subject = asString(data.subject) || undefined;
-  const cardTitle = asString(data.cardTitle) || undefined;
-  const seoTitle = asString(data.seoTitle) || undefined;
-  const navTitle = asString(data.navTitle) || undefined;
+  const subject = asCopy(data.subject) || undefined;
+  const cardTitle = asCopy(data.cardTitle) || undefined;
+  const seoTitle = asCopy(data.seoTitle) || undefined;
+  const navTitle = asCopy(data.navTitle) || undefined;
   const relatedWork = asString(data.relatedWork) || undefined;
 
   const tags = Array.isArray(data.tags)
@@ -184,7 +184,7 @@ function parseFile(file: string): FieldNote {
     ...(cardTitle ? { cardTitle } : {}),
     ...(seoTitle ? { seoTitle } : {}),
     ...(navTitle ? { navTitle } : {}),
-    ...(coverImage ? { coverImage, coverAlt: asString(data.coverAlt) || title } : {}),
+    ...(coverImage ? { coverImage, coverAlt: asCopy(data.coverAlt) || title } : {}),
     author: parseAuthor(data.author, file),
     draft: asBoolean(data.draft),
     demo: asBoolean(data.demo),

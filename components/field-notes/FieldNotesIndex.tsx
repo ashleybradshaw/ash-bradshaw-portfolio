@@ -92,7 +92,7 @@ export function FieldNotesIndex({
                 data-ui-sound=""
                 data-field-note-filter={item}
                 onClick={() => choose(item)}
-                className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] border px-3.5 py-2 max-lg:min-h-11 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.04em] transition-[background-color,color,border-color,opacity] duration-[400ms] ease-in-out ${focusRingCream} ${
+                className={`inline-flex shrink-0 cursor-pointer items-center rounded-[4px] border px-3.5 py-2 max-lg:min-h-11 type-label transition-[background-color,color,border-color,opacity] duration-[400ms] ease-in-out ${focusRingCream} ${
                   active
                     ? "border-[var(--hero-on-cream)] bg-[var(--hero-on-cream)] text-[var(--hero-on-cream-ink)]"
                     : "border-cream-3 bg-cream-1 text-taupe-ink hover:border-[var(--hero-on-cream)] hover:text-text-dark"
@@ -106,7 +106,7 @@ export function FieldNotesIndex({
         </div>
         <p
           data-field-note-count
-          className="shrink-0 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.08em] text-taupe-ink"
+          className="type-numeric shrink-0 type-label text-taupe-ink"
         >
           {countLabel}
         </p>
@@ -131,7 +131,7 @@ export function FieldNotesIndex({
                 />
               </ScrollFocal>
             ) : (
-              <p className="font-sans text-base font-normal leading-6 text-taupe-ink">
+              <p className="type-body text-taupe-ink">
                 No notes in this category yet.
               </p>
             )}

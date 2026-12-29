@@ -940,7 +940,7 @@ html[data-accent-light] .career-arc-scrim {
 --------------------------------------------------------------------------- */
 html {
   --home-intro-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --home-intro-nav-ease: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --home-intro-nav-settle-ease: cubic-bezier(0.22, 1.12, 0.36, 1);
   --home-intro-strip-base: 120ms;
   --home-intro-strip-1-offset: 0ms;
   --home-intro-strip-2-offset: 70ms;
@@ -955,9 +955,16 @@ html {
   --home-intro-card-stagger: 70ms;
   --home-intro-card-duration: 400ms;
   --home-intro-card-rise: 14px;
-  --home-intro-nav-delay: 250ms;
-  --home-intro-nav-duration: 400ms;
-  --home-intro-nav-rise: -12px;
+  --home-intro-nav-delay: 700ms;
+  --home-intro-nav-appear: 80ms;
+  --home-intro-nav-unfold: 140ms;
+  --home-intro-nav-unfold-stagger: 20ms;
+  --home-intro-nav-wipe: 140ms;
+  --home-intro-nav-wipe-stagger: 40ms;
+  --home-intro-nav-settle: 80ms;
+  --home-intro-nav-compact: 0.28;
+  --home-intro-nav-compact-duration: 300ms;
+  --home-intro-nav-compact-rise: 6px;
   --home-reveal-duration: 400ms;
   --home-reveal-distance: 12px;
 }
@@ -988,16 +995,6 @@ html {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes home-nav-drop {
-  from {
-    transform: translateY(var(--home-intro-nav-rise));
-  }
-
-  to {
-    transform: translateY(0);
   }
 }
 
@@ -1101,10 +1098,203 @@ html.js-home-intro:not(.js-home-intro-done) [data-hero-card="3"] {
   );
 }
 
-html.js-home-intro:not(.js-home-intro-done) .site-nav {
-  animation: home-nav-drop var(--home-intro-nav-duration)
-    var(--home-intro-nav-ease) both;
-  animation-delay: var(--home-intro-nav-delay);
+/* Nav intro. Compact nav below lg fades in as one piece. Full desktop nav
+   unfolds from reserved blocks. Layout stays reserved either way. */
+.nav-unfold {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.nav-unfold-block {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  html.js-home-intro:not(.js-home-intro-done) .site-nav {
+    animation: nav-compact-in var(--home-intro-nav-compact-duration)
+      var(--home-intro-ease) both;
+    animation-delay: var(--home-intro-nav-delay);
+  }
+}
+
+@media (min-width: 1024px) {
+  html.js-home-intro:not(.js-home-intro-done) .brand-letter-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  html.js-home-intro:not(.js-home-intro-done) .site-nav [data-nav-chrome] {
+    opacity: 0;
+  }
+
+  html.js-home-intro:not(.js-home-intro-done)
+    .nav-unfold
+    > :not(.nav-unfold-block) {
+    opacity: 0;
+    visibility: hidden;
+    animation: nav-unfold-label var(--home-intro-nav-wipe) var(--home-intro-ease)
+      both;
+    animation-delay: calc(
+      var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
+        var(--home-intro-nav-unfold) + var(--nav-unfold-i, 0) *
+        (
+          var(--home-intro-nav-unfold-stagger) +
+            var(--home-intro-nav-wipe-stagger)
+        )
+    );
+  }
+
+  html.js-home-intro:not(.js-home-intro-done) .nav-unfold-block {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 4px;
+    background-color: var(--hero-text);
+    transform: scaleX(0);
+    transform-origin: left center;
+    clip-path: inset(0 0 0 0);
+  }
+
+  html.js-home-intro:not(.js-home-intro-done)
+    .nav-unfold-brand
+    .nav-unfold-block {
+    animation:
+      nav-unfold-appear var(--home-intro-nav-appear) var(--home-intro-ease) both,
+      nav-unfold-grow-brand var(--home-intro-nav-unfold) var(--home-intro-ease)
+        both,
+      nav-unfold-wipe var(--home-intro-nav-wipe) var(--home-intro-ease) both;
+    animation-delay:
+      var(--home-intro-nav-delay),
+      calc(var(--home-intro-nav-delay) + var(--home-intro-nav-appear)),
+      calc(
+        var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
+          var(--home-intro-nav-unfold)
+      );
+  }
+
+  html.js-home-intro:not(.js-home-intro-done)
+    .nav-unfold:not(.nav-unfold-brand)
+    .nav-unfold-block {
+    animation:
+      nav-unfold-grow var(--home-intro-nav-unfold) var(--home-intro-ease) both,
+      nav-unfold-wipe var(--home-intro-nav-wipe) var(--home-intro-ease) both;
+    animation-delay:
+      calc(
+        var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
+          var(--nav-unfold-i, 0) * var(--home-intro-nav-unfold-stagger)
+      ),
+      calc(
+        var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
+          var(--home-intro-nav-unfold) + var(--nav-unfold-i, 0) *
+          (
+            var(--home-intro-nav-unfold-stagger) +
+              var(--home-intro-nav-wipe-stagger)
+          )
+      );
+  }
+
+  html.js-home-intro:not(.js-home-intro-done) .nav-unfold-cta {
+    animation: nav-unfold-settle var(--home-intro-nav-settle)
+      var(--home-intro-nav-settle-ease) both;
+    animation-delay: calc(
+      var(--home-intro-nav-delay) + var(--home-intro-nav-appear) +
+        var(--home-intro-nav-unfold) + var(--home-intro-nav-wipe) +
+        var(--nav-unfold-i, 0) *
+        (
+          var(--home-intro-nav-unfold-stagger) +
+            var(--home-intro-nav-wipe-stagger)
+        )
+    );
+  }
+}
+
+@keyframes nav-compact-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--home-intro-nav-compact-rise));
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nav-unfold-appear {
+  from {
+    opacity: 0;
+    transform: scaleX(var(--home-intro-nav-compact));
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(var(--home-intro-nav-compact));
+  }
+}
+
+@keyframes nav-unfold-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nav-unfold-grow-brand {
+  from {
+    transform: scaleX(var(--home-intro-nav-compact));
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nav-unfold-wipe {
+  from {
+    clip-path: inset(0 0 0 0);
+    transform: scaleX(1);
+  }
+
+  to {
+    clip-path: inset(0 0 0 100%);
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nav-unfold-label {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes nav-unfold-settle {
+  0% {
+    transform: scale(1);
+  }
+
+  55% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 html.js-home-intro[data-home-reveal-ready]
@@ -1131,12 +1321,22 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   html.js-home-intro [data-hero-card],
   html.js-home-intro .site-nav,
   html.js-home-intro [data-home-reveal],
-  html.js-home-intro [data-home-reveal]:not([data-revealed]) {
+  html.js-home-intro [data-home-reveal]:not([data-revealed]),
+  html.js-home-intro .nav-unfold,
+  html.js-home-intro .nav-unfold > :not(.nav-unfold-block),
+  html.js-home-intro .nav-unfold-block,
+  html.js-home-intro .site-nav [data-nav-chrome],
+  html.js-home-intro .brand-letter-rise {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+    visibility: visible !important;
+  }
+
+  html.js-home-intro .nav-unfold-block {
+    display: none !important;
   }
 
   #hero-title,

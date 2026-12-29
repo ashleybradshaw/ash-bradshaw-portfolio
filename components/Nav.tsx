@@ -157,6 +157,10 @@ function NavAnchor({
   );
 }
 
+function unfoldStyle(index: number): CSSProperties {
+  return { "--nav-unfold-i": index } as CSSProperties;
+}
+
 function NavCluster({
   items,
   hovered,
@@ -165,6 +169,7 @@ function NavCluster({
   linkClassName,
   reduceMotion,
   pathname,
+  unfoldStart,
 }: {
   items: readonly NavLink[];
   hovered: string | null;
@@ -173,6 +178,7 @@ function NavCluster({
   onHover: (href: string | null) => void;
   pillClassName: string;
   linkClassName: string;
+  unfoldStart: number;
 }) {
   return (
     <ul className="flex items-center gap-1">
@@ -195,11 +201,18 @@ function NavCluster({
             />
           ) : null}
           {index > 0 ? <TextSeparator /> : null}
-          <NavAnchor
-            item={item}
-            className={linkClassName}
-            current={isCurrentRoute(item, pathname)}
-          />
+          <span
+            className="nav-unfold"
+            data-nav-unfold=""
+            style={unfoldStyle(unfoldStart + index)}
+          >
+            <NavAnchor
+              item={item}
+              className={linkClassName}
+              current={isCurrentRoute(item, pathname)}
+            />
+            <span className="nav-unfold-block" aria-hidden="true" />
+          </span>
         </li>
       ))}
     </ul>
@@ -403,7 +416,14 @@ export function Nav({
             }
           }}
         >
-          <BrandMark className={logoClassName} onClick={closeMenu} />
+          <span
+            className="nav-unfold nav-unfold-brand"
+            data-nav-unfold=""
+            style={unfoldStyle(0)}
+          >
+            <BrandMark className={logoClassName} onClick={closeMenu} />
+            <span className="nav-unfold-block" aria-hidden="true" />
+          </span>
 
           {trail ? (
             <NavCrumb
@@ -418,6 +438,7 @@ export function Nav({
           <div
             aria-hidden="true"
             className={`${spacerClassName} min-w-8 flex-1`}
+            data-nav-chrome=""
           />
 
           <LayoutGroup>
@@ -430,11 +451,13 @@ export function Nav({
                 reduceMotion={Boolean(reduceMotion)}
                 pathname={pathname}
                 linkClassName={linkClassName}
+                unfoldStart={1}
               />
 
               <div
                 aria-hidden="true"
                 className={`${spacerClassName} w-[72px]`}
+                data-nav-chrome=""
               />
 
               <NavCluster
@@ -445,10 +468,19 @@ export function Nav({
                 reduceMotion={Boolean(reduceMotion)}
                 pathname={pathname}
                 linkClassName={linkClassName}
+                unfoldStart={1 + primary.length}
               />
 
               <span data-ui-sound="toggle" className="contents">
-                <HeroColorControls label={sprayLabel} />
+                <span
+                  className="nav-unfold nav-unfold-cta"
+                  data-nav-unfold=""
+                  data-nav-unfold-cta=""
+                  style={unfoldStyle(1 + primary.length + secondary.length)}
+                >
+                  <HeroColorControls label={sprayLabel} />
+                  <span className="nav-unfold-block" aria-hidden="true" />
+                </span>
               </span>
             </div>
           </LayoutGroup>
@@ -456,8 +488,23 @@ export function Nav({
           <div className="ml-auto flex items-center gap-3 lg:hidden">
             {/* Compact Spray stays beside the toggle in both states so layout never jumps. */}
             <span data-ui-sound="toggle" className="contents">
-              <HeroColorControls compact label={sprayLabel} />
+              <span
+                className="nav-unfold"
+                data-nav-unfold=""
+                data-nav-unfold-mobile=""
+                style={unfoldStyle(1)}
+              >
+                <HeroColorControls compact label={sprayLabel} />
+                <span className="nav-unfold-block" aria-hidden="true" />
+              </span>
             </span>
+            <span
+              className="nav-unfold nav-unfold-cta"
+              data-nav-unfold=""
+              data-nav-unfold-cta=""
+              data-nav-unfold-mobile=""
+              style={unfoldStyle(2)}
+            >
             <button
               ref={menuButtonRef}
               type="button"
@@ -478,6 +525,8 @@ export function Nav({
             >
               <MenuIcon open={isOpen} />
             </button>
+            <span className="nav-unfold-block" aria-hidden="true" />
+            </span>
           </div>
         </nav>
 

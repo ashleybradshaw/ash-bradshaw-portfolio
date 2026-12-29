@@ -1,0 +1,87 @@
+/*
+ * The hero card icon language at any size: one stroke weight, three tones and the same
+ * inward collapse on hover. Values match HeroCards.module.css.
+ */
+.drawing {
+  --focal: var(--hero-on-cream, #171512);
+  --mid: color-mix(
+    in srgb,
+    var(--focal) 58%,
+    color-mix(in srgb, var(--hero-bg, #fff9e6) 50%, #fff9e6)
+  );
+  --reticle: color-mix(in srgb, var(--focal) 25%, transparent);
+  fill: none;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.focal {
+  stroke: var(--focal);
+}
+
+.mid {
+  stroke: var(--mid);
+}
+
+.reticle {
+  stroke: var(--reticle);
+}
+
+.focalFill {
+  fill: var(--focal);
+}
+
+.midFill {
+  fill: var(--mid);
+}
+
+.paper {
+  fill: #fff9e6;
+}
+
+.focal,
+.mid,
+.reticle,
+.focalFill,
+.midFill {
+  transition:
+    fill 400ms ease-in-out,
+    stroke 400ms ease-in-out;
+}
+
+.collapseReticle,
+.collapseParts,
+.collapseTurn,
+.tuck {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition:
+    transform 400ms cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 320ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  svg:not([data-still]):hover .collapseReticle {
+    transform: scale(0.9);
+    opacity: 0.35;
+  }
+
+  svg:not([data-still]):hover .collapseParts {
+    transform: scale(0.78);
+  }
+
+  svg:not([data-still]):hover .collapseTurn {
+    transform: scale(0.82) rotate(-14deg);
+  }
+
+  svg:not([data-still]):hover .tuck {
+    transform: translate(var(--tuck-x), var(--tuck-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing * {
+    transition: none;
+  }
+}

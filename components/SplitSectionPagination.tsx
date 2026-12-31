@@ -5,7 +5,7 @@ import { scrollToWithLenis } from "@/lib/lenisBridge";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const SPLIT_QUERY = "(min-width: 768px)";
-const NAV_CLEARANCE = 144;
+const NAV_CLEARANCE = 88;
 
 export type SplitPaginationSection = {
   id: string;
@@ -16,6 +16,7 @@ type SplitSectionPaginationProps = {
   sections: SplitPaginationSection[];
   hostIndex: number;
   mode?: "track" | "static";
+  orientation?: "horizontal" | "vertical";
 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -82,6 +83,7 @@ export function SplitSectionPagination({
   sections,
   hostIndex,
   mode = "static",
+  orientation = "horizontal",
 }: SplitSectionPaginationProps) {
   const reduceMotion = usePrefersReducedMotion();
   const count = sections.length;
@@ -170,7 +172,14 @@ export function SplitSectionPagination({
       data-split-pagination=""
       data-pagination-host={hostIndex}
       data-pagination-mode={mode}
+      data-orientation={orientation}
     >
+      <div
+        className="split-section-pagination-track"
+        role="toolbar"
+        aria-orientation={orientation}
+        aria-label="Case study sections"
+      >
       {sections.map((section, index) => {
         const isCurrent = index === current;
         return (
@@ -197,6 +206,7 @@ export function SplitSectionPagination({
           </button>
         );
       })}
+      </div>
     </nav>
   );
 }

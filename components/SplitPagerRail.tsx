@@ -8,13 +8,11 @@ import {
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const SPLIT_QUERY = "(min-width: 768px)";
-const NAV_PIN = 104;
-const MAX_ABOVE_TITLE = 96;
 
 /**
- * One sticky pager for the split layout left column. It stays under the
- * floating nav, never drifts more than about 96px above the active title,
- * and fades in and out with the split body.
+ * One vertical pager in the gutter between the split copy and media columns.
+ * It stays at the vertical centre of the viewport, fades in when the split
+ * body enters, and fades out after the last section.
  */
 export function SplitPagerRail({
   sections,
@@ -23,13 +21,11 @@ export function SplitPagerRail({
 }) {
   const reduceMotion = usePrefersReducedMotion();
   const railRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const rail = railRef.current;
-    const pin = pinRef.current;
-    if (!rail || !pin) {
+    if (!rail) {
       return;
     }
 
@@ -52,26 +48,10 @@ export function SplitPagerRail({
 
       const caseRect = splitCase.getBoundingClientRect();
       const lastRect = rows[rows.length - 1].getBoundingClientRect();
-      const inView = caseRect.top < window.innerHeight && lastRect.bottom > NAV_PIN;
+      const inView =
+        caseRect.top < window.innerHeight && lastRect.bottom > 0;
       rail.dataset.visible = inView ? "true" : "false";
       setVisible(inView);
-
-      const line = Math.max(NAV_PIN, window.innerHeight * 0.42);
-      let current = 0;
-      rows.forEach((row, index) => {
-        if (row.getBoundingClientRect().top <= line) {
-          current = index;
-        }
-      });
-
-      const title = rows[current].querySelector("h2");
-      const titleTop = title
-        ? title.getBoundingClientRect().top
-        : rows[current].getBoundingClientRect().top;
-      const pagerHeight = pin.getBoundingClientRect().height || 24;
-      const followTop = titleTop - MAX_ABOVE_TITLE - pagerHeight;
-      const top = Math.max(NAV_PIN, followTop);
-      pin.style.top = `${top}px`;
     };
 
     const schedule = () => {
@@ -103,8 +83,13 @@ export function SplitPagerRail({
       data-visible={visible ? "true" : "false"}
       data-reduced-motion={reduceMotion ? "true" : undefined}
     >
-      <div ref={pinRef} className="split-pager-pin">
-        <SplitSectionPagination sections={sections} hostIndex={0} mode="track" />
+      <div className="split-pager-pin">
+        <SplitSectionPagination
+          sections={sections}
+          hostIndex={0}
+          mode="track"
+          orientation="vertical"
+        />
       </div>
     </div>
   );

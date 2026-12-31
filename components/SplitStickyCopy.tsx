@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
-const NAV_CLEARANCE = 144;
+const NAV_CLEARANCE = 88;
 const BOTTOM_CLEARANCE = 24;
 const SPLIT_QUERY = "(min-width: 768px)";
 const HANDOVER_OPACITY = 0.35;
@@ -109,7 +109,7 @@ export function SplitStickyCopy({
         ...document.querySelectorAll<HTMLElement>("[data-split-section]"),
       ];
       const index = rows.indexOf(row);
-      const line = Math.max(144, window.innerHeight * 0.42);
+      const line = Math.max(88, window.innerHeight * 0.42);
       let current = 0;
       rows.forEach((item, itemIndex) => {
         if (item.getBoundingClientRect().top <= line) {

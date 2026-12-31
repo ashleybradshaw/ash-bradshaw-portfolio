@@ -24,6 +24,24 @@ cardAlt: "ErgTrainer Home dashboard on a dark tablet, building around FTP 250, w
 cardFit: cover
 cardBackground: "#0e100b"
 cardObjectPosition: "46% 50%"
+layout: split
+sectionMedia:
+  01-the-gap:
+    - /images/works/ergtrainer/ride-v2-deeper.webp
+    - /images/works/ergtrainer/web-hero-deeper.webp
+  02-from-30-demo-to-full-ecosystem:
+    - /images/works/ergtrainer/still-auth.webp
+    - /images/works/ergtrainer/web-steps.webp
+    - /images/works/ergtrainer/still-stats.webp
+  03-new-ground-for-the-team:
+    - /images/works/ergtrainer/plan-v1.webp
+    - /images/works/ergtrainer/web-build.webp
+    - /images/works/ergtrainer/still-pricing.webp
+    - /images/works/ergtrainer/web-pricing-deeper.webp
+  05-current-status:
+    - /images/works/ergtrainer/compat-v1.webp
+    - /images/works/ergtrainer/still-list.webp
+    - /images/works/ergtrainer/web-list-deeper.webp
 images:
   - src: /images/works/ergtrainer/ride-v2-deeper.webp
     video: /images/works/ergtrainer/ride-v2-deeper.mp4
@@ -41,6 +59,7 @@ images:
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-auth.webp
     alt: "ErgTrainer sign in and create account cards side by side on a dark grid, each asking for an email and a six digit code."
+    mobilePair: auth-stats
   - src: /images/works/ergtrainer/web-steps.webp
     video: /images/works/ergtrainer/web-steps.mp4
     videoWebm: /images/works/ergtrainer/web-steps.webm
@@ -50,6 +69,7 @@ images:
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-stats.webp
     alt: "Composed ErgTrainer build still on a dark grid, with 13 workouts, 3 versions, 12 plan setups, 8 weeks of load and a 5 percent nudge step, plus the tablet MVP now card."
+    mobilePair: auth-stats
   - src: /images/works/ergtrainer/plan-v1.webp
     video: /images/works/ergtrainer/plan-v1.mp4
     videoWebm: /images/works/ergtrainer/plan-v1.webm

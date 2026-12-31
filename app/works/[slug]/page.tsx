@@ -13,6 +13,7 @@ import { WaveInkTitle } from "@/components/WaveInkTitle";
 import { InkDivider } from "@/components/InkDivider";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
+import { ProjectSplitLayout } from "@/components/ProjectSplitLayout";
 import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
@@ -143,7 +144,13 @@ export default async function ProjectPage({
     : undefined;
 
   return (
-    <article className="min-w-0 overflow-x-hidden bg-cream-1 text-text-dark">
+    <article
+      className={
+        project.layout === "split"
+          ? "min-w-0 bg-cream-1 text-text-dark"
+          : "min-w-0 overflow-x-hidden bg-cream-1 text-text-dark"
+      }
+    >
       <JsonLd data={buildWork(project)} />
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-10 md:pb-16 lg:pt-12`}>
@@ -215,6 +222,10 @@ export default async function ProjectPage({
         <div
           className={`${sectionShell} flex flex-col gap-16 py-16 lg:gap-[88px] lg:py-[88px]`}
         >
+          {project.layout === "split" ? (
+            <ProjectSplitLayout project={project} />
+          ) : (
+          <>
           {project.sections.map((section, sectionIndex) => (
             <section
               key={section.id}
@@ -336,15 +347,19 @@ export default async function ProjectPage({
               )}
             </section>
           ))}
+          </>
+          )}
         </div>
       </div>
 
+      {project.layout === "split" ? null : (
       <section
         aria-label={`${project.title} gallery`}
         className="w-full overflow-x-hidden bg-cream-1 py-12"
       >
         <MorphSlider images={project.images} title={project.title} />
       </section>
+      )}
 
       {relatedNote ? (
         <section

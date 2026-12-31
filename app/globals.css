@@ -1601,3 +1601,122 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   font-variant-numeric: tabular-nums;
   letter-spacing: normal;
 }
+
+/* Opt-in case study split: copy left, stacked media right, from tablet up. */
+.split-case {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.split-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.split-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.split-media {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.split-media-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.split-media-parallax {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.08);
+  transform-origin: center center;
+}
+
+@keyframes split-media-lag {
+  from {
+    transform: scale(1.08) translate3d(0, -4%, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(0, 4%, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .split-media-parallax {
+      animation-name: split-media-lag;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-media-parallax {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .split-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .split-media-frame {
+    grid-column: 1 / -1;
+    grid-row: var(--split-pair-row);
+  }
+
+  .split-media-frame[data-pair-slot="start"] {
+    grid-column: 1;
+  }
+
+  .split-media-frame[data-pair-slot="end"] {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .split-case {
+    gap: 88px;
+  }
+
+  .split-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .split-row-copy-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split-copy {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .split-row {
+    column-gap: 64px;
+  }
+}

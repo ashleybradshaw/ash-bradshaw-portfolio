@@ -185,6 +185,8 @@ export type Project = {
   cardMediaZoom?: number;
   /** Optional transform-origin for `cardMediaZoom`, e.g. "47% 50%". */
   cardMediaZoomOrigin?: string;
+  /** Optional object-position for card media, e.g. "46% 50%". */
+  cardObjectPosition?: string;
   /** Optional live hero treatment (WebGL overlay with static fallbacks). */
   heroEffect?: "carter-stone-aurora";
   objectPosition?: string;

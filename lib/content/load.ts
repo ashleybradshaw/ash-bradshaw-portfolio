@@ -455,6 +455,7 @@ function loadProject(filename: string): Project {
     cardBackground: asHexColor(data.cardBackground),
     cardMediaZoom: asMediaZoom(data.cardMediaZoom),
     cardMediaZoomOrigin: asZoomOrigin(data.cardMediaZoomOrigin),
+    cardObjectPosition: asOptionalString(data.cardObjectPosition),
     heroEffect:
       asOptionalString(data.heroEffect) === "carter-stone-aurora"
         ? "carter-stone-aurora"

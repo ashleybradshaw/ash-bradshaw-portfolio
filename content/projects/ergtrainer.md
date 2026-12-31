@@ -2,7 +2,7 @@
 slug: ergtrainer
 order: 4
 featured: true
-heroAlt: "ErgTrainer Home dashboard on a dark tablet, with Col de Vence as the next ride, weekly load, FTP and zone mix."
+heroAlt: "ErgTrainer Home dashboard on a dark tablet, building around FTP 250, with Col de Vence as the next ride, weekly load and zone mix."
 client: TODO Engineering
 year: 2026
 role: Product Design & Front End
@@ -12,31 +12,30 @@ seoTitle: "ErgTrainer | Tablet-First Cycling App | Ashley Bradshaw"
 metaDescription: "ErgTrainer is a tablet-first indoor cycling ERG app and launch site built under TODO Engineering. Pick a workout and ERG holds the watts. Live demo."
 hookSummary: "Pick a workout. ERG holds the watts. Tablet-first indoor cycling app and launch site built under TODO Engineering."
 headerSubtitle: "Pick a workout. ERG holds the watts. Tablet-first indoor cycling app and launch site built under TODO Engineering."
-heroImage: /images/works/ergtrainer/home-v1.webp
-heroVideo: /images/works/ergtrainer/home-v1.mp4
-heroVideoWebm: /images/works/ergtrainer/home-v1.webm
+heroImage: /images/works/ergtrainer/home-v1-deeper.webp
+heroVideo: /images/works/ergtrainer/home-v1-deeper.mp4
+heroVideoWebm: /images/works/ergtrainer/home-v1-deeper.webm
 mediaZoom: 1.15
 mediaZoomOrigin: "45% 50%"
-cardImage: /images/works/ergtrainer/home-v1-square.webp
-cardVideo: /images/works/ergtrainer/home-v1-square.mp4
-cardVideoWebm: /images/works/ergtrainer/home-v1-square.webm
-cardAlt: "Square ErgTrainer Home dashboard on a dark ground, showing the next ride, weekly load and zone mix."
+cardImage: /images/works/ergtrainer/home-v1-deeper.webp
+cardVideo: /images/works/ergtrainer/home-v1-deeper.mp4
+cardVideoWebm: /images/works/ergtrainer/home-v1-deeper.webm
+cardAlt: "ErgTrainer Home dashboard on a dark tablet, building around FTP 250, with the next ride, weekly load and zone mix."
 cardFit: cover
 cardBackground: "#0e100b"
-cardMediaZoom: 1.2
-cardMediaZoomOrigin: "47% 50%"
+cardObjectPosition: "46% 50%"
 images:
-  - src: /images/works/ergtrainer/ride-v2.webp
-    video: /images/works/ergtrainer/ride-v2.mp4
-    videoWebm: /images/works/ergtrainer/ride-v2.webm
-    alt: "Live ErgTrainer ride of Col de Vence on a dark tablet, with watts, Nudge controls, and a zone change from Z2 Endurance to Z3 Tempo."
+  - src: /images/works/ergtrainer/ride-v2-deeper.webp
+    video: /images/works/ergtrainer/ride-v2-deeper.mp4
+    videoWebm: /images/works/ergtrainer/ride-v2-deeper.webm
+    alt: "Close-up of the ErgTrainer ride dial on a dark tablet, reaching 170 W, then three Nudge taps into zone 3."
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
-  - src: /images/works/ergtrainer/web-hero.webp
-    video: /images/works/ergtrainer/web-hero.mp4
-    videoWebm: /images/works/ergtrainer/web-hero.webm
-    alt: "ErgTrainer website hero on a dark ground, with the headline Pick a workout. ERG holds the watts. and a rider photo whose tablet shows live ERG watts."
+  - src: /images/works/ergtrainer/web-hero-deeper.webp
+    video: /images/works/ergtrainer/web-hero-deeper.mp4
+    videoWebm: /images/works/ergtrainer/web-hero-deeper.webm
+    alt: "ErgTrainer website hero on a dark ground. The ride card folds into the rider's tablet and rebuilds around 226 W."
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
@@ -67,10 +66,10 @@ images:
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-pricing.webp
     alt: "Composed ErgTrainer pricing still on a dark grid, with Monthly at £5.99 a month and Early Rider at £49.99 a year."
-  - src: /images/works/ergtrainer/web-pricing.webp
-    video: /images/works/ergtrainer/web-pricing.mp4
-    videoWebm: /images/works/ergtrainer/web-pricing.webm
-    alt: "ErgTrainer pricing page with a Free and Monthly toggle, rolling prices, and the Early Rider card lifting beside the Monthly plan."
+  - src: /images/works/ergtrainer/web-pricing-deeper.webp
+    video: /images/works/ergtrainer/web-pricing-deeper.mp4
+    videoWebm: /images/works/ergtrainer/web-pricing-deeper.webm
+    alt: "ErgTrainer pricing page where the toggle becomes a 30% off badge and £71.88 rolls to £49.99."
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
@@ -83,10 +82,10 @@ images:
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-list.webp
     alt: "Composed ErgTrainer compatibility still with a lime Pair up. Ride on. banner and brand cards for trainers on the list and expected to work."
-  - src: /images/works/ergtrainer/web-list.webp
-    video: /images/works/ergtrainer/web-list.mp4
-    videoWebm: /images/works/ergtrainer/web-list.webm
-    alt: "ErgTrainer compatibility page headed Will it work with my trainer, with brand cards for Wahoo, Elite, Garmin and others rising into The List."
+  - src: /images/works/ergtrainer/web-list-deeper.webp
+    video: /images/works/ergtrainer/web-list-deeper.mp4
+    videoWebm: /images/works/ergtrainer/web-list-deeper.webm
+    alt: "ErgTrainer compatibility page where The List ticks draw in and the count climbs to 15."
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"

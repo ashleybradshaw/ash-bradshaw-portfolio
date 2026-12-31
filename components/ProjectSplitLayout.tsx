@@ -5,6 +5,7 @@ import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { SplitMediaFrame } from "@/components/SplitMediaFrame";
+import { SplitSectionPagination } from "@/components/SplitSectionPagination";
 import { SplitStickyCopy } from "@/components/SplitStickyCopy";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { Project, ProjectGalleryItem, ProjectSection } from "@/lib/content/types";
@@ -227,7 +228,17 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
             aria-labelledby={`${section.id}-title`}
             data-split-section={section.id}
           >
+            <span className="sr-only">
+              {`Section ${sectionIndex + 1} of ${project.sections.length}`}
+            </span>
             <SplitStickyCopy sectionId={section.id}>
+              <SplitSectionPagination
+                sections={project.sections.map((item) => ({
+                  id: item.id,
+                  title: item.title,
+                }))}
+                hostIndex={sectionIndex}
+              />
               <SectionCopy
                 project={project}
                 section={section}

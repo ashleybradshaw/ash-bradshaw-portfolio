@@ -165,6 +165,10 @@ export type Project = {
   heroVideo?: string;
   /** Optional WebM hero source, listed before `heroVideo` when both exist. */
   heroVideoWebm?: string;
+  /** Optional scale on the hero video and poster, e.g. 1.15. */
+  mediaZoom?: number;
+  /** Optional transform-origin for `mediaZoom`, e.g. "45% 50%". */
+  mediaZoomOrigin?: string;
   /** Optional project-card still. Falls back to `heroImage` when omitted. */
   cardImage?: string;
   /** Optional looping project-card video (MP4). The WebP `cardImage` is the poster. */
@@ -177,6 +181,10 @@ export type Project = {
   cardFit?: "cover" | "contain";
   /** Optional card media ground, used behind contained media. */
   cardBackground?: string;
+  /** Optional scale on the card video and poster, e.g. 1.2. */
+  cardMediaZoom?: number;
+  /** Optional transform-origin for `cardMediaZoom`, e.g. "47% 50%". */
+  cardMediaZoomOrigin?: string;
   /** Optional live hero treatment (WebGL overlay with static fallbacks). */
   heroEffect?: "carter-stone-aurora";
   objectPosition?: string;

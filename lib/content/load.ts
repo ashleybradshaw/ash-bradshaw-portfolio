@@ -75,6 +75,16 @@ function asAspectRatio(value: unknown) {
   return /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(next) ? next : undefined;
 }
 
+function asMediaZoom(value: unknown) {
+  const next = typeof value === "number" ? value : Number(asString(value));
+  return Number.isFinite(next) && next > 0 ? next : undefined;
+}
+
+function asZoomOrigin(value: unknown) {
+  const next = asString(value);
+  return /^\d+(?:\.\d+)?%\s+\d+(?:\.\d+)?%$/.test(next) ? next : undefined;
+}
+
 /** Gallery entries are a WebP path, or an object with poster, optional videos and alt. */
 function asGalleryItems(value: unknown): ProjectGalleryItem[] {
   if (!Array.isArray(value)) {
@@ -435,12 +445,16 @@ function loadProject(filename: string): Project {
     heroImage: asString(data.heroImage),
     heroVideo: asOptionalString(data.heroVideo),
     heroVideoWebm: asOptionalString(data.heroVideoWebm),
+    mediaZoom: asMediaZoom(data.mediaZoom),
+    mediaZoomOrigin: asZoomOrigin(data.mediaZoomOrigin),
     cardImage: asOptionalString(data.cardImage),
     cardVideo: asOptionalString(data.cardVideo),
     cardVideoWebm: asOptionalString(data.cardVideoWebm),
     cardAlt: asOptionalCopy(data.cardAlt),
     cardFit: asMediaFit(data.cardFit),
     cardBackground: asHexColor(data.cardBackground),
+    cardMediaZoom: asMediaZoom(data.cardMediaZoom),
+    cardMediaZoomOrigin: asZoomOrigin(data.cardMediaZoomOrigin),
     heroEffect:
       asOptionalString(data.heroEffect) === "carter-stone-aurora"
         ? "carter-stone-aurora"

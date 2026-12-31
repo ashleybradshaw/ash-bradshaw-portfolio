@@ -34,7 +34,13 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
         heroAlt: project.cardAlt ?? project.heroAlt,
       }
     : project;
-  const mediaFit = usesCardMedia ? (project.cardFit ?? "cover") : "cover";
+  const mediaZoom = usesCardMedia ? project.cardMediaZoom : undefined;
+  const mediaFit =
+    typeof mediaZoom === "number" && mediaZoom !== 1
+      ? "cover"
+      : usesCardMedia
+        ? (project.cardFit ?? "cover")
+        : "cover";
 
   return (
     <article className="h-full">
@@ -58,6 +64,10 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
               mediaFit === "contain"
                 ? "object-contain object-center"
                 : "object-cover object-center"
+            }
+            mediaZoom={mediaZoom}
+            mediaZoomOrigin={
+              usesCardMedia ? project.cardMediaZoomOrigin : undefined
             }
             sizes="(min-width: 1280px) 547px, (min-width: 768px) 50vw, 100vw"
           />

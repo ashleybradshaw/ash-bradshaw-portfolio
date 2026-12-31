@@ -15,12 +15,16 @@ headerSubtitle: "Pick a workout. ERG holds the watts. Tablet-first indoor cyclin
 heroImage: /images/works/ergtrainer/home-v1.webp
 heroVideo: /images/works/ergtrainer/home-v1.mp4
 heroVideoWebm: /images/works/ergtrainer/home-v1.webm
+mediaZoom: 1.15
+mediaZoomOrigin: "45% 50%"
 cardImage: /images/works/ergtrainer/home-v1-square.webp
 cardVideo: /images/works/ergtrainer/home-v1-square.mp4
 cardVideoWebm: /images/works/ergtrainer/home-v1-square.webm
 cardAlt: "Square ErgTrainer Home dashboard on a dark ground, showing the next ride, weekly load and zone mix."
-cardFit: contain
+cardFit: cover
 cardBackground: "#0e100b"
+cardMediaZoom: 1.2
+cardMediaZoomOrigin: "47% 50%"
 images:
   - src: /images/works/ergtrainer/ride-v2.webp
     video: /images/works/ergtrainer/ride-v2.mp4

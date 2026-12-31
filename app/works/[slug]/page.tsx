@@ -201,6 +201,8 @@ export default async function ProjectPage({
               project={project}
               priority
               className="object-cover"
+              mediaZoom={project.mediaZoom}
+              mediaZoomOrigin={project.mediaZoomOrigin}
               sizes="(max-width: 1440px) 100vw, 1340px"
             />
           </div>

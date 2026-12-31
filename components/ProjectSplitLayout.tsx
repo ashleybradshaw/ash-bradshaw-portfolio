@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import Link from "next/link";
 import { ExternalProjectCta } from "@/components/Buttons";
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
@@ -11,8 +12,21 @@ import { typeDeck, typeReading } from "@/lib/typography";
 const typeProjectBody = typeReading;
 
 function renderProjectInline(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*|==[^=]+==)/g).filter(Boolean);
+  const parts = text.split(/(\*\*[^*]+\*\*|==[^=]+==|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
   return parts.map((part, index) => {
+    const link = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+    if (link) {
+      return (
+        <Link
+          key={index}
+          href={link[2]}
+          data-ui-sound=""
+          className="underline underline-offset-4"
+        >
+          {link[1]}
+        </Link>
+      );
+    }
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
         <strong key={index} className="font-bold">

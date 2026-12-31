@@ -60,6 +60,21 @@ function asStringArray(value: unknown): string[] {
   return value.map((item) => asString(item)).filter(Boolean);
 }
 
+function asMediaFit(value: unknown): "cover" | "contain" | undefined {
+  const next = asString(value);
+  return next === "cover" || next === "contain" ? next : undefined;
+}
+
+function asHexColor(value: unknown) {
+  const next = asString(value);
+  return /^#[0-9a-fA-F]{6}$/.test(next) ? next : undefined;
+}
+
+function asAspectRatio(value: unknown) {
+  const next = asString(value);
+  return /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/.test(next) ? next : undefined;
+}
+
 /** Gallery entries are a WebP path, or an object with poster, optional videos and alt. */
 function asGalleryItems(value: unknown): ProjectGalleryItem[] {
   if (!Array.isArray(value)) {
@@ -83,12 +98,18 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
       const alt = asOptionalCopy(record.alt);
       const video = asOptionalString(record.video);
       const videoWebm = asOptionalString(record.videoWebm);
+      const aspectRatio = asAspectRatio(record.aspectRatio);
+      const fit = asMediaFit(record.fit);
+      const background = asHexColor(record.background);
 
       return {
         src,
         ...(alt ? { alt } : {}),
         ...(video ? { video } : {}),
         ...(videoWebm ? { videoWebm } : {}),
+        ...(aspectRatio ? { aspectRatio } : {}),
+        ...(fit ? { fit } : {}),
+        ...(background ? { background } : {}),
       } satisfies ProjectGalleryItem;
     })
     .filter((item): item is ProjectGalleryItem => item !== null);
@@ -414,6 +435,12 @@ function loadProject(filename: string): Project {
     heroImage: asString(data.heroImage),
     heroVideo: asOptionalString(data.heroVideo),
     heroVideoWebm: asOptionalString(data.heroVideoWebm),
+    cardImage: asOptionalString(data.cardImage),
+    cardVideo: asOptionalString(data.cardVideo),
+    cardVideoWebm: asOptionalString(data.cardVideoWebm),
+    cardAlt: asOptionalCopy(data.cardAlt),
+    cardFit: asMediaFit(data.cardFit),
+    cardBackground: asHexColor(data.cardBackground),
     heroEffect:
       asOptionalString(data.heroEffect) === "carter-stone-aurora"
         ? "carter-stone-aurora"

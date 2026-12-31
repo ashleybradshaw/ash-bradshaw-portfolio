@@ -2,7 +2,7 @@
 slug: ergtrainer
 order: 4
 featured: true
-heroAlt: "Indoor cyclist training in a dark studio lit by Giro d'Italia pink rim light behind a tablet stand."
+heroAlt: "ErgTrainer Home dashboard on a dark tablet, with Col de Vence as the next ride, weekly load, FTP and zone mix."
 client: TODO Engineering
 year: 2026
 role: Product Design & Front End
@@ -12,9 +12,37 @@ seoTitle: "ErgTrainer | Tablet-First Cycling App | Ashley Bradshaw"
 metaDescription: "ErgTrainer is a tablet-first indoor cycling ERG app and launch site built under TODO Engineering. Pick a workout and ERG holds the watts. Live demo."
 hookSummary: "Pick a workout. ERG holds the watts. Tablet-first indoor cycling app and launch site built under TODO Engineering."
 headerSubtitle: "Pick a workout. ERG holds the watts. Tablet-first indoor cycling app and launch site built under TODO Engineering."
-heroImage: /images/works/ergtrainer/hero.webp
-heroVideo: /images/works/ergtrainer/hero.mp4
+heroImage: /images/works/ergtrainer/home-v1.webp
+heroVideo: /images/works/ergtrainer/home-v1.mp4
+heroVideoWebm: /images/works/ergtrainer/home-v1.webm
+cardImage: /images/works/ergtrainer/home-v1-square.webp
+cardVideo: /images/works/ergtrainer/home-v1-square.mp4
+cardVideoWebm: /images/works/ergtrainer/home-v1-square.webm
+cardAlt: "Square ErgTrainer Home dashboard on a dark ground, showing the next ride, weekly load and zone mix."
+cardFit: contain
+cardBackground: "#0e100b"
 images:
+  - src: /images/works/ergtrainer/ride-v2.webp
+    video: /images/works/ergtrainer/ride-v2.mp4
+    videoWebm: /images/works/ergtrainer/ride-v2.webm
+    alt: "Live ErgTrainer ride of Col de Vence on a dark tablet, with watts, Nudge controls, and a zone change from Z2 Endurance to Z3 Tempo."
+    fit: contain
+    background: "#0e100b"
+    aspectRatio: "1 / 1"
+  - src: /images/works/ergtrainer/plan-v1.webp
+    video: /images/works/ergtrainer/plan-v1.mp4
+    videoWebm: /images/works/ergtrainer/plan-v1.webm
+    alt: "ErgTrainer plan builder on a dark tablet, moving from the week's rides into Stats with load, FTP and time in zone."
+    fit: contain
+    background: "#0e100b"
+    aspectRatio: "1 / 1"
+  - src: /images/works/ergtrainer/compat-v1.webp
+    video: /images/works/ergtrainer/compat-v1.mp4
+    videoWebm: /images/works/ergtrainer/compat-v1.webm
+    alt: "ErgTrainer compatibility page on a dark ground, listing trainers that work with the app and the Early Rider sign-up."
+    fit: contain
+    background: "#0e100b"
+    aspectRatio: "1 / 1"
   - /images/works/ergtrainer/01.webp
   - /images/works/ergtrainer/02.webp
   - /images/works/ergtrainer/03.webp

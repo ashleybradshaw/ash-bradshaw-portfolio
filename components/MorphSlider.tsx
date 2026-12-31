@@ -115,7 +115,10 @@ export function MorphSlider({
       return slideAspectRatios[index];
     }
     const item = slideItems[index];
-    if (item?.video || item?.videoWebm) {
+    if (item?.aspectRatio) {
+      return item.aspectRatio;
+    }
+    if ((item?.video || item?.videoWebm) && item?.fit !== "contain") {
       return "16 / 10";
     }
     return aspectRatio;
@@ -359,7 +362,9 @@ export function MorphSlider({
             const slideSizes = "(max-width: 1024px) 85vw, 600px";
             const mediaClass =
               "pointer-events-none select-none " +
-              (ratioFor(index) === "auto" ? "object-contain" : "object-cover") +
+              (item?.fit === "contain" || ratioFor(index) === "auto"
+                ? "object-contain"
+                : "object-cover") +
               " object-center";
 
             return (
@@ -372,12 +377,14 @@ export function MorphSlider({
                   className="relative w-full overflow-hidden rounded-[4px]"
                   style={{
                     ...frameStyle(index),
-                    ...(src
-                      ? {}
-                      : {
-                          backgroundColor:
-                            PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length],
-                        }),
+                    ...(item?.background
+                      ? { backgroundColor: item.background }
+                      : src
+                        ? {}
+                        : {
+                            backgroundColor:
+                              PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length],
+                          }),
                   }}
                 >
                   {item && (item.video || item.videoWebm) ? (

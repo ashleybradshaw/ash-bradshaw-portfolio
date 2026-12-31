@@ -134,6 +134,12 @@ export type ProjectGalleryItem = {
   video?: string;
   /** Optional WebM source, listed before the MP4 when both exist. */
   videoWebm?: string;
+  /** Optional slide ratio, e.g. "1 / 1". Video slides otherwise use 16 / 10. */
+  aspectRatio?: string;
+  /** How the media fills the slide. Contain keeps the full frame visible. */
+  fit?: "cover" | "contain";
+  /** Optional slide ground, used behind contained media. */
+  background?: string;
 };
 
 export type Project = {
@@ -159,6 +165,18 @@ export type Project = {
   heroVideo?: string;
   /** Optional WebM hero source, listed before `heroVideo` when both exist. */
   heroVideoWebm?: string;
+  /** Optional project-card still. Falls back to `heroImage` when omitted. */
+  cardImage?: string;
+  /** Optional looping project-card video (MP4). The WebP `cardImage` is the poster. */
+  cardVideo?: string;
+  /** Optional WebM card source, listed before `cardVideo` when both exist. */
+  cardVideoWebm?: string;
+  /** Descriptive alt text for the project card media. */
+  cardAlt?: string;
+  /** How card media fills the card frame. */
+  cardFit?: "cover" | "contain";
+  /** Optional card media ground, used behind contained media. */
+  cardBackground?: string;
   /** Optional live hero treatment (WebGL overlay with static fallbacks). */
   heroEffect?: "carter-stone-aurora";
   objectPosition?: string;

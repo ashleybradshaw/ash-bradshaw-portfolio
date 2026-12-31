@@ -12,10 +12,15 @@ import {
 export const runtime = "nodejs";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return getProjects().map((project) => ({ slug: project.slug }));
+  // Include the metadata id. A slug-only list replaces Next's image ids and
+  // leaves /opengraph-image/card unmatched.
+  return getProjects().map((project) => ({
+    slug: project.slug,
+    __metadata_id__: "card",
+  }));
 }
 
 function projectOgAlt(project: {

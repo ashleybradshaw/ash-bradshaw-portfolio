@@ -49,17 +49,23 @@ export async function withProjectMediaBlur(project: Project): Promise<Project> {
   const cardBlurDataURL = project.cardImage
     ? await getBlurDataUrl(project.cardImage)
     : heroBlurDataURL;
-  const images = await Promise.all(
-    project.images.map(async (item) => ({
-      ...item,
-      blurDataURL: await getBlurDataUrl(item.src),
-    })),
-  );
+  const withBlur = async (items: Project["images"]) =>
+    Promise.all(
+      items.map(async (item) => ({
+        ...item,
+        blurDataURL: await getBlurDataUrl(item.src),
+      })),
+    );
+  const images = await withBlur(project.images);
+  const sliderImages = project.sliderImages
+    ? await withBlur(project.sliderImages)
+    : undefined;
 
   return {
     ...project,
     ...(heroBlurDataURL ? { heroBlurDataURL } : {}),
     ...(cardBlurDataURL ? { cardBlurDataURL } : {}),
     images,
+    ...(sliderImages ? { sliderImages } : {}),
   };
 }

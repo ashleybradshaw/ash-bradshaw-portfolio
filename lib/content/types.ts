@@ -136,6 +136,8 @@ export type ProjectGalleryItem = {
   video?: string;
   /** Optional WebM source, listed before the MP4 when both exist. */
   videoWebm?: string;
+  /** WebM codec. AV1 sources need a codec-qualified type so browsers can fall back to MP4. */
+  videoWebmCodec?: "av1" | "vp9";
   /** Optional slide ratio, e.g. "1 / 1". Video slides otherwise use 16 / 10. */
   aspectRatio?: string;
   /** How the media fills the slide. Contain keeps the full frame visible. */
@@ -207,6 +209,10 @@ export type Project = {
   /** Opt-in case study layout. `split` is the 50/50 copy and media treatment. */
   layout?: "split";
   images: ProjectGalleryItem[];
+  /** Earlier stills kept in the MorphSlider when the split layout uses a new media set. */
+  sliderImages?: ProjectGalleryItem[];
+  /** Optional sitemap lastmod date, YYYY-MM-DD. */
+  updated?: string;
   links: ProjectLink[];
   /** Optional Field Note slug linked from the end of this case study. */
   relatedFieldNote?: string;

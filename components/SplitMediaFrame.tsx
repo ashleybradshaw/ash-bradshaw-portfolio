@@ -47,6 +47,7 @@ export function SplitMediaFrame({
           <GalleryLoopingVideo
             mp4={item.video}
             webm={item.videoWebm}
+            webmCodec={item.videoWebmCodec}
             poster={item.src}
             label={label}
             className={mediaClass}

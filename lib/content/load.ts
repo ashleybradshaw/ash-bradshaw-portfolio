@@ -70,6 +70,9 @@ function asHexColor(value: unknown) {
   if (next === "media-ground" || next === "var(--media-ground)") {
     return "var(--media-ground)";
   }
+  if (next === "cream-2" || next === "var(--color-cream-2)") {
+    return "var(--color-cream-2)";
+  }
   return /^#[0-9a-fA-F]{6}$/.test(next) ? next : undefined;
 }
 
@@ -111,6 +114,11 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
       const alt = asOptionalCopy(record.alt);
       const video = asOptionalString(record.video);
       const videoWebm = asOptionalString(record.videoWebm);
+      const videoWebmCodecRaw = asOptionalString(record.videoWebmCodec);
+      const videoWebmCodec =
+        videoWebmCodecRaw === "av1" || videoWebmCodecRaw === "vp9"
+          ? videoWebmCodecRaw
+          : undefined;
       const aspectRatio = asAspectRatio(record.aspectRatio);
       const fit = asMediaFit(record.fit);
       const background = asHexColor(record.background);
@@ -121,6 +129,7 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
         ...(alt ? { alt } : {}),
         ...(video ? { video } : {}),
         ...(videoWebm ? { videoWebm } : {}),
+        ...(videoWebmCodec ? { videoWebmCodec } : {}),
         ...(aspectRatio ? { aspectRatio } : {}),
         ...(fit ? { fit } : {}),
         ...(background ? { background } : {}),
@@ -455,6 +464,7 @@ function loadProject(filename: string): Project {
     asOptionalCopy(data.headerSubtitle) ?? asCopy(data.hookSummary);
   const links = asProjectLinks(data.links);
   const images = asGalleryItems(data.images);
+  const sliderImages = asGalleryItems(data.sliderImages);
   const layout = asProjectLayout(data.layout);
   const sectionMedia = asSectionMedia(data.sectionMedia);
   const imageSrcs = new Set(images.map((item) => item.src));
@@ -511,6 +521,8 @@ function loadProject(filename: string): Project {
     objectPosition: asOptionalString(data.objectPosition),
     ...(layout ? { layout } : {}),
     images,
+    ...(sliderImages.length > 0 ? { sliderImages } : {}),
+    ...(asOptionalString(data.updated) ? { updated: asOptionalString(data.updated) } : {}),
     links,
     sections,
     ...(asOptionalString(data.relatedFieldNote)

@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(PAGES_UPDATED);
   const caseStudies = getProjects().map((project) => ({
     url: `${SITE_URL}/works/${project.slug}`,
-    lastModified,
+    lastModified: project.updated ? new Date(project.updated) : lastModified,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

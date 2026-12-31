@@ -16,16 +16,40 @@ headerSubtitle: |
   Three launch microsites and two lookbooks for Reebok's knit-tech Zoku Runner across the UK, USA and Australia in six weeks.
 heroImage: /projects/reebok-zoku-runner/hero-1.webp
 objectPosition: center center
+layout: split
+sectionMedia:
+  the-starting-point:
+    - /projects/reebok-zoku-runner/slide-1.webp
+    - /projects/reebok-zoku-runner/slide-2.webp
+  craft-and-system-execution:
+    - /projects/reebok-zoku-runner/slide-3.webp
+    - /projects/reebok-zoku-runner/slide-4.webp
+    - /projects/reebok-zoku-runner/slide-5.webp
+  the-hard-part:
+    - /projects/reebok-zoku-runner/slide-8.webp
+  impact:
+    - /projects/reebok-zoku-runner/slide-6.webp
+    - /projects/reebok-zoku-runner/slide-7.webp
+    - /projects/reebok-zoku-runner/slide-9.webp
 images:
-  - /projects/reebok-zoku-runner/slide-1.webp
-  - /projects/reebok-zoku-runner/slide-2.webp
-  - /projects/reebok-zoku-runner/slide-3.webp
-  - /projects/reebok-zoku-runner/slide-4.webp
-  - /projects/reebok-zoku-runner/slide-5.webp
-  - /projects/reebok-zoku-runner/slide-6.webp
-  - /projects/reebok-zoku-runner/slide-7.webp
-  - /projects/reebok-zoku-runner/slide-8.webp
-  - /projects/reebok-zoku-runner/slide-9.webp
+  - src: /projects/reebok-zoku-runner/slide-1.webp
+    alt: "Reebok Zoku Runner campaign frames of the knit trainer with radiating motion lines."
+  - src: /projects/reebok-zoku-runner/slide-2.webp
+    alt: "Reebok Classic Zoku Runner poster and motion studies of the black knit trainer."
+  - src: /projects/reebok-zoku-runner/slide-3.webp
+    alt: "Zoku Runner colourways and a campaign microsite layout with editorial photography."
+  - src: /projects/reebok-zoku-runner/slide-4.webp
+    alt: "Zoku Runner lookbook spreads with marble, product shots and layered editorial frames."
+  - src: /projects/reebok-zoku-runner/slide-5.webp
+    alt: "Four Zoku Runner lookbook layouts on marble and plaster grounds."
+  - src: /projects/reebok-zoku-runner/slide-6.webp
+    alt: "Reebok Classic exhibition with Zoku Runner plinths, wall graphics and hanging shards."
+  - src: /projects/reebok-zoku-runner/slide-7.webp
+    alt: "Exhibition wall for Zoku Runner Ultraknit with campaign photography and brand copy."
+  - src: /projects/reebok-zoku-runner/slide-8.webp
+    alt: "Motion storyboard frames of the Zoku Runner breaking into shards and resolving to the logo."
+  - src: /projects/reebok-zoku-runner/slide-9.webp
+    alt: "Full Zoku Runner and Classic range storyboard, ending on the Reebok Classic lockup."
 links:
   - label: View on Behance
     href: https://www.behance.net/gallery/49562953/Reebok-ZOKU-Runner
@@ -35,7 +59,9 @@ links:
 
 Back in 2016, I joined an internal contractor team at Reebok working alongside Tangent, the agency appointed as the global brand team for the Zoku Runner.
 
-The shoe was Reebok's push into modern knit-tech woven footwear, launching first across three limited territories: the UK, USA and Australia. With a six-week deadline, the brief covered the full digital launch footprint: third-party retailer microsites, the campaign landing page, a full shoe breakdown site, plus digital and physical promotional lookbooks.
+The shoe was Reebok's push into modern knit-tech woven footwear, launching first across three limited territories: the UK, USA and Australia.
+
+With a six-week deadline, the brief covered the full digital launch footprint: third-party retailer microsites, the campaign landing page, a full shoe breakdown site, plus digital and physical promotional lookbooks.
 
 ## CRAFT & SYSTEM EXECUTION
 
@@ -47,7 +73,9 @@ Instead of treating each asset as a one-off build, I **architected the microsite
 
 ## THE HARD PART
 
-The ask was huge for a six-week window, with production running in tight stages across retouching, 3D rendering, copy and digital design. Everyone in the room was operating at a high creative level, so **every draft, reference and style guide had to land right first time** to keep the whole campaign moving at pace.
+The ask was huge for a six-week window, with production running in tight stages across retouching, 3D rendering, copy and digital design.
+
+Everyone in the room was operating at a high creative level, so **every draft, reference and style guide had to land right first time** to keep the whole campaign moving at pace.
 
 ## IMPACT
 

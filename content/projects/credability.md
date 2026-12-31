@@ -15,15 +15,38 @@ hookSummary: |
 headerSubtitle: |
   From launch to 2.5 million registered users. Leading design across strategy, growth, compliance and delivery.
 heroImage: /projects/credability/hero-1.webp
+layout: split
+sectionMedia:
+  the-starting-point:
+    - /projects/credability/slide-1.webp
+    - /projects/credability/slide-3.webp
+  ux-strategy-and-product-thinking:
+    - /projects/credability/slide-4.webp
+    - /projects/credability/slide-2.webp
+  design-system-and-delivery:
+    - /projects/credability/slide-7.webp
+    - /projects/credability/slide-8.webp
+  the-hard-part:
+    - /projects/credability/slide-6.webp
+  commercial-impact:
+    - /projects/credability/slide-5.webp
 images:
-  - /projects/credability/slide-1.webp
-  - /projects/credability/slide-2.webp
-  - /projects/credability/slide-3.webp
-  - /projects/credability/slide-4.webp
-  - /projects/credability/slide-5.webp
-  - /projects/credability/slide-6.webp
-  - /projects/credability/slide-7.webp
-  - /projects/credability/slide-8.webp
+  - src: /projects/credability/slide-1.webp
+    alt: "Figma board of CredAbility flows, wireframes and design refinements on a light grey canvas."
+  - src: /projects/credability/slide-2.webp
+    alt: "Eight CredAbility loan option screens showing sliders, amount buttons and keypad entry."
+  - src: /projects/credability/slide-3.webp
+    alt: "Early CredAbility app screens with credit score, utilisation, linked accounts and placeholder article copy."
+  - src: /projects/credability/slide-4.webp
+    alt: "CredAbility product screens covering Shield, credit score, balances, Credit Builder and onboarding."
+  - src: /projects/credability/slide-5.webp
+    alt: "CredAbility marketing and app store screens with credit score, deals and eligibility messaging."
+  - src: /projects/credability/slide-6.webp
+    alt: "CredAbility website layouts with placeholder headlines, product cards and campaign photography."
+  - src: /projects/credability/slide-7.webp
+    alt: "CredAbility design system sheet with logo, colour, type, illustration and product cards."
+  - src: /projects/credability/slide-8.webp
+    alt: "CredAbility icon states, credit score gauge, Shield dial and utilisation meter."
 links:
   - label: View Live Website
     href: https://credability.co.uk
@@ -31,15 +54,23 @@ links:
 
 ## THE STARTING POINT
 
-When I joined in May 2019, a small team had already signed off their first MVP. It was an over-designed mash-up of features, heavy copy and deep nested pages that felt more like a clunky website than a native app.
+When I joined in May 2019, a small team had already signed off their first MVP.
 
-We had a 12-month deadline and a tough brief. Regulated fintech carries strict KYC and affordability rules, and many of our users were financially vulnerable. Getting the balance right between legal obligation and clear, calm design was the whole job.
+It was an over-designed mash-up of features, heavy copy and deep nested pages that felt more like a clunky website than a native app.
 
-Rather than patching the MVP, I ran a fast rediscovery pass. I studied market leaders, looked at where marketing spend was going and mapped what a modern consumer finance app needed to feel like. I then pitched a new 20-screen "happy path" covering onboarding, the user home, week-one views, how financial history builds over time, loading states and edge cases.
+We had a 12-month deadline and a tough brief.
+
+Regulated fintech carries strict KYC and affordability rules, and many of our users were financially vulnerable. Getting the balance right between legal obligation and clear, calm design was the whole job.
+
+Rather than patching the MVP, I ran a fast rediscovery pass. I studied market leaders, looked at where marketing spend was going and mapped what a modern consumer finance app needed to feel like.
+
+I then pitched a new 20-screen "happy path" covering onboarding, the user home, week-one views, how financial history builds over time, loading states and edge cases.
 
 It was a full 180 on the brand across app and web: rich purple hues, 3D human renders, new icons, new typography and a clearer tone of voice.
 
-**The pitch won.** From there I led design across the end-to-end product, working with CRM, copy, data and front-end engineering to align the app, web service, marketing and emails, backed by clear roadmaps and an online asset repo for fast dev turnaround.
+**The pitch won.**
+
+From there I led design across the end-to-end product, working with CRM, copy, data and front-end engineering to align the app, web service, marketing and emails, backed by clear roadmaps and an online asset repo for fast dev turnaround.
 
 ## UX STRATEGY & PRODUCT THINKING
 

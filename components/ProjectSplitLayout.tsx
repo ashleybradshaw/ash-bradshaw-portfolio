@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ExternalProjectCta } from "@/components/Buttons";
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
-import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { SplitMediaFrame } from "@/components/SplitMediaFrame";
 import { SplitPagerGate } from "@/components/SplitPagerGate";
 import { SplitPagerRail } from "@/components/SplitPagerRail";
@@ -130,11 +129,9 @@ function SectionCopy({
     ) : (
       <div className="split-section-body flex flex-col">
         {section.blocks.map((paragraph, index) => (
-          <ScrollWordReveal
-            key={`${section.id}-${index}`}
-            text={paragraph}
-            className={typeProjectBody}
-          />
+          <p key={`${section.id}-${index}`} className={typeProjectBody}>
+            {renderProjectInline(paragraph)}
+          </p>
         ))}
       </div>
     );
@@ -151,19 +148,17 @@ function SectionCopy({
           />
         </ScrollFocal>
         <div className="split-section-body flex flex-col">
-          <ScrollWordReveal
-            text={section.blocks[0]}
-            className={typeProjectBody}
-          />
+          <p className={typeProjectBody}>{renderProjectInline(section.blocks[0])}</p>
           <ScrollFocal className="flex flex-col gap-6" shift={false} exitFade={false}>
             {section.blocks.length > 1 ? (
               <div className="split-section-body flex flex-col">
                 {section.blocks.slice(1).map((paragraph, index) => (
-                  <ScrollWordReveal
+                  <p
                     key={`${section.id}-${index + 1}`}
-                    text={paragraph}
                     className={typeProjectBody}
-                  />
+                  >
+                    {renderProjectInline(paragraph)}
+                  </p>
                 ))}
               </div>
             ) : null}

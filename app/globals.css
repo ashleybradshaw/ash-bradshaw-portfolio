@@ -1704,10 +1704,6 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     align-items: start;
   }
 
-  .split-row-copy-only {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .split-copy {
     position: sticky;
     top: 88px;

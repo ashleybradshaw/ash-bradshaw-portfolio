@@ -122,7 +122,7 @@ function SectionCopy({
   if (sectionIndex === 0 && section.kind !== "list" && section.blocks.length > 0) {
     return (
       <>
-        <ScrollFocal className="flex flex-col gap-6">
+        <ScrollFocal className="flex flex-col gap-6" shift={false}>
           <MaskedTitle
             as="h2"
             id={`${section.id}-title`}
@@ -135,7 +135,7 @@ function SectionCopy({
             text={section.blocks[0]}
             className={typeProjectBody}
           />
-          <ScrollFocal className="flex flex-col gap-6">
+          <ScrollFocal className="flex flex-col gap-6" shift={false}>
             {section.blocks.length > 1 ? (
               <div className="flex flex-col gap-5">
                 {section.blocks.slice(1).map((paragraph, index) => (
@@ -167,7 +167,7 @@ function SectionCopy({
   }
 
   return (
-    <ScrollFocal className="flex flex-col gap-6">
+    <ScrollFocal className="flex flex-col gap-6" shift={false}>
       <MaskedTitle
         as="h2"
         id={`${section.id}-title`}
@@ -207,9 +207,7 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
           <section
             key={section.id}
             id={section.id}
-            className={
-              media.length > 0 ? "split-row" : "split-row split-row-copy-only"
-            }
+            className="split-row"
             aria-labelledby={`${section.id}-title`}
             data-split-section={section.id}
           >
@@ -220,23 +218,21 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
                 sectionIndex={sectionIndex}
               />
             </div>
-            {media.length > 0 ? (
-              <div
-                className="split-media"
-                data-split-media-group={section.id}
-              >
-                {media.map((item, index) => (
-                  <SplitMediaFrame
-                    key={item.src}
-                    item={item}
-                    title={project.title}
-                    sizes={sizes}
-                    pairSlot={placement[index]?.slot}
-                    pairRow={placement[index]?.row}
-                  />
-                ))}
-              </div>
-            ) : null}
+            <div
+              className="split-media"
+              data-split-media-group={section.id}
+            >
+              {media.map((item, index) => (
+                <SplitMediaFrame
+                  key={item.src}
+                  item={item}
+                  title={project.title}
+                  sizes={sizes}
+                  pairSlot={placement[index]?.slot}
+                  pairRow={placement[index]?.row}
+                />
+              ))}
+            </div>
           </section>
         );
       })}

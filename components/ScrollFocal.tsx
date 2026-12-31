@@ -23,6 +23,11 @@ type ScrollFocalProps = {
   entryEnd?: string;
   /** Gently soften the block as its bottom edge leaves the top of the viewport. */
   exitFade?: boolean;
+  /**
+   * When false, the fade changes opacity only. Use this on sticky copy so the
+   * block does not translate or scale while it is pinned.
+   */
+  shift?: boolean;
 };
 
 const SPRING = { stiffness: 180, damping: 28, mass: 0.45 } as const;
@@ -55,6 +60,7 @@ export function ScrollFocal({
   className,
   entryEnd = "start 68%",
   exitFade = true,
+  shift = true,
 }: ScrollFocalProps) {
   const reduceMotion = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -169,7 +175,7 @@ export function ScrollFocal({
     <motion.div
       ref={ref}
       className={className ? `scroll-reveal ${className}` : "scroll-reveal"}
-      style={{ opacity, y, scale }}
+      style={shift ? { opacity, y, scale } : { opacity }}
     >
       {children}
     </motion.div>

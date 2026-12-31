@@ -36,6 +36,7 @@ sectionMedia:
   03-new-ground-for-the-team:
     - /images/works/ergtrainer/plan-v1.webp
     - /images/works/ergtrainer/web-build.webp
+  04-mock-first-proof:
     - /images/works/ergtrainer/still-pricing.webp
     - /images/works/ergtrainer/web-pricing-deeper.webp
   05-current-status:

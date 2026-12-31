@@ -24,6 +24,24 @@ const openProjectClass = [
 
 export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) {
   const Heading = headingLevel;
+  const usesCardMedia = Boolean(project.cardImage);
+  const mediaProject = usesCardMedia
+    ? {
+        ...project,
+        heroImage: project.cardImage ?? project.heroImage,
+        heroVideo: project.cardVideo,
+        heroVideoWebm: project.cardVideoWebm,
+        heroAlt: project.cardAlt ?? project.heroAlt,
+      }
+    : project;
+  const mediaZoom = usesCardMedia ? project.cardMediaZoom : undefined;
+  const mediaFit =
+    typeof mediaZoom === "number" && mediaZoom !== 1
+      ? "cover"
+      : usesCardMedia
+        ? (project.cardFit ?? "cover")
+        : "cover";
+
   return (
     <article className="h-full">
       <Link
@@ -32,10 +50,25 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
         aria-label={"Open project: " + project.title}
         className="group relative flex h-full cursor-pointer flex-col items-start gap-2.5 rounded-[4px] bg-cream-2 p-7 text-text-dark outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-on-cream)] focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1 md:px-8 lg:px-10 lg:py-7 xl:px-14"
       >
-        <div className="relative aspect-[547/271] w-full overflow-hidden rounded-[4px]">
+        <div
+          className="relative aspect-[547/271] w-full overflow-hidden rounded-[4px]"
+          style={
+            usesCardMedia && project.cardBackground
+              ? { backgroundColor: project.cardBackground }
+              : undefined
+          }
+        >
           <ProjectHeroMedia
-            project={project}
-            className="object-cover object-center"
+            project={mediaProject}
+            className={
+              mediaFit === "contain"
+                ? "object-contain object-center"
+                : "object-cover object-center"
+            }
+            mediaZoom={mediaZoom}
+            mediaZoomOrigin={
+              usesCardMedia ? project.cardMediaZoomOrigin : undefined
+            }
             sizes="(min-width: 1280px) 547px, (min-width: 768px) 50vw, 100vw"
           />
         </div>

@@ -5,6 +5,8 @@ type LoopingVideoProps = {
   label: string;
   className?: string;
   objectPosition?: string;
+  mediaZoom?: number;
+  mediaZoomOrigin?: string;
   preload?: "none" | "metadata" | "auto";
   autoPlay?: boolean;
 };
@@ -17,9 +19,12 @@ export function LoopingVideo({
   label,
   className = "object-cover",
   objectPosition,
+  mediaZoom,
+  mediaZoomOrigin,
   preload = "metadata",
   autoPlay = true,
 }: LoopingVideoProps) {
+  const zoomed = typeof mediaZoom === "number" && mediaZoom !== 1;
   return (
     <video
       autoPlay={autoPlay}
@@ -31,7 +36,16 @@ export function LoopingVideo({
       poster={poster}
       aria-label={label}
       className={className}
-      style={objectPosition ? { objectPosition } : undefined}
+      data-media-zoom={zoomed ? String(mediaZoom) : undefined}
+      style={{
+        ...(objectPosition ? { objectPosition } : {}),
+        ...(zoomed
+          ? {
+              transform: `scale(${mediaZoom})`,
+              transformOrigin: mediaZoomOrigin ?? "center center",
+            }
+          : {}),
+      }}
     >
       {webm ? <source src={webm} type="video/webm" /> : null}
       {mp4 ? <source src={mp4} type="video/mp4" /> : null}

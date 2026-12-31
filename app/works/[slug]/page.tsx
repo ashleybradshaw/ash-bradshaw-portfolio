@@ -18,6 +18,8 @@ import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
 import { DottedRule } from "@/components/SectionHeader";
 import { focusRingHero } from "@/components/field-notes/FieldNoteShared";
 import { getFieldNote, getProject, getProjects } from "@/lib/content";
+import { withProjectMediaBlur } from "@/lib/mediaBlur";
+import { renderProjectInline } from "@/lib/projectInline";
 import { SITE_NAME, pageTitle } from "@/lib/site";
 import { buildWork } from "@/lib/structuredData";
 import {
@@ -32,31 +34,6 @@ import {
 
 /** Project body copy: 17 to 18px reading style, 48ch measure. */
 const typeProjectBody = typeReading;
-
-/**
- * Inline project copy: **bold** renders as <strong>, ==figure== as a semibold ink highlight.
- * Plain text without markers renders unchanged, so other project pages are unaffected.
- */
-function renderProjectInline(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*|==[^=]+==)/g).filter(Boolean);
-  return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      return (
-        <strong key={index} className="font-bold">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    if (part.startsWith("==") && part.endsWith("==") && part.length > 4) {
-      return (
-        <span key={index} className="font-semibold text-text-dark">
-          {part.slice(2, -2)}
-        </span>
-      );
-    }
-    return <Fragment key={index}>{part}</Fragment>;
-  });
-}
 
 const sectionShell =
   "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
@@ -113,11 +90,13 @@ export default async function ProjectPage({
   params,
 }: PageProps<"/works/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const loaded = getProject(slug);
 
-  if (!project) {
+  if (!loaded) {
     notFound();
   }
+
+  const project = await withProjectMediaBlur(loaded);
 
   const metadataMarkers: readonly MetadataMarker[] = [
     {
@@ -134,9 +113,11 @@ export default async function ProjectPage({
   const index = projects.findIndex((item) => item.slug === project.slug);
   const count = projects.length;
   // Walk forward from the current project so a card never repeats, even with 1 or 2 projects.
-  const moreWork = [1, 2]
-    .filter((step) => step < count)
-    .map((step) => projects[(index + step) % count]);
+  const moreWork = await Promise.all(
+    [1, 2]
+      .filter((step) => step < count)
+      .map((step) => withProjectMediaBlur(projects[(index + step) % count])),
+  );
 
   // Optional cross-link to a matching Field Note. Missing or draft notes render nothing.
   const relatedNote = project.relatedFieldNote
@@ -244,7 +225,7 @@ export default async function ProjectPage({
               />
               </ScrollFocal>
               <div className="flex flex-col gap-5">
-              {/* Opening paragraph: word-shade reveal, outside ScrollFocal so it is not double-dimmed. */}
+              {/* Opening paragraph: word-shade reveal, outside ScrollFocal so it is not double dimmed. */}
               <ScrollWordReveal
                 text={section.blocks[0]}
                 className={typeProjectBody}

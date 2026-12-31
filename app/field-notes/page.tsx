@@ -11,6 +11,7 @@ import {
   getFieldNoteSummaries,
   getProjects,
 } from "@/lib/content";
+import { withProjectMediaBlur } from "@/lib/mediaBlur";
 
 export const metadata: Metadata = {
   title: "Field Notes",
@@ -40,9 +41,12 @@ export const metadata: Metadata = {
 
 const sectionShell = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 
-export default function FieldNotesPage() {
+export default async function FieldNotesPage() {
   const notes = getFieldNoteSummaries();
   const categories = getFieldNoteCategories();
+  const projects = await Promise.all(
+    getProjects().map((project) => withProjectMediaBlur(project)),
+  );
 
   return (
     <>
@@ -87,7 +91,7 @@ export default function FieldNotesPage() {
       >
         <div className={sectionShell}>
           <DottedRule />
-          <FieldNotesMoreWork projects={getProjects()} />
+          <FieldNotesMoreWork projects={projects} />
         </div>
       </section>
 

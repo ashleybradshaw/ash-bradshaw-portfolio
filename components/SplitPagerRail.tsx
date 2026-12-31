@@ -5,16 +5,16 @@ import {
   SplitSectionPagination,
   type SplitPaginationSection,
 } from "@/components/SplitSectionPagination";
+import { SPLIT_QUERY } from "@/lib/splitLayout";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
-const SPLIT_QUERY = "(min-width: 768px)";
 const LOCK_SLACK = 2;
 
 function stickyTop(copy: HTMLElement) {
   return Number.parseFloat(getComputedStyle(copy).top) || 0;
 }
 
-/** True once the sticky copy has reached its locked top and has not released upward. */
+/** True once the sticky copy pin has reached its locked top and has not released upward. */
 function copyHasLocked(copy: HTMLElement) {
   return copy.getBoundingClientRect().top <= stickyTop(copy) + LOCK_SLACK;
 }

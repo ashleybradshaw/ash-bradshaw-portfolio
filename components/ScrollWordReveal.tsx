@@ -94,16 +94,6 @@ export function ScrollWordReveal({ text, className }: ScrollWordRevealProps) {
 
     const paint = () => {
       frame = 0;
-      const sticky = el.closest<HTMLElement>("[data-split-copy]");
-      if (sticky) {
-        const pin = sticky.getBoundingClientRect().top;
-        const stickyTop = Number.parseFloat(getComputedStyle(sticky).top) || 0;
-        // While the split copy is pinned, keep the paragraph fully readable.
-        if (Math.abs(pin - stickyTop) < 2) {
-          setAll(1);
-          return;
-        }
-      }
       const top = el.getBoundingClientRect().top;
       const p =
         startTop === endTop ? 1 : clamp01((startTop - top) / (startTop - endTop));

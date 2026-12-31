@@ -22,7 +22,7 @@ cardVideo: /images/works/ergtrainer/home-v1-deeper.mp4
 cardVideoWebm: /images/works/ergtrainer/home-v1-deeper.webm
 cardAlt: "ErgTrainer Home dashboard on a dark tablet, building around FTP 250, with the next ride, weekly load and zone mix."
 cardFit: cover
-cardBackground: "#0e100b"
+cardBackground: media-ground
 cardObjectPosition: "46% 50%"
 layout: split
 sectionMedia:
@@ -49,14 +49,14 @@ images:
     videoWebm: /images/works/ergtrainer/ride-v2-deeper.webm
     alt: "Close-up of the ErgTrainer ride dial on a dark tablet, reaching 170 W, then three Nudge taps into zone 3."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/web-hero-deeper.webp
     video: /images/works/ergtrainer/web-hero-deeper.mp4
     videoWebm: /images/works/ergtrainer/web-hero-deeper.webm
     alt: "ErgTrainer website hero on a dark ground, with the headline 'Pick a workout. ERG holds the watts.' and a rider photo whose tablet shows live ERG watts."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-auth.webp
     alt: "ErgTrainer sign in and create account cards side by side on a dark grid, each asking for an email and a six-digit code."
@@ -66,7 +66,7 @@ images:
     videoWebm: /images/works/ergtrainer/web-steps.webm
     alt: "ErgTrainer website section Pick. Press start. Ride. with three steps beside a lime studio photo of a rider, and a tablet lifting out of the photo."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-stats.webp
     alt: "Composed ErgTrainer build still on a dark grid, with 13 workouts in three versions, 12 plan setups, 8 weeks of load and a 5 percent nudge step, plus the tablet MVP now card."
@@ -76,14 +76,14 @@ images:
     videoWebm: /images/works/ergtrainer/plan-v1.webm
     alt: "ErgTrainer plan builder on a dark tablet, moving from the week's rides into Stats with load, FTP and time in zone."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/web-build.webp
     video: /images/works/ergtrainer/web-build.mp4
     videoWebm: /images/works/ergtrainer/web-build.webm
     alt: "ErgTrainer website section What's in the app, with workout, plan and load figures rolling up and a roadmap drawing through to Now on tablet."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-pricing.webp
     alt: "Composed ErgTrainer pricing still on a dark grid, with Monthly at £5.99 a month and Early Rider at £49.99 a year."
@@ -92,14 +92,14 @@ images:
     videoWebm: /images/works/ergtrainer/web-pricing-deeper.webm
     alt: "ErgTrainer pricing page where the toggle becomes a 30% off badge and £71.88 rolls to £49.99."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/compat-v1.webp
     video: /images/works/ergtrainer/compat-v1.mp4
     videoWebm: /images/works/ergtrainer/compat-v1.webm
     alt: "ErgTrainer compatibility page on a dark ground, listing trainers that work with the app and the Early Rider sign-up."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
   - src: /images/works/ergtrainer/still-list.webp
     alt: "Composed ErgTrainer compatibility still with a lime Pair up. Ride on. banner and brand cards for trainers on the list and expected to work."
@@ -108,7 +108,7 @@ images:
     videoWebm: /images/works/ergtrainer/web-list-deeper.webm
     alt: "ErgTrainer compatibility page headed 'Will it work with my trainer?', with brand cards for supported trainers rising into The List."
     fit: contain
-    background: "#0e100b"
+    background: media-ground
     aspectRatio: "1 / 1"
 
 links:

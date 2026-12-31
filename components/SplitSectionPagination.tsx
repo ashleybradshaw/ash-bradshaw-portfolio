@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { scrollToWithLenis } from "@/lib/lenisBridge";
+import { SPLIT_NAV_CLEARANCE, SPLIT_QUERY } from "@/lib/splitLayout";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
-
-const SPLIT_QUERY = "(min-width: 768px)";
-const NAV_CLEARANCE = 88;
 
 export type SplitPaginationSection = {
   id: string;
@@ -35,7 +33,7 @@ function scrollToSection(id: string, reduceMotion: boolean) {
     return;
   }
 
-  const top = dest.getBoundingClientRect().top + window.scrollY - NAV_CLEARANCE;
+  const top = dest.getBoundingClientRect().top + window.scrollY - SPLIT_NAV_CLEARANCE;
 
   if (reduceMotion) {
     window.scrollTo({ top, behavior: "auto" });
@@ -53,7 +51,7 @@ function readSplitProgress() {
     return { current: 0, progress: 0 };
   }
 
-  const line = Math.max(NAV_CLEARANCE, window.innerHeight * 0.42);
+  const line = Math.max(SPLIT_NAV_CLEARANCE, window.innerHeight * 0.42);
   let current = 0;
 
   rows.forEach((row, index) => {
@@ -83,7 +81,7 @@ export function SplitSectionPagination({
   sections,
   hostIndex,
   mode = "static",
-  orientation = "horizontal",
+  orientation = "vertical",
 }: SplitSectionPaginationProps) {
   const reduceMotion = usePrefersReducedMotion();
   const count = sections.length;
@@ -174,39 +172,38 @@ export function SplitSectionPagination({
       data-pagination-mode={mode}
       data-orientation={orientation}
     >
-      <div
+      <ul
         className="split-section-pagination-track"
-        role="toolbar"
-        aria-orientation={orientation}
-        aria-label="Case study sections"
+        data-orientation={orientation}
       >
       {sections.map((section, index) => {
         const isCurrent = index === current;
         return (
-          <button
-            key={section.id}
-            type="button"
-            className="split-section-pill"
-            aria-current={isCurrent ? "step" : undefined}
-            data-read={index < current ? "true" : undefined}
-            data-ui-sound=""
-            onClick={() => scrollToSection(section.id, reduceMotion)}
-          >
-            <span className="split-section-pill-track" aria-hidden="true">
-              <span
-                ref={(node) => {
-                  fillRefs.current[index] = node;
-                }}
-                className="split-section-pill-fill"
-              />
-            </span>
-            <span className="sr-only">
-              {`Go to section ${index + 1} of ${count}: ${spokenTitle(section.title)}`}
-            </span>
-          </button>
+          <li key={section.id}>
+            <button
+              type="button"
+              className="split-section-pill"
+              aria-current={isCurrent ? "step" : undefined}
+              data-read={index < current ? "true" : undefined}
+              data-ui-sound=""
+              onClick={() => scrollToSection(section.id, reduceMotion)}
+            >
+              <span className="split-section-pill-track" aria-hidden="true">
+                <span
+                  ref={(node) => {
+                    fillRefs.current[index] = node;
+                  }}
+                  className="split-section-pill-fill"
+                />
+              </span>
+              <span className="sr-only">
+                {`Go to section ${index + 1} of ${count}: ${spokenTitle(section.title)}`}
+              </span>
+            </button>
+          </li>
         );
       })}
-      </div>
+      </ul>
     </nav>
   );
 }

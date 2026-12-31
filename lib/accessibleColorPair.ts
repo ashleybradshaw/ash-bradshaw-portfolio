@@ -58,6 +58,8 @@ export const SPRAY_TOKEN_NAMES = [
   "--hero-card-now-ink",
   "--hero-card-now-eyebrow",
   "--hero-card-philosophy-bg",
+  "--hero-card-philosophy-ink",
+  "--hero-card-philosophy-scrim",
   "--hero-card-study-eyebrow",
 ] as const;
 
@@ -177,7 +179,7 @@ function apcaScreenY(hex: string) {
   return y;
 }
 
-function pairPassesAccessibility(
+export function pairPassesAccessibility(
   pair: AccessibleColorPair,
   minApca = APCA_MIN,
 ) {
@@ -414,6 +416,8 @@ const HOUSE_TOKENS: Record<SprayToken, string> = {
   "--hero-card-now-ink": HOUSE_NOW.ink,
   "--hero-card-now-eyebrow": HOUSE_NOW.eyebrow,
   "--hero-card-philosophy-bg": SHADER_SAND,
+  "--hero-card-philosophy-ink": CREAM,
+  "--hero-card-philosophy-scrim": INK,
   "--hero-card-study-eyebrow": TAUPE_INK,
 };
 
@@ -451,6 +455,8 @@ export function deriveSprayTokens(
     "--hero-card-now-ink": now.ink,
     "--hero-card-now-eyebrow": now.eyebrow,
     "--hero-card-philosophy-bg": mixHex(whoBg, shader, 0.28),
+    "--hero-card-philosophy-ink": CREAM,
+    "--hero-card-philosophy-scrim": INK,
     "--hero-card-study-eyebrow": pair.text,
   };
 }

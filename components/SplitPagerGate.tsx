@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-const SPLIT_QUERY = "(min-width: 768px)";
+import { SPLIT_QUERY } from "@/lib/splitLayout";
 
 /**
  * Keeps one pager in the DOM at each breakpoint: the rail on tablet and

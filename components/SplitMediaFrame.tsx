@@ -1,6 +1,7 @@
-import Image from "next/image";
 import { GalleryLoopingVideo } from "@/components/GalleryLoopingVideo";
+import { SettledMedia } from "@/components/SettledMedia";
 import type { ProjectGalleryItem } from "@/lib/content/types";
+import { MEDIA_GROUND } from "@/lib/media";
 
 type SplitMediaFrameProps = {
   item: ProjectGalleryItem;
@@ -28,6 +29,7 @@ export function SplitMediaFrame({
     (contain ? "object-contain" : "object-cover") +
     " object-center";
   const ratio = item.aspectRatio ?? "1 / 1";
+  const ground = item.background ?? MEDIA_GROUND;
 
   return (
     <figure
@@ -36,7 +38,7 @@ export function SplitMediaFrame({
       data-pair-slot={pairSlot}
       style={{
         aspectRatio: ratio,
-        ...(item.background ? { backgroundColor: item.background } : {}),
+        backgroundColor: ground,
         ...(pairRow ? { ["--split-pair-row" as string]: String(pairRow) } : {}),
       }}
     >
@@ -49,15 +51,18 @@ export function SplitMediaFrame({
             label={label}
             className={mediaClass}
             sizes={sizes}
+            blurDataURL={item.blurDataURL}
+            ground={ground}
           />
         ) : (
-          <Image
-            src={item.src}
+          <SettledMedia
+            poster={item.src}
             alt={label}
-            fill
-            draggable={false}
-            className={mediaClass}
+            blurDataURL={item.blurDataURL}
+            ground={ground}
             sizes={sizes}
+            className={`${mediaClass} absolute inset-0 h-full w-full`}
+            play="none"
           />
         )}
       </div>

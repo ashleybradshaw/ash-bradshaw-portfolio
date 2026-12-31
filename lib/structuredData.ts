@@ -103,10 +103,12 @@ function dateCreatedFromYear(year: string) {
 export function buildWork(project: Project): Record<string, unknown> {
   const description = project.metaDescription ?? project.hookSummary;
   const dateCreated = dateCreatedFromYear(project.year);
+  const name = project.jsonLdName ?? project.title;
+  const headline = project.jsonLdHeadline ?? name;
   const shared = {
     "@id": `${SITE_URL}/works/${project.slug}#work`,
-    name: project.title,
-    headline: project.title,
+    name,
+    headline,
     description,
     creator: { "@id": PERSON_ID },
     inLanguage: "en-GB",
@@ -146,7 +148,7 @@ export function buildWork(project: Project): Record<string, unknown> {
           {
             "@type": "ListItem",
             position: 3,
-            name: project.title,
+            name,
             item: `${SITE_URL}/works/${project.slug}`,
           },
         ],

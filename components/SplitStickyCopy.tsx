@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import {
+  SPLIT_HANDOVER_LIFT,
+  SPLIT_HANDOVER_OPACITY,
+  SPLIT_NAV_CLEARANCE,
+  SPLIT_QUERY,
+} from "@/lib/splitLayout";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
-
-const NAV_CLEARANCE = 88;
-const BOTTOM_CLEARANCE = 24;
-const SPLIT_QUERY = "(min-width: 768px)";
-const HANDOVER_OPACITY = 0.35;
-const HANDOVER_LIFT = 12;
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -20,11 +20,9 @@ function supportsViewTimeline() {
 }
 
 /**
- * Pins split-layout copy in the left column. When the block fits, it sits
- * vertically centred and stays clear of the floating nav and pager. If the
- * copy is taller than the space under the nav, it falls back to the top pin.
+ * Pins split-layout copy in the left column. CSS centres the block before paint.
  * On desktop the outgoing block fades and lifts as one piece when the next
- * section arrives.
+ * section arrives. That handover is the only opacity owner for sticky copy.
  */
 export function SplitStickyCopy({
   children,
@@ -35,51 +33,6 @@ export function SplitStickyCopy({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) {
-      return;
-    }
-
-    const media = window.matchMedia(SPLIT_QUERY);
-
-    const place = () => {
-      if (!media.matches) {
-        el.style.top = "";
-        el.dataset.stickyPin = "static";
-        return;
-      }
-
-      const viewport = window.innerHeight;
-      const height = el.getBoundingClientRect().height;
-      const available = viewport - NAV_CLEARANCE - BOTTOM_CLEARANCE;
-
-      if (height > available) {
-        el.style.top = `${NAV_CLEARANCE}px`;
-        el.dataset.stickyPin = "top";
-        return;
-      }
-
-      const centered = (viewport - height) / 2;
-      const top = Math.max(NAV_CLEARANCE, centered);
-      el.style.top = `${top}px`;
-      el.dataset.stickyPin = top > NAV_CLEARANCE + 1 ? "center" : "top";
-    };
-
-    place();
-    const observer =
-      "ResizeObserver" in window ? new ResizeObserver(place) : null;
-    observer?.observe(el);
-    window.addEventListener("resize", place);
-    media.addEventListener("change", place);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", place);
-      media.removeEventListener("change", place);
-    };
-  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -109,7 +62,7 @@ export function SplitStickyCopy({
         ...document.querySelectorAll<HTMLElement>("[data-split-section]"),
       ];
       const index = rows.indexOf(row);
-      const line = Math.max(88, window.innerHeight * 0.42);
+      const line = Math.max(SPLIT_NAV_CLEARANCE, window.innerHeight * 0.42);
       let current = 0;
       rows.forEach((item, itemIndex) => {
         if (item.getBoundingClientRect().top <= line) {
@@ -149,8 +102,8 @@ export function SplitStickyCopy({
       const start = window.innerHeight * 0.72;
       const end = window.innerHeight * 0.38;
       const progress = clamp01((start - nextTop) / (start - end));
-      const opacity = 1 - (1 - HANDOVER_OPACITY) * progress;
-      const lift = -HANDOVER_LIFT * progress;
+      const opacity = 1 - (1 - SPLIT_HANDOVER_OPACITY) * progress;
+      const lift = -SPLIT_HANDOVER_LIFT * progress;
       el.style.opacity = opacity.toFixed(3);
       el.style.transform = `translateY(${lift.toFixed(2)}px)`;
       el.dataset.handover = progress > 0 ? "leaving" : "active";
@@ -179,14 +132,15 @@ export function SplitStickyCopy({
   }, [reduceMotion]);
 
   return (
-    <div
-      ref={ref}
-      className="split-copy"
-      data-split-copy={sectionId}
-      data-sticky-pin="top"
-      data-handover="idle"
-    >
-      {children}
+    <div className="split-copy-pin" data-split-copy={sectionId}>
+      <div
+        ref={ref}
+        className="split-copy"
+        data-sticky-pin="center"
+        data-handover="idle"
+      >
+        {children}
+      </div>
     </div>
   );
 }

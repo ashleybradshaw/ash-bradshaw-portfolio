@@ -144,6 +144,8 @@ export type ProjectGalleryItem = {
   background?: string;
   /** Shared id so two stills can sit side by side on a split-layout phone view. */
   mobilePair?: string;
+  /** Build-time blur placeholder for the poster. */
+  blurDataURL?: string;
 };
 
 export type Project = {
@@ -154,6 +156,12 @@ export type Project = {
   featured: boolean;
   /** Descriptive alt text for the hero image. */
   heroAlt?: string;
+  /** Optional Open Graph and Twitter image alt. Falls back to heroAlt, then title. */
+  ogAlt?: string;
+  /** Optional JSON-LD name. Falls back to the display title. */
+  jsonLdName?: string;
+  /** Optional JSON-LD headline. Falls back to the display title. */
+  jsonLdHeadline?: string;
   client: string;
   year: string;
   role: string;
@@ -165,6 +173,8 @@ export type Project = {
   metaDescription?: string;
   sections: ProjectSection[];
   heroImage: string;
+  heroBlurDataURL?: string;
+  cardBlurDataURL?: string;
   /** Optional looping hero video (MP4). The WebP `heroImage` is the poster and reduced-motion fallback. */
   heroVideo?: string;
   /** Optional WebM hero source, listed before `heroVideo` when both exist. */

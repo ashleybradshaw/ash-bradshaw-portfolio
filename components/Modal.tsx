@@ -238,7 +238,7 @@ export function Modal({
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-black/70 backdrop-blur-md"
+            className="absolute inset-0 bg-black/70 md:backdrop-blur-md"
             onClick={() => onCloseRef.current()}
           />
 

@@ -47,9 +47,9 @@ function HeroCardArticle({
 }) {
   const copy = (
     <div className={styles.copy}>
-      <p className={styles.eyebrow}>{card.title}</p>
-      <h2 className={styles.lead}>{card.lead}</h2>
-      <p className={styles.body}>{card.body}</p>
+      <p className={`${styles.eyebrow} type-label`}>{card.title}</p>
+      <h2 className={`${styles.lead} type-card-title`}>{card.lead}</h2>
+      <p className={`${styles.body} type-small-compact`}>{card.body}</p>
     </div>
   );
 

@@ -18,6 +18,7 @@ const config: Config = {
         "taupe-ink": "#6E6855",
         "badge-current": "#78FC00",
         "badge-current-ink": "#1B3500",
+        "media-ground": "#0e100b",
       },
       fontFamily: {
         display: ["var(--font-palanquin-dark)", "sans-serif"],

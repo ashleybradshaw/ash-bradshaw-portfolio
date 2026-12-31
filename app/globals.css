@@ -12,6 +12,7 @@
   --color-taupe-ink: #6e6855;
   --color-badge-current: #78fc00;
   --color-badge-current-ink: #1b3500;
+  --color-media-ground: #0e100b;
   --font-display: var(--font-palanquin-dark);
   --font-sans: var(--font-plus-jakarta);
 
@@ -55,7 +56,10 @@ html {
   --hero-card-now-ink: #171512;
   --hero-card-now-eyebrow: #6E6855;
   --hero-card-philosophy-bg: #D8C39A;
+  --hero-card-philosophy-ink: #FFF9E6;
+  --hero-card-philosophy-scrim: #171512;
   --hero-card-study-eyebrow: #6E6855;
+  --media-ground: #0e100b;
   /* Quiet seam: 15% ink into the Spray band, so the wave tracks the palette. */
   --hero-divider: color-mix(in srgb, var(--hero-text) 15%, var(--hero-surface));
   /* Layered elevation: short contact shadow through a wide ambient falloff. */
@@ -1615,6 +1619,10 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   gap: 24px;
 }
 
+.split-copy-pin {
+  min-width: 0;
+}
+
 .split-copy {
   display: flex;
   flex-direction: column;
@@ -1623,13 +1631,13 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 }
 
 .split-copy h2 {
-  text-wrap: balance;
+  text-wrap-style: balance;
 }
 
 .split-copy p,
 .split-copy li,
 .split-section-body {
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 
 .split-section-body {
@@ -1639,6 +1647,73 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 .split-pager-desktop,
 .split-pager-mobile {
   display: contents;
+}
+
+.split-pager-mobile-host {
+  position: sticky;
+  top: 72px;
+  z-index: 3;
+  padding: 8px 0 4px;
+  background: color-mix(in srgb, var(--color-cream-1) 92%, transparent);
+}
+
+.settled-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--media-ground);
+}
+
+.settled-media-blur {
+  position: absolute;
+  inset: -18%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(28px);
+  transform: scale(1.12);
+}
+
+.settled-media-poster,
+.settled-media-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.settled-media-poster {
+  opacity: 0;
+}
+
+.settled-media-poster.is-ready {
+  opacity: 1;
+}
+
+.settled-media-poster.is-ready.is-fade {
+  transition: opacity 400ms ease-out;
+}
+
+.settled-media-video {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.settled-media-video.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settled-media-poster,
+  .settled-media-poster.is-ready,
+  .settled-media-poster.is-ready.is-fade,
+  .settled-media-video {
+    transition: none;
+  }
+
+  .settled-media-poster.is-ready {
+    opacity: 1;
+  }
 }
 
 .split-pager-rail {
@@ -1773,10 +1848,22 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     align-items: start;
   }
 
-  .split-copy {
+  .split-copy-pin {
     position: sticky;
-    top: 88px;
+    top: 0;
+    display: flex;
+    align-items: safe center;
+    height: 100dvh;
+    padding-top: 88px;
+    padding-bottom: 24px;
+    box-sizing: border-box;
     align-self: start;
+  }
+
+  .split-copy {
+    position: relative;
+    top: auto;
+    width: 100%;
   }
 
   .split-pager-rail .split-section-pagination {
@@ -1790,15 +1877,15 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   }
 
   .split-pager-rail .split-section-pill {
-    width: 24px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     transition:
       height 400ms cubic-bezier(0.22, 1, 0.36, 1),
       width 400ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .split-pager-rail .split-section-pill[aria-current="step"] {
-    width: 24px;
+    width: 44px;
     height: 56px;
   }
 
@@ -1852,6 +1939,9 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .split-section-pill {
@@ -1859,8 +1949,8 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;

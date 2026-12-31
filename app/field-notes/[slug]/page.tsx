@@ -34,6 +34,7 @@ import {
   type FieldNote,
   type FieldNoteSummary,
 } from "@/lib/content";
+import { withProjectMediaBlur } from "@/lib/mediaBlur";
 import { SITE_NAME, SITE_URL, pageTitle } from "@/lib/site";
 import {
   typeBody,
@@ -198,7 +199,7 @@ function AdjacentCell({
               {titleParts.main}
             </span>{" "}
             <span
-              className="mt-0.5 block text-[1.125rem] leading-[1.2] tracking-normal text-taupe-ink"
+              className="mt-0.5 block type-reading tracking-normal text-taupe-ink"
               data-adjacent-title-hook=""
             >
               {titleParts.hook}
@@ -225,7 +226,10 @@ export default async function FieldNoteArticlePage({
   const { previous, next } = getAdjacentFieldNotes(slug);
   const more = all.filter((item) => item.slug !== slug).slice(0, 2);
   // Optional cross-link to the matching Works case study.
-  const relatedProject = note.relatedWork ? getProject(note.relatedWork) : undefined;
+  const relatedLoaded = note.relatedWork ? getProject(note.relatedWork) : undefined;
+  const relatedProject = relatedLoaded
+    ? await withProjectMediaBlur(relatedLoaded)
+    : undefined;
 
   return (
     <article data-field-note-article className="min-w-0 overflow-x-clip bg-cream-1 text-text-dark">

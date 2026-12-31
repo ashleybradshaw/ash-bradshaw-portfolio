@@ -10,7 +10,6 @@ import {
 } from "@/lib/ogCard";
 
 export const runtime = "nodejs";
-export const alt = "Case study by Ashley Bradshaw";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 export const dynamicParams = false;
@@ -19,10 +18,35 @@ export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
 }
 
+function projectOgAlt(project: {
+  ogAlt?: string;
+  heroAlt?: string;
+  title: string;
+}) {
+  return project.ogAlt ?? project.heroAlt ?? `${project.title} case study`;
+}
+
+export async function generateImageMetadata({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  const project = getProject(params.slug);
+  return [
+    {
+      id: "card",
+      alt: project ? projectOgAlt(project) : "Case study by Ashley Bradshaw",
+      size: OG_SIZE,
+      contentType: OG_CONTENT_TYPE,
+    },
+  ];
+}
+
 export default async function OpengraphImage({
   params,
 }: {
   params: Promise<{ slug: string }>;
+  id: Promise<string>;
 }) {
   const { slug } = await params;
   const project = getProject(slug);

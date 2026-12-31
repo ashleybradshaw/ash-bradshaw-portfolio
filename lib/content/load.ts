@@ -67,6 +67,9 @@ function asMediaFit(value: unknown): "cover" | "contain" | undefined {
 
 function asHexColor(value: unknown) {
   const next = asString(value);
+  if (next === "media-ground" || next === "var(--media-ground)") {
+    return "var(--media-ground)";
+  }
   return /^#[0-9a-fA-F]{6}$/.test(next) ? next : undefined;
 }
 
@@ -475,6 +478,9 @@ function loadProject(filename: string): Project {
     order: asOrder(data.order),
     featured: asFeatured(data.featured),
     heroAlt: asOptionalCopy(data.heroAlt),
+    ogAlt: asOptionalCopy(data.ogAlt),
+    jsonLdName: asOptionalCopy(data.jsonLdName),
+    jsonLdHeadline: asOptionalCopy(data.jsonLdHeadline),
     client: asCopy(data.client),
     year: asString(data.year),
     role: asCopy(data.role),

@@ -8,7 +8,7 @@ Location: Manchester, UK
 Contact: https://www.ashleybradshaw.co.uk/#availability
 
 /* SITE */
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 Language: English
 Standards: HTML5, CSS
 Components: Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Lenis, Lucide

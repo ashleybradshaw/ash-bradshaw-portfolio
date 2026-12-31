@@ -309,7 +309,7 @@ function UnavailableNote() {
 function TotalLine({ total, className = "" }: { total: number; className?: string }) {
   return (
     <p className={"flex shrink-0 items-baseline gap-1.5 " + className}>
-      <span className="type-numeric font-sans text-[22px] font-bold leading-none tracking-normal text-text-dark">
+      <span className="type-numeric type-subhead leading-none tracking-normal text-text-dark">
         {total.toLocaleString("en-GB")}
       </span>
       <span className={chipLabelClass}>

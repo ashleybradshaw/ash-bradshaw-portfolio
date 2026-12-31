@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { getFieldNoteSummaries, getProjects } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-/** Last content update for Home, About and the case studies (portfolio rewrite, 20 Dec 2026). */
-const PAGES_UPDATED = "2026-12-20";
+/** Last content update for Home, About and the case studies. */
+const PAGES_UPDATED = "2026-12-31";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(PAGES_UPDATED);
@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/works`,
-      lastModified: new Date("2026-12-21"),
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

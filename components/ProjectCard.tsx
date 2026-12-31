@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/lib/content/types";
 import { outlinedControlClass } from "@/components/Buttons";
 import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
+import { MEDIA_GROUND } from "@/lib/media";
 import { typeBodyFlush, typeDeck } from "@/lib/typography";
 
 type ProjectCardProps = {
@@ -33,6 +34,8 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
         heroVideoWebm: project.cardVideoWebm,
         heroAlt: project.cardAlt ?? project.heroAlt,
         objectPosition: project.cardObjectPosition ?? project.objectPosition,
+        heroBlurDataURL: project.cardBlurDataURL ?? project.heroBlurDataURL,
+        cardBackground: project.cardBackground ?? MEDIA_GROUND,
       }
     : project;
   const mediaZoom = usesCardMedia ? project.cardMediaZoom : undefined;
@@ -53,14 +56,13 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
       >
         <div
           className="relative aspect-[547/271] w-full overflow-hidden rounded-[4px]"
-          style={
-            usesCardMedia && project.cardBackground
-              ? { backgroundColor: project.cardBackground }
-              : undefined
-          }
+          style={{
+            backgroundColor: project.cardBackground ?? MEDIA_GROUND,
+          }}
         >
           <ProjectHeroMedia
             project={mediaProject}
+            play="card"
             className={
               mediaFit === "contain"
                 ? "object-contain object-center"

@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { GalleryLoopingVideo } from "@/components/GalleryLoopingVideo";
+import { SettledMedia } from "@/components/SettledMedia";
+import { MEDIA_GROUND } from "@/lib/media";
 import type { ProjectGalleryItem } from "@/lib/content/types";
 import {
   useCallback,
@@ -380,7 +381,7 @@ export function MorphSlider({
                     ...(item?.background
                       ? { backgroundColor: item.background }
                       : src
-                        ? {}
+                        ? { backgroundColor: MEDIA_GROUND }
                         : {
                             backgroundColor:
                               PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length],
@@ -395,21 +396,24 @@ export function MorphSlider({
                       label={slideAlt}
                       className={mediaClass}
                       sizes={slideSizes}
+                      blurDataURL={item.blurDataURL}
+                      ground={item.background ?? MEDIA_GROUND}
                     />
                   ) : src ? (
-                    <Image
-                      src={src}
+                    <SettledMedia
+                      poster={src}
                       alt={slideAlt}
-                      fill
-                      draggable={false}
-                      className={mediaClass}
+                      blurDataURL={item?.blurDataURL}
+                      ground={item?.background ?? MEDIA_GROUND}
                       sizes={slideSizes}
-                      onLoad={
+                      className={`${mediaClass} absolute inset-0 h-full w-full`}
+                      play="none"
+                      onPosterLoad={
                         ratioFor(index) === "auto"
-                          ? (event) => {
-                              const img = event.currentTarget;
+                          ? (img) => {
                               if (img.naturalWidth && img.naturalHeight) {
-                                const value = img.naturalWidth + " / " + img.naturalHeight;
+                                const value =
+                                  img.naturalWidth + " / " + img.naturalHeight;
                                 setNaturalRatios((current) =>
                                   current[index] === value
                                     ? current

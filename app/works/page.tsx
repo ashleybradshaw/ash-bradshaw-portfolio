@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { InkDivider } from "@/components/InkDivider";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { getProjects } from "@/lib/content";
+import { withProjectMediaBlur } from "@/lib/mediaBlur";
 import { SITE_NAME } from "@/lib/site";
 import { typeIndexTitle, typeLabel, typeReading } from "@/lib/typography";
 import { buildWorksIndex } from "@/lib/structuredData";
@@ -39,8 +40,10 @@ export const metadata: Metadata = {
 const sectionShell = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]";
 
 /** Works archive, built on the Field Notes index layout without the filter bar. */
-export default function WorksPage() {
-  const projects = getProjects();
+export default async function WorksPage() {
+  const projects = await Promise.all(
+    getProjects().map((project) => withProjectMediaBlur(project)),
+  );
 
   return (
     <>

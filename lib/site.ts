@@ -11,7 +11,7 @@ export function pageTitle(page: string) {
   return `${page} | ${SITE_NAME}`;
 }
 
-export const CONTENT_UPDATED = "2026-12-17";
+export const CONTENT_UPDATED = "2026-12-31";
 
 export const AVAILABILITY_HASH = "availability";
 export const AVAILABILITY_URL = `${SITE_URL}/#${AVAILABILITY_HASH}`;

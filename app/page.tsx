@@ -12,6 +12,7 @@ import { DottedRule, SectionHeader } from "@/components/SectionHeader";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { ServicesSection } from "@/components/ServicesSection";
 import { getCareerArc, getFeaturedProjects, getHero, getSelectedWorks } from "@/lib/content";
+import { withProjectMediaBlur } from "@/lib/mediaBlur";
 import {
   typeBodyFlush,
   typeBodyFlushRegular,
@@ -26,11 +27,13 @@ const cardBodyLeadClass = typeBodyFlush;
 
 const cardBodySupportClass = `${typeBodyFlushRegular} text-[color-mix(in_srgb,var(--hero-on-accent)_85%,transparent)]`;
 
-export default function Home() {
+export default async function Home() {
   const hero = getHero();
   const careerArc = getCareerArc();
   const selectedWorks = getSelectedWorks();
-  const projects = getFeaturedProjects();
+  const projects = await Promise.all(
+    getFeaturedProjects().map((project) => withProjectMediaBlur(project)),
+  );
 
   return (
     <>

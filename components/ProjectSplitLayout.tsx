@@ -5,6 +5,7 @@ import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { SplitMediaFrame } from "@/components/SplitMediaFrame";
+import { SplitStickyCopy } from "@/components/SplitStickyCopy";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { Project, ProjectGalleryItem, ProjectSection } from "@/lib/content/types";
 import { typeDeck, typeReading } from "@/lib/typography";
@@ -126,9 +127,11 @@ function SectionCopy({
     ) : (
       <div className="flex flex-col gap-5">
         {section.blocks.map((paragraph, index) => (
-          <p key={`${section.id}-${index}`} className={typeProjectBody}>
-            {renderProjectInline(paragraph)}
-          </p>
+          <ScrollWordReveal
+            key={`${section.id}-${index}`}
+            text={paragraph}
+            className={typeProjectBody}
+          />
         ))}
       </div>
     );
@@ -153,12 +156,11 @@ function SectionCopy({
             {section.blocks.length > 1 ? (
               <div className="flex flex-col gap-5">
                 {section.blocks.slice(1).map((paragraph, index) => (
-                  <p
+                  <ScrollWordReveal
                     key={`${section.id}-${index + 1}`}
+                    text={paragraph}
                     className={typeProjectBody}
-                  >
-                    {renderProjectInline(paragraph)}
-                  </p>
+                  />
                 ))}
               </div>
             ) : null}
@@ -225,13 +227,13 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
             aria-labelledby={`${section.id}-title`}
             data-split-section={section.id}
           >
-            <div className="split-copy" data-split-copy={section.id}>
+            <SplitStickyCopy sectionId={section.id}>
               <SectionCopy
                 project={project}
                 section={section}
                 sectionIndex={sectionIndex}
               />
-            </div>
+            </SplitStickyCopy>
             <div
               className="split-media"
               data-split-media-group={section.id}

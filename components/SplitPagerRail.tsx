@@ -8,11 +8,25 @@ import {
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const SPLIT_QUERY = "(min-width: 768px)";
+const LOCK_SLACK = 2;
+
+function stickyTop(copy: HTMLElement) {
+  return Number.parseFloat(getComputedStyle(copy).top) || 0;
+}
+
+/** True once the sticky copy has reached its locked top and has not released upward. */
+function copyHasLocked(copy: HTMLElement) {
+  return copy.getBoundingClientRect().top <= stickyTop(copy) + LOCK_SLACK;
+}
+
+function copyHasReleased(copy: HTMLElement) {
+  return copy.getBoundingClientRect().top < stickyTop(copy) - LOCK_SLACK;
+}
 
 /**
  * One vertical pager in the gutter between the split copy and media columns.
- * It stays at the vertical centre of the viewport, fades in when the split
- * body enters, and fades out after the last section.
+ * It stays hidden until the first sticky copy locks, then fades out when the
+ * last sticky copy releases, and fades back in when scrolling returns.
  */
 export function SplitPagerRail({
   sections,
@@ -31,27 +45,49 @@ export function SplitPagerRail({
 
     const split = window.matchMedia(SPLIT_QUERY);
     let frame = 0;
+    let hideTimer = 0;
+
+    const setInteractive = (next: boolean) => {
+      rail.inert = !next;
+      if (next) {
+        rail.removeAttribute("aria-hidden");
+      } else {
+        rail.setAttribute("aria-hidden", "true");
+      }
+    };
+
+    const applyVisible = (next: boolean) => {
+      rail.dataset.visible = next ? "true" : "false";
+      setVisible(next);
+      window.clearTimeout(hideTimer);
+      if (next) {
+        setInteractive(true);
+        return;
+      }
+      const delay = reduceMotion ? 0 : 400;
+      hideTimer = window.setTimeout(() => {
+        if (rail.dataset.visible !== "true") {
+          setInteractive(false);
+        }
+      }, delay);
+    };
 
     const place = () => {
       frame = 0;
       if (!split.matches) {
-        rail.dataset.visible = "false";
-        setVisible(false);
+        applyVisible(false);
         return;
       }
 
-      const splitCase = rail.closest<HTMLElement>("[data-case-layout='split']");
-      const rows = document.querySelectorAll<HTMLElement>("[data-split-section]");
-      if (!splitCase || rows.length === 0) {
+      const copies = document.querySelectorAll<HTMLElement>("[data-split-copy]");
+      if (copies.length === 0) {
         return;
       }
 
-      const caseRect = splitCase.getBoundingClientRect();
-      const lastRect = rows[rows.length - 1].getBoundingClientRect();
-      const inView =
-        caseRect.top < window.innerHeight && lastRect.bottom > 0;
-      rail.dataset.visible = inView ? "true" : "false";
-      setVisible(inView);
+      const first = copies[0];
+      const last = copies[copies.length - 1];
+      const inRange = copyHasLocked(first) && !copyHasReleased(last);
+      applyVisible(inRange);
     };
 
     const schedule = () => {
@@ -60,6 +96,8 @@ export function SplitPagerRail({
       }
     };
 
+    rail.inert = true;
+    rail.setAttribute("aria-hidden", "true");
     place();
     window.addEventListener("scroll", schedule, { passive: true, capture: true });
     window.addEventListener("resize", schedule);
@@ -69,6 +107,7 @@ export function SplitPagerRail({
       window.removeEventListener("scroll", schedule, { capture: true });
       window.removeEventListener("resize", schedule);
       split.removeEventListener("change", schedule);
+      window.clearTimeout(hideTimer);
       if (frame) {
         window.cancelAnimationFrame(frame);
       }

@@ -1737,15 +1737,25 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     top: 0;
     bottom: 0;
     width: 40px;
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% + 8px));
     pointer-events: none;
     z-index: 4;
     opacity: 0;
-    transition: opacity 400ms ease-in-out;
+    visibility: hidden;
+    transition:
+      opacity 400ms ease-in-out,
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 400ms;
   }
 
   .split-pager-rail[data-visible="true"] {
     opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%);
+    transition:
+      opacity 400ms ease-in-out,
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
   }
 
   .split-pager-pin {
@@ -1868,8 +1878,28 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   height: 6px;
   overflow: hidden;
   border-radius: 9999px;
-  box-shadow: inset 0 0 0 1.5px var(--hero-muted);
-  transition: box-shadow 400ms ease-in-out;
+  background: color-mix(in srgb, var(--hero-muted) 30%, transparent);
+  transition: background-color 400ms ease-in-out;
+}
+
+.split-section-pill[data-read="true"] .split-section-pill-track {
+  background: color-mix(in srgb, var(--hero-on-cream) 40%, transparent);
+}
+
+.split-section-pill[aria-current="step"] .split-section-pill-track {
+  background: color-mix(in srgb, var(--hero-on-cream) 18%, transparent);
+}
+
+.split-section-pill:hover .split-section-pill-track,
+.split-section-pill:focus-visible .split-section-pill-track {
+  background: color-mix(in srgb, var(--hero-muted) 60%, transparent);
+}
+
+.split-section-pill[data-read="true"]:hover .split-section-pill-track,
+.split-section-pill[data-read="true"]:focus-visible .split-section-pill-track,
+.split-section-pill[aria-current="step"]:hover .split-section-pill-track,
+.split-section-pill[aria-current="step"]:focus-visible .split-section-pill-track {
+  background: color-mix(in srgb, var(--hero-on-cream) 60%, transparent);
 }
 
 .split-section-pill-fill {
@@ -1882,8 +1912,8 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   transition: background-color 400ms ease-in-out;
 }
 
-.split-section-pill[data-read="true"] .split-section-pill-fill {
-  --split-pill-fill: 1;
+.split-section-pill:not([aria-current="step"]) .split-section-pill-fill {
+  opacity: 0;
 }
 
 @media (max-width: 767.98px) {
@@ -1906,6 +1936,16 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   .split-copy {
     opacity: 1;
     transform: none;
+  }
+
+  .split-pager-rail,
+  .split-pager-rail[data-visible="true"] {
+    transform: translateX(-50%);
+    transition: opacity 120ms ease-in-out, visibility 0s linear 120ms;
+  }
+
+  .split-pager-rail[data-visible="true"] {
+    transition: opacity 120ms ease-in-out, visibility 0s linear 0s;
   }
 
   .split-section-pill[aria-current="step"] .split-section-pill-fill {

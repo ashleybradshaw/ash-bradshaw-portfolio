@@ -1622,6 +1622,33 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   min-width: 0;
 }
 
+.split-copy h2 {
+  text-wrap: balance;
+}
+
+.split-copy p,
+.split-copy li,
+.split-section-body {
+  text-wrap: pretty;
+}
+
+.split-section-body {
+  gap: 1.25em;
+}
+
+.split-pager-desktop,
+.split-pager-mobile {
+  display: contents;
+}
+
+.split-pager-rail {
+  display: none;
+}
+
+.split-pager-pin {
+  width: max-content;
+}
+
 .split-media {
   display: flex;
   flex-direction: column;
@@ -1693,8 +1720,36 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 }
 
 @media (min-width: 768px) {
+  .split-pager-mobile {
+    display: none;
+  }
+
   .split-case {
+    position: relative;
     gap: 88px;
+  }
+
+  .split-pager-rail {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: calc((100% - 40px) / 2);
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 400ms ease-in-out;
+  }
+
+  .split-pager-rail[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .split-pager-pin {
+    position: sticky;
+    top: 104px;
+    pointer-events: auto;
   }
 
   .split-row {
@@ -1706,14 +1761,39 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 
   .split-copy {
     position: sticky;
-    top: 88px;
+    top: 144px;
     align-self: start;
+  }
+}
+
+@keyframes split-copy-handover {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.35;
+    transform: translateY(-12px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .split-copy {
+      animation: split-copy-handover linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
   }
 }
 
 @media (min-width: 1024px) {
   .split-row {
     column-gap: 64px;
+  }
+
+  .split-pager-rail {
+    width: calc((100% - 64px) / 2);
   }
 }
 
@@ -1775,8 +1855,16 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 @media (prefers-reduced-motion: reduce) {
   .split-section-pill,
   .split-section-pill-track,
-  .split-section-pill-fill {
+  .split-section-pill-fill,
+  .split-pager-rail,
+  .split-copy {
     transition: none;
+    animation: none;
+  }
+
+  .split-copy {
+    opacity: 1;
+    transform: none;
   }
 
   .split-section-pill[aria-current="step"] .split-section-pill-fill {

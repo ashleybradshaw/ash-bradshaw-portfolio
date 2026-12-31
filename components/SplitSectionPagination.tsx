@@ -5,7 +5,7 @@ import { scrollToWithLenis } from "@/lib/lenisBridge";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const SPLIT_QUERY = "(min-width: 768px)";
-const NAV_CLEARANCE = 88;
+const NAV_CLEARANCE = 144;
 
 export type SplitPaginationSection = {
   id: string;
@@ -15,6 +15,7 @@ export type SplitPaginationSection = {
 type SplitSectionPaginationProps = {
   sections: SplitPaginationSection[];
   hostIndex: number;
+  mode?: "track" | "static";
 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -80,6 +81,7 @@ function readSplitProgress() {
 export function SplitSectionPagination({
   sections,
   hostIndex,
+  mode = "static",
 }: SplitSectionPaginationProps) {
   const reduceMotion = usePrefersReducedMotion();
   const count = sections.length;
@@ -112,7 +114,7 @@ export function SplitSectionPagination({
 
     const measure = () => {
       frame = 0;
-      if (!split.matches) {
+      if (mode === "static" || !split.matches) {
         applyStatic();
         return;
       }
@@ -130,13 +132,13 @@ export function SplitSectionPagination({
 
     measure();
 
-    if (split.matches) {
+    if (mode === "track" && split.matches) {
       window.addEventListener("scroll", schedule, { passive: true, capture: true });
       window.addEventListener("resize", schedule);
     }
 
     const onSplitChange = () => {
-      if (split.matches) {
+      if (mode === "track" && split.matches) {
         window.addEventListener("scroll", schedule, {
           passive: true,
           capture: true,
@@ -159,7 +161,7 @@ export function SplitSectionPagination({
         window.cancelAnimationFrame(frame);
       }
     };
-  }, [hostIndex, reduceMotion, count]);
+  }, [hostIndex, reduceMotion, count, mode]);
 
   return (
     <nav
@@ -167,6 +169,7 @@ export function SplitSectionPagination({
       aria-label="Case study sections"
       data-split-pagination=""
       data-pagination-host={hostIndex}
+      data-pagination-mode={mode}
     >
       {sections.map((section, index) => {
         const isCurrent = index === current;

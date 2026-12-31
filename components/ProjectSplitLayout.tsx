@@ -5,6 +5,8 @@ import { MaskedTitle } from "@/components/MaskedTitle";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { SplitMediaFrame } from "@/components/SplitMediaFrame";
+import { SplitPagerGate } from "@/components/SplitPagerGate";
+import { SplitPagerRail } from "@/components/SplitPagerRail";
 import { SplitSectionPagination } from "@/components/SplitSectionPagination";
 import { SplitStickyCopy } from "@/components/SplitStickyCopy";
 import { TextSeparator } from "@/components/TextSeparator";
@@ -126,7 +128,7 @@ function SectionCopy({
         ))}
       </ul>
     ) : (
-      <div className="flex flex-col gap-5">
+      <div className="split-section-body flex flex-col">
         {section.blocks.map((paragraph, index) => (
           <ScrollWordReveal
             key={`${section.id}-${index}`}
@@ -140,7 +142,7 @@ function SectionCopy({
   if (sectionIndex === 0 && section.kind !== "list" && section.blocks.length > 0) {
     return (
       <>
-        <ScrollFocal className="flex flex-col gap-6" shift={false}>
+        <ScrollFocal className="flex flex-col gap-6" shift={false} exitFade={false}>
           <MaskedTitle
             as="h2"
             id={`${section.id}-title`}
@@ -148,14 +150,14 @@ function SectionCopy({
             text={section.title}
           />
         </ScrollFocal>
-        <div className="flex flex-col gap-5">
+        <div className="split-section-body flex flex-col">
           <ScrollWordReveal
             text={section.blocks[0]}
             className={typeProjectBody}
           />
-          <ScrollFocal className="flex flex-col gap-6" shift={false}>
+          <ScrollFocal className="flex flex-col gap-6" shift={false} exitFade={false}>
             {section.blocks.length > 1 ? (
-              <div className="flex flex-col gap-5">
+              <div className="split-section-body flex flex-col">
                 {section.blocks.slice(1).map((paragraph, index) => (
                   <ScrollWordReveal
                     key={`${section.id}-${index + 1}`}
@@ -184,7 +186,7 @@ function SectionCopy({
   }
 
   return (
-    <ScrollFocal className="flex flex-col gap-6" shift={false}>
+    <ScrollFocal className="flex flex-col gap-6" shift={false} exitFade={false}>
       <MaskedTitle
         as="h2"
         id={`${section.id}-title`}
@@ -209,11 +211,19 @@ function SectionCopy({
 }
 
 export function ProjectSplitLayout({ project }: { project: Project }) {
+  const paginationSections = project.sections.map((item) => ({
+    id: item.id,
+    title: item.title,
+  }));
+
   return (
     <div
       className="split-case"
       data-case-layout="split"
     >
+      <SplitPagerGate mode="desktop">
+        <SplitPagerRail sections={paginationSections} />
+      </SplitPagerGate>
       {project.sections.map((section, sectionIndex) => {
         const media = mediaForSection(project, section);
         const placement = mobilePlacement(media);
@@ -232,13 +242,13 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
               {`Section ${sectionIndex + 1} of ${project.sections.length}`}
             </span>
             <SplitStickyCopy sectionId={section.id}>
-              <SplitSectionPagination
-                sections={project.sections.map((item) => ({
-                  id: item.id,
-                  title: item.title,
-                }))}
-                hostIndex={sectionIndex}
-              />
+              <SplitPagerGate mode="mobile">
+                <SplitSectionPagination
+                  sections={paginationSections}
+                  hostIndex={sectionIndex}
+                  mode="static"
+                />
+              </SplitPagerGate>
               <SectionCopy
                 project={project}
                 section={section}

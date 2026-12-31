@@ -8,9 +8,12 @@ year: 2026
 role: Product Design & Front End
 service: App, Web & Prototyping
 title: ERGTRAINER
-seoTitle: "ErgTrainer | Tablet-First Cycling App | Ashley Bradshaw"
-metaDescription: "ErgTrainer is a tablet-first indoor cycling ERG app and launch site built under TODO Engineering. Pick a workout and ERG holds the watts. Live demo."
-hookSummary: "Pick a workout. ERG holds the watts. Tablet-first indoor cycling app and launch site built under TODO Engineering."
+seoTitle: "ErgTrainer, Part One | Tablet Cycling App | Ashley Bradshaw"
+metaDescription: "Part one of ErgTrainer, a tablet-first indoor cycling app and launch site built under TODO Engineering. Pick a workout and ERG holds the watts."
+hookSummary: "Pick a workout. ERG holds the watts. Part one of a tablet-first indoor cycling app and launch site, built under TODO Engineering."
+ogAlt: "ErgTrainer Home dashboard on a dark tablet, with Col de Vence as the next ride, weekly load, FTP and zone mix."
+jsonLdName: "ErgTrainer"
+jsonLdHeadline: "ErgTrainer, Part One: a tablet-first indoor cycling app and launch site"
 headerSubtitle: "Pick a workout. ERG holds the watts. Part one of a tablet-first indoor cycling app and launch site, built under TODO Engineering."
 heroImage: /images/works/ergtrainer/home-v1-deeper.webp
 heroVideo: /images/works/ergtrainer/home-v1-deeper.mp4

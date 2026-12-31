@@ -15,12 +15,12 @@ seoTitle: "Carter & Stone Jewellery Concept Demo | Ashley Bradshaw"
 metaDescription: "Fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026. Browse the Infinite Wall and test checkout."
 hookSummary: "Live fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026."
 headerSubtitle: "A zero-clutter fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026. It centres on an Infinite Wall and a \"sell at checkout\" flow."
-heroImage: /images/works/carter-and-stone/wall-v1.webp
-heroVideo: /images/works/carter-and-stone/wall-v1.mp4
-heroVideoWebm: /images/works/carter-and-stone/wall-v1.webm
-cardImage: /images/works/carter-and-stone/wall-v1.webp
-cardVideo: /images/works/carter-and-stone/wall-v1.mp4
-cardVideoWebm: /images/works/carter-and-stone/wall-v1.webm
+heroImage: /images/works/carter-and-stone/wall-v1-deeper.webp
+heroVideo: /images/works/carter-and-stone/wall-v1-deeper.mp4
+heroVideoWebm: /images/works/carter-and-stone/wall-v1-deeper.webm
+cardImage: /images/works/carter-and-stone/wall-v1-deeper.webp
+cardVideo: /images/works/carter-and-stone/wall-v1-deeper.mp4
+cardVideoWebm: /images/works/carter-and-stone/wall-v1-deeper.webm
 cardAlt: "Carter & Stone homepage wall around the black panther well reading 'Enter the catalogue', as individual tiles change before Romy is selected and opens over lifestyle photos."
 cardFit: cover
 cardBackground: cream-2
@@ -29,36 +29,37 @@ layout: split
 updated: "2026-12-31"
 sectionMedia:
   the-wall:
-    - /images/works/carter-and-stone/wall-v1.webp
-    - /images/works/carter-and-stone/web-shuffle.webp
+    - /images/works/carter-and-stone/wall-v1-deeper.webp
+    - /images/works/carter-and-stone/web-shuffle-deeper.webp
     - /images/works/carter-and-stone/still-wall-focus.webp
     - /images/works/carter-and-stone/social-wall.webp
   browsing-the-catalogue:
-    - /images/works/carter-and-stone/web-hover.webp
+    - /images/works/carter-and-stone/web-hover-deeper.webp
     - /images/works/carter-and-stone/still-catalogue.webp
     - /images/works/carter-and-stone/still-metals.webp
   choosing-a-piece:
-    - /images/works/carter-and-stone/focus-v1.webp
+    - /images/works/carter-and-stone/focus-v1-deeper.webp
     - /images/works/carter-and-stone/web-backdrop.webp
     - /images/works/carter-and-stone/still-piece.webp
   piece-to-checkout:
-    - /images/works/carter-and-stone/web-piece.webp
+    - /images/works/carter-and-stone/web-piece-deeper.webp
     - /images/works/carter-and-stone/web-bag.webp
   smaller-screens:
     - /images/works/carter-and-stone/web-mobile.webp
     - /images/works/carter-and-stone/social-mobile.webp
     - /images/works/carter-and-stone/social-focus.webp
 images:
-  - src: /images/works/carter-and-stone/wall-v1.webp
-    video: /images/works/carter-and-stone/wall-v1.mp4
-    videoWebm: /images/works/carter-and-stone/wall-v1.webm
+  - src: /images/works/carter-and-stone/wall-v1-deeper.webp
+    video: /images/works/carter-and-stone/wall-v1-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/wall-v1-deeper.webm
     alt: "Carter & Stone homepage wall around the black panther well reading 'Enter the catalogue', as individual tiles change before Romy is selected and opens over lifestyle photos."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
-  - src: /images/works/carter-and-stone/web-shuffle.webp
-    video: /images/works/carter-and-stone/web-shuffle.mp4
-    videoWebm: /images/works/carter-and-stone/web-shuffle.webm
+  - src: /images/works/carter-and-stone/web-shuffle-deeper.webp
+    video: /images/works/carter-and-stone/web-shuffle-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/web-shuffle-deeper.webm
+    videoWebmCodec: av1
     alt: "Carter & Stone mixed-metal wall of product and lifestyle tiles scrolling around the panther well, with individual tiles swapping metals or images."
     fit: contain
     background: cream-2
@@ -74,9 +75,9 @@ images:
     fit: contain
     background: cream-2
     aspectRatio: "4 / 5"
-  - src: /images/works/carter-and-stone/web-hover.webp
-    video: /images/works/carter-and-stone/web-hover.mp4
-    videoWebm: /images/works/carter-and-stone/web-hover.webm
+  - src: /images/works/carter-and-stone/web-hover-deeper.webp
+    video: /images/works/carter-and-stone/web-hover-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/web-hover-deeper.webm
     alt: "Carter & Stone catalogue of rings, earrings and necklaces with metal swatches, where hovering swaps a product shot to lifestyle photography and lifts the tile slightly."
     fit: contain
     background: cream-2
@@ -87,10 +88,9 @@ images:
   - src: /images/works/carter-and-stone/still-metals.webp
     alt: "Carter & Stone Elodie shown side by side in yellow gold, white gold and rose gold, each priced at £420."
     background: cream-2
-  - src: /images/works/carter-and-stone/focus-v1.webp
-    video: /images/works/carter-and-stone/focus-v1.mp4
-    videoWebm: /images/works/carter-and-stone/focus-v1.webm
-    videoWebmCodec: av1
+  - src: /images/works/carter-and-stone/focus-v1-deeper.webp
+    video: /images/works/carter-and-stone/focus-v1-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/focus-v1-deeper.webm
     alt: "Carter & Stone Wall Focus showing the Isla necklace on a fixed centre card while offset lifestyle columns scroll behind it, switching to rose gold and then opening the piece page."
     fit: contain
     background: cream-2
@@ -106,9 +106,9 @@ images:
   - src: /images/works/carter-and-stone/still-piece.webp
     alt: "Carter & Stone Solene piece page with its three-image gallery, paired with the Solene card over a lifestyle backdrop."
     background: cream-2
-  - src: /images/works/carter-and-stone/web-piece.webp
-    video: /images/works/carter-and-stone/web-piece.mp4
-    videoWebm: /images/works/carter-and-stone/web-piece.webm
+  - src: /images/works/carter-and-stone/web-piece-deeper.webp
+    video: /images/works/carter-and-stone/web-piece-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/web-piece-deeper.webm
     alt: "Carter & Stone Solene piece page with a three-image gallery, size selection changing to N, then Add to bag showing Added to bag."
     fit: contain
     background: cream-2

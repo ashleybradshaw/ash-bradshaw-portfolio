@@ -119,6 +119,8 @@ export type ProjectSection = {
   blocks: string[];
   /** Bullet items that follow the intro paragraphs in a mixed section. */
   items?: string[];
+  /** Gallery `src` values that belong with this section when `layout` is `split`. */
+  media?: string[];
 };
 
 export type ProjectLink = {
@@ -140,6 +142,8 @@ export type ProjectGalleryItem = {
   fit?: "cover" | "contain";
   /** Optional slide ground, used behind contained media. */
   background?: string;
+  /** Shared id so two stills can sit side by side on a split-layout phone view. */
+  mobilePair?: string;
 };
 
 export type Project = {
@@ -185,9 +189,13 @@ export type Project = {
   cardMediaZoom?: number;
   /** Optional transform-origin for `cardMediaZoom`, e.g. "47% 50%". */
   cardMediaZoomOrigin?: string;
+  /** Optional object-position for card media, e.g. "46% 50%". */
+  cardObjectPosition?: string;
   /** Optional live hero treatment (WebGL overlay with static fallbacks). */
   heroEffect?: "carter-stone-aurora";
   objectPosition?: string;
+  /** Opt-in case study layout. `split` is the 50/50 copy and media treatment. */
+  layout?: "split";
   images: ProjectGalleryItem[];
   links: ProjectLink[];
   /** Optional Field Note slug linked from the end of this case study. */

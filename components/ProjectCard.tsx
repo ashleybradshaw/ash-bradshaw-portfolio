@@ -32,6 +32,7 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
         heroVideo: project.cardVideo,
         heroVideoWebm: project.cardVideoWebm,
         heroAlt: project.cardAlt ?? project.heroAlt,
+        objectPosition: project.cardObjectPosition ?? project.objectPosition,
       }
     : project;
   const mediaZoom = usesCardMedia ? project.cardMediaZoom : undefined;

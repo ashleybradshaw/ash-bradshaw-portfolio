@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import Link from "next/link";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type ScrollWordRevealProps = {
@@ -14,7 +15,7 @@ const WAVE = 4;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-type RevealWord = { text: string; className?: string };
+type RevealWord = { text: string; className?: string; href?: string };
 
 /**
  * Splits copy into words while honouring inline markers used in project copy:
@@ -25,11 +26,17 @@ type RevealWord = { text: string; className?: string };
  */
 function splitRevealWords(text: string): RevealWord[] {
   const words: RevealWord[] = [];
-  for (const part of text.split(/(\*\*[^*]+\*\*|==[^=]+==|@@[^@]+@@)/g)) {
+  for (const part of text.split(/(\*\*[^*]+\*\*|==[^=]+==|@@[^@]+@@|\[[^\]]+\]\([^)]+\))/g)) {
     if (!part) continue;
     let body = part;
     let className: string | undefined;
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+    let href: string | undefined;
+    const link = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+    if (link) {
+      body = link[1];
+      href = link[2];
+      className = "underline underline-offset-4";
+    } else if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       body = part.slice(2, -2);
       className = "font-bold";
     } else if (part.startsWith("==") && part.endsWith("==") && part.length > 4) {
@@ -40,7 +47,11 @@ function splitRevealWords(text: string): RevealWord[] {
       className = "text-taupe-ink";
     }
     for (const word of body.split(/\s+/).filter(Boolean)) {
-      words.push(className ? { text: word, className } : { text: word });
+      words.push({
+        text: word,
+        ...(className ? { className } : {}),
+        ...(href ? { href } : {}),
+      });
     }
   }
   return words;
@@ -83,6 +94,16 @@ export function ScrollWordReveal({ text, className }: ScrollWordRevealProps) {
 
     const paint = () => {
       frame = 0;
+      const sticky = el.closest<HTMLElement>("[data-split-copy]");
+      if (sticky) {
+        const pin = sticky.getBoundingClientRect().top;
+        const stickyTop = Number.parseFloat(getComputedStyle(sticky).top) || 0;
+        // While the split copy is pinned, keep the paragraph fully readable.
+        if (Math.abs(pin - stickyTop) < 2) {
+          setAll(1);
+          return;
+        }
+      }
       const top = el.getBoundingClientRect().top;
       const p =
         startTop === endTop ? 1 : clamp01((startTop - top) / (startTop - endTop));
@@ -134,13 +155,25 @@ export function ScrollWordReveal({ text, className }: ScrollWordRevealProps) {
     <p ref={ref} className={className ? `scroll-words ${className}` : "scroll-words"}>
       {words.map((word, index) => (
         <Fragment key={`${word.text}-${index}`}>
-          <span
-            data-word=""
-            className={word.className}
-            style={{ "--w-opacity": 1 } as CSSProperties}
-          >
-            {word.text}
-          </span>
+          {word.href ? (
+            <Link
+              href={word.href}
+              data-ui-sound=""
+              data-word=""
+              className={word.className}
+              style={{ "--w-opacity": 1 } as CSSProperties}
+            >
+              {word.text}
+            </Link>
+          ) : (
+            <span
+              data-word=""
+              className={word.className}
+              style={{ "--w-opacity": 1 } as CSSProperties}
+            >
+              {word.text}
+            </span>
+          )}
           {index < count - 1 ? " " : null}
         </Fragment>
       ))}

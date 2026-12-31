@@ -111,6 +111,7 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
       const aspectRatio = asAspectRatio(record.aspectRatio);
       const fit = asMediaFit(record.fit);
       const background = asHexColor(record.background);
+      const mobilePair = asOptionalString(record.mobilePair);
 
       return {
         src,
@@ -120,6 +121,7 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
         ...(aspectRatio ? { aspectRatio } : {}),
         ...(fit ? { fit } : {}),
         ...(background ? { background } : {}),
+        ...(mobilePair ? { mobilePair } : {}),
       } satisfies ProjectGalleryItem;
     })
     .filter((item): item is ProjectGalleryItem => item !== null);
@@ -190,6 +192,28 @@ function parseProjectSections(markdown: string): ProjectSection[] {
       } satisfies ProjectSection;
     })
     .filter((section) => section.title.length > 0);
+}
+
+function asProjectLayout(value: unknown): "split" | undefined {
+  return asString(value) === "split" ? "split" : undefined;
+}
+
+function asSectionMedia(value: unknown): Record<string, string[]> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return {};
+  }
+
+  const groups: Record<string, string[]> = {};
+  for (const [sectionId, list] of Object.entries(value as Record<string, unknown>)) {
+    if (!Array.isArray(list)) {
+      continue;
+    }
+    const srcs = list.map((item) => asString(item)).filter(Boolean);
+    if (srcs.length > 0) {
+      groups[sectionId] = srcs;
+    }
+  }
+  return groups;
 }
 
 function asProjectLinks(value: unknown): ProjectLink[] {
@@ -427,6 +451,24 @@ function loadProject(filename: string): Project {
   const headerSubtitle =
     asOptionalCopy(data.headerSubtitle) ?? asCopy(data.hookSummary);
   const links = asProjectLinks(data.links);
+  const images = asGalleryItems(data.images);
+  const layout = asProjectLayout(data.layout);
+  const sectionMedia = asSectionMedia(data.sectionMedia);
+  const imageSrcs = new Set(images.map((item) => item.src));
+  const sections = parseProjectSections(body).map((section) => {
+    const media = sectionMedia[section.id];
+    if (!media) {
+      return section;
+    }
+    for (const src of media) {
+      if (!imageSrcs.has(src)) {
+        throw new Error(
+          `Unknown section media in ${filename}: ${section.id} -> ${src}`,
+        );
+      }
+    }
+    return { ...section, media };
+  });
 
   return {
     slug: slugValue,
@@ -455,14 +497,16 @@ function loadProject(filename: string): Project {
     cardBackground: asHexColor(data.cardBackground),
     cardMediaZoom: asMediaZoom(data.cardMediaZoom),
     cardMediaZoomOrigin: asZoomOrigin(data.cardMediaZoomOrigin),
+    cardObjectPosition: asOptionalString(data.cardObjectPosition),
     heroEffect:
       asOptionalString(data.heroEffect) === "carter-stone-aurora"
         ? "carter-stone-aurora"
         : undefined,
     objectPosition: asOptionalString(data.objectPosition),
-    images: asGalleryItems(data.images),
+    ...(layout ? { layout } : {}),
+    images,
     links,
-    sections: parseProjectSections(body),
+    sections,
     ...(asOptionalString(data.relatedFieldNote)
       ? { relatedFieldNote: asOptionalString(data.relatedFieldNote) }
       : {}),

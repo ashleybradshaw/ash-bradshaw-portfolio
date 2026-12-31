@@ -26,8 +26,6 @@ cardBackground: "#0e100b"
 cardMediaZoom: 1.2
 cardMediaZoomOrigin: "47% 50%"
 images:
-  - src: /images/works/ergtrainer/still-auth.webp
-    alt: "ErgTrainer sign in and create account cards side by side on a dark grid, each asking for an email and a six digit code."
   - src: /images/works/ergtrainer/ride-v2.webp
     video: /images/works/ergtrainer/ride-v2.mp4
     videoWebm: /images/works/ergtrainer/ride-v2.webm
@@ -35,8 +33,6 @@ images:
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
-  - src: /images/works/ergtrainer/still-stats.webp
-    alt: "Composed ErgTrainer build still on a dark grid, with 13 workouts, 3 versions, 12 plan setups, 8 weeks of load and a 5 percent nudge step, plus the tablet MVP now card."
   - src: /images/works/ergtrainer/web-hero.webp
     video: /images/works/ergtrainer/web-hero.mp4
     videoWebm: /images/works/ergtrainer/web-hero.webm
@@ -44,19 +40,21 @@ images:
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
-  - src: /images/works/ergtrainer/plan-v1.webp
-    video: /images/works/ergtrainer/plan-v1.mp4
-    videoWebm: /images/works/ergtrainer/plan-v1.webm
-    alt: "ErgTrainer plan builder on a dark tablet, moving from the week's rides into Stats with load, FTP and time in zone."
-    fit: contain
-    background: "#0e100b"
-    aspectRatio: "1 / 1"
-  - src: /images/works/ergtrainer/still-pricing.webp
-    alt: "Composed ErgTrainer pricing still on a dark grid, with Monthly at £5.99 a month and Early Rider at £49.99 a year."
+  - src: /images/works/ergtrainer/still-auth.webp
+    alt: "ErgTrainer sign in and create account cards side by side on a dark grid, each asking for an email and a six digit code."
   - src: /images/works/ergtrainer/web-steps.webp
     video: /images/works/ergtrainer/web-steps.mp4
     videoWebm: /images/works/ergtrainer/web-steps.webm
     alt: "ErgTrainer website section Pick. Press start. Ride. with three steps beside a lime studio photo of a rider, and a tablet lifting out of the photo."
+    fit: contain
+    background: "#0e100b"
+    aspectRatio: "1 / 1"
+  - src: /images/works/ergtrainer/still-stats.webp
+    alt: "Composed ErgTrainer build still on a dark grid, with 13 workouts, 3 versions, 12 plan setups, 8 weeks of load and a 5 percent nudge step, plus the tablet MVP now card."
+  - src: /images/works/ergtrainer/plan-v1.webp
+    video: /images/works/ergtrainer/plan-v1.mp4
+    videoWebm: /images/works/ergtrainer/plan-v1.webm
+    alt: "ErgTrainer plan builder on a dark tablet, moving from the week's rides into Stats with load, FTP and time in zone."
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
@@ -67,8 +65,8 @@ images:
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
-  - src: /images/works/ergtrainer/still-list.webp
-    alt: "Composed ErgTrainer compatibility still with a lime Pair up. Ride on. banner and brand cards for trainers on the list and expected to work."
+  - src: /images/works/ergtrainer/still-pricing.webp
+    alt: "Composed ErgTrainer pricing still on a dark grid, with Monthly at £5.99 a month and Early Rider at £49.99 a year."
   - src: /images/works/ergtrainer/web-pricing.webp
     video: /images/works/ergtrainer/web-pricing.mp4
     videoWebm: /images/works/ergtrainer/web-pricing.webm
@@ -83,6 +81,8 @@ images:
     fit: contain
     background: "#0e100b"
     aspectRatio: "1 / 1"
+  - src: /images/works/ergtrainer/still-list.webp
+    alt: "Composed ErgTrainer compatibility still with a lime Pair up. Ride on. banner and brand cards for trainers on the list and expected to work."
   - src: /images/works/ergtrainer/web-list.webp
     video: /images/works/ergtrainer/web-list.mp4
     videoWebm: /images/works/ergtrainer/web-list.webm

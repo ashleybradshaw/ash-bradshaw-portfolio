@@ -82,6 +82,54 @@
   margin-top: 0;
 }
 
+.nowActions {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.cvPill {
+  position: relative;
+  display: inline-flex;
+  min-height: 1.875rem;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.4em;
+  border: 1px solid color-mix(in srgb, var(--hero-card-now-ink, #171512) 42%, transparent);
+  border-radius: 4px;
+  padding: 0.4em 0.85em;
+  color: var(--hero-card-now-ink, #171512);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 400ms ease-in-out,
+    color 400ms ease-in-out,
+    border-color 400ms ease-in-out;
+}
+
+.cvPill::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2.75rem;
+  translate: 0 -50%;
+}
+
+.cvPill:hover {
+  background-color: color-mix(in srgb, var(--hero-card-now-ink, #171512) 8%, transparent);
+  border-color: var(--hero-card-now-ink, #171512);
+}
+
+.cvPill:focus-visible {
+  outline: 3px solid #ff0e00;
+  outline-offset: 2px;
+}
+
 .who {
   background: var(--hero-card-who-bg, var(--hero-text));
   color: var(--hero-card-who-ink, #fff9e6);
@@ -261,6 +309,7 @@
 .now .icon,
 .now .copy,
 .now .cta,
+.now .nowActions,
 .study .icon,
 .study .copy,
 .study .cta {
@@ -460,8 +509,13 @@
     margin-bottom: 20px;
   }
 
-  .cta {
+  .cta,
+  .nowActions {
     margin-top: auto;
+  }
+
+  .nowActions .cta {
+    margin-top: 0;
   }
 }
 
@@ -564,7 +618,8 @@
   .whoCta,
   .nowCta,
   .philosophyCta,
-  .studyCta {
+  .studyCta,
+  .cvPill {
     transition: none;
   }
 

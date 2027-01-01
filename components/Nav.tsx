@@ -200,6 +200,7 @@ export function Nav({
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathnameRef = useRef(pathname);
   const trail = useNavTrail();
+  const articleTrail = trail && trail.variant !== "split" ? trail : null;
 
   useEffect(() => {
     const onScroll = () => {
@@ -351,7 +352,7 @@ export function Nav({
         ref={headerRef}
         className={headerClassName}
         data-scrolled={scrolled ? "true" : "false"}
-        data-nav-trail={trail ? "true" : undefined}
+        data-nav-trail={articleTrail ? "true" : undefined}
       >
         <nav
           aria-label="Primary"
@@ -369,12 +370,12 @@ export function Nav({
             <NavCover />
           </span>
 
-          {trail ? (
+          {articleTrail ? (
             <NavCrumb
-              key={trail.pathname}
-              parentHref={trail.parentHref}
-              parentLabel={trail.parentLabel}
-              current={trail.current}
+              key={articleTrail.pathname}
+              parentHref={articleTrail.parentHref}
+              parentLabel={articleTrail.parentLabel}
+              current={articleTrail.current}
               hidden={isOpen}
             />
           ) : null}
@@ -445,7 +446,11 @@ export function Nav({
         </nav>
 
         {trail ? (
-          <ReadingRunner progressId={trail.progressId} hidden={isOpen} />
+          <ReadingRunner
+            progressId={trail.progressId}
+            hidden={isOpen}
+            split={trail.variant === "split"}
+          />
         ) : null}
       </header>
 

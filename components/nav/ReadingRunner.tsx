@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+import {
+  measureReadingProgress,
+  sectionTickProgress,
+} from "@/lib/readingProgress";
 
 /**
  * 2px Spray reading-progress line pinned to the bottom edge of the nav plate.
@@ -12,14 +14,36 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 export function ReadingRunner({
   progressId,
   hidden = false,
+  split = false,
 }: {
   progressId: string;
   hidden?: boolean;
+  split?: boolean;
 }) {
   const fillRef = useRef<HTMLSpanElement>(null);
+  const ticksRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let frame = 0;
+
+    const syncTicks = (count: number) => {
+      const ticksRoot = ticksRef.current;
+      if (!ticksRoot) {
+        return;
+      }
+
+      while (ticksRoot.childElementCount > count) {
+        ticksRoot.lastElementChild?.remove();
+      }
+
+      while (ticksRoot.childElementCount < count) {
+        const tick = document.createElement("span");
+        tick.className = "nav-reading-runner-tick";
+        tick.dataset.navProgressTick = "";
+        tick.setAttribute("aria-hidden", "true");
+        ticksRoot.appendChild(tick);
+      }
+    };
 
     const measure = () => {
       frame = 0;
@@ -29,26 +53,42 @@ export function ReadingRunner({
         return;
       }
 
-      const rect = target.getBoundingClientRect();
-      const viewport = window.innerHeight;
-      const scrollY = window.scrollY;
-      const top = rect.top + scrollY;
-      const distance = rect.height - viewport;
-      let progress: number;
+      const reading = measureReadingProgress(target);
+      fill.style.transform = `scaleX(${Math.round(reading.progress * 1000) / 1000})`;
 
-      if (distance <= 0) {
-        // Short article: complete once the body's bottom is on screen.
-        progress = rect.bottom <= viewport ? 1 : 0;
-      } else {
-        progress = clamp01((scrollY - top) / distance);
+      if (!split) {
+        return;
       }
 
-      // Past the body (author band, prev/next) the read is finished.
-      if (rect.bottom <= viewport) {
-        progress = 1;
+      const sections = [
+        ...target.querySelectorAll<HTMLElement>("[data-split-section]"),
+      ];
+      syncTicks(sections.length);
+
+      const ticksRoot = ticksRef.current;
+      if (!ticksRoot) {
+        return;
       }
 
-      fill.style.transform = `scaleX(${Math.round(progress * 1000) / 1000})`;
+      const ticks = [
+        ...ticksRoot.querySelectorAll<HTMLElement>("[data-nav-progress-tick]"),
+      ];
+
+      sections.forEach((section, index) => {
+        const tick = ticks[index];
+        if (!tick) {
+          return;
+        }
+
+        const at = sectionTickProgress(section, reading);
+        tick.style.left = `${(at * 100).toFixed(3)}%`;
+        tick.style.transform = at >= 0.999 ? "translateX(-100%)" : "none";
+        if (reading.progress + 0.0005 >= at) {
+          tick.dataset.read = "true";
+        } else {
+          delete tick.dataset.read;
+        }
+      });
     };
 
     const schedule = () => {
@@ -66,6 +106,9 @@ export function ReadingRunner({
       target && "ResizeObserver" in window ? new ResizeObserver(schedule) : null;
     if (target && observer) {
       observer.observe(target);
+      target
+        .querySelectorAll<HTMLElement>("[data-split-section]")
+        .forEach((section) => observer.observe(section));
     }
 
     return () => {
@@ -76,16 +119,24 @@ export function ReadingRunner({
         window.cancelAnimationFrame(frame);
       }
     };
-  }, [progressId]);
+  }, [progressId, split]);
 
   return (
     <span
       aria-hidden="true"
       data-nav-progress=""
       data-hidden={hidden ? "true" : undefined}
+      data-split-progress={split ? "true" : undefined}
       className="nav-reading-runner"
     >
       <span ref={fillRef} className="nav-reading-runner-fill" />
+      {split ? (
+        <span
+          ref={ticksRef}
+          className="nav-reading-runner-ticks"
+          aria-hidden="true"
+        />
+      ) : null}
     </span>
   );
 }

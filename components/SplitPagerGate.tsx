@@ -5,8 +5,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { SPLIT_QUERY } from "@/lib/splitLayout";
 
 /**
- * Keeps one pager in the DOM at each breakpoint: the rail on tablet and
- * desktop, and the inline pills on phones.
+ * Keeps the gutter rail in the DOM from tablet width up. Phones use the
+ * nav reading line instead of a section pager.
  */
 export function SplitPagerGate({
   mode,

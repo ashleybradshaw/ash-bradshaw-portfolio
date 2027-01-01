@@ -1,10 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 import { ExternalProjectCta } from "@/components/Buttons";
 import { MaskedTitle } from "@/components/MaskedTitle";
+import { NavTrail } from "@/components/nav/NavTrail";
 import { SplitMediaFrame } from "@/components/SplitMediaFrame";
 import { SplitPagerGate } from "@/components/SplitPagerGate";
 import { SplitPagerRail } from "@/components/SplitPagerRail";
-import { SplitSectionPagination } from "@/components/SplitSectionPagination";
 import { SplitStickyCopy } from "@/components/SplitStickyCopy";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { Project, ProjectGalleryItem, ProjectSection } from "@/lib/content/types";
@@ -133,19 +133,16 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
   }));
 
   return (
-    <div className="split-case" data-case-layout="split">
+    <div className="split-case" id="split-case-body" data-case-layout="split">
+      <NavTrail
+        parentHref="/works"
+        parentLabel="Works"
+        current={project.title}
+        progressId="split-case-body"
+        variant="split"
+      />
       <SplitPagerGate mode="desktop">
         <SplitPagerRail sections={paginationSections} />
-      </SplitPagerGate>
-      <SplitPagerGate mode="mobile">
-        <div className="split-pager-mobile-host">
-          <SplitSectionPagination
-            sections={paginationSections}
-            hostIndex={0}
-            mode="track"
-            orientation="horizontal"
-          />
-        </div>
       </SplitPagerGate>
       {project.sections.map((section, sectionIndex) => {
         const media = mediaForSection(project, section);

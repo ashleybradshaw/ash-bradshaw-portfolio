@@ -141,20 +141,6 @@ images:
     fit: contain
     background: cream-2
     aspectRatio: "4 / 5"
-sliderImages:
-  - /images/works/carter-and-stone/01-infinite-wall-lofi.webp
-  - /images/works/carter-and-stone/02-infinite-wall-hifi.webp
-  - /images/works/carter-and-stone/03-infinite-wall-box-focus.webp
-  - /images/works/carter-and-stone/04-mobile-wall-lofi-hifi.webp
-  - /images/works/carter-and-stone/05-focus-mode-lofi.webp
-  - /images/works/carter-and-stone/06-focus-mode-hifi.webp
-  - /images/works/carter-and-stone/07-quick-buy-lofi.webp
-  - /images/works/carter-and-stone/08-quick-buy-hifi.webp
-  - /images/works/carter-and-stone/09-catalogue-lofi.webp
-  - /images/works/carter-and-stone/10-catalogue-hifi.webp
-  - /images/works/carter-and-stone/11-catalogue-lofi-hifi.webp
-  - /images/works/carter-and-stone/12-social-campaign-01.webp
-  - /images/works/carter-and-stone/13-social-campaign-02.webp
 links:
   - label: View Live Demo
     href: https://cs-demo-795d73dc-58bd.vercel.app

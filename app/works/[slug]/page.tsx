@@ -333,15 +333,12 @@ export default async function ProjectPage({
         </div>
       </div>
 
-      {project.layout === "split" && !project.sliderImages?.length ? null : (
+      {project.layout === "split" ? null : (
       <section
         aria-label={`${project.title} gallery`}
         className="w-full overflow-x-hidden bg-cream-1 py-12"
       >
-        <MorphSlider
-          images={project.sliderImages ?? project.images}
-          title={project.title}
-        />
+        <MorphSlider images={project.images} title={project.title} />
       </section>
       )}
 

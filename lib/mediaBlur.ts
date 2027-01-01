@@ -57,15 +57,11 @@ export async function withProjectMediaBlur(project: Project): Promise<Project> {
       })),
     );
   const images = await withBlur(project.images);
-  const sliderImages = project.sliderImages
-    ? await withBlur(project.sliderImages)
-    : undefined;
 
   return {
     ...project,
     ...(heroBlurDataURL ? { heroBlurDataURL } : {}),
     ...(cardBlurDataURL ? { cardBlurDataURL } : {}),
     images,
-    ...(sliderImages ? { sliderImages } : {}),
   };
 }

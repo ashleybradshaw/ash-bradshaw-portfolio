@@ -209,8 +209,6 @@ export type Project = {
   /** Opt-in case study layout. `split` is the 50/50 copy and media treatment. */
   layout?: "split";
   images: ProjectGalleryItem[];
-  /** Earlier stills kept in the MorphSlider when the split layout uses a new media set. */
-  sliderImages?: ProjectGalleryItem[];
   /** Optional sitemap lastmod date, YYYY-MM-DD. */
   updated?: string;
   links: ProjectLink[];

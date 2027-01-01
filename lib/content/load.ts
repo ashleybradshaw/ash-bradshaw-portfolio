@@ -464,7 +464,6 @@ function loadProject(filename: string): Project {
     asOptionalCopy(data.headerSubtitle) ?? asCopy(data.hookSummary);
   const links = asProjectLinks(data.links);
   const images = asGalleryItems(data.images);
-  const sliderImages = asGalleryItems(data.sliderImages);
   const layout = asProjectLayout(data.layout);
   const sectionMedia = asSectionMedia(data.sectionMedia);
   const imageSrcs = new Set(images.map((item) => item.src));
@@ -521,7 +520,6 @@ function loadProject(filename: string): Project {
     objectPosition: asOptionalString(data.objectPosition),
     ...(layout ? { layout } : {}),
     images,
-    ...(sliderImages.length > 0 ? { sliderImages } : {}),
     ...(asOptionalString(data.updated) ? { updated: asOptionalString(data.updated) } : {}),
     links,
     sections,

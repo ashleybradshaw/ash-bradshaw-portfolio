@@ -3,7 +3,7 @@ brand: ASHLEYBRADSHAW
 copyright: © 2027 ASHLEYBRADSHAW LIMITED · Co. No. 16744081
 location: Manchester, UK
 timezone: UK time
-availabilityCta: Check Availability
+availabilityCta: Book a call
 fieldNotes:
   label: Field Notes
   href: /field-notes

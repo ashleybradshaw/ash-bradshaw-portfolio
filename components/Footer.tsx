@@ -3,10 +3,13 @@ import { Fragment } from "react";
 import { LiveClock } from "@/components/LiveClock";
 import { TextSeparator } from "@/components/TextSeparator";
 import { getFooter } from "@/lib/content";
-import { typeLabel, typeWordmark } from "@/lib/typography";
+import { typeLabel, typeLink, typeWordmark } from "@/lib/typography";
 
 const metaClass =
   `shrink-0 ${typeLabel} text-[var(--hero-text)] transition-[color,transform,opacity] duration-[400ms] ease-in-out`;
+
+const footerLinkClass =
+  `shrink-0 ${typeLink} text-[var(--hero-text)] transition-[color,transform,opacity] duration-[400ms] ease-in-out`;
 
 const logoClass =
   `shrink-0 ${typeWordmark} text-[var(--hero-text)] transition-[color] duration-[400ms] ease-in-out`;
@@ -15,7 +18,7 @@ const logoClass =
 const linkHitClass =
   "max-xl:relative max-xl:-mx-2 max-xl:-my-2.5 max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center max-xl:justify-center max-xl:px-2 max-xl:py-2.5";
 
-const linkClass = `${metaClass} ${linkHitClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-surface)]`;
+const linkClass = `${footerLinkClass} ${linkHitClass} hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-surface)]`;
 
 // Spacers stay flexible so the xl single-row footer never overflows at 1280px.
 const spacerClass =

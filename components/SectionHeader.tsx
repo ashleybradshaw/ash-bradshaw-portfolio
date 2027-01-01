@@ -1,6 +1,12 @@
 import { MaskedTitle } from "@/components/MaskedTitle";
 import { ShatterHeadline } from "@/components/ShatterHeadline";
-import { typeDisplay, typeKickerLg, typeSection } from "@/lib/typography";
+import {
+  typeDisplay,
+  typeHeroEyebrow,
+  typeIndexTitle,
+  typeKickerLg,
+  typeSection,
+} from "@/lib/typography";
 
 type HeaderTone = "cream" | "red";
 
@@ -18,6 +24,8 @@ type SectionHeaderProps = {
   shatterTitle?: boolean;
   /** Homepage hero only: mark eyebrow, title and dotted strips for the first-load reveal. */
   introReveal?: boolean;
+  /** Homepage hero only: keep the eyebrow and display title in the uppercase label voice. */
+  homeHero?: boolean;
 };
 
 function DottedRuleSvg({ tone }: { tone: HeaderTone }) {
@@ -98,11 +106,17 @@ export function SectionHeader({
   maskedTitle = false,
   shatterTitle = false,
   introReveal = false,
+  homeHero = false,
 }: SectionHeaderProps) {
   const Heading = as;
   const inkClass = tone === "red" ? "text-[var(--hero-text)]" : "text-text-dark";
   const heroBreak = size === "hero" ? subtitle.indexOf(" & ") : -1;
-  const titleClass = size === "hero" ? `w-full ${typeDisplay}` : `w-full ${typeSection}`;
+  const titleClass = homeHero
+    ? `w-full ${typeDisplay}`
+    : size === "hero"
+      ? `w-full ${typeIndexTitle}`
+      : `w-full ${typeSection}`;
+  const eyebrowClass = homeHero ? typeHeroEyebrow : typeKickerLg;
 
   return (
     <div className={`min-w-0 ${inkClass}`}>
@@ -113,7 +127,7 @@ export function SectionHeader({
         }`}
       >
         <p
-          className={`w-full ${typeKickerLg}`}
+          className={`w-full ${eyebrowClass}`}
           data-hero-eyebrow={introReveal ? "" : undefined}
         >
           {heroBreak > 0 ? (

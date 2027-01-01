@@ -1,8 +1,8 @@
 ---
-subtitle: ABOUT
-title: WALKING THE LINE.
-headline: "ASH BRADSHAW: THE SHORT VERSION"
-availabilityCta: Check Availability
+subtitle: About
+title: Walking the line.
+headline: "Ash Bradshaw: the short version"
+availabilityCta: Book a call
 ---
 
 I'm a Senior Product Designer and Design Engineer in Manchester. I've spent over 11 years owning design end to end across large enterprise systems and consumer products. I take work from discovery and research through to interface design, design systems and a working front end.
@@ -15,7 +15,7 @@ I also design and ship my own products at TODO Engineering with my Build Partner
 
 I'm available from January 2027 for senior and lead product design, design engineering and UX contracts. Outside IR35 roles suit me best.
 
-## FOUNDATIONS & ORIGINS
+## Foundations & origins
 
 It started with taking hardware apart and never quite getting it back together. That fixation on how things work turned into asking awkward questions until the underlying logic showed itself.
 

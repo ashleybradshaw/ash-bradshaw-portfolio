@@ -7,7 +7,7 @@ client: ThinkMoney Group
 year: 2019 to 2022
 role: Founding Product Designer
 service: App, Web & Design System
-title: CREDABILITY
+title: CredAbility
 seoTitle: "CredAbility Fintech Case Study | Ashley Bradshaw"
 metaDescription: Founding product designer at CredAbility from launch to 2.5 million users. Onboarding, DarkWeb Shield, design system and 3 to 4x conversion growth.
 hookSummary: |
@@ -48,11 +48,11 @@ images:
   - src: /projects/credability/slide-8.webp
     alt: "CredAbility icon states, credit score gauge, Shield dial and utilisation meter."
 links:
-  - label: View Live Website
+  - label: View live website
     href: https://credability.co.uk
 ---
 
-## THE STARTING POINT
+## The starting point
 
 When I joined in May 2019, a small team had already signed off their first MVP.
 
@@ -72,7 +72,7 @@ It was a full 180 on the brand across app and web: rich purple hues, 3D human re
 
 From there I led design across the end-to-end product, working with CRM, copy, data and front-end engineering to align the app, web service, marketing and emails, backed by clear roadmaps and an online asset repo for fast dev turnaround.
 
-## UX STRATEGY & PRODUCT THINKING
+## UX strategy & product thinking
 
 Once live, the platform scaled fast and every iteration was grounded in funnel analytics from Mixpanel, Hotjar and CRM data.
 
@@ -80,19 +80,19 @@ Once live, the platform scaled fast and every iteration was grounded in funnel a
 - **The "Credit Card First" pivot:** Following live traffic showed a large group of users who only wanted to find a credit card and left when forced through full onboarding. I designed a lighter, dedicated flow that removed bloat, covered key edge cases and deferred full onboarding until after a successful application. Targeted application completion rates improved 3 to 4x.
 - **DarkWeb Shield:** Alongside automated credit broker journeys, I designed DarkWeb Shield, a paid monthly dark web monitoring subscription. The challenge was showing exposed personal data clearly without causing panic, then giving users practical next steps through third-party partners such as VPNs and password managers. The work supported 4% to 8% year-on-year growth in paid adoption.
 
-## DESIGN SYSTEM & DELIVERY
+## Design system & delivery
 
 Early on, every screen was built in isolation. There was no grid, no reusable component library, no motion rules and no shared colour palette, which led to heavy duplication across app and web.
 
 Working closely with the Product Owner and Head of Engineering, I **built a custom design system from scratch**. We standardised tokens, mobile views, interaction states (active, inactive, loading) and strict SVG, image and media rules. That cut duplicated effort and gave engineering a clear base to ship from at pace.
 
-## THE HARD PART
+## The hard part
 
 Engineering priorities were the toughest ongoing trade-off. Big-ticket features naturally jumped the queue, while **smaller UX fixes that compound into major gains** were harder to get scheduled.
 
 To fix that, I built formal review stages into the workflow, worked closer with engineering day to day, sharpened how we defined user groups and data points, and increased the pace of prototype testing with real users so smaller high-impact tickets carried clear evidence.
 
-## COMMERCIAL IMPACT
+## Commercial impact
 
 - **Scale:** ==2.5 million== registered users and more than 500,000 weekly active users.
 - **Onboarding:** Sign-up cut from ==15 screens== and 19 inputs to ==6 screens== with full regulatory compliance.

@@ -174,7 +174,7 @@ export default async function ProjectPage({
           <dl className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             {metadataMarkers.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <dt className={`inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 ${typeLabel} font-normal text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
+                <dt className={`inline-flex w-fit items-center rounded-[4px] border border-[var(--hero-border)] bg-transparent px-2.5 py-1 ${typeLabel} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
                   {item.label}
                 </dt>
                 <dd className={`${typeFact} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>

@@ -1,5 +1,5 @@
 ---
-title: HOW I WORK WITH AI
+title: How I work with AI
 ---
 
 I use AI to go deeper into the problem, not to skip the thinking. More exploration upfront means sharper briefs, fewer blind spots and better product decisions.

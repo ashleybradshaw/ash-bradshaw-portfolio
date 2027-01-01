@@ -244,7 +244,7 @@ type OpenProjectLinkProps = {
 
 export function OpenProjectLink({
   href,
-  children = "Open Project",
+  children = "Open project",
   className = "",
 }: OpenProjectLinkProps) {
   return (
@@ -261,7 +261,7 @@ export function OpenProjectLink({
 }
 
 export function CheckAvailabilityButton({
-  children = "Check Availability",
+  children = "Book a call",
 }: {
   children?: ReactNode;
 }) {
@@ -287,7 +287,7 @@ type ExternalProjectCtaProps = {
   children: ReactNode;
 };
 
-/** Project external link: filled md, 44px tall, matching the About Check Availability CTA. */
+/** Project external link: filled md, 44px tall, matching the About Book a call CTA. */
 export function ExternalProjectCta({
   href,
   children,

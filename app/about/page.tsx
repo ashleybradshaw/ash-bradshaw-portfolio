@@ -1,5 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { AboutSection } from "@/components/AboutSection";
+import { SectionBoundary } from "@/components/SectionBoundary";
 import { JsonLd } from "@/components/JsonLd";
 import { InkDivider } from "@/components/InkDivider";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -59,7 +60,9 @@ export default function AboutPage() {
 
       <InkDivider />
 
-      <AboutSection hideHeader />
+      <SectionBoundary>
+        <AboutSection hideHeader />
+      </SectionBoundary>
 
       <InkDivider direction="cream-to-hero" />
     </>

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ContributionSkyline, type SkylineStats } from "@/components/ContributionSkyline";
+import { type SkylineStats } from "@/components/ContributionSkyline";
+import { GithubContributionsPanel } from "@/components/GithubContributionsPanel";
 import { SectionHeader } from "@/components/SectionHeader";
 import { AuthorAvatar } from "@/components/field-notes/AuthorAvatar";
 import { focusRingCream } from "@/components/field-notes/FieldNoteShared";
@@ -226,21 +227,6 @@ function HandleChip() {
 
 const nameClass = "type-small font-bold text-text-dark";
 
-/** Desktop identity: avatar, then name with the @handle chip inline. */
-function GithubIdentity() {
-  return (
-    <div className="flex min-w-0 items-center gap-2.5">
-      <AuthorAvatar size={40} />
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className={nameClass}>Ashley Bradshaw</span>
-          <HandleChip />
-        </span>
-      </span>
-    </div>
-  );
-}
-
 function longestStreak(days: readonly { count: number }[]) {
   let best = 0;
   let run = 0;
@@ -298,14 +284,6 @@ async function getSkylineData(): Promise<SkylineData | null> {
   };
 }
 
-function UnavailableNote() {
-  return (
-    <p className="type-small-compact">
-      Contribution data is unavailable right now.
-    </p>
-  );
-}
-
 function TotalLine({ total, className = "" }: { total: number; className?: string }) {
   return (
     <p className={"flex shrink-0 items-baseline gap-1.5 " + className}>
@@ -324,16 +302,6 @@ async function GithubCard({ idPrefix }: { idPrefix: string }) {
   const data = await getSkylineData();
   const tile = tileClass + " gap-3 p-3 sm:col-span-2 sm:p-4 xl:col-span-4";
 
-  if (!data) {
-    return (
-      <li className={tile} data-activity-tile="github">
-        <GithubIdentity />
-        <UnavailableNote />
-        <div className="-my-1.5 flex justify-end">{githubLink}</div>
-      </li>
-    );
-  }
-
   return (
     <li className={tile} data-activity-tile="github">
       <div className="flex items-center gap-2.5 lg:justify-between lg:gap-4">
@@ -344,19 +312,18 @@ async function GithubCard({ idPrefix }: { idPrefix: string }) {
               <span className={nameClass}>Ashley Bradshaw</span>
               <HandleChip />
             </span>
-            <TotalLine total={data.total} className="lg:hidden" />
+            {data ? <TotalLine total={data.total} className="lg:hidden" /> : null}
           </div>
         </div>
-        <TotalLine total={data.total} className="hidden lg:flex" />
+        {data ? <TotalLine total={data.total} className="hidden lg:flex" /> : null}
       </div>
 
-      <ContributionSkyline
-        days={data.days}
-        total={data.total}
-        stats={data.stats}
+      <GithubContributionsPanel
+        initialData={data}
         githubHref={socialProfiles.github.href}
         idPrefix={idPrefix}
       />
+      {!data ? <div className="-my-1.5 flex justify-end">{githubLink}</div> : null}
     </li>
   );
 }

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ActivitySection } from "@/components/Activity";
+import { HeroPreload } from "@/components/HeroPreload";
 import { JsonLd } from "@/components/JsonLd";
 import { InkDivider } from "@/components/InkDivider";
+import { SectionBoundary } from "@/components/SectionBoundary";
 import { SelectedWorksGrid } from "@/components/SelectedWorksGrid";
 import { getProjects } from "@/lib/content";
 import { withProjectMediaBlur } from "@/lib/mediaBlur";
@@ -48,6 +50,9 @@ export default async function WorksPage() {
   return (
     <>
       <JsonLd data={buildWorksIndex(projects)} />
+      {projects[0]?.cardImage || projects[0]?.heroImage ? (
+        <HeroPreload href={projects[0].cardImage ?? projects[0].heroImage} />
+      ) : null}
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
           <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
@@ -77,11 +82,15 @@ export default async function WorksPage() {
         className="relative -mt-px flex flex-1 flex-col bg-cream-1 pb-20 pt-10 text-text-dark md:pt-12 lg:pb-28"
       >
         <div className={sectionShell}>
-          <SelectedWorksGrid projects={projects} headingLevel="h2" />
+          <SectionBoundary>
+            <SelectedWorksGrid projects={projects} headingLevel="h2" />
+          </SectionBoundary>
         </div>
       </section>
 
-      <ActivitySection titleId="works-activity-title" />
+      <SectionBoundary>
+        <ActivitySection titleId="works-activity-title" />
+      </SectionBoundary>
 
       <InkDivider direction="cream-to-hero" />
     </>

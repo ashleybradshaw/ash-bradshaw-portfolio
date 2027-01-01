@@ -10,8 +10,10 @@ import { MorphSlider } from "@/components/MorphSlider";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import { ScrollWordReveal } from "@/components/ScrollWordReveal";
 import { WaveInkTitle } from "@/components/WaveInkTitle";
+import { HeroPreload } from "@/components/HeroPreload";
 import { InkDivider } from "@/components/InkDivider";
 import { ProjectCard } from "@/components/ProjectCard";
+import { SectionBoundary } from "@/components/SectionBoundary";
 import { ProjectHeroMedia } from "@/components/ProjectHeroMedia";
 import { ProjectSplitLayout } from "@/components/ProjectSplitLayout";
 import { RelatedCrossLinkCard } from "@/components/RelatedCrossLinkCard";
@@ -133,6 +135,7 @@ export default async function ProjectPage({
       }
     >
       <JsonLd data={buildWork(project)} />
+      <HeroPreload href={project.heroImage} />
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-10 md:pb-16 lg:pt-12`}>
           <nav aria-label="Breadcrumb" data-in-page-breadcrumb className="mb-6">
@@ -204,12 +207,14 @@ export default async function ProjectPage({
           className={`${sectionShell} flex flex-col gap-16 py-16 lg:gap-[88px] lg:py-[88px]`}
         >
           {project.layout === "split" ? (
-            <ProjectSplitLayout project={project} />
+            <SectionBoundary>
+              <ProjectSplitLayout project={project} />
+            </SectionBoundary>
           ) : (
           <>
           {project.sections.map((section, sectionIndex) => (
+            <SectionBoundary key={section.id}>
             <section
-              key={section.id}
               id={section.id}
               className="flex flex-col gap-6"
               aria-labelledby={`${section.id}-title`}
@@ -327,6 +332,7 @@ export default async function ProjectPage({
               </>
               )}
             </section>
+            </SectionBoundary>
           ))}
           </>
           )}
@@ -338,7 +344,9 @@ export default async function ProjectPage({
         aria-label={`${project.title} gallery`}
         className="w-full overflow-x-hidden bg-cream-1 py-12"
       >
-        <MorphSlider images={project.images} title={project.title} />
+        <SectionBoundary>
+          <MorphSlider images={project.images} title={project.title} />
+        </SectionBoundary>
       </section>
       )}
 
@@ -349,6 +357,7 @@ export default async function ProjectPage({
         >
           <div className={`${sectionShell} pb-12`}>
             <ScrollFocal>
+              <SectionBoundary>
               <RelatedCrossLinkCard
                 href={`/field-notes/${relatedNote.slug}`}
                 kicker="Related Field Note"
@@ -358,6 +367,7 @@ export default async function ProjectPage({
                 image={relatedNote.coverImage}
                 chips={[relatedNote.category]}
               />
+              </SectionBoundary>
             </ScrollFocal>
           </div>
         </section>
@@ -371,11 +381,13 @@ export default async function ProjectPage({
           </h2>
           <ScrollFocal>
             <DottedRule />
+            <SectionBoundary>
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {moreWork.map((item) => (
                 <ProjectCard key={item.slug} project={item} />
               ))}
             </div>
+            </SectionBoundary>
           </ScrollFocal>
         </div>
       </section>

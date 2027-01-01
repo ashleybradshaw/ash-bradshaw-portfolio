@@ -8,7 +8,6 @@ import type { NavLink } from "@/lib/content/types";
 import { isAvailabilityHref } from "@/lib/site";
 import { isCurrentRoute, resolveHref } from "@/components/nav/route";
 
-const AVAILABILITY_NOTE = "From Jan 2027";
 const ELSEWHERE_LABEL = "Elsewhere";
 
 const MENU_MOTION_S = 0.4;
@@ -234,13 +233,10 @@ export function MobileMenu({
             <NavAnchor
               item={availability}
               onClick={onClose}
-              className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-[4px] bg-[var(--hero-text)] px-4 py-3 text-[var(--hero-bg)] transition-[opacity,transform] duration-[400ms] ease-in-out hover:opacity-90 active:scale-[0.99] motion-reduce:active:scale-100 ${focusRing}`}
+              className={`flex min-h-11 w-full items-center rounded-[4px] bg-[var(--hero-text)] px-4 py-3 text-[var(--hero-bg)] transition-[opacity,transform] duration-[400ms] ease-in-out hover:opacity-90 active:scale-[0.99] motion-reduce:active:scale-100 ${focusRing}`}
             >
               <span className="type-title">
                 {availability.label}
-              </span>
-              <span className="type-label shrink-0 text-[color-mix(in_srgb,var(--hero-bg)_72%,transparent)]">
-                {AVAILABILITY_NOTE}
               </span>
             </NavAnchor>
           </motion.div>

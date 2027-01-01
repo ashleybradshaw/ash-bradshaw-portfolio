@@ -1395,52 +1395,6 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   user-select: none;
 }
 
-.spray-hand-puff {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.spray-hand-puff-dot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border-radius: 9999px;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-50%, -50%, 0) scale(1);
-  animation-name: spray-hand-puff;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  animation-fill-mode: both;
-  will-change: transform, opacity;
-}
-
-.spray-hand-puff-dot.is-soft {
-  z-index: 0;
-}
-
-.spray-hand-puff-dot:not(.is-soft) {
-  z-index: 1;
-}
-
-@keyframes spray-hand-puff {
-  0% {
-    opacity: 0.92;
-    transform: translate3d(-50%, -50%, 0) scale(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate3d(
-        calc(-50% + var(--puff-dx)),
-        calc(-50% + var(--puff-dy)),
-        0
-      )
-      scale(0.35);
-  }
-}
-
 button.is-spray-hand-tap {
   scale: 0.97;
 }

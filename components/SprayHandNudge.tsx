@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
-  buildSprayPuff,
   markSprayUsed,
   readPlayCount,
   SPRAY_HAND_DISPLAY_H,
@@ -17,7 +16,6 @@ import {
   SPRAY_HAND_TOP_SCROLL,
   sprayAlreadyUsed,
   writePlayCount,
-  type SprayPuffParticle,
 } from "@/lib/sprayHand";
 import { HOME_INTRO_CLASS, HOME_INTRO_DONE_CLASS } from "@/lib/homeIntro";
 
@@ -75,8 +73,7 @@ export function SprayHandNudge() {
   const [eligible, setEligible] = useState(false);
   const [state, setState] = useState<HandState>("idle");
   const [plays, setPlays] = useState(0);
-  const [box, setBox] = useState({ left: 0, top: 0, width: 65, tipX: 5, tipY: 0 });
-  const [puff, setPuff] = useState<SprayPuffParticle[]>([]);
+  const [box, setBox] = useState({ left: 0, top: 0, width: 65 });
   const playsRef = useRef(0);
   const usedRef = useRef(false);
   const stateRef = useRef<HandState>("idle");
@@ -173,14 +170,11 @@ export function SprayHandNudge() {
         left,
         top: targetY - tipY,
         width,
-        tipX,
-        tipY,
       });
       return true;
     };
 
     const hideAway = (next: HandState = "idle") => {
-      setPuff([]);
       setState(next);
       sprayButton()?.classList.remove("is-spray-hand-tap");
     };
@@ -239,14 +233,12 @@ export function SprayHandNudge() {
             hideAway("out");
             return;
           }
-          setPuff(buildSprayPuff());
           setState("tap");
           sprayButton()?.classList.add("is-spray-hand-tap");
           later(() => {
             sprayButton()?.classList.remove("is-spray-hand-tap");
             setState("hold");
             later(() => {
-              setPuff([]);
               setState("out");
               later(() => {
                 hideAway("idle");
@@ -422,35 +414,6 @@ export function SprayHandNudge() {
           placeRef.current?.();
         }}
       />
-      {puff.length > 0 ? (
-        <span
-          className="spray-hand-puff"
-          style={{ left: box.tipX, top: box.tipY }}
-        >
-          {puff.map((particle, index) => (
-            <span
-              key={`${particle.soft ? "soft" : "crisp"}-${index}`}
-              className={
-                particle.soft
-                  ? "spray-hand-puff-dot is-soft"
-                  : "spray-hand-puff-dot"
-              }
-              style={{
-                width: particle.size,
-                height: particle.size,
-                backgroundColor: particle.colour,
-                outline: particle.edged
-                  ? "1px solid var(--hero-text)"
-                  : undefined,
-                ["--puff-dx" as string]: `${particle.dx}px`,
-                ["--puff-dy" as string]: `${particle.dy}px`,
-                animationDelay: `${particle.delayMs}ms`,
-                animationDuration: `${particle.durationMs}ms`,
-              }}
-            />
-          ))}
-        </span>
-      ) : null}
     </div>
   );
 }

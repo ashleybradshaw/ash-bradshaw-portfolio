@@ -18,6 +18,11 @@ export type NavTrailData = {
   current: string;
   /** id of the element whose scroll progress drives the reading runner. */
   progressId: string;
+  /**
+   * Article pages show the crumb and runner at every width.
+   * Split case studies show the runner on phones only, with no crumb.
+   */
+  variant?: "article" | "split";
 };
 
 type NavTrailContextValue = {
@@ -27,7 +32,7 @@ type NavTrailContextValue = {
 
 const NavTrailContext = createContext<NavTrailContextValue | null>(null);
 
-/** Holds the article trail for the nav. Mounted once in the root layout. */
+/** Holds the article or split-page trail for the nav. Mounted once in the root layout. */
 export function NavTrailProvider({ children }: { children: ReactNode }) {
   const [trail, setTrail] = useState<NavTrailData | null>(null);
   const value = useMemo(() => ({ trail, setTrail }), [trail]);
@@ -54,14 +59,15 @@ export function useNavTrail(): NavTrailData | null {
 type NavTrailProps = Omit<NavTrailData, "pathname">;
 
 /**
- * Rendered by an article page. Registers the trail while mounted and clears it
- * on unmount or route change, so leaving an article removes the runner and crumb.
+ * Rendered by an article or split case study. Registers the trail while mounted
+ * and clears it on unmount or route change, so leaving the page removes the runner.
  */
 export function NavTrail({
   parentHref,
   parentLabel,
   current,
   progressId,
+  variant = "article",
 }: NavTrailProps) {
   const context = useContext(NavTrailContext);
   const setTrail = context?.setTrail;
@@ -72,9 +78,9 @@ export function NavTrail({
       return;
     }
 
-    setTrail({ pathname, parentHref, parentLabel, current, progressId });
+    setTrail({ pathname, parentHref, parentLabel, current, progressId, variant });
     return () => setTrail(null);
-  }, [setTrail, pathname, parentHref, parentLabel, current, progressId]);
+  }, [setTrail, pathname, parentHref, parentLabel, current, progressId, variant]);
 
   return null;
 }

@@ -7,7 +7,7 @@ client: Reebok
 year: 2016
 role: Digital Designer
 service: Microsites & Lookbooks
-title: REEBOK ZOKU RUNNER
+title: Reebok Zoku Runner
 seoTitle: "Reebok Zoku Runner Campaign | Ashley Bradshaw"
 metaDescription: Three launch microsites and two lookbooks for Reebok Zoku Runner across the UK, USA and Australia, delivered in six weeks with an internal team.
 hookSummary: |
@@ -55,7 +55,7 @@ links:
     href: https://www.behance.net/gallery/49562953/Reebok-ZOKU-Runner
 ---
 
-## THE STARTING POINT
+## The starting point
 
 Back in 2016, I joined an internal contractor team at Reebok working alongside Tangent, the agency appointed as the global brand team for the Zoku Runner.
 
@@ -63,7 +63,7 @@ The shoe was Reebok's push into modern knit-tech woven footwear, launching first
 
 With a six-week deadline, the brief covered the full digital launch footprint: third-party retailer microsites, the campaign landing page, a full shoe breakdown site, plus digital and physical promotional lookbooks.
 
-## CRAFT & SYSTEM EXECUTION
+## Craft & system execution
 
 Instead of treating each asset as a one-off build, I **architected the microsites and lookbooks as a single modular kit** built on a shared grid, typography and motion language.
 
@@ -71,13 +71,13 @@ Instead of treating each asset as a one-off build, I **architected the microsite
 - **Full digital rollout:** Carried that visual system across third-party launch microsites, the campaign landing page, a detailed shoe breakdown experience and both digital and print lookbooks without breaking structure.
 - **Cross-discipline alignment:** Kept drafts, references and style guides tight so photo retouchers, 3D artists rendering showcase shoe visuals and copywriters matching wording to the art style could all work in sync.
 
-## THE HARD PART
+## The hard part
 
 The ask was huge for a six-week window, with production running in tight stages across retouching, 3D rendering, copy and digital design.
 
 Everyone in the room was operating at a high creative level, so **every draft, reference and style guide had to land right first time** to keep the whole campaign moving at pace.
 
-## IMPACT
+## Impact
 
 - **Delivery:** ==Three launch microsites== and ==two lookbooks== shipped from one modular component system.
 - **Velocity:** Delivered across the UK, USA and Australia inside a compressed ==six-week window==.

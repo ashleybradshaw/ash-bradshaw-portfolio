@@ -7,7 +7,7 @@ client: TODO Engineering
 year: 2026
 role: Product Design & Front End
 service: App, Web & Prototyping
-title: ERGTRAINER
+title: ErgTrainer
 seoTitle: "ErgTrainer, Part One | Tablet Cycling App | Ashley Bradshaw"
 metaDescription: "Part one of ErgTrainer, a tablet-first indoor cycling app and launch site built under TODO Engineering. Pick a workout and ERG holds the watts."
 hookSummary: "Pick a workout. ERG holds the watts. Part one of a tablet-first indoor cycling app and launch site, built under TODO Engineering."
@@ -114,7 +114,7 @@ links:
 relatedFieldNote: ergtrainer-part-one
 ---
 
-## THE GAP
+## The gap
 
 Indoor cycling hardware is a serious commitment. You pull the rear wheel off your road bike, drop it onto a trainer for the winter months and pair it to an app that controls resistance.
 
@@ -122,7 +122,7 @@ Right now the market splits cleanly in two: four or five feature-heavy platforms
 
 ErgTrainer sits in the middle, bringing a high-end product feel to everyday enthusiasts without the bloat or the price tag.
 
-## FROM ROUGH DEMO TO FULL ECOSYSTEM
+## From rough demo to full ecosystem
 
 I am not a cyclist. My Build Partner is, and as an engineer he proved he could connect straight to the hardware and pull live trainer data into a rough 20 to 30% working demo.
 
@@ -130,7 +130,7 @@ Rather than patching over it for months, we rebuilt from the ground up with clea
 
 I took the product from that early proof to a full ecosystem: brand identity, tablet-first app and a companion Next.js launch website.
 
-## NEW GROUND FOR THE TEAM
+## New ground for the team
 
 ErgTrainer was the first project where we built a full web service alongside the app.
 
@@ -138,13 +138,13 @@ The launch site includes six-box code sign-up and sign-in, pricing and checkout 
 
 Inside the app, the full loop covers zero-scroll onboarding, 13 place-named European climb workouts, a 12-setup plan builder, high-contrast ERG riding, TCX export and 8-week **LOAD** stats.
 
-## MOCK-FIRST PROOF
+## Mock-first proof
 
 To test every empty, partial and full screen before backend services were wired up, the frontend runs on **three seeded demo riders** (`NEW`, `WEEK ONE` and `ESTABLISHED` with eight weeks of rides, zone heatmaps, PRs and an FTP bump) plus a simulated FTMS trainer.
 
 Anyone can click through the full app and companion site today.
 
-## WHERE PART ONE ENDS
+## Where part one ends
 
 Built across **594 commits** (411 on the Expo / React Native Web app, 183 on the Next.js site).
 

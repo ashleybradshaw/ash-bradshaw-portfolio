@@ -1,6 +1,6 @@
 ---
-subtitle: WHAT THEY SAY
-title: "PEOPLE I'VE WORKED WITH."
+subtitle: What they say
+title: "People I've worked with."
 
 items:
   - name: David Selby

@@ -22,7 +22,7 @@ function Badge({ type }: { type: RoleBadge }) {
   }
 
   return (
-    <span className={`inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 ${typeLabel} font-normal text-taupe-ink`}>
+    <span className={`inline-flex w-fit shrink-0 items-center rounded-[4px] border border-cream-3 bg-cream-2 px-2.5 py-1 ${typeLabel} text-taupe-ink`}>
       Contract
     </span>
   );

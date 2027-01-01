@@ -80,7 +80,7 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
           <p className={typeBodyFlush}>{project.hookSummary}</p>
         </div>
         <span aria-hidden="true" className={openProjectClass}>
-          <span className="btn-label">Open Project</span>
+          <span className="btn-label">Open project</span>
         </span>
       </Link>
     </article>

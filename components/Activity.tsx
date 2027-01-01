@@ -33,10 +33,10 @@ const tileClass =
 
 const labelClass = "type-label text-taupe-ink";
 
-const metaClass = "type-label font-normal tracking-normal text-taupe-ink";
+const metaClass = "type-label text-taupe-ink";
 
 const linkClass =
-  "inline-flex min-h-11 w-fit items-center rounded-[4px] type-label text-taupe-ink underline decoration-1 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
+  "inline-flex min-h-11 w-fit items-center rounded-[4px] type-link text-taupe-ink underline decoration-1 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
   focusRingCream;
 
 const platformName: Record<ActivityPlatform, string> = {
@@ -209,14 +209,14 @@ const githubLink = (
 const chipClass =
   "inline-flex w-fit items-center rounded-[4px] border border-cream-3 bg-cream-2";
 
-const chipLabelClass = "type-label font-normal text-taupe-ink";
+const chipLabelClass = "type-label text-taupe-ink";
 
 function HandleChip() {
   return (
     <span
       className={
         chipClass +
-        " px-1.5 py-0.5 type-label font-normal tracking-normal text-taupe-ink"
+        " px-1.5 py-0.5 type-label text-taupe-ink"
       }
     >
       @{socialProfiles.github.handle}

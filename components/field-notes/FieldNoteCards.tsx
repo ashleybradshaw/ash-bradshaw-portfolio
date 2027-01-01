@@ -173,7 +173,7 @@ export function FieldNoteFeatured({
             <ReadTimeTile minutes={note.readingTime} />
             <span
               aria-hidden="true"
-              className="inline-flex items-center gap-1.5 type-label text-text-dark"
+              className="inline-flex items-center gap-1.5 type-link text-text-dark"
             >
               Read
               <ArrowRight className="h-4 w-4 transition-transform duration-[400ms] ease-in-out group-hover:translate-x-1" />

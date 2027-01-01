@@ -1,10 +1,10 @@
 ---
-subtitle: CAREER ARC
-title: THE RECEIPTS.
+subtitle: Career arc
+title: The receipts.
 
 roles:
   - id: lloyds
-    title: SENIOR PRODUCT DESIGNER
+    title: Senior product designer
     company: Lloyds Banking Group
     dates: "2026"
     badges: [contract]
@@ -15,7 +15,7 @@ roles:
       - Delivered production-ready design for both projects within fixed delivery windows.
 
   - id: latus
-    title: SENIOR PRODUCT DESIGNER
+    title: Senior product designer
     company: Latus Group
     dates: 2025 / 26
     badges: [contract]
@@ -26,7 +26,7 @@ roles:
       - A 400+ screen ecosystem across B2B portals, clinical tooling and B2C mobile, built on a token-based design system.
 
   - id: j3
-    title: SENIOR PRODUCT DESIGNER
+    title: Senior product designer
     company: J3 Debt Solutions
     dates: 2023 / 25
     badges: [contract]
@@ -37,7 +37,7 @@ roles:
       - Set up the team's first UX research and usability testing practice.
 
   - id: credability
-    title: SENIOR PRODUCT DESIGNER
+    title: Senior product designer
     company: CredAbility
     dates: 2019 / 22
     badges: []
@@ -47,7 +47,7 @@ roles:
       - Designed automated credit broker journeys and DarkWeb Shield, supporting 4% to 8% year-on-year growth in paid adoption.
 
   - id: desap
-    title: DESIGN MANAGER
+    title: Design manager
     company: Desap
     dates: 2018 / 19
     badges: []
@@ -55,7 +55,7 @@ roles:
       - January 2018 to February 2019. Led design output across mobile, web, CRM and CMS products.
       - Brought in stronger UX and testing habits and coached junior designers, while staying hands-on with product design.
 earlyCareer:
-  label: EARLY CAREER
+  label: Early career
   dates: Before 2018
   copy: Creative and UX roles at Reebok, OLIVER, Buffalo7, BLM and CarFinance 247, with UEFA, PGA and F1 work along the way.
 ---

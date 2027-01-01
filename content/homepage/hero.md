@@ -14,7 +14,7 @@ cards:
   - id: where-i-am
     title: Right Now
     lead: Available from January 2027.
-    cta: Check availability
+    cta: Book a call
     href: "#availability"
     body: |
       Open for Senior or Lead Product Designer and Design Engineer contracts. Fresh off two wealth projects at Lloyds Banking Group.
@@ -30,7 +30,7 @@ cards:
   - id: case-study
     title: Case Study
     lead: CredAbility, 0 to 2.5M users.
-    cta: Open Project
+    cta: Open project
     href: "/works/credability"
     body: |
       Founding product designer from 2019 to 2022, leading strategy, growth and compliance as the platform scaled.

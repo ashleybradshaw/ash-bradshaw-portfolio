@@ -13,7 +13,7 @@
 
 ## Work
 - [Works](https://www.ashleybradshaw.co.uk/works): every case study in one place.
-- [CREDABILITY](https://www.ashleybradshaw.co.uk/works/credability): founding product designer at CredAbility from launch to 2.5 million users. Onboarding, DarkWeb Shield, design system and 3 to 4x conversion growth.
+- [CredAbility](https://www.ashleybradshaw.co.uk/works/credability): founding product designer at CredAbility from launch to 2.5 million users. Onboarding, DarkWeb Shield, design system and 3 to 4x conversion growth.
 - [RepDaily](https://www.ashleybradshaw.co.uk/works/repdaily): two people, 103 days from concept to a shipped iOS and Android app. Product design, coded prototype handover and AI workflow for RepDaily.
 - [ReadyGo](https://www.ashleybradshaw.co.uk/works/readygo): pre-activity planner for runners and cyclists, built with my Build Partner. User testing, guest mode, coded Cursor demo and summer 2027 launch.
 - [ErgTrainer](https://www.ashleybradshaw.co.uk/works/ergtrainer): Pick a workout. ERG holds the watts. Part one of a tablet-first indoor cycling app and launch site, built under TODO Engineering.

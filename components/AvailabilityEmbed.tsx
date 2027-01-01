@@ -77,7 +77,7 @@ export function AvailabilityEmbed() {
           href={CAL_BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center rounded-[4px] type-label text-cream-1 underline decoration-cream-1/50 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
+          className="inline-flex min-h-11 items-center rounded-[4px] type-link text-cream-1 underline decoration-cream-1/50 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
         >
           Book on Cal.com (opens in a new tab)
         </a>

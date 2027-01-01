@@ -367,11 +367,11 @@ export const getAbout = cache((): AboutContent => {
     subtitle: asCopy(data.subtitle),
     title: asCopy(data.title),
     headline: asCopy(data.headline),
-    availabilityCta: asCopy(data.availabilityCta, "Check Availability"),
+    availabilityCta: asCopy(data.availabilityCta, "Book a call"),
     sell: splitParagraphs(stripped.split(/^##\s+/m)[0] ?? ""),
     originsTitle:
       originSection?.title ??
-      asCopy(data.originsTitle, "Foundations & Origins"),
+      asCopy(data.originsTitle, "Foundations & origins"),
     origins: originSection?.blocks ?? [],
   };
 });
@@ -421,7 +421,7 @@ export const getFooter = cache((): FooterContent => {
     copyright: asCopy(data.copyright),
     location: asCopy(data.location),
     timezone: asString(data.timezone, "GMT"),
-    availabilityCta: asCopy(data.availabilityCta, "Check Availability"),
+    availabilityCta: asCopy(data.availabilityCta, "Book a call"),
     ...(fieldNotesHref && fieldNotesLabel
       ? {
           fieldNotes: {

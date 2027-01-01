@@ -68,7 +68,7 @@ export function NavCrumb({
       inert={!visible}
       data-nav-crumb=""
       data-visible={visible ? "true" : "false"}
-      className="nav-crumb relative hidden min-w-0 flex-1 items-center gap-3 self-stretch whitespace-nowrap type-nav text-[var(--hero-text)] md:flex"
+      className="nav-crumb relative hidden min-w-0 flex-1 items-center gap-3 self-stretch whitespace-nowrap type-breadcrumb text-[var(--hero-text)] md:flex"
     >
       <span
         aria-hidden="true"

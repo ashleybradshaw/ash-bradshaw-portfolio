@@ -1374,6 +1374,37 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   }
 }
 
+/* Homepage Spray nudge: a decorative hand that points at the Spray button. */
+.spray-hand-nudge {
+  position: fixed;
+  z-index: 49;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  transform: translate3d(72px, 88px, 0);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.spray-hand-nudge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+button.is-spray-hand-tap {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spray-hand-nudge {
+    display: none !important;
+  }
+}
+
 /* Print / Save as PDF: clean black on white, no chrome, no mid-card breaks. */
 @media print {
   html, body, main, article, .hero-canvas, .bg-cream-1, .bg-cream-2 {
@@ -1381,7 +1412,8 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     color: #000 !important;
   }
   .site-nav, footer, .skip-link, [data-slider-controls],
-  [role="dialog"], [data-availability-modal], canvas {
+  [role="dialog"], [data-availability-modal], canvas,
+  .spray-hand-nudge {
     display: none !important;
   }
   body * {

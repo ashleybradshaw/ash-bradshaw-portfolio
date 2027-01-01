@@ -11,6 +11,7 @@ import {
 import { HomeIntroRuntime } from "@/components/HomeIntroRuntime";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
+import { SprayHandNudge } from "@/components/SprayHandNudge";
 import { NavTrailProvider } from "@/components/nav/NavTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { UiSoundProvider } from "@/components/UiSoundProvider";
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               secondary={nav.secondary}
               sprayLabel={nav.sprayLabel}
             />
+            <SprayHandNudge />
             <main
               id="main-content"
               tabIndex={-1}

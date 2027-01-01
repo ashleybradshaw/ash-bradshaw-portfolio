@@ -2,6 +2,8 @@ import {
   contrastRatio,
   CREAM,
   CREAM_RULE,
+  hexToHsl,
+  hexToRgb,
   INK,
   mixHex,
   TAUPE_INK,
@@ -11,6 +13,7 @@ export const BOOKING_CREAM = CREAM;
 export const BOOKING_INK = INK;
 export const BOOKING_MUTED = TAUPE_INK;
 export const BOOKING_BORDER = CREAM_RULE;
+export const BOOKING_NAVY = "#13014C";
 /** Available day cells: 8% ink mixed into page cream. */
 export const BOOKING_DAY_BG = mixHex(INK, CREAM, 0.08);
 /** Unavailable and weekend cells: taupe at a lower emphasis. */
@@ -24,11 +27,29 @@ function normaliseHex(value: string) {
   return HEX.test(trimmed) ? trimmed.toUpperCase() : null;
 }
 
+function rgbChroma(hex: string) {
+  const { r, g, b } = hexToRgb(hex);
+  return Math.max(r, g, b) - Math.min(r, g, b);
+}
+
+function isCreamOrNearCream(hex: string) {
+  if (hex === CREAM || hex === "#FFFFF0" || hex === CREAM_RULE) {
+    return true;
+  }
+
+  const { l } = hexToHsl(hex);
+  return l >= 82 && rgbChroma(hex) <= 32;
+}
+
+function darkeningYieldsGrey(hex: string) {
+  return hexToHsl(hex).s < 18 || rgbChroma(hex) < 28;
+}
+
 /**
  * Accent is the live Spray hero background. Cream text sits on today, the
- * selected day, and hovered slots, so a light hero is darkened with ink until
- * that pair meets WCAG AA. The default house hero is cream, so it uses this
- * darkened fallback.
+ * selected day, and hovered slots. Default cream and other near-cream or very
+ * light heroes darken to grey or taupe, so those use brand navy instead.
+ * Real spray hues, such as a light green, still darken with ink until AA.
  */
 export function resolveBookingAccent(heroBg: string) {
   const hero = normaliseHex(heroBg) ?? CREAM;
@@ -36,14 +57,18 @@ export function resolveBookingAccent(heroBg: string) {
     return hero;
   }
 
+  if (isCreamOrNearCream(hero)) {
+    return BOOKING_NAVY;
+  }
+
   for (let amount = 0.04; amount <= 1; amount += 0.02) {
-    const darkened = mixHex(INK, hero, amount);
+    const darkened = mixHex(INK, hero, amount).toUpperCase();
     if (contrastRatio(CREAM, darkened) >= AA) {
-      return darkened;
+      return darkeningYieldsGrey(darkened) ? BOOKING_NAVY : darkened;
     }
   }
 
-  return INK;
+  return BOOKING_NAVY;
 }
 
 export function bookingCalThemeVars(accent: string) {

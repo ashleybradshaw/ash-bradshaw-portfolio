@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Palanquin_Dark, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { AvailabilityProvider } from "@/components/AvailabilityModal";
 import { ConsoleGreeting } from "@/components/ConsoleGreeting";
@@ -21,18 +21,43 @@ import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { buildSiteGraph } from "@/lib/structuredData";
 import "./globals.css";
 
-const palanquinDark = Palanquin_Dark({
-  subsets: ["latin"],
-  weight: ["700"],
+const palanquinDark = localFont({
+  src: "./fonts/palanquin-dark-latin-700-normal.woff2",
+  weight: "700",
+  style: "normal",
   variable: "--font-palanquin-dark",
   display: "swap",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "font-family", value: "'Palanquin Dark'" }],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const plusJakartaSans = localFont({
+  src: [
+    {
+      path: "./fonts/plus-jakarta-sans-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/plus-jakarta-sans-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/plus-jakarta-sans-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/plus-jakarta-sans-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-plus-jakarta",
   display: "swap",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "font-family", value: "'Plus Jakarta Sans'" }],
 });
 
 export const metadata: Metadata = {
@@ -70,6 +95,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${palanquinDark.variable} ${plusJakartaSans.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
+      style={{
+        // next/font/local points the CSS variables at the JS binding names.
+        // The @font-face families are the real font names, so pin the variables here.
+        ["--font-palanquin-dark" as string]:
+          '"Palanquin Dark", "palanquinDark Fallback"',
+        ["--font-plus-jakarta" as string]:
+          '"Plus Jakarta Sans", "plusJakartaSans Fallback"',
+      }}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: HOME_INTRO_SCRIPT }} />

@@ -137,7 +137,7 @@ export default async function ProjectPage({
       <JsonLd data={buildWork(project)} />
       <HeroPreload href={project.heroImage} />
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
-        <div className={`${sectionShell} pb-12 pt-10 md:pb-16 lg:pt-12`}>
+        <div className={`${sectionShell} listing-hero-inner pt-10 lg:pt-12`}>
           <nav aria-label="Breadcrumb" data-in-page-breadcrumb className="mb-6">
             <ol className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${typeBreadcrumb} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
               <li>

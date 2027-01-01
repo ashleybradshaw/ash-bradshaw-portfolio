@@ -245,7 +245,7 @@ export default async function FieldNoteArticlePage({
       />
 
       <header className="hero-canvas w-full pt-[72px] md:pt-[88px]">
-        <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
+        <div className={`${sectionShell} listing-hero-inner pt-8`}>
           <div className="mx-auto flex w-full max-w-[960px] flex-col items-start">
             <nav aria-label="Breadcrumb" data-in-page-breadcrumb>
               <ol className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${typeBreadcrumb} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>

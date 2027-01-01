@@ -1605,7 +1605,7 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 @utility type-label {
   font-family: var(--font-plus-jakarta), sans-serif;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1632,7 +1632,7 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 @utility type-breadcrumb {
   font-family: var(--font-plus-jakarta), sans-serif;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.07em;
   text-transform: uppercase;

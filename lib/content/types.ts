@@ -138,7 +138,7 @@ export type ProjectGalleryItem = {
   videoWebm?: string;
   /** WebM codec. AV1 sources need a codec-qualified type so browsers can fall back to MP4. */
   videoWebmCodec?: "av1" | "vp9";
-  /** Optional slide ratio, e.g. "1 / 1". Video slides otherwise use 16 / 10. */
+  /** Optional slide ratio override, e.g. "1 / 1". Split frames otherwise use the poster’s native ratio. */
   aspectRatio?: string;
   /** How the media fills the slide. Contain keeps the full frame visible. */
   fit?: "cover" | "contain";
@@ -148,6 +148,12 @@ export type ProjectGalleryItem = {
   mobilePair?: string;
   /** Build-time blur placeholder for the poster. */
   blurDataURL?: string;
+  /** Poster pixel width, read at build time. */
+  width?: number;
+  /** Poster pixel height, read at build time. */
+  height?: number;
+  /** Native poster ratio, e.g. "1920 / 1080", read at build time. */
+  nativeAspectRatio?: string;
 };
 
 export type Project = {

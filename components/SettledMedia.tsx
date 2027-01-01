@@ -181,7 +181,7 @@ export function SettledMedia({
       {blurDataURL ? (
         <span
           aria-hidden="true"
-          className="settled-media-blur"
+          className={`settled-media-blur${posterReady ? " is-done" : ""}`}
           style={{ backgroundImage: `url("${blurDataURL}")` }}
         />
       ) : null}

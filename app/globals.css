@@ -1692,6 +1692,12 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   background-size: cover;
   filter: blur(28px);
   transform: scale(1.12);
+  opacity: 1;
+}
+
+.settled-media-blur.is-done {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
 }
 
 .settled-media-poster,
@@ -1727,7 +1733,9 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   .settled-media-poster,
   .settled-media-poster.is-ready,
   .settled-media-poster.is-ready.is-fade,
-  .settled-media-video {
+  .settled-media-video,
+  .settled-media-blur,
+  .settled-media-blur.is-done {
     transition: none;
   }
 
@@ -1752,46 +1760,23 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
 }
 
 .split-media-frame {
+  --split-media-max-height: calc(
+    100svh - var(--split-nav-clearance, 88px) - var(--split-bottom-clearance, 24px)
+  );
   position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: 4px;
 }
 
-.split-media-parallax {
-  position: absolute;
+.split-media-frame .settled-media {
+  background-color: transparent;
+}
+
+.split-media-frame .settled-media-blur {
   inset: 0;
-  transform: scale(1.08);
-  transform-origin: center center;
-}
-
-@keyframes split-media-lag {
-  from {
-    transform: scale(1.08) translate3d(0, -4%, 0);
-  }
-  to {
-    transform: scale(1.08) translate3d(0, 4%, 0);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .split-media-parallax {
-      animation-name: split-media-lag;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .split-media-parallax {
-    animation: none;
-    transform: none;
-  }
+  background-size: contain;
+  transform: none;
 }
 
 @media (max-width: 767.98px) {
@@ -1862,6 +1847,16 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 40px;
     align-items: start;
+  }
+
+  .split-media-frame {
+    width: min(
+      100%,
+      calc(var(--split-media-max-height) * var(--split-frame-ratio, 1))
+    );
+    max-width: 100%;
+    max-height: var(--split-media-max-height);
+    margin-inline: auto;
   }
 
   .split-copy-pin {

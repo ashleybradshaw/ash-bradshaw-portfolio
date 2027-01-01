@@ -1,7 +1,6 @@
 import { GalleryLoopingVideo } from "@/components/GalleryLoopingVideo";
 import { SettledMedia } from "@/components/SettledMedia";
 import type { ProjectGalleryItem } from "@/lib/content/types";
-import { MEDIA_GROUND } from "@/lib/media";
 
 type SplitMediaFrameProps = {
   item: ProjectGalleryItem;
@@ -11,9 +10,30 @@ type SplitMediaFrameProps = {
   pairRow?: number;
 };
 
+function frameRatio(item: ProjectGalleryItem) {
+  if (item.aspectRatio) {
+    return item.aspectRatio;
+  }
+  if (item.nativeAspectRatio) {
+    return item.nativeAspectRatio;
+  }
+  if (item.width && item.height) {
+    return `${item.width} / ${item.height}`;
+  }
+  return "1 / 1";
+}
+
+function ratioNumber(ratio: string) {
+  const [width, height] = ratio.split("/").map((part) => Number(part.trim()));
+  if (!width || !height) {
+    return 1;
+  }
+  return width / height;
+}
+
 /**
- * Square case-study frame. The picture inside is oversized and lags the frame
- * on scroll. The frame itself keeps its size and place in the stack.
+ * Case-study frame at the item’s native ratio. Contain keeps the whole picture
+ * visible. The media sits still in the frame while the page scrolls.
  */
 export function SplitMediaFrame({
   item,
@@ -23,13 +43,13 @@ export function SplitMediaFrame({
   pairRow,
 }: SplitMediaFrameProps) {
   const label = item.alt ?? title;
-  const contain = item.fit === "contain" || Boolean(item.video || item.videoWebm);
+  const contain = item.fit !== "cover";
   const mediaClass =
     "pointer-events-none select-none " +
     (contain ? "object-contain" : "object-cover") +
     " object-center";
-  const ratio = item.aspectRatio ?? "1 / 1";
-  const ground = item.background ?? MEDIA_GROUND;
+  const ratio = frameRatio(item);
+  const ground = item.background ?? "transparent";
 
   return (
     <figure
@@ -39,34 +59,33 @@ export function SplitMediaFrame({
       style={{
         aspectRatio: ratio,
         backgroundColor: ground,
+        ["--split-frame-ratio" as string]: String(ratioNumber(ratio)),
         ...(pairRow ? { ["--split-pair-row" as string]: String(pairRow) } : {}),
       }}
     >
-      <div className="split-media-parallax">
-        {item.video || item.videoWebm ? (
-          <GalleryLoopingVideo
-            mp4={item.video}
-            webm={item.videoWebm}
-            webmCodec={item.videoWebmCodec}
-            poster={item.src}
-            label={label}
-            className={mediaClass}
-            sizes={sizes}
-            blurDataURL={item.blurDataURL}
-            ground={ground}
-          />
-        ) : (
-          <SettledMedia
-            poster={item.src}
-            alt={label}
-            blurDataURL={item.blurDataURL}
-            ground={ground}
-            sizes={sizes}
-            className={`${mediaClass} absolute inset-0 h-full w-full`}
-            play="none"
-          />
-        )}
-      </div>
+      {item.video || item.videoWebm ? (
+        <GalleryLoopingVideo
+          mp4={item.video}
+          webm={item.videoWebm}
+          webmCodec={item.videoWebmCodec}
+          poster={item.src}
+          label={label}
+          className={mediaClass}
+          sizes={sizes}
+          blurDataURL={item.blurDataURL}
+          ground={ground}
+        />
+      ) : (
+        <SettledMedia
+          poster={item.src}
+          alt={label}
+          blurDataURL={item.blurDataURL}
+          ground={ground}
+          sizes={sizes}
+          className={`${mediaClass} absolute inset-0 h-full w-full`}
+          play="none"
+        />
+      )}
     </figure>
   );
 }

@@ -4,10 +4,31 @@ import sharp from "sharp";
 import type { Project } from "@/lib/content/types";
 
 const cache = new Map<string, Promise<string>>();
+const sizeCache = new Map<string, Promise<{ width: number; height: number } | null>>();
 
 function publicFile(src: string) {
   const relative = src.replace(/^\//, "");
   return path.join(process.cwd(), "public", relative);
+}
+
+async function readImageSize(src: string) {
+  const metadata = await sharp(publicFile(src)).metadata();
+  if (!metadata.width || !metadata.height) {
+    return null;
+  }
+  return { width: metadata.width, height: metadata.height };
+}
+
+/** Poster pixel size, used to reserve the native split-frame ratio at first paint. */
+export function getImageSize(src: string) {
+  const cached = sizeCache.get(src);
+  if (cached) {
+    return cached;
+  }
+
+  const pending = readImageSize(src).catch(() => null);
+  sizeCache.set(src, pending);
+  return pending;
 }
 
 async function encodeBlur(src: string) {
@@ -49,14 +70,25 @@ export async function withProjectMediaBlur(project: Project): Promise<Project> {
   const cardBlurDataURL = project.cardImage
     ? await getBlurDataUrl(project.cardImage)
     : heroBlurDataURL;
-  const withBlur = async (items: Project["images"]) =>
-    Promise.all(
-      items.map(async (item) => ({
+  const images = await Promise.all(
+    project.images.map(async (item) => {
+      const [blurDataURL, size] = await Promise.all([
+        getBlurDataUrl(item.src),
+        getImageSize(item.src),
+      ]);
+      return {
         ...item,
-        blurDataURL: await getBlurDataUrl(item.src),
-      })),
-    );
-  const images = await withBlur(project.images);
+        blurDataURL,
+        ...(size
+          ? {
+              width: size.width,
+              height: size.height,
+              nativeAspectRatio: `${size.width} / ${size.height}`,
+            }
+          : {}),
+      };
+    }),
+  );
 
   return {
     ...project,

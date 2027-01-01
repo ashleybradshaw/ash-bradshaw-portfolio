@@ -1,4 +1,4 @@
 ---
-subtitle: SELECTED WORKS
-title: PROOF & PUDDING.
+subtitle: Selected works
+title: Proof & pudding.
 ---

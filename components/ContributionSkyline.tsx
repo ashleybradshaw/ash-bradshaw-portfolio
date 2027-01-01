@@ -253,11 +253,11 @@ type Props = {
 };
 
 const chipLabelClass =
-  "type-label font-normal text-taupe-ink";
+  "type-label text-taupe-ink";
 const metaClass =
-  "type-label font-normal tracking-normal text-taupe-ink";
+  "type-label text-taupe-ink";
 const githubLinkClass =
-  "inline-flex min-h-11 w-fit shrink-0 items-center whitespace-nowrap rounded-[4px] type-label text-taupe-ink underline decoration-1 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
+  "inline-flex min-h-11 w-fit shrink-0 items-center whitespace-nowrap rounded-[4px] type-link text-taupe-ink underline decoration-1 transition-colors duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-text-dark " +
   focusRingCream;
 
 const toolGroup =
@@ -1101,7 +1101,7 @@ export function ContributionSkyline({ days, total, idPrefix, stats, githubHref }
           ref={tipRef}
           hidden
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-20 flex w-max flex-col gap-1 rounded-[4px] bg-text-dark px-2.5 py-2 text-left type-label font-normal tracking-normal text-cream-1 shadow-[0_6px_20px_rgb(23_21_18/0.18)]"
+          className="pointer-events-none absolute left-0 top-0 z-20 flex w-max flex-col gap-1 rounded-[4px] bg-text-dark px-2.5 py-2 text-left type-label text-cream-1 shadow-[0_6px_20px_rgb(23_21_18/0.18)]"
           data-skyline-tip=""
         />
       </div>

@@ -244,7 +244,7 @@ type OpenProjectLinkProps = {
 
 export function OpenProjectLink({
   href,
-  children = "Open Project",
+  children = "Open project",
   className = "",
 }: OpenProjectLinkProps) {
   return (

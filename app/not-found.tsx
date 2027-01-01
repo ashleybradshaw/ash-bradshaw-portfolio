@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonClasses } from "@/components/Buttons";
 import { ArrowRightFromLine } from "lucide-react";
-import { typeBodyFlush, typeDisplay, typeKickerLg } from "@/lib/typography";
+import { typeBodyFlush, typeIndexTitle, typeKickerLg } from "@/lib/typography";
 import { typographQuotes } from "@/lib/content/strings";
 
 const DESCRIPTION = typographQuotes(
@@ -30,7 +30,7 @@ export default function NotFound() {
         <p className={typeKickerLg}>
           Lost in the system
         </p>
-        <h1 className={typeDisplay}>
+        <h1 className={typeIndexTitle}>
           <span className="sr-only">Error </span>
           404
           <span className="sr-only">: page not found</span>
@@ -47,7 +47,7 @@ export default function NotFound() {
             className: "btn-tone-hero mt-10",
           })}
         >
-          Back Home
+          Back home
           <ArrowRightFromLine size={16} strokeWidth={2} aria-hidden="true" />
         </Link>
       </div>

@@ -19,11 +19,8 @@ type SplitSectionPaginationProps = {
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
-/** Screen reader titles: markdown stores these headings in capitals. */
+/** Screen reader titles follow the stored sentence-case heading. */
 function spokenTitle(title: string) {
-  if (title === title.toUpperCase() && /[A-Z]/.test(title)) {
-    return title.charAt(0) + title.slice(1).toLowerCase();
-  }
   return title;
 }
 

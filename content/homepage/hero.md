@@ -30,7 +30,7 @@ cards:
   - id: case-study
     title: Case Study
     lead: CredAbility, 0 to 2.5M users.
-    cta: Open Project
+    cta: Open project
     href: "/works/credability"
     body: |
       Founding product designer from 2019 to 2022, leading strategy, growth and compliance as the platform scaled.

@@ -51,6 +51,7 @@ export default async function Home() {
             titleId="hero-title"
             shatterTitle
             introReveal
+            homeHero
             subtitle={hero.subtitle}
             title={hero.title}
           />
@@ -94,7 +95,7 @@ export default async function Home() {
                   as="h2"
                   id="career-arc-title"
                   className={`${typeNarrowTitle} text-[var(--hero-on-accent)]`}
-                  text={careerArc.title.replace(/\bWITH AI\b/, "WITH\u00A0AI")}
+                  text={careerArc.title.replace(/\bwith AI\b/, "with\u00A0AI")}
                 />
               </header>
               {careerArc.heading ? (

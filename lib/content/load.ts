@@ -362,7 +362,7 @@ export const getAbout = cache((): AboutContent => {
     sell: splitParagraphs(stripped.split(/^##\s+/m)[0] ?? ""),
     originsTitle:
       originSection?.title ??
-      asCopy(data.originsTitle, "Foundations & Origins"),
+      asCopy(data.originsTitle, "Foundations & origins"),
     origins: originSection?.blocks ?? [],
   };
 });

@@ -159,7 +159,7 @@ export function ArticleOgCard({
               fontSize: size.main,
               lineHeight: 1.02,
               letterSpacing: -1,
-              textTransform: "uppercase",
+              textTransform: "none",
               color: text,
               maxWidth: 1040,
             }}
@@ -176,7 +176,7 @@ export function ArticleOgCard({
                 fontSize: size.hook,
                 lineHeight: 1.06,
                 letterSpacing: -0.5,
-                textTransform: "uppercase",
+                textTransform: "none",
                 color: onPhoto ? CREAM : ACCENT_INK,
                 maxWidth: 1040,
               }}
@@ -271,7 +271,7 @@ export function SiteOgCard() {
               fontSize: 104,
               lineHeight: 1,
               letterSpacing: -2,
-              textTransform: "uppercase",
+              textTransform: "none",
               color: INK,
             }}
           >

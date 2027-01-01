@@ -7,7 +7,7 @@ client: Emma Finance
 year: Concept
 role: Product Designer
 service: Feature Concept & App UI
-title: EMMA FINANCE
+title: Emma Finance
 seoTitle: "Emma Finance Savings Concept | Ashley Bradshaw"
 metaDescription: A 4-day late-stage product design task for Emma Finance exploring shared savings pots, edge cases, multi-member controls and brand-native UI.
 hookSummary: |
@@ -25,13 +25,13 @@ links:
     href: https://emma-app.com/features/save
 ---
 
-## THE PRODUCT CHALLENGE
+## The product challenge
 
 This was a late-stage product design task completed in four days. Savings tools often arrive as extra screens, extra choices and extra guilt inside an already data-dense money app.
 
 Pots and goals already existed in the brief, yet what was missing was real-world flexibility. The challenge was designing a savings experience that worked for different people saving together (parents and teens, families, or young friends) while giving users the right context to make confident decisions and act without cluttering their primary money job.
 
-## UX STRATEGY & EDGE CASES
+## UX strategy & edge cases
 
 Instead of designing a happy-path savings screen and stopping there, I mapped the **functional flows and messy edge cases** that make shared money tools work in real life.
 
@@ -39,13 +39,13 @@ Instead of designing a happy-path savings screen and stopping there, I mapped th
 - **Multi-member controls:** Designed clear flows for displaying multiple members, adding or removing someone from a pot, and withdrawing money without ambiguity.
 - **Fitting inside Emma's brand:** Kept the core layout clean with minimal flourish, building on Emma's existing patterns, deep tones and playful 3D render style while extending it to new objects such as member avatars and group states.
 
-## THE FEEDBACK & TRADE-OFF
+## The feedback & trade-off
 
 The response from the team was strong. The depth of the work, clearly defined use cases and functional mapping went well beyond what they expected in four days.
 
 Their constructive note was a fair product reality check: **the breadth of the concept would need to be tested and rolled out in stages** so it did not clash with other items already on the roadmap. That tension between showing full system thinking and shipping in lean slices is one I carry into every product role.
 
-## IMPACT
+## Impact
 
 - **Turnaround:** Full use-case mapping, edge cases and brand-native UI delivered in ==4 days==.
 - **System thinking:** Pressure-tested shared pots, group permissions and UI hierarchy inside an existing fintech app.

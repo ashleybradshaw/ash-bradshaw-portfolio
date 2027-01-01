@@ -7,7 +7,7 @@ client: TODO Engineering
 year: 2026
 role: Product Design & Front End
 service: App, Web & Prototyping
-title: READYGO
+title: ReadyGo
 seoTitle: "ReadyGo App & Prototyping Case Study | Ashley Bradshaw"
 metaDescription: Pre-activity planner for runners and cyclists, built with my Build Partner. User testing, guest mode, coded Cursor demo and summer 2027 launch.
 hookSummary: |
@@ -56,7 +56,7 @@ links:
 relatedFieldNote: readygo-not-a-coach-not-a-tracker
 ---
 
-## THE PRODUCT CHALLENGE
+## The product challenge
 
 Most fitness apps focus on the workout itself or the charts afterwards. ReadyGo is built for the ten minutes before you leave the house, when you check the weather, check the clock and decide where to head.
 
@@ -64,7 +64,7 @@ Looking at existing apps and user habits showed the same pattern everywhere: blo
 
 The brief was strict restraint. ReadyGo had to replace the two or three apps runners and cyclists already juggle, without becoming another heavy task on their list.
 
-## UX STRATEGY & WHAT TESTING CHANGED
+## UX strategy & what testing changed
 
 Running a closed beta with real runners and cyclists sharpened the product quickly and stripped away everything it did not need.
 
@@ -73,7 +73,7 @@ Running a closed beta with real runners and cyclists sharpened the product quick
 - **Guest mode first:** Testers valued being able to download the app, check conditions and head straight out without hitting an account wall, so guest mode became a core entry path.
 - **Timing the launch:** Some users go out in any weather, yet testing made one thing clear: ReadyGo is an outdoor summer product. Extending closed beta to summer 2027 lines the launch up with the right season and gives us space to polish.
 
-## DESIGN ENGINEERING & WORKFLOW
+## Design engineering & workflow
 
 As the second product built with my Build Partner, ReadyGo was a step up from RepDaily in front-end ownership. Alongside the website, welcome and service emails, social assets and planning, I **built the full end-to-end interactive demo in Cursor**.
 
@@ -81,7 +81,7 @@ Figma handled system structure and LLM-ready design tokens from day one, while p
 
 Instead of stopping at static screens, I spent that speed on real craft details: **modals, sheets, navigation patterns and live app behaviours** tested directly in code, supported by a tight Adobe Firefly visual library focused on the getting-ready moment.
 
-## THE HARD PART
+## The hard part
 
 The weather API and the 7-day "window of opportunity" view (matching forecast conditions against a user's own preferences) came together cleanly.
 
@@ -89,7 +89,7 @@ The real challenge was **habit friction in a crowded market**.
 
 When someone has a tight gap to run or ride, switching to a new app carries risk. If a screen glitches or gets a call wrong, they go straight back to their old three-app routine. Earning that trust is why we are using the extended beta to get the small details right before public launch.
 
-## IMPACT & STATUS
+## Impact & STATUS
 
 - **Velocity:** Full screen design mapped and completed in ==2 days==.
 - **Prototyping:** Interactive feature prototypes coded and ready for user testing in ==1.5 days==.

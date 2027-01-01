@@ -14,7 +14,7 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 const controlClass =
-  "inline-flex h-9 items-center whitespace-nowrap rounded-[4px] border border-[var(--hero-text)] px-2.5 sm:px-3.5 font-sans text-[12px] font-bold uppercase leading-4 tracking-[0.06em] text-[var(--hero-text)] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[var(--hero-text)] hover:text-[var(--hero-bg)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100";
+  "inline-flex h-9 items-center whitespace-nowrap rounded-[4px] border border-[var(--hero-text)] px-2.5 sm:px-3.5 font-sans text-[12px] font-bold leading-4 tracking-normal text-[var(--hero-text)] transition-[background-color,color,transform] duration-200 ease-out hover:bg-[var(--hero-text)] hover:text-[var(--hero-bg)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100";
 
 /** Decorative preview balls shown before play and while paused. Pure CSS, no physics. */
 const PREVIEW_BALLS = [
@@ -179,7 +179,7 @@ export function BallPoolSandbox() {
                       data-ball-pool-play=""
                       disabled={shown === "loading"}
                       onClick={play}
-                      className="inline-flex h-12 items-center rounded-[4px] bg-[var(--hero-text)] px-6 font-sans text-[13px] font-bold uppercase leading-4 tracking-[0.08em] text-[var(--hero-bg)] transition-[transform,opacity] duration-200 ease-out hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] disabled:opacity-70"
+                      className="inline-flex h-12 items-center rounded-[4px] bg-[var(--hero-text)] px-6 font-sans text-[13px] font-bold leading-4 tracking-normal text-[var(--hero-bg)] transition-[transform,opacity] duration-200 ease-out hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] disabled:opacity-70"
                     >
                       {shown === "loading" ? "Loading" : "Click to play"}
                     </button>

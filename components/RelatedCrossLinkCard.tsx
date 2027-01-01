@@ -82,7 +82,7 @@ export function RelatedCrossLinkCard({
         <span className={`line-clamp-2 ${typeBody} text-taupe-ink`}>
           {summary}
         </span>
-        <span className="mt-1 inline-flex w-fit items-center gap-1.5 type-label text-text-dark">
+        <span className="mt-1 inline-flex w-fit items-center gap-1.5 type-link text-text-dark">
           <span className="underline decoration-1 underline-offset-4">{cta}</span>
           <ArrowRight
             aria-hidden="true"

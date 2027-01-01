@@ -348,7 +348,7 @@ export default async function FieldNoteArticlePage({
                     kicker="Related Case Study"
                     title={relatedProject.title}
                     summary={relatedProject.hookSummary}
-                    cta="View Case Study"
+                    cta="View case study"
                     media={
                       <ProjectHeroMedia
                         project={relatedProject}
@@ -392,7 +392,7 @@ export default async function FieldNoteArticlePage({
                   </p>
                   <RetractUnderlineLink
                     href="/field-notes"
-                    className={`mt-1 type-label text-text-dark ${focusRingCream}`}
+                    className={`mt-1 type-link text-text-dark ${focusRingCream}`}
                   >
                     More Field Notes
                   </RetractUnderlineLink>

@@ -7,7 +7,7 @@ client: TODO Engineering
 year: 2026
 role: Product Design & Front End
 service: E-Commerce, Brand & Code
-title: CARTER & STONE
+title: Carter & Stone
 seoTitle: "Carter & Stone E-Commerce UX Case Study | Ashley Bradshaw"
 metaDescription: "A zero-clutter fine jewellery concept store built around an Infinite Wall and a \"sell at checkout\" flow. Designed in pen.dev and coded in Next.js."
 hookSummary: "Live fine jewellery concept store built around an Infinite Wall and \"sell at checkout\" UX, from pen.dev to Next.js."
@@ -30,12 +30,12 @@ images:
   - /images/works/carter-and-stone/12-social-campaign-01.webp
   - /images/works/carter-and-stone/13-social-campaign-02.webp
 links:
-  - label: View Live Demo
+  - label: View live demo
     href: https://cs-demo-795d73dc-58bd.vercel.app
 relatedFieldNote: carter-and-stone-pushing-fine-jewellery-closer-to-checkout
 ---
 
-## THE PRODUCT CHALLENGE
+## The product challenge
 
 Most jewellery e-commerce sites look like the same template, even when they are hand-built. They show off the brand, push mailing lists and stack banners, yet make buying feel slow.
 
@@ -43,7 +43,7 @@ Social already does the heavy lifting. By the time someone taps through from Tik
 
 The original client brief dropped out late in 2026, so I stripped every real client detail and reworked the build into a live concept showcase under TODO Engineering. No fake sales claims, no static Figma mockups: a real storefront you can click through.
 
-## THE "SELL AT CHECKOUT" UX
+## The "sell at checkout" UX
 
 Researching existing stores showed the same pattern every time. Once you fight past the homepage, you always land on the product wall. So I made ==the Infinite Wall the homepage, and the start of the checkout.==
 
@@ -53,7 +53,7 @@ Researching existing stores showed the same pattern every time. Once you fight p
 
 **Pace, restraint and price:** Card sizing, row density and a tight inventory stop people getting lost, while a **£ / ££ / £££ price filter** focuses on the one filter shoppers actually care about. A clean **Catalogue view** stays on hand for traditional browsing, and mobile keeps the same main stage with the wall running beneath it.
 
-## BRAND WORLD & AI WORKFLOW
+## Brand world & AI workflow
 
 **Product-first monochrome:** A strict monochrome token system (#09090b to #fafafa, Archivo and IBM Plex Mono, crisp 4px corners) lets the white space do the work so the user manages their own eye and the metal takes the spotlight.
 
@@ -61,7 +61,7 @@ Researching existing stores showed the same pattern every time. Once you fight p
 
 **Honest AI iteration:** Early Google Flow tests defaulted to cheap figurine renders and stiff wildlife portraits until I reframed the prompts as a high-fashion studio shoot and finished the mood with live shader lighting. I took the product from lo-fi to hi-fi in pen.dev, generated 30 editorial lifestyle shots (896x1200 WebP, two per piece) and extended the look across monochrome editorial email templates and social assets.
 
-## TACTILE CRAFT & DESIGN ENGINEERING
+## Tactile craft & design engineering
 
 I coded the storefront in **Next.js 16, React 19, Tailwind CSS 4 and TypeScript**, moving straight from .pen files into working code with Cursor.
 
@@ -69,7 +69,7 @@ I coded the storefront in **Next.js 16, React 19, Tailwind CSS 4 and TypeScript*
 
 **Custom details that carry the feel:** The value sits in the small tactile moments. Browse-to-bag flows stay fast, hover states stay crisp, and the bag's **two-tap trash can** (first tap arms in red, second tap removes) stops accidental deletes without throwing up a clunky modal. Vitest, Playwright and @axe-core/playwright accessibility checks back up the custom UI.
 
-## WHAT IT PROVES
+## What it proves
 
 - **Format:** Live fine jewellery concept store built end to end in Next.js, React and TypeScript, hosted on Vercel (noindex, real client details removed).
 - **Scope:** Lo-fi to hi-fi screens in pen.dev, 30 generated lifestyle assets, monochrome email templates, social campaign visuals and a working responsive front end.

@@ -2,7 +2,7 @@
 slug: carter-and-stone
 order: 5
 featured: true
-heroAlt: "Carter & Stone homepage wall around the black panther well reading 'Enter the catalogue', as individual tiles change before Romy is selected and opens over lifestyle photos."
+heroAlt: "Grey wireframe grid resolving into the Carter & Stone jewellery wall, with the panther appearing in the central panel and a tile opening into its focus card."
 ogAlt: "Carter & Stone title over the homepage jewellery wall and the central black panther panel."
 jsonLdName: "Carter & Stone"
 jsonLdHeadline: "Carter & Stone: a fine jewellery concept demo built around an Infinite Wall"
@@ -15,13 +15,13 @@ seoTitle: "Carter & Stone Jewellery Concept Demo | Ashley Bradshaw"
 metaDescription: "Fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026. Browse the Infinite Wall and test checkout."
 hookSummary: "Live fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026."
 headerSubtitle: "A zero-clutter fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026. It centres on an Infinite Wall and a \"sell at checkout\" flow."
-heroImage: /images/works/carter-and-stone/wall-v1-deeper.webp
-heroVideo: /images/works/carter-and-stone/wall-v1-deeper.mp4
-heroVideoWebm: /images/works/carter-and-stone/wall-v1-deeper.webm
-cardImage: /images/works/carter-and-stone/wall-v1-deeper.webp
-cardVideo: /images/works/carter-and-stone/wall-v1-deeper.mp4
-cardVideoWebm: /images/works/carter-and-stone/wall-v1-deeper.webm
-cardAlt: "Carter & Stone homepage wall around the black panther well reading 'Enter the catalogue', as individual tiles change before Romy is selected and opens over lifestyle photos."
+heroImage: /images/works/carter-and-stone/wall-v2-deeper.webp
+heroVideo: /images/works/carter-and-stone/wall-v2-deeper.mp4
+heroVideoWebm: /images/works/carter-and-stone/wall-v2-deeper.webm
+cardImage: /images/works/carter-and-stone/wall-v2-deeper.webp
+cardVideo: /images/works/carter-and-stone/wall-v2-deeper.mp4
+cardVideoWebm: /images/works/carter-and-stone/wall-v2-deeper.webm
+cardAlt: "Grey wireframe grid resolving into the Carter & Stone jewellery wall, with the panther appearing in the central panel and a tile opening into its focus card."
 cardFit: cover
 cardBackground: cream-2
 cardObjectPosition: "50% 53%"
@@ -29,30 +29,29 @@ layout: split
 updated: "2026-12-31"
 sectionMedia:
   the-wall:
-    - /images/works/carter-and-stone/wall-v1-deeper.webp
+    - /images/works/carter-and-stone/wall-v2-deeper.webp
     - /images/works/carter-and-stone/web-shuffle-deeper.webp
     - /images/works/carter-and-stone/still-wall-focus.webp
     - /images/works/carter-and-stone/social-wall.webp
   browsing-the-catalogue:
-    - /images/works/carter-and-stone/web-hover-deeper.webp
+    - /images/works/carter-and-stone/catalogue-v2-deeper.webp
     - /images/works/carter-and-stone/still-catalogue.webp
     - /images/works/carter-and-stone/still-metals.webp
   choosing-a-piece:
-    - /images/works/carter-and-stone/focus-v1-deeper.webp
+    - /images/works/carter-and-stone/focus-v2-deeper.webp
     - /images/works/carter-and-stone/web-backdrop.webp
     - /images/works/carter-and-stone/still-piece.webp
   piece-to-checkout:
-    - /images/works/carter-and-stone/web-piece-deeper.webp
-    - /images/works/carter-and-stone/web-bag.webp
+    - /images/works/carter-and-stone/checkout-v2.webp
   smaller-screens:
-    - /images/works/carter-and-stone/web-mobile.webp
+    - /images/works/carter-and-stone/mobile-v2-deeper.webp
     - /images/works/carter-and-stone/social-mobile.webp
     - /images/works/carter-and-stone/social-focus.webp
 images:
-  - src: /images/works/carter-and-stone/wall-v1-deeper.webp
-    video: /images/works/carter-and-stone/wall-v1-deeper.mp4
-    videoWebm: /images/works/carter-and-stone/wall-v1-deeper.webm
-    alt: "Carter & Stone homepage wall around the black panther well reading 'Enter the catalogue', as individual tiles change before Romy is selected and opens over lifestyle photos."
+  - src: /images/works/carter-and-stone/wall-v2-deeper.webp
+    video: /images/works/carter-and-stone/wall-v2-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/wall-v2-deeper.webm
+    alt: "Grey wireframe grid resolving into the Carter & Stone jewellery wall, with the panther appearing in the central panel and a tile opening into its focus card."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
@@ -75,10 +74,10 @@ images:
     fit: contain
     background: cream-2
     aspectRatio: "4 / 5"
-  - src: /images/works/carter-and-stone/web-hover-deeper.webp
-    video: /images/works/carter-and-stone/web-hover-deeper.mp4
-    videoWebm: /images/works/carter-and-stone/web-hover-deeper.webm
-    alt: "Carter & Stone catalogue of rings, earrings and necklaces with metal swatches, where hovering swaps a product shot to lifestyle photography and lifts the tile slightly."
+  - src: /images/works/carter-and-stone/catalogue-v2-deeper.webp
+    video: /images/works/carter-and-stone/catalogue-v2-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/catalogue-v2-deeper.webm
+    alt: "Grey wireframe catalogue resolving into Carter & Stone product tiles, with metal swatches filling in and Cora then Aster lifting into lifestyle photography."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
@@ -88,10 +87,10 @@ images:
   - src: /images/works/carter-and-stone/still-metals.webp
     alt: "Carter & Stone Elodie shown side by side in yellow gold, white gold and rose gold, each priced at £420."
     background: cream-2
-  - src: /images/works/carter-and-stone/focus-v1-deeper.webp
-    video: /images/works/carter-and-stone/focus-v1-deeper.mp4
-    videoWebm: /images/works/carter-and-stone/focus-v1-deeper.webm
-    alt: "Carter & Stone Wall Focus showing the Isla necklace on a fixed centre card while offset lifestyle columns scroll behind it, switching to rose gold and then opening the piece page."
+  - src: /images/works/carter-and-stone/focus-v2-deeper.webp
+    video: /images/works/carter-and-stone/focus-v2-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/focus-v2-deeper.webm
+    alt: "Grey wireframe Wall Focus resolving into the Cora card over lifestyle photos, with the ring switching from yellow gold to white gold and then rose gold."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
@@ -106,24 +105,17 @@ images:
   - src: /images/works/carter-and-stone/still-piece.webp
     alt: "Carter & Stone Solene piece page with its three-image gallery, paired with the Solene card over a lifestyle backdrop."
     background: cream-2
-  - src: /images/works/carter-and-stone/web-piece-deeper.webp
-    video: /images/works/carter-and-stone/web-piece-deeper.mp4
-    videoWebm: /images/works/carter-and-stone/web-piece-deeper.webm
-    alt: "Carter & Stone Solene piece page with a three-image gallery, size selection changing to N, then Add to bag showing Added to bag."
+  - src: /images/works/carter-and-stone/checkout-v2.webp
+    video: /images/works/carter-and-stone/checkout-v2.mp4
+    videoWebm: /images/works/carter-and-stone/checkout-v2.webm
+    alt: "Grey wireframe Solene piece page resolving into its gallery, with size changing to N and Add to bag, then the bag and checkout for Cora and Solene as the quantity and total increase."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
-  - src: /images/works/carter-and-stone/web-bag.webp
-    video: /images/works/carter-and-stone/web-bag.mp4
-    videoWebm: /images/works/carter-and-stone/web-bag.webm
-    alt: "Carter & Stone bag and checkout for Cora and Ines, with Cora's quantity and the total increasing as example contact and test card details are entered for the concept demo."
-    fit: contain
-    background: cream-2
-    aspectRatio: "1 / 1"
-  - src: /images/works/carter-and-stone/web-mobile.webp
-    video: /images/works/carter-and-stone/web-mobile.mp4
-    videoWebm: /images/works/carter-and-stone/web-mobile.webm
-    alt: "Carter & Stone on a phone, showing the four-column jewellery wall and panther well, then Elodie selected over a scrolling lifestyle backdrop."
+  - src: /images/works/carter-and-stone/mobile-v2-deeper.webp
+    video: /images/works/carter-and-stone/mobile-v2-deeper.mp4
+    videoWebm: /images/works/carter-and-stone/mobile-v2-deeper.webm
+    alt: "Two phones on a cream ground, the left staying as a grey wireframe wall while the right resolves into the Carter & Stone wall and panther, then Elodie opening over lifestyle photos."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"

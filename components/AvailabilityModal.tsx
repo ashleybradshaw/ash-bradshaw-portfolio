@@ -179,7 +179,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
               href={CAL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-cream-1/30 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
+              className="underline decoration-cream-1/30 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-brand-blue"
             >
               Open in a new tab
             </a>

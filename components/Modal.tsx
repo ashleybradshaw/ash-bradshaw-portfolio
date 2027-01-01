@@ -24,10 +24,10 @@ type ModalProps = {
 };
 
 const compactPanelClassName =
-  "relative flex h-dvh w-full flex-col overflow-hidden bg-brand-blue text-cream-1 md:h-auto md:max-h-[min(640px,calc(100dvh-3rem))] md:w-full md:max-w-[540px] md:rounded-[4px] md:shadow-[0_24px_80px_rgb(10_1_39/0.55)]";
+  "relative flex h-dvh w-full flex-col overflow-hidden bg-brand-blue text-cream-1 outline-none md:h-auto md:max-h-[min(640px,calc(100dvh-3rem))] md:w-full md:max-w-[540px] md:rounded-[4px] md:shadow-[0_24px_80px_rgb(10_1_39/0.55)]";
 
 const widePanelClassName =
-  "relative flex h-dvh w-full flex-col overflow-hidden border-t border-cream-1/40 bg-brand-blue text-cream-1 shadow-[0_24px_80px_rgb(10_1_39/0.55)] md:h-[min(920px,calc(100dvh-3rem))] md:max-h-[calc(100dvh-3rem)] md:w-full md:max-w-[min(1080px,calc(100vw-3rem))] md:rounded-[4px] md:border";
+  "relative flex h-dvh w-full flex-col overflow-hidden border-t border-cream-1/40 bg-brand-blue text-cream-1 outline-none shadow-[0_24px_80px_rgb(10_1_39/0.55)] md:h-[min(920px,calc(100dvh-3rem))] md:max-h-[calc(100dvh-3rem)] md:w-full md:max-w-[min(1080px,calc(100vw-3rem))] md:rounded-[4px] md:border";
 
 const compactBodyClassName =
   "relative z-[1] flex flex-1 flex-col justify-center px-8 py-24 md:px-10 md:py-14";
@@ -261,7 +261,7 @@ export function Modal({
               ref={closeRef}
               type="button"
               aria-label="Close"
-              className="absolute top-5 right-5 z-10 inline-flex size-11 items-center justify-center rounded-[4px] text-cream-1 transition-opacity duration-300 ease-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
+              className="absolute top-5 right-5 z-10 inline-flex size-11 items-center justify-center rounded-[4px] text-cream-1 transition-opacity duration-300 ease-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-brand-blue"
               onClick={onClose}
             >
               <CloseGlyph />

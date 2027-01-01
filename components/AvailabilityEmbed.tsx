@@ -9,6 +9,10 @@ import { FAIL_CAL_FLAG, useFailFlag } from "@/lib/failFlags";
 const CAL_NAMESPACE = "discovery";
 const CAL_READY_MS = 6000;
 
+// 12% warm cream #FFF9E6 mixed over navy #13014C. Available day cells use
+// cal-bg-emphasis and cal-bg-subtle, so both stay on this mix.
+const creamOnNavy12 = "color-mix(in srgb, #FFF9E6 12%, #13014C)";
+
 const darkThemeVars = {
   "cal-brand": "#FFF9E6",
   "cal-brand-emphasis": "#FFF9E6",
@@ -21,8 +25,8 @@ const darkThemeVars = {
   "cal-text-muted": "rgb(255 249 230 / 0.4)",
   "cal-text-inverted": "#13014C",
   "cal-bg": "#13014C",
-  "cal-bg-emphasis": "#261558",
-  "cal-bg-subtle": "#261558",
+  "cal-bg-emphasis": creamOnNavy12,
+  "cal-bg-subtle": creamOnNavy12,
   "cal-bg-muted": "#13014C",
   "cal-bg-inverted": "#FFF9E6",
   "cal-border": "rgb(255 249 230 / 0.12)",
@@ -168,9 +172,10 @@ export function AvailabilityEmbed() {
   return (
     <div
       ref={rootRef}
-      className="h-full min-h-[640px] w-full bg-brand-blue"
+      className="h-full min-h-[640px] w-full bg-brand-blue [&_iframe]:outline-none"
       data-cal-embed=""
       data-cal-bg="#13014C"
+      data-cal-day-bg={creamOnNavy12}
     >
       {blockCal ? null : (
         <Cal

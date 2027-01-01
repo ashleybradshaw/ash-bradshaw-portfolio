@@ -62,6 +62,12 @@ html {
   --media-ground: #0e100b;
   /* Quiet seam: 15% ink into the Spray band, so the wave tracks the palette. */
   --hero-divider: color-mix(in srgb, var(--hero-text) 15%, var(--hero-surface));
+  /* Ink divider: mobile keeps the previous clamp(260px, 30vw, 360px) band. */
+  --ink-divider-min-height: 260px;
+  --ink-divider-height: clamp(260px, 30vw, 360px);
+  --ink-edge-ratio: 0.42;
+  --listing-hero-pad-bottom: 3rem;
+  --listing-index-pad-top: 2.5rem;
   /* Layered elevation: short contact shadow through a wide ambient falloff. */
   --shadow-card-elevated:
     0 1px 1px rgb(19 1 76 / 0.07),
@@ -87,12 +93,39 @@ html {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+.ink-divider {
+  height: var(--ink-divider-height);
+  min-height: var(--ink-divider-min-height);
+}
+
+.ink-divider-fallback {
+  height: 50%;
+}
+
+.listing-hero-inner {
+  padding-bottom: var(--listing-hero-pad-bottom);
+}
+
+.listing-index-content {
+  padding-top: var(--listing-index-pad-top);
+}
+
+@media (min-width: 768px) {
+  .ink-divider-fallback {
+    height: calc((1 - var(--ink-edge-ratio)) * 100%);
+  }
+}
+
 .shadow-card-elevated {
   box-shadow: var(--shadow-card-elevated);
 }
 
 @media (min-width: 768px) {
   html {
+    --ink-divider-height: 272px;
+    --ink-edge-ratio: 0.3;
+    --listing-hero-pad-bottom: 4rem;
+    --listing-index-pad-top: 0.75rem;
     --shadow-card-elevated:
       0 1px 1px rgb(19 1 76 / 0.07),
       0 2px 4px rgb(19 1 76 / 0.06),
@@ -105,6 +138,10 @@ html {
 
 @media (min-width: 1024px) {
   html {
+    --ink-divider-height: 280px;
+    --ink-edge-ratio: 0.22;
+    --listing-hero-pad-bottom: 3.5rem;
+    --listing-index-pad-top: 1rem;
     --shadow-card-elevated:
       0 1px 1px rgb(19 1 76 / 0.06),
       0 2px 4px rgb(19 1 76 / 0.055),

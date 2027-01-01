@@ -25,6 +25,7 @@ uniform float uTravel;
 uniform float uVelocity;
 uniform float uInvert;
 uniform float uSeed;
+uniform float uEdgeRatio;
 uniform vec3 uCream;
 uniform vec3 uRim;
 
@@ -87,7 +88,7 @@ void main() {
     px.y = uSize.y - px.y;
   }
 
-  float edge = uSize.y * 0.42;
+  float edge = uSize.y * uEdgeRatio;
   float down = max(uSize.y - edge - EDGE_MARGIN, 1.0);
   float up = max(edge - EDGE_MARGIN, 1.0);
   vec2 seed = vec2(uSeed, uSeed * 0.37);
@@ -211,6 +212,14 @@ function capDpr() {
   );
 }
 
+function readEdgeRatio() {
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue("--ink-edge-ratio")
+    .trim();
+  const value = Number.parseFloat(raw);
+  return Number.isFinite(value) && value > 0.05 && value < 0.9 ? value : 0.42;
+}
+
 function canCreateWebGL() {
   try {
     const probe = document.createElement("canvas");
@@ -321,6 +330,7 @@ export function InkDivider({
           uVelocity: { value: 0 },
           uInvert: { value: direction === "cream-to-hero" ? 1 : 0 },
           uSeed: { value: direction === "cream-to-hero" ? 37.4 : 0.0 },
+          uEdgeRatio: { value: readEdgeRatio() },
           uCream: { value: new Vec3(...CREAM) },
           uRim: { value: new Vec3(...readDividerRim()) },
         },
@@ -352,6 +362,7 @@ export function InkDivider({
         program.uniforms.uProgress.value = progress;
         program.uniforms.uVelocity.value = velocity;
         program.uniforms.uRim.value.set(...readDividerRim());
+        program.uniforms.uEdgeRatio.value = readEdgeRatio();
         renderer.render({ scene: mesh });
       };
       drawFrame = draw;
@@ -510,7 +521,7 @@ export function InkDivider({
       ref={containerRef}
       aria-hidden="true"
       data-ink-divider=""
-      className="relative -mb-px m-0 h-[clamp(260px,30vw,360px)] min-h-[260px] w-full overflow-hidden p-0 transition-[background-color] duration-[400ms] ease-in-out"
+      className="ink-divider relative -mb-px m-0 w-full overflow-hidden p-0 transition-[background-color] duration-[400ms] ease-in-out"
       style={{
         backgroundColor: "var(--hero-surface)",
         color: "var(--hero-divider)",
@@ -520,8 +531,8 @@ export function InkDivider({
         <div
           className={
             direction === "hero-to-cream"
-              ? "absolute inset-x-0 bottom-0 h-1/2 bg-[#FFF9E6]"
-              : "absolute inset-x-0 top-0 h-1/2 bg-[#FFF9E6]"
+              ? "ink-divider-fallback absolute inset-x-0 bottom-0 bg-[#FFF9E6]"
+              : "ink-divider-fallback absolute inset-x-0 top-0 bg-[#FFF9E6]"
           }
         />
       )}

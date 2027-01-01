@@ -57,18 +57,16 @@ export default async function FieldNotesPage() {
     <>
       {featured?.coverImage ? <HeroPreload href={featured.coverImage} /> : null}
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
-        <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
-          <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+        <div className={`${sectionShell} listing-hero-inner pt-8`}>
+          <header className="mx-auto flex w-full max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out lg:max-w-[46rem]">
             <p className={`inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-3 py-1 ${typeLabel} text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`}>
               Field Notes
             </p>
             <h1
               id="field-notes-title"
-              className={`mt-5 w-full ${typeIndexTitle}`}
+              className={`mt-5 w-full ${typeIndexTitle} lg:whitespace-nowrap`}
             >
-              Behind
-              <br />
-              the build
+              Behind<br className="lg:hidden" /> the build
             </h1>
             <p className={`mt-5 max-w-[34rem] ${typeReading}`}>
               Stories from shipping products, testing AI workflows and
@@ -82,7 +80,7 @@ export default async function FieldNotesPage() {
 
       <section
         aria-label="Field Notes list"
-        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark md:pt-12"
+        className="listing-index-content relative -mt-px flex flex-1 flex-col bg-cream-1 text-text-dark"
       >
         <div className={sectionShell}>
           <SectionBoundary>

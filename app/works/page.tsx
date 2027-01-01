@@ -54,18 +54,16 @@ export default async function WorksPage() {
         <HeroPreload href={projects[0].cardImage ?? projects[0].heroImage} />
       ) : null}
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
-        <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
-          <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
+        <div className={`${sectionShell} listing-hero-inner pt-8`}>
+          <header className="mx-auto flex w-full max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out lg:max-w-[46rem]">
             <p className={`inline-flex items-center rounded-[4px] bg-[var(--hero-accent)] px-3 py-1 ${typeLabel} text-[var(--hero-on-accent)] transition-[background-color,color] duration-[400ms] ease-in-out`}>
               Works
             </p>
             <h1
               id="works-title"
-              className={`mt-5 w-full ${typeIndexTitle}`}
+              className={`mt-5 w-full ${typeIndexTitle} lg:whitespace-nowrap`}
             >
-              Selected
-              <br />
-              works
+              Selected<br className="lg:hidden" /> works
             </h1>
             <p className={`mt-5 max-w-[34rem] ${typeReading}`}>
               Product design, design engineering and brand case studies, from
@@ -79,7 +77,7 @@ export default async function WorksPage() {
 
       <section
         aria-label="Works list"
-        className="relative -mt-px flex flex-1 flex-col bg-cream-1 pb-20 pt-10 text-text-dark md:pt-12 lg:pb-28"
+        className="listing-index-content relative -mt-px flex flex-1 flex-col bg-cream-1 pb-20 text-text-dark lg:pb-28"
       >
         <div className={sectionShell}>
           <SectionBoundary>

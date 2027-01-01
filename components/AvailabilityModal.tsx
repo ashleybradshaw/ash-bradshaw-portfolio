@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { useHeroTokens } from "@/components/HeroTokensProvider";
 import { Modal } from "@/components/Modal";
+import { resolveBookingAccent } from "@/lib/bookingDialogTheme";
 import {
   AVAILABILITY_HASH,
   CAL_BOOKING_URL,
@@ -14,7 +16,7 @@ const DESC_ID = "availability-modal-desc";
 const CAL_ORIGINS = ["https://app.cal.com", "https://cal.com"] as const;
 
 function AvailabilityEmbedFallback() {
-  return <div className="min-h-[640px] w-full flex-1 bg-brand-blue" />;
+  return <div className="min-h-[640px] w-full flex-1 bg-cream-1" />;
 }
 
 const AvailabilityEmbed = dynamic(
@@ -81,6 +83,9 @@ function preconnectCalOrigins() {
 
 export function AvailabilityProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const { tokens } = useHeroTokens();
+  const heroBg = tokens.bg;
+  const accent = useMemo(() => resolveBookingAccent(heroBg), [heroBg]);
   const openAvailability = useCallback(() => setOpen(true), []);
   const closeAvailability = useCallback(() => {
     setOpen(false);
@@ -150,36 +155,44 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
         describedBy={DESC_ID}
         size="wide"
       >
-        <div className="flex min-h-0 flex-1 flex-col gap-6">
+        <div
+          className="flex min-h-0 flex-1 flex-col gap-6"
+          data-booking-hero={heroBg}
+          data-booking-accent={accent}
+        >
           <header className="flex max-w-[40rem] flex-col gap-3 pr-12">
-            <p className="type-label text-cream-1/70">
+            <p className="type-label text-taupe-ink">
               Let&apos;s talk product
             </p>
             <h2
               id={TITLE_ID}
-              className="type-title text-cream-1"
+              className="type-title text-text-dark"
             >
               Book a call
             </h2>
             <p
               id={DESC_ID}
-              className="type-body text-cream-1/85"
+              className="type-body text-text-dark"
             >
               Book 30 minutes to talk through your roadmap, where things are
               stuck, or how design that reaches production code can help.
             </p>
           </header>
 
-          <div className="relative min-h-[640px] min-w-0 flex-1 overflow-hidden rounded-[4px] border border-cream-1/35 bg-brand-blue">
-            {open ? <AvailabilityEmbed /> : <AvailabilityEmbedFallback />}
+          <div className="relative min-h-[640px] min-w-0 flex-1 overflow-hidden rounded-[4px] border border-cream-3 bg-cream-1">
+            {open ? (
+              <AvailabilityEmbed accent={accent} heroBg={heroBg} />
+            ) : (
+              <AvailabilityEmbedFallback />
+            )}
           </div>
 
-          <p className="type-link text-cream-1/70">
+          <p className="type-link text-taupe-ink">
             <a
               href={CAL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-cream-1/30 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
+              className="underline decoration-taupe-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
             >
               Open in a new tab
             </a>

@@ -238,6 +238,22 @@ a {
     outline-offset: 2px;
   }
 
+  /* Dialog panels and other tabindex=-1 targets take programmatic focus.
+     Hide the UA ring there; interactive controls keep the 3px focus-visible ring. */
+  :where([tabindex="-1"]):focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  [role="dialog"][tabindex="-1"]:focus,
+  [role="dialog"][tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+
+  [data-cal-embed] iframe:focus,
+  [data-cal-embed] iframe:focus-visible {
+    outline: none;
+  }
+
   :where(h1, h2, h3) {
     text-wrap-style: balance;
   }

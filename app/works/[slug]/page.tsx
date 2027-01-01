@@ -131,7 +131,7 @@ export default async function ProjectPage({
       className={
         project.layout === "split"
           ? "min-w-0 bg-cream-1 text-text-dark"
-          : "min-w-0 overflow-x-hidden bg-cream-1 text-text-dark"
+          : "min-w-0 overflow-x-clip bg-cream-1 text-text-dark"
       }
     >
       <JsonLd data={buildWork(project)} />

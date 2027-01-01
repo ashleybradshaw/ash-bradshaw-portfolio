@@ -1,8 +1,12 @@
+import { Download } from "lucide-react";
 import { OutlinedCta } from "@/components/Buttons";
 import { HeroCardIcon } from "@/components/HeroCardIcons";
 import { Iridescence } from "@/components/Iridescence";
 import type { HeroCard } from "@/lib/content";
 import styles from "./HeroCards.module.css";
+
+const CV_HREF = "/Ashley-Bradshaw-CV.pdf";
+const CV_FILENAME = "Ashley-Bradshaw-CV.pdf";
 
 function isExternalHref(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");
@@ -64,6 +68,25 @@ function HeroCardArticle({
     </OutlinedCta>
   );
 
+  const actions =
+    card.id === "where-i-am" ? (
+      <div className={styles.nowActions}>
+        {cta}
+        <a
+          href={CV_HREF}
+          download={CV_FILENAME}
+          data-ui-sound=""
+          aria-label="Download CV (PDF)"
+          className={`${styles.cvPill} type-link`}
+        >
+          <Download size={14} strokeWidth={2} aria-hidden="true" />
+          Download CV
+        </a>
+      </div>
+    ) : (
+      cta
+    );
+
   if (card.id === "core-philosophy") {
     return (
       <article
@@ -77,7 +100,7 @@ function HeroCardArticle({
             <HeroCardIcon id={card.id} />
           </div>
           {copy}
-          {cta}
+          {actions}
         </div>
       </article>
     );
@@ -95,7 +118,7 @@ function HeroCardArticle({
         <HeroCardIcon id={card.id} />
       </div>
       {copy}
-      {cta}
+      {actions}
     </article>
   );
 }

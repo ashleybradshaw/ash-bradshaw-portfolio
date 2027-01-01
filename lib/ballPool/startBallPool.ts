@@ -198,23 +198,114 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
   };
   wheelTarget.element.removeEventListener("wheel", wheelTarget.mousewheel);
   wheelTarget.element.removeEventListener("DOMMouseScroll", wheelTarget.mousewheel);
-  // Matter also calls preventDefault on touch events, which blocks touch scrolling.
-  // Re-bind them as passive so a swipe over the pool scrolls the page (touch-action: pan-y).
+  // Matter's touch handlers call preventDefault, which blocks scrolling and
+  // throws "Unable to preventDefault inside passive event listener" if rebound
+  // as passive. Drive Matter from our own listeners instead: empty-space
+  // swipes keep pan-y scrolling, and a gesture that starts on a ball (with a
+  // slightly enlarged hit radius) owns the drag until touchend or touchcancel.
   const touchTarget = mouse as unknown as {
     element: HTMLElement;
     mousemove: EventListener;
     mousedown: EventListener;
     mouseup: EventListener;
   };
-  const touchEvents: [string, EventListener][] = [
-    ["touchmove", touchTarget.mousemove],
-    ["touchstart", touchTarget.mousedown],
-    ["touchend", touchTarget.mouseup],
-  ];
-  for (const [type, listener] of touchEvents) {
-    touchTarget.element.removeEventListener(type, listener);
-    touchTarget.element.addEventListener(type, listener, { passive: true });
-  }
+  touchTarget.element.removeEventListener("touchmove", touchTarget.mousemove);
+  touchTarget.element.removeEventListener("touchstart", touchTarget.mousedown);
+  touchTarget.element.removeEventListener("touchend", touchTarget.mouseup);
+
+  const TOUCH_HIT_PAD = 8;
+  let draggingBall = false;
+
+  const canvasPoint = (event: TouchEvent) => {
+    const touch = event.changedTouches[0] ?? event.touches[0];
+    const canvas = render.canvas;
+    if (!touch) {
+      return { x: 0, y: 0 };
+    }
+    const bounds = canvas.getBoundingClientRect();
+    const pixelRatio = mouse.pixelRatio || 1;
+    const scaleX =
+      (canvas.clientWidth / (canvas.width || canvas.clientWidth)) * pixelRatio;
+    const scaleY =
+      (canvas.clientHeight / (canvas.height || canvas.clientHeight)) * pixelRatio;
+    return {
+      x: (touch.pageX - bounds.left - window.scrollX) / scaleX,
+      y: (touch.pageY - bounds.top - window.scrollY) / scaleY,
+    };
+  };
+
+  const ballAt = (x: number, y: number, pad: number) => {
+    let nearest: Matter.Body | null = null;
+    let nearestDist = Infinity;
+    for (const ball of balls()) {
+      const radius = (ball.circleRadius ?? 0) + pad;
+      const dist = Math.hypot(x - ball.position.x, y - ball.position.y);
+      if (dist <= radius && dist < nearestDist) {
+        nearest = ball;
+        nearestDist = dist;
+      }
+    }
+    return nearest;
+  };
+
+  const callMatterTouch = (handler: EventListener, event: TouchEvent) => {
+    const original = event.preventDefault.bind(event);
+    event.preventDefault = () => {};
+    try {
+      handler(event);
+    } finally {
+      event.preventDefault = original;
+    }
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    if (event.touches.length !== 1) {
+      return;
+    }
+    const point = canvasPoint(event);
+    const hit = ballAt(point.x, point.y, TOUCH_HIT_PAD);
+    if (!hit) {
+      draggingBall = false;
+      return;
+    }
+
+    draggingBall = true;
+    callMatterTouch(touchTarget.mousedown, event);
+    const radius = hit.circleRadius ?? 0;
+    if (Math.hypot(point.x - hit.position.x, point.y - hit.position.y) > radius) {
+      mouse.position.x = hit.position.x;
+      mouse.position.y = hit.position.y;
+    }
+  };
+
+  const onTouchMove = (event: TouchEvent) => {
+    if (!draggingBall) {
+      return;
+    }
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+    callMatterTouch(touchTarget.mousemove, event);
+  };
+
+  const onTouchEnd = (event: TouchEvent) => {
+    if (!draggingBall) {
+      return;
+    }
+    draggingBall = false;
+    callMatterTouch(touchTarget.mouseup, event);
+  };
+
+  touchTarget.element.addEventListener("touchstart", onTouchStart, {
+    passive: true,
+  });
+  touchTarget.element.addEventListener("touchmove", onTouchMove, {
+    passive: false,
+  });
+  touchTarget.element.addEventListener("touchend", onTouchEnd);
+  touchTarget.element.addEventListener("touchcancel", onTouchEnd);
+  window.addEventListener("touchend", onTouchEnd);
+  window.addEventListener("touchcancel", onTouchEnd);
 
   // Keep balls inside if the window shrinks mid-play.
   Events.on(engine, "beforeUpdate", () => {
@@ -366,6 +457,12 @@ export function startBallPool(container: HTMLElement): BallPoolHandle {
       running = false;
       Runner.stop(runner);
       Render.stop(render);
+      touchTarget.element.removeEventListener("touchstart", onTouchStart);
+      touchTarget.element.removeEventListener("touchmove", onTouchMove);
+      touchTarget.element.removeEventListener("touchend", onTouchEnd);
+      touchTarget.element.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       Mouse.clearSourceEvents(mouse);
       Composite.clear(engine.world, false);
       Engine.clear(engine);

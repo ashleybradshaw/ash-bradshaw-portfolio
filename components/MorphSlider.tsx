@@ -474,7 +474,7 @@ export function MorphSlider({
                   aria-label={"Show gallery image " + (index + 1)}
                   onClick={() => goTo(index, { userInitiated: true })}
                   className={
-                    "flex h-11 min-w-8 items-center justify-center rounded-[4px] px-1 " +
+                    "flex h-11 min-w-11 items-center justify-center rounded-[4px] px-1 " +
                     focusRing
                   }
                 >

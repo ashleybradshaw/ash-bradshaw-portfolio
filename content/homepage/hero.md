@@ -13,7 +13,7 @@ cards:
 
   - id: where-i-am
     title: Right Now
-    lead: Available from January 2027.
+    lead: Available now.
     cta: Book a call
     href: "#availability"
     body: |

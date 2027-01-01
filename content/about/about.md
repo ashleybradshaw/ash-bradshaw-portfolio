@@ -13,7 +13,7 @@ At J3 Debt Solutions I redesigned a phone-heavy, regulated onboarding journey. A
 
 I also design and ship my own products at TODO Engineering with my Build Partner. RepDaily, a camera-based press-up tracker, is live on the App Store and Google Play with {{REPDAILY_USERS}}. ReadyGo, a planning app for runners and cyclists, launches in summer 2027.
 
-I'm available from January 2027 for senior and lead product design, design engineering and UX contracts. Outside IR35 roles suit me best.
+I'm available now for senior and lead product design, design engineering and UX contracts. Outside IR35 roles suit me best.
 
 ## Foundations & origins
 

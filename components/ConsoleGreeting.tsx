@@ -6,7 +6,7 @@ import { AVAILABILITY_URL } from "@/lib/site";
 const LINE_ONE = "Inspecting my work? That's the best kind of interview.";
 const LINE_TWO = "Designed in Figma, built in code, argued with in Safari.";
 const LINE_THREE =
-  "Open to contract roles from January 2027. Grab a slot: " + AVAILABILITY_URL;
+  "Open to contract roles now. Grab a slot: " + AVAILABILITY_URL;
 const LINE_FOUR =
   "/* No !important was harmed in the making of this site. Well. One. */";
 

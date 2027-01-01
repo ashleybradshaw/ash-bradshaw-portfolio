@@ -17,6 +17,7 @@ import { isCurrentRoute, resolveHref } from "@/components/nav/route";
 import { ReadingRunner } from "@/components/nav/ReadingRunner";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { NavLink } from "@/lib/content/types";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 import { isAvailabilityHref } from "@/lib/site";
 
 const overlayVariants = {
@@ -236,7 +237,7 @@ export function Nav({
 
   // Keep size-8 + hit pad in both states so the = / × morph stays locked in place.
   const menuButtonClassName = [
-    "relative inline-flex size-8 shrink-0 before:absolute before:-inset-1.5 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden",
+    "relative inline-flex size-8 shrink-0 before:absolute before:left-1/2 before:top-1/2 before:size-12 before:-translate-x-1/2 before:-translate-y-1/2 before:content-[''] items-center justify-center overflow-visible rounded-[4px] text-[var(--hero-text)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--hero-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg)] motion-reduce:active:scale-100 lg:hidden",
     isOpen
       ? "border border-[var(--hero-card-now-border,#E1DBC8)] bg-[var(--hero-card-now-bg,#EFE9D8)] transition-[background-color,border-color,color,transform] duration-[400ms] ease-in-out hover:opacity-90"
       : "border border-transparent transition-[background-color,border-color,transform,color] duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hero-text)_8%,transparent)] active:bg-[color-mix(in_srgb,var(--hero-text)_12%,transparent)]",
@@ -324,9 +325,7 @@ export function Nav({
       footer.inert = true;
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "lock" }));
+    lockScroll();
     window.addEventListener("keydown", onKeyDown);
     media.addEventListener("change", onViewportChange);
 
@@ -337,8 +336,7 @@ export function Nav({
       if (footer instanceof HTMLElement) {
         footer.inert = false;
       }
-      document.body.style.overflow = previousOverflow;
-      window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "unlock" }));
+      unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
       media.removeEventListener("change", onViewportChange);
     };
@@ -417,7 +415,7 @@ export function Nav({
             </div>
           </div>
 
-          <div className="ml-auto flex items-center gap-3 lg:hidden">
+          <div className="ml-auto flex items-center gap-4 lg:hidden">
             {/* Compact Spray stays beside the toggle in both states so layout never jumps. */}
             <span data-ui-sound="toggle" className="contents">
               <HeroColorControls compact label={sprayLabel} />

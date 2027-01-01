@@ -248,12 +248,12 @@ export default async function FieldNoteArticlePage({
         <div className={`${sectionShell} listing-hero-inner pt-8`}>
           <div className="mx-auto flex w-full max-w-[960px] flex-col items-start">
             <nav aria-label="Breadcrumb" data-in-page-breadcrumb>
-              <ol className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${typeBreadcrumb} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
+              <ol className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-3 ${typeBreadcrumb} text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out`}>
                 <li>
                   <Link
                     href="/field-notes"
                     data-ui-sound=""
-                    className={`rounded-[4px] underline-offset-4 hover:underline ${focusRingHero}`}
+                    className={`rounded-[4px] underline-offset-4 hover:underline max-lg:-mx-2 max-lg:-my-3 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center max-lg:px-2 max-lg:py-3 ${focusRingHero}`}
                   >
                     Field Notes
                   </Link>
@@ -424,7 +424,7 @@ export default async function FieldNoteArticlePage({
                   Working on something similar?
                 </h2>
                 <p className={`${typeBody} max-w-[var(--measure)] text-taupe-ink`}>
-                  I am available from January 2027 for senior and lead product
+                  I am available now for senior and lead product
                   design, design engineering and UX contracts.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">

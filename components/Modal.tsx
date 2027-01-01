@@ -9,6 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type ModalSize = "compact" | "wide";
@@ -109,18 +110,9 @@ export function Modal({
       closeRef.current?.focus();
     });
 
-    const scrollY = window.scrollY;
-    const openedHref = window.location.href;
-    const html = document.documentElement;
     const { body } = document;
-    const scrollbarGap = window.innerWidth - html.clientWidth;
 
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    if (scrollbarGap > 0) {
-      body.style.paddingRight = `${scrollbarGap}px`;
-    }
-    window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "lock" }));
+    lockScroll();
 
     // Keep the page behind the dialog out of the tab order and the accessibility tree.
     const inertSiblings: HTMLElement[] = [];
@@ -202,15 +194,7 @@ export function Modal({
       for (const sibling of inertSiblings) {
         sibling.inert = false;
       }
-      html.style.overflow = "";
-      body.style.overflow = "";
-      body.style.paddingRight = "";
-      // Only restore the old scroll position if the page and hash are unchanged,
-      // so a deliberate jump made while the dialog was open is not undone.
-      if (window.location.href === openedHref) {
-        window.scrollTo(0, scrollY);
-      }
-      window.dispatchEvent(new CustomEvent("ab-lenis", { detail: "unlock" }));
+      unlockScroll();
       const trigger = previousFocus.current;
       if (trigger && trigger.isConnected) {
         trigger.focus({ preventScroll: true });

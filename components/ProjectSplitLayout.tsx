@@ -9,6 +9,10 @@ import { SplitStickyCopy } from "@/components/SplitStickyCopy";
 import { TextSeparator } from "@/components/TextSeparator";
 import type { Project, ProjectGalleryItem, ProjectSection } from "@/lib/content/types";
 import { renderProjectInline } from "@/lib/projectInline";
+import {
+  SPLIT_BOTTOM_CLEARANCE,
+  SPLIT_NAV_CLEARANCE,
+} from "@/lib/splitLayout";
 import { typeDeck, typeReading } from "@/lib/typography";
 
 const typeProjectBody = typeReading;
@@ -133,7 +137,15 @@ export function ProjectSplitLayout({ project }: { project: Project }) {
   }));
 
   return (
-    <div className="split-case" id="split-case-body" data-case-layout="split">
+    <div
+      className="split-case"
+      id="split-case-body"
+      data-case-layout="split"
+      style={{
+        ["--split-nav-clearance" as string]: `${SPLIT_NAV_CLEARANCE}px`,
+        ["--split-bottom-clearance" as string]: `${SPLIT_BOTTOM_CLEARANCE}px`,
+      }}
+    >
       <NavTrail
         parentHref="/works"
         parentLabel="Works"

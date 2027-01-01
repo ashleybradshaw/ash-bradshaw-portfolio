@@ -1,6 +1,6 @@
 /* HELLO, HUMAN */
 Designed and built by Ashley Bradshaw in Manchester, one CSS argument at a time.
-You read the small print, which is a good sign. Say hello via Check Availability.
+You read the small print, which is a good sign. Say hello via Book a call.
 
 /* TEAM */
 Name: Ashley Bradshaw

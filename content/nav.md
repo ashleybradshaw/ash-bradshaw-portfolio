@@ -19,6 +19,6 @@ secondary:
   - label: X
     href: "https://x.com/ashjonbradshaw"
     external: true
-  - label: Availability
+  - label: Book a call
     href: "#availability"
 ---

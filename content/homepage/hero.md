@@ -14,7 +14,7 @@ cards:
   - id: where-i-am
     title: Right Now
     lead: Available from January 2027.
-    cta: Check availability
+    cta: Book a call
     href: "#availability"
     body: |
       Open for Senior or Lead Product Designer and Design Engineer contracts. Fresh off two wealth projects at Lloyds Banking Group.

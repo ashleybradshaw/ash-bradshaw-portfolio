@@ -1598,8 +1598,9 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  /* Sentence-case nav links: drop the wide tracking that uppercase needed. */
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 @utility type-breadcrumb {

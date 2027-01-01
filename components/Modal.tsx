@@ -24,10 +24,10 @@ type ModalProps = {
 };
 
 const compactPanelClassName =
-  "relative flex h-dvh w-full flex-col overflow-hidden bg-brand-blue text-cream-1 outline-none md:h-auto md:max-h-[min(640px,calc(100dvh-3rem))] md:w-full md:max-w-[540px] md:rounded-[4px] md:shadow-[0_24px_80px_rgb(10_1_39/0.55)]";
+  "relative flex h-dvh w-full flex-col overflow-hidden bg-cream-1 text-text-dark outline-none md:h-auto md:max-h-[min(640px,calc(100dvh-3rem))] md:w-full md:max-w-[540px] md:rounded-[4px] md:shadow-[0_24px_80px_rgb(23_21_18/0.18)]";
 
 const widePanelClassName =
-  "relative flex h-dvh w-full flex-col overflow-hidden border-t border-cream-1/40 bg-brand-blue text-cream-1 outline-none shadow-[0_24px_80px_rgb(10_1_39/0.55)] md:h-[min(920px,calc(100dvh-3rem))] md:max-h-[calc(100dvh-3rem)] md:w-full md:max-w-[min(1080px,calc(100vw-3rem))] md:rounded-[4px] md:border";
+  "relative flex h-dvh w-full flex-col overflow-hidden border-t border-cream-3 bg-cream-1 text-text-dark outline-none shadow-[0_24px_80px_rgb(23_21_18/0.18)] md:h-[min(920px,calc(100dvh-3rem))] md:max-h-[calc(100dvh-3rem)] md:w-full md:max-w-[min(1080px,calc(100vw-3rem))] md:rounded-[4px] md:border";
 
 const compactBodyClassName =
   "relative z-[1] flex flex-1 flex-col justify-center px-8 py-24 md:px-10 md:py-14";
@@ -247,6 +247,7 @@ export function Modal({
             aria-labelledby={headingId}
             aria-describedby={describedBy}
             tabIndex={-1}
+            data-booking-bg="#FFF9E6"
             className={size === "wide" ? widePanelClassName : compactPanelClassName}
             initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -261,7 +262,7 @@ export function Modal({
               ref={closeRef}
               type="button"
               aria-label="Close"
-              className="absolute top-5 right-5 z-10 inline-flex size-11 items-center justify-center rounded-[4px] text-cream-1 transition-opacity duration-300 ease-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-brand-blue"
+              className="absolute top-5 right-5 z-10 inline-flex size-11 items-center justify-center rounded-[4px] text-text-dark transition-opacity duration-300 ease-out hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-cream-1"
               onClick={onClose}
             >
               <CloseGlyph />
@@ -270,7 +271,7 @@ export function Modal({
             {size === "wide" ? (
               <div
                 aria-hidden="true"
-                className="absolute top-3 left-1/2 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-cream-1/35 md:hidden"
+                className="absolute top-3 left-1/2 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-text-dark/25 md:hidden"
               />
             ) : null}
 

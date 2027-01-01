@@ -31,23 +31,27 @@ updated: "2026-12-31"
 sectionMedia:
   the-wall:
     - /images/works/carter-and-stone/wall-v2-deeper.webp
+    - /images/works/carter-and-stone/panther-01-gaze.webp
     - /images/works/carter-and-stone/web-shuffle-deeper.webp
     - /images/works/carter-and-stone/still-wall-focus.webp
-    - /images/works/carter-and-stone/social-wall.webp
+    - /images/works/carter-and-stone/social-wall-v3.webp
   browsing-the-catalogue:
     - /images/works/carter-and-stone/catalogue-v2-deeper.webp
+    - /images/works/carter-and-stone/tabletop-v3.webp
     - /images/works/carter-and-stone/still-catalogue.webp
     - /images/works/carter-and-stone/still-metals.webp
   choosing-a-piece:
     - /images/works/carter-and-stone/focus-v2-deeper.webp
+    - /images/works/carter-and-stone/ui-showcase-v3.webp
     - /images/works/carter-and-stone/web-backdrop.webp
     - /images/works/carter-and-stone/still-piece.webp
   piece-to-checkout:
-    - /images/works/carter-and-stone/checkout-v2.webp
+    - /images/works/carter-and-stone/checkout-v3.webp
   smaller-screens:
     - /images/works/carter-and-stone/mobile-v2-deeper.webp
-    - /images/works/carter-and-stone/social-mobile.webp
-    - /images/works/carter-and-stone/social-focus.webp
+    - /images/works/carter-and-stone/panther-02-turn.webp
+    - /images/works/carter-and-stone/social-mobile-v3.webp
+    - /images/works/carter-and-stone/social-focus-v3.webp
 images:
   - src: /images/works/carter-and-stone/wall-v2-deeper.webp
     video: /images/works/carter-and-stone/wall-v2-deeper.mp4
@@ -64,14 +68,18 @@ images:
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
+  - src: /images/works/carter-and-stone/panther-01-gaze.webp
+    alt: "The black panther motif, facing straight on with pale blue eyes"
+    fit: contain
+    background: cream-2
+    aspectRatio: "9 / 16"
   - src: /images/works/carter-and-stone/still-wall-focus.webp
     alt: "Carter & Stone homepage wall with the black panther well, paired with Isla selected over an offset lifestyle backdrop."
     background: cream-2
-  - src: /images/works/carter-and-stone/social-wall.webp
-    video: /images/works/carter-and-stone/social-wall.mp4
-    videoWebm: /images/works/carter-and-stone/social-wall.webm
-    videoWebmCodec: av1
-    alt: "Carter & Stone portrait video of the jewellery wall, its tiles changing around the central black panther well reading 'Enter the catalogue'."
+  - src: /images/works/carter-and-stone/social-wall-v3.webp
+    video: /images/works/carter-and-stone/social-wall-v3.mp4
+    videoWebm: /images/works/carter-and-stone/social-wall-v3.webm
+    alt: "Grey wireframe jewellery wall resolving into the Carter & Stone wall and panther panel, then Romy opening over the wall."
     fit: contain
     background: cream-2
     aspectRatio: "4 / 5"
@@ -79,6 +87,13 @@ images:
     video: /images/works/carter-and-stone/catalogue-v2-deeper.mp4
     videoWebm: /images/works/carter-and-stone/catalogue-v2-deeper.webm
     alt: "Grey wireframe catalogue resolving into Carter & Stone product tiles, with metal swatches filling in and Cora then Aster lifting into lifestyle photography."
+    fit: contain
+    background: cream-2
+    aspectRatio: "1 / 1"
+  - src: /images/works/carter-and-stone/tabletop-v3.webp
+    video: /images/works/carter-and-stone/tabletop-v3.mp4
+    videoWebm: /images/works/carter-and-stone/tabletop-v3.webm
+    alt: "A tablet lying on a cream table, browsing the Carter & Stone catalogue as it resolves from grey wireframe to the panther wall and the Cora focus card."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
@@ -95,6 +110,13 @@ images:
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
+  - src: /images/works/carter-and-stone/ui-showcase-v3.webp
+    video: /images/works/carter-and-stone/ui-showcase-v3.mp4
+    videoWebm: /images/works/carter-and-stone/ui-showcase-v3.webm
+    alt: "The Carter & Stone interface kit floating in depth: product cards, the Cora card, metal swatches, size picker, buttons and a bag line item resolving from wireframe to finished."
+    fit: contain
+    background: cream-2
+    aspectRatio: "1 / 1"
   - src: /images/works/carter-and-stone/web-backdrop.webp
     video: /images/works/carter-and-stone/web-backdrop.mp4
     videoWebm: /images/works/carter-and-stone/web-backdrop.webm
@@ -106,10 +128,10 @@ images:
   - src: /images/works/carter-and-stone/still-piece.webp
     alt: "Carter & Stone Solene piece page with its three-image gallery, paired with the Solene card over a lifestyle backdrop."
     background: cream-2
-  - src: /images/works/carter-and-stone/checkout-v2.webp
-    video: /images/works/carter-and-stone/checkout-v2.mp4
-    videoWebm: /images/works/carter-and-stone/checkout-v2.webm
-    alt: "Grey wireframe Solene piece page resolving into its gallery, with size changing to N and Add to bag, then the bag and checkout for Cora and Solene as the quantity and total increase."
+  - src: /images/works/carter-and-stone/checkout-v3.webp
+    video: /images/works/carter-and-stone/checkout-v3.mp4
+    videoWebm: /images/works/carter-and-stone/checkout-v3.webm
+    alt: "The Carter & Stone Solene piece page resolving from grey wireframe, with size L selected and Add to bag, then the bag and checkout as the total rolls up to £280.00, with the note that nothing is charged or sent."
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
@@ -120,17 +142,22 @@ images:
     fit: contain
     background: cream-2
     aspectRatio: "1 / 1"
-  - src: /images/works/carter-and-stone/social-mobile.webp
-    video: /images/works/carter-and-stone/social-mobile.mp4
-    videoWebm: /images/works/carter-and-stone/social-mobile.webm
-    alt: "Carter & Stone vertical phone video moving from the jewellery wall and panther well to Elodie selected over scrolling lifestyle photos."
+  - src: /images/works/carter-and-stone/panther-02-turn.webp
+    alt: "The black panther motif in a three quarter turn, catching gold and diamond light"
     fit: contain
     background: cream-2
     aspectRatio: "9 / 16"
-  - src: /images/works/carter-and-stone/social-focus.webp
-    video: /images/works/carter-and-stone/social-focus.mp4
-    videoWebm: /images/works/carter-and-stone/social-focus.webm
-    alt: "Carter & Stone portrait video of the Lou gold earrings on a fixed card, with offset lifestyle photos scrolling behind it."
+  - src: /images/works/carter-and-stone/social-mobile-v3.webp
+    video: /images/works/carter-and-stone/social-mobile-v3.mp4
+    videoWebm: /images/works/carter-and-stone/social-mobile-v3.webm
+    alt: "Two phones on a cream ground, the left staying as a grey wireframe while the right resolves into the Carter & Stone wall and panther, then the Solene piece page."
+    fit: contain
+    background: cream-2
+    aspectRatio: "9 / 16"
+  - src: /images/works/carter-and-stone/social-focus-v3.webp
+    video: /images/works/carter-and-stone/social-focus-v3.mp4
+    videoWebm: /images/works/carter-and-stone/social-focus-v3.webm
+    alt: "Grey wireframe Cora card resolving over lifestyle photos, with the ring switching from yellow gold to white gold and then rose gold."
     fit: contain
     background: cream-2
     aspectRatio: "4 / 5"

@@ -1769,17 +1769,6 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   border-radius: 4px;
 }
 
-.split-media-parallax {
-  position: absolute;
-  inset: 0;
-  transform: scale(1.08);
-  transform-origin: center center;
-}
-
-.split-media-frame[data-fit="contain"] .split-media-parallax {
-  transform: none;
-}
-
 .split-media-frame .settled-media {
   background-color: transparent;
 }
@@ -1788,40 +1777,6 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   inset: 0;
   background-size: contain;
   transform: none;
-}
-
-@keyframes split-media-lag {
-  from {
-    transform: scale(1.08) translate3d(0, -4%, 0);
-  }
-  to {
-    transform: scale(1.08) translate3d(0, 4%, 0);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .split-media-parallax {
-      animation-name: split-media-lag;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    .split-media-frame[data-fit="contain"] .split-media-parallax {
-      animation: none;
-      transform: none;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .split-media-parallax {
-    animation: none;
-    transform: none;
-  }
 }
 
 @media (max-width: 767.98px) {

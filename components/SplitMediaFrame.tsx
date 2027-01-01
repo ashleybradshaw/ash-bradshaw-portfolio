@@ -33,8 +33,7 @@ function ratioNumber(ratio: string) {
 
 /**
  * Case-study frame at the item’s native ratio. Contain keeps the whole picture
- * visible. Cover items keep the oversized parallax lag; contain items skip that
- * oversize so the lag cannot crop the frame.
+ * visible. The media sits still in the frame while the page scrolls.
  */
 export function SplitMediaFrame({
   item,
@@ -57,7 +56,6 @@ export function SplitMediaFrame({
       className="split-media-frame"
       data-split-media={item.src}
       data-pair-slot={pairSlot}
-      data-fit={contain ? "contain" : "cover"}
       style={{
         aspectRatio: ratio,
         backgroundColor: ground,
@@ -65,30 +63,28 @@ export function SplitMediaFrame({
         ...(pairRow ? { ["--split-pair-row" as string]: String(pairRow) } : {}),
       }}
     >
-      <div className="split-media-parallax">
-        {item.video || item.videoWebm ? (
-          <GalleryLoopingVideo
-            mp4={item.video}
-            webm={item.videoWebm}
-            poster={item.src}
-            label={label}
-            className={mediaClass}
-            sizes={sizes}
-            blurDataURL={item.blurDataURL}
-            ground={ground}
-          />
-        ) : (
-          <SettledMedia
-            poster={item.src}
-            alt={label}
-            blurDataURL={item.blurDataURL}
-            ground={ground}
-            sizes={sizes}
-            className={`${mediaClass} absolute inset-0 h-full w-full`}
-            play="none"
-          />
-        )}
-      </div>
+      {item.video || item.videoWebm ? (
+        <GalleryLoopingVideo
+          mp4={item.video}
+          webm={item.videoWebm}
+          poster={item.src}
+          label={label}
+          className={mediaClass}
+          sizes={sizes}
+          blurDataURL={item.blurDataURL}
+          ground={ground}
+        />
+      ) : (
+        <SettledMedia
+          poster={item.src}
+          alt={label}
+          blurDataURL={item.blurDataURL}
+          ground={ground}
+          sizes={sizes}
+          className={`${mediaClass} absolute inset-0 h-full w-full`}
+          play="none"
+        />
+      )}
     </figure>
   );
 }

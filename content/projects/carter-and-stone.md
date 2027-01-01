@@ -4,6 +4,7 @@ order: 5
 featured: true
 heroAlt: "Grey wireframe grid resolving into the Carter & Stone jewellery wall, with the panther appearing in the central panel and a tile opening into its focus card."
 ogAlt: "Carter & Stone title over the homepage jewellery wall and the central black panther panel."
+ogImage: /images/works/carter-and-stone/wall-hifi-share.webp
 jsonLdName: "Carter & Stone"
 jsonLdHeadline: "Carter & Stone: a fine jewellery concept demo built around an Infinite Wall"
 client: TODO Engineering

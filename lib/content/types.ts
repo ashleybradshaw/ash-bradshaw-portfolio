@@ -160,6 +160,8 @@ export type Project = {
   heroAlt?: string;
   /** Optional Open Graph and Twitter image alt. Falls back to heroAlt, then title. */
   ogAlt?: string;
+  /** Optional share-image cover. Falls back to `heroImage` when omitted. */
+  ogImage?: string;
   /** Optional JSON-LD name. Falls back to the display title. */
   jsonLdName?: string;
   /** Optional JSON-LD headline. Falls back to the display title. */

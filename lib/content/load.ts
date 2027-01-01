@@ -488,6 +488,7 @@ function loadProject(filename: string): Project {
     featured: asFeatured(data.featured),
     heroAlt: asOptionalCopy(data.heroAlt),
     ogAlt: asOptionalCopy(data.ogAlt),
+    ogImage: asOptionalString(data.ogImage),
     jsonLdName: asOptionalCopy(data.jsonLdName),
     jsonLdHeadline: asOptionalCopy(data.jsonLdHeadline),
     client: asCopy(data.client),

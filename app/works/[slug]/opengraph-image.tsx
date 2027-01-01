@@ -61,7 +61,8 @@ export default async function OpengraphImage({
     return new ImageResponse(<SiteOgCard />, { ...size, fonts });
   }
 
-  const cover = project.heroImage ? await coverDataUrl(project.heroImage) : null;
+  const coverSrc = project.ogImage ?? project.heroImage;
+  const cover = coverSrc ? await coverDataUrl(coverSrc) : null;
   return new ImageResponse(
     <ArticleOgCard
       title={project.title}

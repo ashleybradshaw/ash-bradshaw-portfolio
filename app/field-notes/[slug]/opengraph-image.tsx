@@ -13,10 +13,13 @@ export const runtime = "nodejs";
 export const alt = "Field Notes article by Ashley Bradshaw";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return getFieldNoteSlugs().map((slug) => ({ slug }));
+  return getFieldNoteSlugs().map((slug) => ({
+    slug,
+    __metadata_id__: "article",
+  }));
 }
 
 export function generateImageMetadata({

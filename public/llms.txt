@@ -17,7 +17,7 @@
 - [RepDaily](https://www.ashleybradshaw.co.uk/works/repdaily): two people, 103 days from concept to a shipped iOS and Android app. Product design, coded prototype handover and AI workflow for RepDaily.
 - [ReadyGo](https://www.ashleybradshaw.co.uk/works/readygo): pre-activity planner for runners and cyclists, built with my Build Partner. User testing, guest mode, coded Cursor demo and summer 2027 launch.
 - [ErgTrainer](https://www.ashleybradshaw.co.uk/works/ergtrainer): Pick a workout. ERG holds the watts. Part one of a tablet-first indoor cycling app and launch site, built under TODO Engineering.
-- [Carter & Stone](https://www.ashleybradshaw.co.uk/works/carter-and-stone): a zero-clutter fine jewellery concept store built around an Infinite Wall and a "sell at checkout" flow. Designed in pen.dev and coded in Next.js.
+- [Carter & Stone](https://www.ashleybradshaw.co.uk/works/carter-and-stone): Live fine jewellery concept demo, rebuilt under TODO Engineering after the original client dropped out late in 2026.
 - [Reebok ZOKU Runner](https://www.ashleybradshaw.co.uk/works/reebok-zoku-runner): three launch microsites and two lookbooks for Reebok Zoku Runner across the UK, USA and Australia, delivered in six weeks with an internal team.
 - [Emma Finance](https://www.ashleybradshaw.co.uk/works/emma-finance): a 4-day late-stage product design task for Emma Finance exploring shared savings pots, edge cases, multi-member controls and brand-native UI.
 - [Gamer Wager](https://www.ashleybradshaw.co.uk/works/gamer-wager): peer-to-peer esports wagering platform designed from pitch to 100+ shipped screens across player, admin and KYC flows, built around real API limits.

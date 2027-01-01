@@ -70,6 +70,9 @@ function asHexColor(value: unknown) {
   if (next === "media-ground" || next === "var(--media-ground)") {
     return "var(--media-ground)";
   }
+  if (next === "cream-2" || next === "var(--color-cream-2)") {
+    return "var(--color-cream-2)";
+  }
   return /^#[0-9a-fA-F]{6}$/.test(next) ? next : undefined;
 }
 
@@ -111,6 +114,11 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
       const alt = asOptionalCopy(record.alt);
       const video = asOptionalString(record.video);
       const videoWebm = asOptionalString(record.videoWebm);
+      const videoWebmCodecRaw = asOptionalString(record.videoWebmCodec);
+      const videoWebmCodec =
+        videoWebmCodecRaw === "av1" || videoWebmCodecRaw === "vp9"
+          ? videoWebmCodecRaw
+          : undefined;
       const aspectRatio = asAspectRatio(record.aspectRatio);
       const fit = asMediaFit(record.fit);
       const background = asHexColor(record.background);
@@ -121,6 +129,7 @@ function asGalleryItems(value: unknown): ProjectGalleryItem[] {
         ...(alt ? { alt } : {}),
         ...(video ? { video } : {}),
         ...(videoWebm ? { videoWebm } : {}),
+        ...(videoWebmCodec ? { videoWebmCodec } : {}),
         ...(aspectRatio ? { aspectRatio } : {}),
         ...(fit ? { fit } : {}),
         ...(background ? { background } : {}),
@@ -479,6 +488,7 @@ function loadProject(filename: string): Project {
     featured: asFeatured(data.featured),
     heroAlt: asOptionalCopy(data.heroAlt),
     ogAlt: asOptionalCopy(data.ogAlt),
+    ogImage: asOptionalString(data.ogImage),
     jsonLdName: asOptionalCopy(data.jsonLdName),
     jsonLdHeadline: asOptionalCopy(data.jsonLdHeadline),
     client: asCopy(data.client),
@@ -511,6 +521,7 @@ function loadProject(filename: string): Project {
     objectPosition: asOptionalString(data.objectPosition),
     ...(layout ? { layout } : {}),
     images,
+    ...(asOptionalString(data.updated) ? { updated: asOptionalString(data.updated) } : {}),
     links,
     sections,
     ...(asOptionalString(data.relatedFieldNote)

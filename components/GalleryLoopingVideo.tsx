@@ -6,6 +6,7 @@ import { MEDIA_GROUND } from "@/lib/media";
 type GalleryLoopingVideoProps = {
   mp4?: string;
   webm?: string;
+  webmCodec?: "av1" | "vp9";
   poster: string;
   label: string;
   className?: string;
@@ -21,6 +22,7 @@ type GalleryLoopingVideoProps = {
 export function GalleryLoopingVideo({
   mp4,
   webm,
+  webmCodec,
   poster,
   label,
   className = "object-cover",
@@ -36,6 +38,7 @@ export function GalleryLoopingVideo({
       ground={ground}
       mp4={mp4}
       webm={webm}
+      webmCodec={webmCodec}
       sizes={sizes}
       className={`${className} absolute inset-0 h-full w-full`}
       play="gallery"

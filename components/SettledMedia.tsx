@@ -17,6 +17,7 @@ type SettledMediaProps = {
   ground?: string;
   mp4?: string;
   webm?: string;
+  webmCodec?: "av1" | "vp9";
   priority?: boolean;
   sizes?: string;
   className?: string;
@@ -48,6 +49,7 @@ export function SettledMedia({
   ground = MEDIA_GROUND,
   mp4,
   webm,
+  webmCodec,
   priority = false,
   sizes,
   className = "object-cover",
@@ -65,7 +67,10 @@ export function SettledMedia({
   const [posterFade, setPosterFade] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [allowVideo, setAllowVideo] = useState(false);
+  const [forceMp4, setForceMp4] = useState(false);
   const hasVideo = Boolean(mp4 || webm) && play !== "none" && !reduceMotion;
+  const webmType =
+    webmCodec === "av1" ? 'video/webm; codecs="av01.0.08M.08"' : "video/webm";
   const zoomed = typeof mediaZoom === "number" && mediaZoom !== 1;
   const mediaStyle = {
     objectPosition,
@@ -165,7 +170,7 @@ export function SettledMedia({
     return () => {
       video.removeEventListener("canplay", onCanPlay);
     };
-  }, [allowVideo, play]);
+  }, [allowVideo, play, forceMp4]);
 
   return (
     <div
@@ -203,6 +208,7 @@ export function SettledMedia({
       />
       {hasVideo && allowVideo ? (
         <video
+          key={forceMp4 ? "mp4" : "auto"}
           ref={videoRef}
           loop
           muted
@@ -214,8 +220,14 @@ export function SettledMedia({
             videoReady ? " is-ready" : ""
           }`}
           style={mediaStyle}
+          onError={() => {
+            if (webm && mp4 && !forceMp4) {
+              setVideoReady(false);
+              setForceMp4(true);
+            }
+          }}
         >
-          {webm ? <source src={webm} type="video/webm" /> : null}
+          {webm && !forceMp4 ? <source src={webm} type={webmType} /> : null}
           {mp4 ? <source src={mp4} type="video/mp4" /> : null}
         </video>
       ) : null}

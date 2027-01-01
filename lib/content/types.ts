@@ -136,6 +136,8 @@ export type ProjectGalleryItem = {
   video?: string;
   /** Optional WebM source, listed before the MP4 when both exist. */
   videoWebm?: string;
+  /** WebM codec. AV1 sources need a codec-qualified type so browsers can fall back to MP4. */
+  videoWebmCodec?: "av1" | "vp9";
   /** Optional slide ratio override, e.g. "1 / 1". Split frames otherwise use the poster’s native ratio. */
   aspectRatio?: string;
   /** How the media fills the slide. Contain keeps the full frame visible. */
@@ -164,6 +166,8 @@ export type Project = {
   heroAlt?: string;
   /** Optional Open Graph and Twitter image alt. Falls back to heroAlt, then title. */
   ogAlt?: string;
+  /** Optional share-image cover. Falls back to `heroImage` when omitted. */
+  ogImage?: string;
   /** Optional JSON-LD name. Falls back to the display title. */
   jsonLdName?: string;
   /** Optional JSON-LD headline. Falls back to the display title. */
@@ -213,6 +217,8 @@ export type Project = {
   /** Opt-in case study layout. `split` is the 50/50 copy and media treatment. */
   layout?: "split";
   images: ProjectGalleryItem[];
+  /** Optional sitemap lastmod date, YYYY-MM-DD. */
+  updated?: string;
   links: ProjectLink[];
   /** Optional Field Note slug linked from the end of this case study. */
   relatedFieldNote?: string;

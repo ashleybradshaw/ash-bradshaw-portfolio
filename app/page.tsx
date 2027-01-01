@@ -1,6 +1,8 @@
 import { ActivitySection } from "@/components/Activity";
 import Image from "next/image";
 import { AboutSection } from "@/components/AboutSection";
+import { HeroPreload } from "@/components/HeroPreload";
+import { SectionBoundary } from "@/components/SectionBoundary";
 import { OpenProjectLink } from "@/components/Buttons";
 import { HeroCards } from "@/components/HeroCards";
 import { MaskedTitle } from "@/components/MaskedTitle";
@@ -37,6 +39,7 @@ export default async function Home() {
 
   return (
     <>
+      <HeroPreload href="/ashley-portrait.webp" />
       <section
         id="top"
         aria-labelledby="hero-title"
@@ -76,6 +79,7 @@ export default async function Home() {
               alt="Ashley Bradshaw"
               fill
               priority
+              preload
               sizes="(min-width: 1440px) 1340px, 100vw"
               className="object-cover object-[50%_68%] md:object-[72%_60%] xl:object-[50%_68%]"
             />
@@ -125,7 +129,9 @@ export default async function Home() {
 
       <InkDivider />
 
-      <ServicesSection />
+      <SectionBoundary>
+        <ServicesSection />
+      </SectionBoundary>
 
       <section
         id="works"
@@ -141,7 +147,9 @@ export default async function Home() {
             maskedTitle
           />
 
-          <SelectedWorksGrid projects={projects} />
+          <SectionBoundary>
+            <SelectedWorksGrid projects={projects} />
+          </SectionBoundary>
 
           <div className="mt-8 flex justify-center lg:mt-10">
             <OpenProjectLink href="/works">View all works</OpenProjectLink>
@@ -149,11 +157,17 @@ export default async function Home() {
         </div>
       </section>
 
-      <AboutSection focalMotion />
+      <SectionBoundary>
+        <AboutSection focalMotion />
+      </SectionBoundary>
 
-      <ActivitySection titleId="activity-title" maskedTitle />
+      <SectionBoundary>
+        <ActivitySection titleId="activity-title" maskedTitle />
+      </SectionBoundary>
 
-      <ReferralsSection />
+      <SectionBoundary>
+        <ReferralsSection />
+      </SectionBoundary>
 
       <InkDivider direction="cream-to-hero" />
     </>

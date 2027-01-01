@@ -70,6 +70,20 @@ async function fireConfetti(origin: { x: number; y: number }) {
   fire(0.1, { spread: 120, startVelocity: 45 });
 }
 
+export async function copySiteEmail() {
+  const clipboard = navigator.clipboard;
+  if (!clipboard?.writeText) {
+    return false;
+  }
+
+  try {
+    await clipboard.writeText(String.fromCharCode(...ADDRESS_CODES));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function CopyEmailButton() {
   const [state, setState] = useState<CopyState>("idle");
   const timerRef = useRef<number | null>(null);
@@ -102,8 +116,11 @@ export function CopyEmailButton() {
     }
 
     try {
-      const address = String.fromCharCode(...ADDRESS_CODES);
-      await clipboard.writeText(address);
+      const copied = await copySiteEmail();
+      if (!copied) {
+        flash("failed");
+        return;
+      }
       flash("copied");
 
       const button = buttonRef.current ?? event.currentTarget;

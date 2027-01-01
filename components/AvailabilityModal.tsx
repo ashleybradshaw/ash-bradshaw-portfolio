@@ -11,15 +11,10 @@ import {
 
 const TITLE_ID = "availability-modal-title";
 const DESC_ID = "availability-modal-desc";
+const CAL_ORIGINS = ["https://app.cal.com", "https://cal.com"] as const;
 
 function AvailabilityEmbedFallback() {
-  return (
-    <div className="flex min-h-[640px] w-full flex-1 items-center justify-center bg-[#0A0127]">
-      <p className="type-label text-cream-1/70">
-        Loading calendar
-      </p>
-    </div>
-  );
+  return <div className="min-h-[640px] w-full flex-1 bg-brand-blue" />;
 }
 
 const AvailabilityEmbed = dynamic(
@@ -71,6 +66,19 @@ function clearAvailabilityHash() {
   window.history.replaceState(null, "", nextUrl);
 }
 
+function preconnectCalOrigins() {
+  for (const origin of CAL_ORIGINS) {
+    if (document.querySelector(`link[rel="preconnect"][href="${origin}"]`)) {
+      continue;
+    }
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = origin;
+    link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+  }
+}
+
 export function AvailabilityProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const openAvailability = useCallback(() => setOpen(true), []);
@@ -107,6 +115,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
       }
 
       event.preventDefault();
+      preconnectCalOrigins();
       openAvailability();
     };
 
@@ -115,6 +124,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      preconnectCalOrigins();
       void import("@/components/AvailabilityEmbed");
     };
 
@@ -160,7 +170,7 @@ export function AvailabilityProvider({ children }: { children: ReactNode }) {
             </p>
           </header>
 
-          <div className="relative min-h-[640px] min-w-0 flex-1 overflow-hidden rounded-[4px] border border-cream-1/35 bg-[#0A0127]">
+          <div className="relative min-h-[640px] min-w-0 flex-1 overflow-hidden rounded-[4px] border border-cream-1/35 bg-brand-blue">
             {open ? <AvailabilityEmbed /> : <AvailabilityEmbedFallback />}
           </div>
 

@@ -9,7 +9,6 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { useHeroTokens } from "@/components/HeroTokensProvider";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type ModalSize = "compact" | "wide";
@@ -25,10 +24,10 @@ type ModalProps = {
 };
 
 const compactPanelClassName =
-  "relative flex h-dvh w-full flex-col overflow-hidden bg-[linear-gradient(165deg,#13014C_0%,#0A0127_100%)] text-cream-1 md:h-auto md:max-h-[min(640px,calc(100dvh-3rem))] md:w-full md:max-w-[540px] md:rounded-[4px] md:shadow-[0_24px_80px_rgb(10_1_39/0.55)]";
+  "relative flex h-dvh w-full flex-col overflow-hidden bg-brand-blue text-cream-1 md:h-auto md:max-h-[min(640px,calc(100dvh-3rem))] md:w-full md:max-w-[540px] md:rounded-[4px] md:shadow-[0_24px_80px_rgb(10_1_39/0.55)]";
 
 const widePanelClassName =
-  "relative flex h-dvh w-full flex-col overflow-hidden border-t border-cream-1/40 bg-[linear-gradient(165deg,#13014C_0%,#0A0127_100%)] text-cream-1 shadow-[0_24px_80px_rgb(10_1_39/0.55)] md:h-[min(920px,calc(100dvh-3rem))] md:max-h-[calc(100dvh-3rem)] md:w-full md:max-w-[min(1080px,calc(100vw-3rem))] md:rounded-[4px] md:border";
+  "relative flex h-dvh w-full flex-col overflow-hidden border-t border-cream-1/40 bg-brand-blue text-cream-1 shadow-[0_24px_80px_rgb(10_1_39/0.55)] md:h-[min(920px,calc(100dvh-3rem))] md:max-h-[calc(100dvh-3rem)] md:w-full md:max-w-[min(1080px,calc(100vw-3rem))] md:rounded-[4px] md:border";
 
 const compactBodyClassName =
   "relative z-[1] flex flex-1 flex-col justify-center px-8 py-24 md:px-10 md:py-14";
@@ -90,7 +89,6 @@ export function Modal({
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
   const mounted = useIsClient();
-  const { tokens } = useHeroTokens();
   const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -259,14 +257,6 @@ export function Modal({
             }}
             onClick={(event) => event.stopPropagation()}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 size-[336px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 transition-[background] duration-[400ms] ease-in-out"
-              style={{
-                background: `radial-gradient(circle, ${tokens.bg} 0%, transparent 70%)`,
-              }}
-            />
-
             <button
               ref={closeRef}
               type="button"

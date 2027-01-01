@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MediaFallback } from "@/components/MediaFallback";
 import {
   releaseGalleryVideo,
   reportGalleryVisibility,
 } from "@/lib/galleryPlayback";
+import { FAIL_MEDIA_FLAG, useFailFlag } from "@/lib/failFlags";
 import { MEDIA_GROUND } from "@/lib/media";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
@@ -68,7 +70,18 @@ export function SettledMedia({
   const [videoReady, setVideoReady] = useState(false);
   const [allowVideo, setAllowVideo] = useState(false);
   const [forceMp4, setForceMp4] = useState(false);
-  const hasVideo = Boolean(mp4 || webm) && play !== "none" && !reduceMotion;
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
+  const failMedia = useFailFlag(FAIL_MEDIA_FLAG);
+  const posterSrc = failMedia ? "/__fail-media.webp" : poster;
+  const videoMp4 = failMedia ? "/__fail-media.mp4" : mp4;
+  const videoWebm = failMedia ? "/__fail-media.webm" : webm;
+  const hasVideo =
+    Boolean(videoMp4 || videoWebm) &&
+    play !== "none" &&
+    !reduceMotion &&
+    !videoFailed;
   const webmType =
     webmCodec === "av1" ? 'video/webm; codecs="av01.0.08M.08"' : "video/webm";
   const zoomed = typeof mediaZoom === "number" && mediaZoom !== 1;
@@ -89,9 +102,21 @@ export function SettledMedia({
     onPosterLoad?.(image);
   };
 
+  const mediaKey = posterSrc + retryKey;
+  const [seenMediaKey, setSeenMediaKey] = useState(mediaKey);
+  if (seenMediaKey !== mediaKey) {
+    setSeenMediaKey(mediaKey);
+    setPosterReady(false);
+    setPosterFailed(false);
+    setVideoFailed(false);
+    setVideoReady(false);
+    setForceMp4(false);
+    setAllowVideo(false);
+  }
+
   useEffect(() => {
     loadStarted.current = performance.now();
-  }, [poster]);
+  }, [mediaKey]);
 
   useEffect(() => {
     if (!hasVideo) {
@@ -186,9 +211,19 @@ export function SettledMedia({
         />
       ) : null}
       {/* Poster is the LCP candidate. Native img keeps one request and fetchpriority. */}
+      {posterFailed ? (
+        <MediaFallback
+          alt={alt}
+          onRetry={() => {
+            setRetryKey((key) => key + 1);
+          }}
+        />
+      ) : (
+        <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={poster}
+        key={retryKey}
+        src={posterSrc}
         alt={alt}
         sizes={sizes}
         decoding={priority ? "sync" : "async"}
@@ -205,10 +240,11 @@ export function SettledMedia({
           }
         }}
         onLoad={(event) => markPoster(event.currentTarget)}
+        onError={() => setPosterFailed(true)}
       />
       {hasVideo && allowVideo ? (
         <video
-          key={forceMp4 ? "mp4" : "auto"}
+          key={(forceMp4 ? "mp4" : "auto") + retryKey}
           ref={videoRef}
           loop
           muted
@@ -221,16 +257,21 @@ export function SettledMedia({
           }`}
           style={mediaStyle}
           onError={() => {
-            if (webm && mp4 && !forceMp4) {
+            if (videoWebm && videoMp4 && !forceMp4) {
               setVideoReady(false);
               setForceMp4(true);
+              return;
             }
+            setVideoFailed(true);
+            setVideoReady(false);
           }}
         >
-          {webm && !forceMp4 ? <source src={webm} type={webmType} /> : null}
-          {mp4 ? <source src={mp4} type="video/mp4" /> : null}
+          {videoWebm && !forceMp4 ? <source src={videoWebm} type={webmType} /> : null}
+          {videoMp4 ? <source src={videoMp4} type="video/mp4" /> : null}
         </video>
       ) : null}
+        </>
+      )}
     </div>
   );
 }

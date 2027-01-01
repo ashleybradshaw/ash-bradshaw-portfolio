@@ -1,40 +1,90 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
+import { copySiteEmail } from "@/components/CopyEmailButton";
 import { CAL_BOOKING_PATH, CAL_BOOKING_URL } from "@/lib/site";
+import { FAIL_CAL_FLAG, useFailFlag } from "@/lib/failFlags";
 
 const CAL_NAMESPACE = "discovery";
+const CAL_READY_MS = 6000;
 
 const darkThemeVars = {
   "cal-brand": "#FFF9E6",
-  "cal-brand-emphasis": "#E1DBC8",
-  "cal-brand-text": "#171512",
-  "cal-brand-subtle": "#A59F8A",
-  "cal-brand-accent": "#171512",
+  "cal-brand-emphasis": "#FFF9E6",
+  "cal-brand-text": "#13014C",
+  "cal-brand-subtle": "#E1DBC8",
+  "cal-brand-accent": "#13014C",
   "cal-text": "#FFF9E6",
-  "cal-text-emphasis": "#FFFFFF",
-  "cal-text-subtle": "#E1DBC8",
-  "cal-text-muted": "#A59F8A",
-  "cal-text-inverted": "#171512",
-  "cal-bg": "#0A0127",
-  "cal-bg-emphasis": "#20086B",
-  "cal-bg-subtle": "#13014C",
-  "cal-bg-muted": "#0A0127",
+  "cal-text-emphasis": "#FFF9E6",
+  "cal-text-subtle": "rgb(255 249 230 / 0.4)",
+  "cal-text-muted": "rgb(255 249 230 / 0.4)",
+  "cal-text-inverted": "#13014C",
+  "cal-bg": "#13014C",
+  "cal-bg-emphasis": "#261558",
+  "cal-bg-subtle": "#261558",
+  "cal-bg-muted": "#13014C",
   "cal-bg-inverted": "#FFF9E6",
-  "cal-border": "rgba(255, 249, 230, 0.28)",
-  "cal-border-emphasis": "rgba(255, 249, 230, 0.55)",
-  "cal-border-subtle": "rgba(255, 249, 230, 0.18)",
-  "cal-border-muted": "rgba(255, 249, 230, 0.1)",
+  "cal-border": "rgb(255 249 230 / 0.12)",
+  "cal-border-emphasis": "rgb(255 249 230 / 0.12)",
+  "cal-border-subtle": "rgb(255 249 230 / 0.12)",
+  "cal-border-muted": "rgb(255 249 230 / 0.12)",
   "cal-border-booker": "transparent",
   "cal-border-booker-width": "0px",
   radius: "0.25rem",
 } as const;
 
+function CalendarFallback() {
+  const [emailState, setEmailState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
+
+  return (
+    <div
+      role="status"
+      data-cal-fallback=""
+      className="flex min-h-[640px] w-full flex-1 flex-col items-center justify-center gap-5 bg-brand-blue px-6 text-center"
+    >
+      <p className="type-body text-cream-1">The calendar is taking a moment.</p>
+      <a
+        href={CAL_BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center rounded-[4px] bg-cream-1 px-5 type-link text-brand-blue transition-opacity duration-[400ms] ease-in-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-brand-blue"
+      >
+        Book on Cal.com
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      <button
+        type="button"
+        className="type-link text-cream-1 underline decoration-cream-1/50 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-brand-blue"
+        onClick={() => {
+          void copySiteEmail().then((ok) => {
+            setEmailState(ok ? "copied" : "failed");
+          });
+        }}
+      >
+        {emailState === "copied"
+          ? "Email copied"
+          : emailState === "failed"
+            ? "Copy failed"
+            : "Email instead"}
+      </button>
+    </div>
+  );
+}
+
 export function AvailabilityEmbed() {
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const blockCal = useFailFlag(FAIL_CAL_FLAG);
 
   useEffect(() => {
+    if (blockCal) {
+      return;
+    }
+
     let cancelled = false;
 
     void (async () => {
@@ -45,12 +95,12 @@ export function AvailabilityEmbed() {
         }
 
         cal("ui", {
-        theme: "dark",
-        hideEventTypeDetails: false,
-        cssVarsPerTheme: {
-          dark: darkThemeVars,
-          light: darkThemeVars,
-        },
+          theme: "dark",
+          hideEventTypeDetails: false,
+          cssVarsPerTheme: {
+            dark: darkThemeVars,
+            light: darkThemeVars,
+          },
         });
       } catch {
         if (!cancelled) {
@@ -62,45 +112,84 @@ export function AvailabilityEmbed() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [blockCal]);
+
+  useEffect(() => {
+    const started = window.setTimeout(() => {
+      if (!ready) {
+        setFailed(true);
+      }
+    }, CAL_READY_MS);
+
+    return () => window.clearTimeout(started);
+  }, [ready]);
+
+  useEffect(() => {
+    if (blockCal || failed) {
+      return;
+    }
+
+    const root = rootRef.current;
+    if (!root) {
+      return;
+    }
+
+    const markReady = () => {
+      if (root.querySelector("iframe, cal-inline")) {
+        setReady(true);
+      }
+    };
+
+    markReady();
+    const observer = new MutationObserver(markReady);
+    observer.observe(root, { childList: true, subtree: true });
+
+    const onScriptError = (event: Event) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLScriptElement &&
+        target.src.includes("cal.com")
+      ) {
+        setFailed(true);
+      }
+    };
+    window.addEventListener("error", onScriptError, true);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("error", onScriptError, true);
+    };
+  }, [blockCal, failed]);
 
   if (failed) {
-    return (
-      <div
-        role="status"
-        className="flex min-h-[640px] w-full flex-1 flex-col items-center justify-center gap-3 bg-[#0A0127] px-6 text-center"
-      >
-        <p className="type-body text-cream-1">
-          The booking calendar could not load.
-        </p>
-        <a
-          href={CAL_BOOKING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center rounded-[4px] type-link text-cream-1 underline decoration-cream-1/50 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-cream-1 focus-visible:ring-offset-2 focus-visible:ring-offset-[#13014C]"
-        >
-          Book on Cal.com (opens in a new tab)
-        </a>
-      </div>
-    );
+    return <CalendarFallback />;
   }
 
   return (
-    <Cal
-      namespace={CAL_NAMESPACE}
-      calLink={CAL_BOOKING_PATH}
-      className="h-full min-h-[640px] w-full"
-      style={{
-        width: "100%",
-        height: "100%",
-        minHeight: "640px",
-        overflow: "auto",
-      }}
-      config={{
-        layout: "month_view",
-        theme: "dark",
-        useSlotsViewOnSmallScreen: "true",
-      }}
-    />
+    <div
+      ref={rootRef}
+      className="h-full min-h-[640px] w-full bg-brand-blue"
+      data-cal-embed=""
+      data-cal-bg="#13014C"
+    >
+      {blockCal ? null : (
+        <Cal
+          namespace={CAL_NAMESPACE}
+          calLink={CAL_BOOKING_PATH}
+          className="h-full min-h-[640px] w-full"
+          style={{
+            width: "100%",
+            height: "100%",
+            minHeight: "640px",
+            overflow: "auto",
+          }}
+          config={{
+            layout: "month_view",
+            theme: "dark",
+            useSlotsViewOnSmallScreen: "true",
+          }}
+        />
+      )}
+    </div>
   );
 }

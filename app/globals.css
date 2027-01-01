@@ -1710,6 +1710,50 @@ html.js-home-intro [data-home-reveal][data-revealed][data-reveal-instant] {
   background-color: var(--media-ground);
 }
 
+.media-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e1dbc8;
+  border-radius: 4px;
+  background: #f3eedc;
+  text-align: center;
+}
+
+.media-fallback-alt {
+  max-width: 28ch;
+  color: #6e6855;
+}
+
+.media-fallback-retry {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.35rem;
+  color: #6e6855;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+}
+
+.media-fallback-retry:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--hero-accent);
+}
+
+.github-ghost-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(19 1 76 / 0.12) 1px, transparent 1px);
+  background-size: 10px 10px;
+  opacity: 0.7;
+}
+
 .settled-media-blur {
   position: absolute;
   inset: -18%;

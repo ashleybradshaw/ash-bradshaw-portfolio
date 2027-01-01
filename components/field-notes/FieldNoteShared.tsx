@@ -206,6 +206,7 @@ export function FieldNoteCover({
           alt={note.coverAlt ?? note.title}
           fill
           priority={priority}
+          preload={priority}
           sizes={sizes}
           className="object-cover"
         />

@@ -22,8 +22,10 @@ import {
   focusRingCream,
   focusRingHero,
 } from "@/components/field-notes/FieldNoteShared";
+import { HeroPreload } from "@/components/HeroPreload";
 import { JsonLd } from "@/components/JsonLd";
 import { InkDivider } from "@/components/InkDivider";
+import { SectionBoundary } from "@/components/SectionBoundary";
 import { ScrollFocal } from "@/components/ScrollFocal";
 import {
   getAdjacentFieldNotes,
@@ -234,6 +236,7 @@ export default async function FieldNoteArticlePage({
   return (
     <article data-field-note-article className="min-w-0 overflow-x-clip bg-cream-1 text-text-dark">
       <JsonLd data={buildArticleJsonLd(note)} />
+      {note.coverImage ? <HeroPreload href={note.coverImage} /> : null}
       <NavTrail
         parentHref="/field-notes"
         parentLabel="Field Notes"
@@ -330,7 +333,9 @@ export default async function FieldNoteArticlePage({
             {note.summary}
           </p>
 
-          <ArticleBody blocks={note.blocks} />
+          <SectionBoundary>
+            <ArticleBody blocks={note.blocks} />
+          </SectionBoundary>
 
           <ShareButtons
             slug={note.slug}

@@ -11,8 +11,8 @@
 
 /** Section header copy. */
 export const activitySection = {
-  eyebrow: "ACTIVITY",
-  headline: "FROM THE WORKBENCH.",
+  eyebrow: "Activity",
+  headline: "From the workbench.",
 };
 
 export type ActivityPlatform = "x" | "instagram";

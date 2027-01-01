@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ActivitySection } from "@/components/Activity";
+import { HeroPreload } from "@/components/HeroPreload";
+import { SectionBoundary } from "@/components/SectionBoundary";
 import { FieldNotesIndex } from "@/components/field-notes/FieldNotesIndex";
 import { FieldNotesMoreWork } from "@/components/field-notes/FieldNotesMoreWork";
 import { InkDivider } from "@/components/InkDivider";
@@ -11,6 +13,7 @@ import {
   getFieldNoteSummaries,
   getProjects,
 } from "@/lib/content";
+import { pickFeaturedFieldNote } from "@/lib/content/fieldNotePick";
 import { withProjectMediaBlur } from "@/lib/mediaBlur";
 
 export const metadata: Metadata = {
@@ -48,8 +51,11 @@ export default async function FieldNotesPage() {
     getProjects().map((project) => withProjectMediaBlur(project)),
   );
 
+  const featured = pickFeaturedFieldNote(notes);
+
   return (
     <>
+      {featured?.coverImage ? <HeroPreload href={featured.coverImage} /> : null}
       <section className="hero-canvas w-full pt-[72px] md:pt-[88px]">
         <div className={`${sectionShell} pb-12 pt-8 md:pb-16`}>
           <header className="mx-auto flex max-w-[40rem] flex-col items-center text-center text-[var(--hero-text)] transition-colors duration-[400ms] ease-in-out">
@@ -79,11 +85,15 @@ export default async function FieldNotesPage() {
         className="relative -mt-px flex flex-1 flex-col bg-cream-1 pt-10 text-text-dark md:pt-12"
       >
         <div className={sectionShell}>
-          <FieldNotesIndex notes={notes} categories={categories} />
+          <SectionBoundary>
+            <FieldNotesIndex notes={notes} categories={categories} />
+          </SectionBoundary>
         </div>
       </section>
 
-      <ActivitySection titleId="field-notes-activity-title" />
+      <SectionBoundary>
+        <ActivitySection titleId="field-notes-activity-title" />
+      </SectionBoundary>
 
       <section
         aria-labelledby="field-notes-closing-title"

@@ -12,15 +12,17 @@ seoTitle: "Victoria Storah Weddings Website Case Study | Ashley Bradshaw"
 metaDescription: "Editorial wedding planner website for Victoria Storah. Brand, web and front end, with a live demo covering weddings, events, services and showcase pages."
 hookSummary: "Editorial wedding planner website for Victoria Storah. Calm planning, clear services and a live demo you can click through."
 headerSubtitle: "A calm, editorial website for a wedding planner working across Cheshire, Derbyshire, Yorkshire and beyond."
-# Media slots. Replace each WebP in place. Clip slots later also take
-# {slot}.mp4 and {slot}.webm beside the poster, then add heroVideo,
-# heroVideoWebm, cardVideo, cardVideoWebm, video and videoWebm here.
-# hero: page hero and project card poster (16:10)
+# Media slots. Clip slots use {slot}.webp as the poster, plus {slot}.mp4 and {slot}.webm.
+# hero: 02-hero-scroll (16:10). Base version; may be replaced later.
 heroImage: /images/works/victoria-storah-weddings/hero.webp
+heroVideo: /images/works/victoria-storah-weddings/hero.mp4
+heroVideoWebm: /images/works/victoria-storah-weddings/hero.webm
 cardImage: /images/works/victoria-storah-weddings/hero.webp
-cardAlt: "Cream placeholder for the Victoria Storah Weddings project card. Media coming."
-cardFit: contain
-cardBackground: cream-2
+cardVideo: /images/works/victoria-storah-weddings/hero.mp4
+cardVideoWebm: /images/works/victoria-storah-weddings/hero.webm
+cardAlt: "Victoria Storah homepage scrolling from the hero through the introduction and role sections to the carousel."
+cardFit: cover
+cardBackground: "#F0ECE1"
 layout: split
 sectionMedia:
   the-starting-point:
@@ -36,54 +38,64 @@ sectionMedia:
     - /images/works/victoria-storah-weddings/mobile-mock-home.webp
     - /images/works/victoria-storah-weddings/mobile-mock-gallery.webp
 images:
-  # gallery-carousel: desktop clip slot (16:10)
+  # gallery-carousel: 03-gallery-carousel (16:10)
   - src: /images/works/victoria-storah-weddings/gallery-carousel.webp
-    alt: "Cream placeholder for the Victoria Storah homepage carousel. Media coming."
+    video: /images/works/victoria-storah-weddings/gallery-carousel.mp4
+    videoWebm: /images/works/victoria-storah-weddings/gallery-carousel.webm
+    alt: "Victoria Storah homepage carousel moving from Jill and Phil through Victoria and Jamie, Paula and David, and Nicola and Ben."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "16 / 10"
-  # gallery-page: desktop clip or still slot (16:10)
+  # gallery-page: 05-gallery-page-scroll (16:10)
   - src: /images/works/victoria-storah-weddings/gallery-page.webp
-    alt: "Cream placeholder for a Victoria Storah page capture. Media coming."
+    video: /images/works/victoria-storah-weddings/gallery-page.mp4
+    videoWebm: /images/works/victoria-storah-weddings/gallery-page.webm
+    alt: "Victoria Storah Nicola and Ben gallery scrolling from the portrait through the photo sections to the closing call to action."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "16 / 10"
-  # gallery-about: desktop still slot (16:10)
+  # gallery-about: still-01-intro-logo (16:10)
   - src: /images/works/victoria-storah-weddings/gallery-about.webp
-    alt: "Cream placeholder for the Victoria Storah about page. Media coming."
+    alt: "Victoria Storah logo on the embossed plaster background."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "16 / 10"
-  # gallery-showcase: desktop clip slot (16:10)
+  # gallery-showcase: 04-gallery-select-transition (16:10)
   - src: /images/works/victoria-storah-weddings/gallery-showcase.webp
-    alt: "Cream placeholder for the Victoria Storah showcase. Media coming."
+    video: /images/works/victoria-storah-weddings/gallery-showcase.mp4
+    videoWebm: /images/works/victoria-storah-weddings/gallery-showcase.webm
+    alt: "Selecting See their day on Nicola and Ben, then opening and scrolling the wedding page."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "16 / 10"
-  # gallery-services: desktop still slot (16:10)
+  # gallery-services: still-03-editorial-roles (16:10)
   - src: /images/works/victoria-storah-weddings/gallery-services.webp
-    alt: "Cream placeholder for the Victoria Storah services page. Media coming."
+    alt: "Victoria Storah homepage role section with My Role, Your Role, and Rock 'n' Roll."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "16 / 10"
-  # gallery-contact: desktop still slot (16:10)
+  # gallery-contact: still-07b-gallery-cta-next (16:10)
   - src: /images/works/victoria-storah-weddings/gallery-contact.webp
-    alt: "Cream placeholder for the Victoria Storah contact page. Media coming."
+    alt: "End of the Nicola and Ben gallery with Planning a day of your own and the next wedding."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "16 / 10"
-  # mobile-mock-home: phone mock slot (4:5)
+  # mobile-mock-home: phone mock clip (4:5)
   - src: /images/works/victoria-storah-weddings/mobile-mock-home.webp
-    alt: "Cream placeholder for the Victoria Storah homepage on a phone. Media coming."
+    video: /images/works/victoria-storah-weddings/mobile-mock-home.mp4
+    videoWebm: /images/works/victoria-storah-weddings/mobile-mock-home.webm
+    alt: "Victoria Storah homepage carousel on a phone."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "4 / 5"
     mobilePair: home-gallery
-  # mobile-mock-gallery: phone mock slot (4:5)
+  # mobile-mock-gallery: phone mock clip (4:5)
   - src: /images/works/victoria-storah-weddings/mobile-mock-gallery.webp
-    alt: "Cream placeholder for the Victoria Storah gallery on a phone. Media coming."
+    video: /images/works/victoria-storah-weddings/mobile-mock-gallery.mp4
+    videoWebm: /images/works/victoria-storah-weddings/mobile-mock-gallery.webm
+    alt: "Victoria Storah Nicola and Ben gallery scrolling on a phone."
     fit: contain
-    background: "#FFF9E6"
+    background: "#F0ECE1"
     aspectRatio: "4 / 5"
     mobilePair: home-gallery
 links:
